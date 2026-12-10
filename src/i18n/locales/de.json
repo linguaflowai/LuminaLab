@@ -1,0 +1,91 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "close": "Schließen",
+    "reset": "Zurücksetzen",
+    "copy": "Kopieren",
+    "share": "Teilen",
+    "import": "Importieren",
+    "export": "Exportieren"
+  },
+  "home": {
+    "subtitle": "Ein kostenloses, lokales Werkzeug. Deine Schlüssel verlassen niemals dein Gerät.",
+    "settings": "Einstellungen",
+    "themeEditor": "Themeneditor"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "languageDescription": "App-Sprache auswählen",
+    "appearance": "Darstellung",
+    "themeEditor": "Themeneditor",
+    "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten"
+  },
+  "language": {
+    "title": "Sprache",
+    "search": "Sprachen durchsuchen",
+    "system": "Systemstandard",
+    "systemDescription": "Der Sprache des Geräts folgen",
+    "noResults": "Keine Sprachen gefunden",
+    "restartTitle": "Neustart erforderlich",
+    "restartMessage": "Schließe die App und öffne sie erneut, damit die neue Schreibrichtung übernommen wird."
+  },
+  "theme": {
+    "title": "Themeneditor",
+    "preview": "Live-Vorschau",
+    "previewTitle": "Beispielkarte",
+    "previewBody": "So sehen Text, Flächen und Schaltflächen mit deinem Thema aus.",
+    "previewCaption": "Sekundärer Hinweistext",
+    "previewButton": "Beispiel-Schaltfläche",
+    "presets": "Vorlagen",
+    "presetDark": "Dunkel",
+    "presetLight": "Hell",
+    "presetAmoled": "AMOLED",
+    "name": "Themenname",
+    "shape": "Form und Text",
+    "radius": "Eckenradius",
+    "fontScale": "Textgröße",
+    "colors": {
+      "title": "Farben",
+      "background": "Hintergrund",
+      "surface": "Fläche",
+      "surfaceAlt": "Fläche (alternativ)",
+      "border": "Rahmen",
+      "textPrimary": "Haupttext",
+      "textSecondary": "Nebentext",
+      "accent": "Akzent",
+      "accentText": "Text auf Akzent",
+      "success": "Erfolg",
+      "warning": "Warnung",
+      "danger": "Gefahr"
+    },
+    "hex": "Hex-Wert",
+    "hue": "Farbton",
+    "saturation": "Sättigung",
+    "lightness": "Helligkeit",
+    "reset": "Auf Standardthema zurücksetzen",
+    "exportImport": "Export und Import",
+    "exportShare": "JSON teilen",
+    "exportCopy": "JSON kopieren",
+    "copied": "Thema in die Zwischenablage kopiert.",
+    "shareFailed": "Die Aktion konnte nicht abgeschlossen werden.",
+    "importLabel": "Thema importieren",
+    "importHint": "Füge ein LuminaLab-Thema im JSON-Format ein.",
+    "importPaste": "Aus Zwischenablage einfügen",
+    "importApply": "Thema importieren",
+    "importSuccess": "Thema importiert.",
+    "clipboardEmpty": "Die Zwischenablage ist leer.",
+    "errors": {
+      "invalid_json": "Der Text ist kein gültiges JSON.",
+      "invalid_format": "Dies ist keine LuminaLab-Themendatei.",
+      "unsupported_version": "Diese Themenversion wird nicht unterstützt.",
+      "invalid_name": "Der Themenname fehlt oder ist zu lang.",
+      "invalid_color": "Ungültiger Farbwert für „{{field}}“.",
+      "invalid_radius": "Der Eckenradius muss zwischen 0 und 32 liegen.",
+      "invalid_font_scale": "Die Textgröße muss zwischen 0,8 und 1,4 liegen.",
+      "too_large": "Die Themendaten sind zu groß."
+    }
+  }
+}

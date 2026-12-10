@@ -1,0 +1,91 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "back": "Back",
+    "close": "Close",
+    "reset": "Reset",
+    "copy": "Copy",
+    "share": "Share",
+    "import": "Import",
+    "export": "Export"
+  },
+  "home": {
+    "subtitle": "A free, local tool. Your keys never leave your device.",
+    "settings": "Settings",
+    "themeEditor": "Theme editor"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageDescription": "Choose the app language",
+    "appearance": "Appearance",
+    "themeEditor": "Theme editor",
+    "themeEditorDescription": "Edit colors, corner radius and text size live"
+  },
+  "language": {
+    "title": "Language",
+    "search": "Search languages",
+    "system": "System default",
+    "systemDescription": "Follow the language of your device",
+    "noResults": "No languages found",
+    "restartTitle": "Restart required",
+    "restartMessage": "Close and reopen the app to apply the new text direction."
+  },
+  "theme": {
+    "title": "Theme editor",
+    "preview": "Live preview",
+    "previewTitle": "Sample card",
+    "previewBody": "This is how text, surfaces and buttons look with your theme.",
+    "previewCaption": "Secondary caption text",
+    "previewButton": "Sample button",
+    "presets": "Presets",
+    "presetDark": "Dark",
+    "presetLight": "Light",
+    "presetAmoled": "AMOLED",
+    "name": "Theme name",
+    "shape": "Shape and text",
+    "radius": "Corner radius",
+    "fontScale": "Text size",
+    "colors": {
+      "title": "Colors",
+      "background": "Background",
+      "surface": "Surface",
+      "surfaceAlt": "Surface (alternative)",
+      "border": "Border",
+      "textPrimary": "Primary text",
+      "textSecondary": "Secondary text",
+      "accent": "Accent",
+      "accentText": "Text on accent",
+      "success": "Success",
+      "warning": "Warning",
+      "danger": "Danger"
+    },
+    "hex": "Hex value",
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "lightness": "Lightness",
+    "reset": "Reset to default theme",
+    "exportImport": "Export and import",
+    "exportShare": "Share JSON",
+    "exportCopy": "Copy JSON",
+    "copied": "Theme copied to the clipboard.",
+    "shareFailed": "The action could not be completed.",
+    "importLabel": "Import theme",
+    "importHint": "Paste a LuminaLab theme in JSON format.",
+    "importPaste": "Paste from clipboard",
+    "importApply": "Import theme",
+    "importSuccess": "Theme imported.",
+    "clipboardEmpty": "The clipboard is empty.",
+    "errors": {
+      "invalid_json": "The text is not valid JSON.",
+      "invalid_format": "This is not a LuminaLab theme file.",
+      "unsupported_version": "This theme version is not supported.",
+      "invalid_name": "The theme name is missing or too long.",
+      "invalid_color": "Invalid color value for \"{{field}}\".",
+      "invalid_radius": "The corner radius must be between 0 and 32.",
+      "invalid_font_scale": "The text size must be between 0.8 and 1.4.",
+      "too_large": "The theme data is too large."
+    }
+  }
+}
