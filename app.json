@@ -19,7 +19,7 @@
     "android": {
       "package": "com.luminalab.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/adaptive-foreground.png",
         "backgroundColor": "#0A0A0F"
       },
       "allowBackup": false
