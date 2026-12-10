@@ -36,7 +36,7 @@ jobs:
 
       - name: Pruefen, ob die Asset-Dateien vorhanden sind
         run: |
-          for f in assets/icon.png assets/adaptive-icon.png assets/splash-icon.png; do
+          for f in assets/icon.png assets/adaptive-foreground.png assets/splash-icon.png assets/logo.png; do
             if [ ! -f "$f" ]; then
               echo "Fehlende Datei: $f"
               exit 1
@@ -90,4 +90,5 @@ jobs:
           name: luminalab-${{ inputs.build_type }}-apk
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
+          
