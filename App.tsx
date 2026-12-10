@@ -1,42 +1,67 @@
-import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState, type ReactElement } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { APP_INFO } from './src/config/appInfo';
-import { BACKGROUND_DARK, TEXT_PRIMARY, TEXT_SECONDARY } from './src/theme/colors';
+import { initI18n } from './src/i18n';
+import { NavigationProvider } from './src/navigation/NavigationContext';
+import { ScreenHost } from './src/navigation/ScreenHost';
+import { DARK_THEME } from './src/theme/presets';
+import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
+import { loadStoredTheme } from './src/theme/themeStorage';
+import type { ThemeDefinition } from './src/theme/types';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-export default function App(): React.JSX.Element {
-  useEffect(() => {
-    SplashScreen.hideAsync().catch(() => undefined);
-  }, []);
-
+function ThemedRoot(): ReactElement {
+  const { theme, isDark } = useTheme();
   return (
-    <View style={styles.container}>
-      <StatusBar style="light" />
-      <Text style={styles.title}>{APP_INFO.name}</Text>
-      <Text style={styles.subtitle}>{APP_INFO.family}</Text>
+    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <ScreenHost />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: BACKGROUND_DARK,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    color: TEXT_PRIMARY,
-    fontSize: 32,
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: TEXT_SECONDARY,
-    fontSize: 14,
-    marginTop: 8,
-  },
-});
+export default function App(): ReactElement | null {
+  const [initialTheme, setInitialTheme] = useState<ThemeDefinition | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const bootstrap = async (): Promise<void> => {
+      const [theme] = await Promise.all([loadStoredTheme(), initI18n()]);
+      if (active) {
+        setInitialTheme(theme);
+      }
+    };
+    bootstrap().catch(() => {
+      if (active) {
+        setInitialTheme(DARK_THEME);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (initialTheme !== null) {
+      SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [initialTheme]);
+
+  if (initialTheme === null) {
+    return null;
+  }
+
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider initialTheme={initialTheme}>
+        <NavigationProvider>
+          <ThemedRoot />
+        </NavigationProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}

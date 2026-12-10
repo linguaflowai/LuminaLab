@@ -6,3 +6,10 @@ Teil der LinguaflowAI-Familie. Kostenlose, serverlose Open-Source-App (Bring-You
 - Stack: React Native, Expo (Custom Development Build, kein Expo Go), TypeScript strict
 - Build: GitHub -> Actions -> "Android APK Build" -> "Run workflow" (nur manuell)
 - Assets (`icon.png`, `adaptive-icon.png`, `splash-icon.png`) gehoeren nach `./assets/`
+
+## Schritt 2
+
+- `src/services/secureStorage.ts`: alle API-Schluessel und OAuth-Client-IDs ausschliesslich ueber expo-secure-store
+- Live-Themeneditor mit JSON-Export/-Import (`src/theme`, `src/screens/ThemeEditorScreen.tsx`)
+- i18n fuer 68 Sprachen (`src/i18n`); `en` und `de` von Hand, uebrige per Workflow "Translate UI Strings"
+- Secret `GEMINI_API_KEY` im Repository hinterlegen (Settings -> Secrets and variables -> Actions), dann Workflow manuell starten
