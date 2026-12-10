@@ -36,7 +36,7 @@ jobs:
 
       - name: Pruefen, ob die Asset-Dateien vorhanden sind
         run: |
-          for f in assets/icon.png assets/adaptive-foreground.png assets/splash-icon.png assets/logo.png; do
+          for f in assets/icon.png assets/adaptive-icon.png assets/splash-icon.png; do
             if [ ! -f "$f" ]; then
               echo "Fehlende Datei: $f"
               exit 1
@@ -47,6 +47,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Java 17 einrichten
         uses: actions/setup-java@v4
@@ -62,6 +63,9 @@ jobs:
 
       - name: Paketversionen auf das installierte Expo SDK abstimmen
         run: npx expo install --fix
+
+      - name: Uebersetzungsdateien pruefen
+        run: node scripts/check-i18n.mjs
 
       - name: TypeScript pruefen
         run: npx tsc --noEmit
@@ -89,5 +93,4 @@ jobs:
           name: luminalab-${{ inputs.build_type }}-apk
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
-          retention-days: 3
-          
+          retention-days: 14

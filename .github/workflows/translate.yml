@@ -1,0 +1,82 @@
+name: Translate UI Strings (68 Languages)
+
+# Ausschliesslich manueller Start per Knopfdruck (Actions -> Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Sprachcodes kommagetrennt (z. B. fr,es,ja) oder "all"'
+        required: true
+        default: all
+        type: string
+      force:
+        description: 'Alle Schluessel neu uebersetzen (sonst nur fehlende)'
+        required: true
+        default: false
+        type: boolean
+      model:
+        description: 'Gemini-Modell'
+        required: true
+        default: gemini-2.5-flash
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    name: Translate and commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Geheimnis pruefen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Das Repository-Secret GEMINI_API_KEY fehlt (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+
+      - name: Uebersetzen
+        id: translate
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+          TARGET_LANGS: ${{ inputs.languages }}
+          FORCE: ${{ inputs.force }}
+        run: node scripts/translate.mjs
+
+      - name: Dateien pruefen
+        run: node scripts/check-i18n.mjs
+
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/i18n/locales
+          if git diff --cached --quiet; then
+            echo "Keine Aenderungen."
+            exit 0
+          fi
+          git commit -m "chore(i18n): update translations"
+          git push
+
+      - name: Fehler melden, falls einzelne Sprachen fehlgeschlagen sind
+        if: steps.translate.outcome == 'failure'
+        run: |
+          echo "Mindestens eine Sprache konnte nicht uebersetzt werden. Siehe Log des Schritts 'Uebersetzen'."
+          exit 1
