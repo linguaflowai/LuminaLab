@@ -139,7 +139,11 @@
     "delete": "Ezabatu proiektua",
     "deleteTitle": "Ezabatu proiektua?",
     "deleteMessage": "Proiektua eta deskargatutako eduki multimedia gailu honetatik kenduko dira.",
-    "notFound": "Ez da proiektua aurkitu."
+    "notFound": "Ez da proiektua aurkitu.",
+    "addFromGallery": "Gehitu galeriatik",
+    "galleryAdded": "{{count}} elementu gehitu dira.",
+    "galleryFailed": "Ezin izan dira multimedia-fitxategiak gehitu.",
+    "googleSetupOptional": "Konfiguratu Google Argazkiak (aukerakoa)"
   },
   "google": {
     "title": "Google konexioa",
@@ -161,7 +165,10 @@
     "account": "Google kontua",
     "connected": "Konektatuta",
     "notConnected": "Konektatu gabe",
-    "disconnect": "Deskonektatu kontua"
+    "disconnect": "Deskonektatu kontua",
+    "optional": "Aukerakoa: Zure galeriatik argazkiak eta bideoak gehi ditzakezu inolako konfiguraziorik gabe. Konexio hau zure Google Argazkiak liburutegira zuzenean sartzeko baino ez duzu behar.",
+    "showSteps": "Erakutsi argibideak",
+    "hideSteps": "Ezkutatu argibideak"
   },
   "photos": {
     "authorizing": "Saioa hasten Google-n...",

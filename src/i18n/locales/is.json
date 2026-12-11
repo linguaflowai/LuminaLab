@@ -139,7 +139,11 @@
     "delete": "Eyða verkefni",
     "deleteTitle": "Eyða verkefni?",
     "deleteMessage": "Verkefninu og niðurhölðum miðlum verður eytt úr þessu tæki.",
-    "notFound": "Verkefni fannst ekki."
+    "notFound": "Verkefni fannst ekki.",
+    "addFromGallery": "Bæta við úr myndasafni",
+    "galleryAdded": "{{count}} atriðum bætt við.",
+    "galleryFailed": "Ekki tókst að bæta við miðlunarefninu.",
+    "googleSetupOptional": "Setja upp Google Myndir (valfrjálst)"
   },
   "google": {
     "title": "Google-tenging",
@@ -161,7 +165,10 @@
     "account": "Google-reikningur",
     "connected": "Tengt",
     "notConnected": "Ekki tengt",
-    "disconnect": "Aftengja reikning"
+    "disconnect": "Aftengja reikning",
+    "optional": "Valfrjálst: Þú getur bætt við myndum og myndböndum úr myndasafninu þínu án frekari uppsetningar. Þessi tenging er aðeins nauðsynleg til að fá beinan aðgang að Google Myndasafninu þínu.",
+    "showSteps": "Sýna leiðbeiningar",
+    "hideSteps": "Fela leiðbeiningar"
   },
   "photos": {
     "authorizing": "Skrái inn á Google...",

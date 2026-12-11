@@ -139,7 +139,11 @@
     "delete": "Izbriši projekt",
     "deleteTitle": "Izbrisati projekt?",
     "deleteMessage": "Projekt i preuzeti mediji bit će uklonjeni s ovog uređaja.",
-    "notFound": "Projekt nije pronađen."
+    "notFound": "Projekt nije pronađen.",
+    "addFromGallery": "Dodaj iz galerije",
+    "galleryAdded": "Dodano je {{count}} elemenata.",
+    "galleryFailed": "Medije nije bilo moguće dodati.",
+    "googleSetupOptional": "Postavi Google fotografije (opcionalno)"
   },
   "google": {
     "title": "Google povezivanje",
@@ -161,7 +165,10 @@
     "account": "Google račun",
     "connected": "Povezano",
     "notConnected": "Nije povezano",
-    "disconnect": "Prekini vezu s računom"
+    "disconnect": "Prekini vezu s računom",
+    "optional": "Opcionalno: Fotografije i videozapise iz svoje galerije možeš dodati bez ikakvog postavljanja. Ova ti je veza potrebna samo za izravan pristup tvojoj medijoteci Google fotografija.",
+    "showSteps": "Prikaži upute",
+    "hideSteps": "Sakrij upute"
   },
   "photos": {
     "authorizing": "Prijava na Google...",

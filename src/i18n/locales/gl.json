@@ -139,7 +139,11 @@
     "delete": "Eliminar proxecto",
     "deleteTitle": "Queres eliminar o proxecto?",
     "deleteMessage": "O proxecto e os ficheiros multimedia descargados eliminaranse deste dispositivo.",
-    "notFound": "Non se atopou o proxecto."
+    "notFound": "Non se atopou o proxecto.",
+    "addFromGallery": "Engadir desde a galería",
+    "galleryAdded": "{{count}} elementos engadidos.",
+    "galleryFailed": "Non foi posible engadir os elementos multimedia.",
+    "googleSetupOptional": "Configurar Google Fotos (opcional)"
   },
   "google": {
     "title": "Conexión con Google",
@@ -161,7 +165,10 @@
     "account": "Conta de Google",
     "connected": "Conectado",
     "notConnected": "Non conectado",
-    "disconnect": "Desconectar conta"
+    "disconnect": "Desconectar conta",
+    "optional": "Opcional: podes engadir fotos e vídeos da túa galería sen ningunha configuración previa. Esta conexión só é necesaria para acceder directamente á túa biblioteca de Google Fotos.",
+    "showSteps": "Mostrar instrucións",
+    "hideSteps": "Agochar instrucións"
   },
   "photos": {
     "authorizing": "Iniciando sesión en Google...",

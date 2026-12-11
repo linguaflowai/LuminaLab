@@ -139,7 +139,11 @@
     "delete": "Elimina el projecte",
     "deleteTitle": "Vols eliminar el projecte?",
     "deleteMessage": "El projecte i els fitxers multimèdia descarregats s'eliminaran d'aquest dispositiu.",
-    "notFound": "Projecte no trobat."
+    "notFound": "Projecte no trobat.",
+    "addFromGallery": "Afegeix des de la galeria",
+    "galleryAdded": "S'han afegit {{count}} elements.",
+    "galleryFailed": "No s'han pogut afegir els fitxers multimèdia.",
+    "googleSetupOptional": "Configura Google Fotos (opcional)"
   },
   "google": {
     "title": "Integració amb Google",
@@ -161,7 +165,10 @@
     "account": "Compte de Google",
     "connected": "Connectat",
     "notConnected": "No connectat",
-    "disconnect": "Desconnecta el compte"
+    "disconnect": "Desconnecta el compte",
+    "optional": "Opcional: pots afegir fotos i vídeos de la teva galeria sense cap configuració. Només necessites aquesta connexió per accedir directament a la teva biblioteca de Google Fotos.",
+    "showSteps": "Mostra les instruccions",
+    "hideSteps": "Amaga les instruccions"
   },
   "photos": {
     "authorizing": "Iniciant sessió a Google...",

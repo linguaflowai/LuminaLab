@@ -139,7 +139,11 @@
     "delete": "Fshi projektin",
     "deleteTitle": "Të fshihet projekti?",
     "deleteMessage": "Projekti dhe mediat e shkarkuara do të hiqen nga kjo pajisje.",
-    "notFound": "Projekti nuk u gjet."
+    "notFound": "Projekti nuk u gjet.",
+    "addFromGallery": "Shto nga galeria",
+    "galleryAdded": "{{count}} elemente u shtuan.",
+    "galleryFailed": "Mediat nuk mund të shtoheshin.",
+    "googleSetupOptional": "Konfiguro Google Photos (opsionale)"
   },
   "google": {
     "title": "Lidhja me Google",
@@ -161,7 +165,10 @@
     "account": "Llogaria Google",
     "connected": "E lidhur",
     "notConnected": "E palidhur",
-    "disconnect": "Shkëput llogarinë"
+    "disconnect": "Shkëput llogarinë",
+    "optional": "Opsionale: Mund të shtosh foto dhe video nga galeria jote pa asnjë konfigurim. Kjo lidhje të duhet vetëm për qasje të drejtpërdrejtë në bibliotekën tënde të Google Photos.",
+    "showSteps": "Shfaq udhëzimet",
+    "hideSteps": "Fshih udhëzimet"
   },
   "photos": {
     "authorizing": "Po identifikohet te Google...",

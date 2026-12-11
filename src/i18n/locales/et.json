@@ -139,7 +139,11 @@
     "delete": "Kustuta projekt",
     "deleteTitle": "Kas kustutada projekt?",
     "deleteMessage": "Projekt ja allalaaditud meediumid eemaldatakse sellest seadmest.",
-    "notFound": "Projekti ei leitud."
+    "notFound": "Projekti ei leitud.",
+    "addFromGallery": "Lisa galeriist",
+    "galleryAdded": "{{count}} elementi lisatud.",
+    "galleryFailed": "Meediumite lisamine ebaõnnestus.",
+    "googleSetupOptional": "Seadista Google Photos (valikuline)"
   },
   "google": {
     "title": "Google'i integratsioon",
@@ -161,7 +165,10 @@
     "account": "Google'i konto",
     "connected": "Ühendatud",
     "notConnected": "Pole ühendatud",
-    "disconnect": "Katkesta konto ühendus"
+    "disconnect": "Katkesta konto ühendus",
+    "optional": "Valikuline: fotosid ja videoid saad galeriist lisada ilma igasuguse häälestuseta. Seda ühendust on vaja ainult selleks, et pääseda otse ligi oma Google'i fotode teegile.",
+    "showSteps": "Näita juhiseid",
+    "hideSteps": "Peida juhised"
   },
   "photos": {
     "authorizing": "Google'isse sisselogimine...",

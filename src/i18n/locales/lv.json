@@ -139,7 +139,11 @@
     "delete": "Dzēst projektu",
     "deleteTitle": "Vai dzēst projektu?",
     "deleteMessage": "Projekts un lejupielādētie mediji tiks dzēsti no šīs ierīces.",
-    "notFound": "Projekts nav atrasts."
+    "notFound": "Projekts nav atrasts.",
+    "addFromGallery": "Pievienot no galerijas",
+    "galleryAdded": "Pievienoti {{count}} vienumi.",
+    "galleryFailed": "Medijus neizdevās pievienot.",
+    "googleSetupOptional": "Iestatīt Google Fotoattēlus (neobligāti)"
   },
   "google": {
     "title": "Google savienojums",
@@ -161,7 +165,10 @@
     "account": "Google konts",
     "connected": "Savienots",
     "notConnected": "Nav savienots",
-    "disconnect": "Atvienot kontu"
+    "disconnect": "Atvienot kontu",
+    "optional": "Neobligāti: fotoattēlus un videoklipus no savas galerijas varat pievienot bez jebkādas iestatīšanas. Šis savienojums ir nepieciešams tikai tiešai piekļuvei jūsu Google Fotoattēlu bibliotēkai.",
+    "showSteps": "Rādīt instrukciju",
+    "hideSteps": "Paslēpt instrukciju"
   },
   "photos": {
     "authorizing": "Notiek pieteikšanās Google...",

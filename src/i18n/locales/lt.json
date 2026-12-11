@@ -139,7 +139,11 @@
     "delete": "Ištrinti projektą",
     "deleteTitle": "Ištrinti projektą?",
     "deleteMessage": "Projektas ir atsisiųsta medija bus pašalinti iš šio įrenginio.",
-    "notFound": "Projektas nerastas."
+    "notFound": "Projektas nerastas.",
+    "addFromGallery": "Pridėti iš galerijos",
+    "galleryAdded": "Pridėta elementų: {{count}}.",
+    "galleryFailed": "Medijos failų pridėti nepavyko.",
+    "googleSetupOptional": "Nustatyti „Google“ nuotraukas (nebūtina)"
   },
   "google": {
     "title": "„Google“ integracija",
@@ -161,7 +165,10 @@
     "account": "„Google“ paskyra",
     "connected": "Prijungta",
     "notConnected": "Neprijungta",
-    "disconnect": "Atsijungti nuo paskyros"
+    "disconnect": "Atsijungti nuo paskyros",
+    "optional": "Nebūtina: nuotraukas ir vaizdo įrašus iš savo galerijos galite pridėti neatlikę jokių nustatymų. Ši sąsaja reikalinga tik tam, kad galėtumėte tiesiogiai pasiekti savo „Google“ nuotraukų biblioteką.",
+    "showSteps": "Rodyti instrukciją",
+    "hideSteps": "Slėpti instrukciją"
   },
   "photos": {
     "authorizing": "Jungiamasi prie „Google“...",
