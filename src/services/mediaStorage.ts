@@ -48,3 +48,17 @@ export async function writeCacheTextFile(filename: string, content: string): Pro
 export async function readTextFile(uri: string): Promise<string> {
   return new File(uri).text();
 }
+
+/** Kopiert eine Datei (z. B. aus der Galerie-Auswahl) dauerhaft in den Medienordner des Projekts. */
+export function copyIntoProject(sourceUri: string, projectId: string, filename: string): string {
+  const directory = projectDirectory(projectId);
+  if (!directory.exists) {
+    directory.create({ intermediates: true });
+  }
+  const destination = new File(directory, filename);
+  if (destination.exists) {
+    destination.delete();
+  }
+  new File(sourceUri).copy(destination);
+  return destination.uri;
+}
