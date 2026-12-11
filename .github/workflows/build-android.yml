@@ -36,7 +36,7 @@ jobs:
 
       - name: Pruefen, ob die Asset-Dateien vorhanden sind
         run: |
-          for f in assets/icon.png assets/adaptive-icon.png assets/splash-icon.png; do
+          for f in assets/icon.png assets/adaptive-foreground.png assets/splash-icon.png; do
             if [ ! -f "$f" ]; then
               echo "Fehlende Datei: $f"
               exit 1
