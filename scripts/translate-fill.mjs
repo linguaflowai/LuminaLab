@@ -10,6 +10,8 @@ const ONLY = (process.env.ONLY || '')
   .filter(Boolean);
 const PAUSE_MS = Number(process.env.PAUSE_MS || '4500');
 const CHUNK = 40;
+// Nach so vielen fehlgeschlagenen Sprachen in Folge wird der Lauf beendet (spart Action-Minuten)
+const MAX_FAILS = Number(process.env.MAX_FAILS || '3');
 
 const SRC = 'src/i18n/locales/de.json';
 const OUT = 'src/i18n/locales';
@@ -198,10 +200,58 @@ async function translateOne(code, name, source, known) {
   return { ok: true, result };
 }
 
+// Schnelle Vorabprüfung: Ist Gemini erreichbar und der Schlüssel gültig? Verbraucht kein Übersetzungskontingent.
+async function preflight() {
+  try {
+    const res = await fetch(`${API}/models/${MODEL_A}`, {
+      headers: { 'x-goog-api-key': KEY },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (res.status === 401 || res.status === 403) {
+      return { ok: false, note: `Der API-Schlüssel wurde abgelehnt (HTTP ${res.status}). Prüfe das Secret GEMINI_API_KEY.` };
+    }
+    if (res.status === 400) {
+      const body = await res.text();
+      if (/API key/i.test(body)) {
+        return { ok: false, note: 'Der API-Schlüssel ist ungültig. Prüfe das Secret GEMINI_API_KEY.' };
+      }
+    }
+    if (res.status === 429 || res.status >= 500) {
+      return { ok: false, note: `Gemini ist gerade nicht erreichbar (HTTP ${res.status}). Bitte später erneut starten.` };
+    }
+    if (!res.ok) {
+      console.log(`Hinweis: Die Vorabprüfung lieferte HTTP ${res.status}. Der Lauf wird trotzdem versucht.`);
+    }
+    return { ok: true, note: '' };
+  } catch {
+    return { ok: false, note: 'Gemini ist nicht erreichbar (Netzwerkfehler oder Zeitüberschreitung). Bitte später erneut starten.' };
+  }
+}
+
+function writeSummary(rows, totalKeys, textsDone, remainingLanguages, remainingTexts, note = '') {
+  const file = process.env.GITHUB_STEP_SUMMARY;
+  if (!file) return;
+  const lines = [
+    '## Nachübersetzen',
+    '',
+    ...(note ? [`**${note}**`, ''] : []),
+    `- Quelltexte in de.json: **${totalKeys}**`,
+    `- In diesem Lauf ergänzt: **${textsDone} Texte**`,
+    `- Noch offen: **${remainingLanguages} Sprachen** mit **${remainingTexts} Texten**`,
+    '',
+    '| Sprache | Fehlende Texte | Ergebnis |',
+    '|---|---|---|',
+    ...rows.map((r) => `| ${r.code} (${r.name}) | ${r.missing} von ${totalKeys} | ${r.status} |`),
+    '',
+  ];
+  fs.appendFileSync(file, lines.join('\n'));
+}
+
 async function main() {
   if (!KEY) throw new Error('Das Secret GEMINI_API_KEY fehlt.');
   const source = flatten(JSON.parse(fs.readFileSync(SRC, 'utf8')));
   const languages = JSON.parse(fs.readFileSync(LANGUAGES_FILE, 'utf8'));
+  const totalKeys = Object.keys(source).length;
 
   const jobs = [];
   for (const lang of languages) {
@@ -215,14 +265,41 @@ async function main() {
     );
     if (missing.length) jobs.push({ code: lang.code, name: lang.name, native: lang.native, file, flat, missing });
   }
-  console.log(
-    `Sprachen mit fehlenden Texten: ${jobs.length}, in diesem Lauf: ${Math.min(jobs.length, MAX)}.`
-  );
+
+  const runJobs = jobs.slice(0, MAX);
+  const countTexts = (list) => list.reduce((sum, job) => sum + job.missing.length, 0);
+
+  console.log(`Quelltexte in de.json: ${totalKeys}`);
+  console.log(`Sprachen mit fehlenden Texten: ${jobs.length} (zusammen ${countTexts(jobs)} Texte)`);
+  console.log(`In diesem Lauf: ${runJobs.length} Sprachen (${countTexts(runJobs)} Texte)`);
+  for (const job of runJobs) {
+    console.log(`  ${job.code} (${job.name}): ${job.missing.length} von ${totalKeys} Texten fehlen`);
+  }
+
+  const status = new Map(jobs.map((job) => [job.code, 'nicht gestartet']));
+  const summaryRows = () =>
+    jobs.map((job) => ({ code: job.code, name: job.name, missing: job.missing.length, status: status.get(job.code) }));
+
+  if (runJobs.length > 0) {
+    const check = await preflight();
+    if (!check.ok) {
+      console.log(`Abbruch: ${check.note}`);
+      console.log(`Noch offen: ${jobs.length} Sprachen mit ${countTexts(jobs)} Texten.`);
+      writeSummary(summaryRows(), totalKeys, 0, jobs.length, countTexts(jobs), `Abbruch: ${check.note}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
 
   let done = 0;
   let failed = 0;
+  let textsDone = 0;
+  let streak = 0;
+  let abortNote = '';
   try {
-    for (const job of jobs.slice(0, MAX)) {
+    for (const [index, job] of runJobs.entries()) {
+      console.log(`[${index + 1}/${runJobs.length}] ${job.code} (${job.name}): übersetze ${job.missing.length} Texte ...`);
+      status.set(job.code, 'unterbrochen');
       // Referenztext für die Schriftprüfung: Eigenname der Sprache plus bereits vorhandene Texte
       const known = [
         job.native,
@@ -236,18 +313,33 @@ async function main() {
           Object.keys(source).filter((k) => k in merged).map((k) => [k, merged[k]])
         );
         fs.writeFileSync(job.file, JSON.stringify(unflatten(ordered), null, 2) + '\n');
-        console.log(`${job.code} (${job.name}): ergänzt`);
+        console.log(`    ${job.missing.length} Texte ergänzt`);
+        status.set(job.code, 'ergänzt');
+        textsDone += job.missing.length;
         done++;
+        streak = 0;
       } else {
-        console.log(`${job.code} (${job.name}): abgelehnt (${r.note})`);
+        console.log(`    abgelehnt (${r.note})`);
+        status.set(job.code, `abgelehnt (${r.note})`);
         failed++;
+        streak++;
+        if (streak >= MAX_FAILS) {
+          abortNote = `${streak} Sprachen hintereinander fehlgeschlagen. Gemini ist vermutlich nicht erreichbar. Der Lauf wurde beendet, um Action-Minuten zu sparen.`;
+          console.log(`Abbruch: ${abortNote}`);
+          process.exitCode = 1;
+          break;
+        }
       }
     }
   } catch (e) {
     if (e instanceof QuotaError) console.log('Tageslimit von Google erreicht. Der Stand wird gespeichert.');
     else console.log(`Lauf unterbrochen: ${String(e.message || e).slice(0, 200)}`);
   }
-  console.log(`Fertig. Ergänzt: ${done}, abgelehnt: ${failed}.`);
+
+  const remaining = jobs.filter((job) => status.get(job.code) !== 'ergänzt');
+  console.log(`Fertig. Ergänzt: ${done} Sprachen mit ${textsDone} Texten, abgelehnt: ${failed}.`);
+  console.log(`Noch offen: ${remaining.length} Sprachen mit ${countTexts(remaining)} Texten.`);
+  writeSummary(summaryRows(), totalKeys, textsDone, remaining.length, countTexts(remaining), abortNote);
 }
 
 main().catch((e) => {
