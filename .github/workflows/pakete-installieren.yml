@@ -5,7 +5,7 @@ on:
     inputs:
       pakete:
         description: Pakete, durch Leerzeichen getrennt
-        default: expo-clipboard expo-dev-client expo-sqlite expo-auth-session expo-crypto expo-linking expo-constants expo-web-browser expo-file-system expo-document-picker expo-sharing
+        default: expo-clipboard expo-dev-client expo-sqlite expo-auth-session expo-crypto expo-linking expo-constants expo-web-browser expo-file-system expo-document-picker expo-sharing expo-image-picker
         required: true
 
 permissions:
