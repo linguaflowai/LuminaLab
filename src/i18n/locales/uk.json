@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "ОК",
+    "cancel": "Скасувати",
+    "back": "Назад",
+    "close": "Закрити",
+    "reset": "Скинути",
+    "copy": "Копіювати",
+    "share": "Поділитися",
+    "import": "Імпортувати",
+    "export": "Експортувати"
+  },
+  "home": {
+    "subtitle": "Безкоштовний локальний інструмент. Ваші ключі ніколи не залишають пристрій.",
+    "settings": "Налаштування",
+    "themeEditor": "Редактор тем"
+  },
+  "settings": {
+    "title": "Налаштування",
+    "language": "Мова",
+    "languageDescription": "Виберіть мову програми",
+    "appearance": "Зовнішній вигляд",
+    "themeEditor": "Редактор тем",
+    "themeEditorDescription": "Редагуйте кольори, радіус кутів та розмір тексту в реальному часі"
+  },
+  "language": {
+    "title": "Мова",
+    "search": "Пошук мов",
+    "system": "Системна",
+    "systemDescription": "Використовувати мову пристрою",
+    "noResults": "Мов не знайдено",
+    "restartTitle": "Потрібен перезапуск",
+    "restartMessage": "Закрийте програму та відкрийте її знову, щоб застосувати зміни."
+  },
+  "theme": {
+    "title": "Редактор тем",
+    "preview": "Попередній перегляд",
+    "previewTitle": "Приклад картки",
+    "previewBody": "Ось так виглядають текст, поверхні та кнопки з вашою темою.",
+    "previewCaption": "Другорядний текст підказки",
+    "previewButton": "Приклад кнопки",
+    "presets": "Шаблони",
+    "presetDark": "Темна",
+    "presetLight": "Світла",
+    "presetAmoled": "AMOLED",
+    "name": "Назва теми",
+    "shape": "Форма та текст",
+    "radius": "Радіус кутів",
+    "fontScale": "Розмір тексту",
+    "colors": {
+      "title": "Кольори",
+      "background": "Фон",
+      "surface": "Поверхня",
+      "surfaceAlt": "Поверхня (альтернативна)",
+      "border": "Межа",
+      "textPrimary": "Основний текст",
+      "textSecondary": "Другорядний текст",
+      "accent": "Акцент",
+      "accentText": "Текст на акценті",
+      "success": "Успіх",
+      "warning": "Попередження",
+      "danger": "Небезпека"
+    },
+    "hex": "Hex-значення",
+    "hue": "Відтінок",
+    "saturation": "Насиченість",
+    "lightness": "Яскравість",
+    "reset": "Скинути до стандартної теми",
+    "exportImport": "Експорт та імпорт",
+    "exportShare": "Поділитися JSON",
+    "exportCopy": "Копіювати JSON",
+    "copied": "Тему скопійовано в буфер обміну.",
+    "shareFailed": "Не вдалося виконати дію.",
+    "importLabel": "Імпорт теми",
+    "importHint": "Вставте тему LuminaLab у форматі JSON.",
+    "importPaste": "Вставити з буфера обміну",
+    "importApply": "Імпортувати тему",
+    "importSuccess": "Тему імпортовано.",
+    "clipboardEmpty": "Буфер обміну порожній.",
+    "errors": {
+      "invalid_json": "Текст не є дійсним JSON.",
+      "invalid_format": "Це не файл теми LuminaLab.",
+      "unsupported_version": "Ця версія теми не підтримується.",
+      "invalid_name": "Назва теми відсутня або занадто довга.",
+      "invalid_color": "Недійсне значення кольору для «{{field}}».",
+      "invalid_radius": "Радіус кутів має бути від 0 до 32.",
+      "invalid_font_scale": "Масштаб шрифту має бути від 0,8 до 1,4.",
+      "too_large": "Дані теми занадто великі."
+    }
+  }
+}

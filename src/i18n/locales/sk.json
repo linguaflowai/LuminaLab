@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Zrušiť",
+    "back": "Späť",
+    "close": "Zavrieť",
+    "reset": "Obnoviť",
+    "copy": "Kopírovať",
+    "share": "Zdieľať",
+    "import": "Importovať",
+    "export": "Exportovať"
+  },
+  "home": {
+    "subtitle": "Bezplatný lokálny nástroj. Tvoje kľúče nikdy neopustia tvoje zariadenie.",
+    "settings": "Nastavenia",
+    "themeEditor": "Editor tém"
+  },
+  "settings": {
+    "title": "Nastavenia",
+    "language": "Jazyk",
+    "languageDescription": "Vybrať jazyk aplikácie",
+    "appearance": "Vzhľad",
+    "themeEditor": "Editor tém",
+    "themeEditorDescription": "Živá úprava farieb, zaoblenia rohov a veľkosti textu"
+  },
+  "language": {
+    "title": "Jazyk",
+    "search": "Hľadať v jazykoch",
+    "system": "Systémové predvolené",
+    "systemDescription": "Použiť jazyk zariadenia",
+    "noResults": "Nenašli sa žiadne jazyky",
+    "restartTitle": "Vyžaduje sa reštart",
+    "restartMessage": "Zatvorte aplikáciu a znova ju otvorte, aby sa prejavila zmena smeru písma."
+  },
+  "theme": {
+    "title": "Editor tém",
+    "preview": "Živá ukážka",
+    "previewTitle": "Ukážková karta",
+    "previewBody": "Takto budú vyzerať texty, plochy a tlačidlá s vašou témou.",
+    "previewCaption": "Sekundárny pomocný text",
+    "previewButton": "Ukážkové tlačidlo",
+    "presets": "Predvoľby",
+    "presetDark": "Tmavá",
+    "presetLight": "Svetlá",
+    "presetAmoled": "AMOLED",
+    "name": "Názov témy",
+    "shape": "Tvar a text",
+    "radius": "Zaoblenie rohov",
+    "fontScale": "Veľkosť textu",
+    "colors": {
+      "title": "Farby",
+      "background": "Pozadie",
+      "surface": "Plocha",
+      "surfaceAlt": "Plocha (alternatívna)",
+      "border": "Okraj",
+      "textPrimary": "Hlavný text",
+      "textSecondary": "Vedľajší text",
+      "accent": "Akcent",
+      "accentText": "Text na akcente",
+      "success": "Úspech",
+      "warning": "Upozornenie",
+      "danger": "Nebezpečenstvo"
+    },
+    "hex": "Hex hodnota",
+    "hue": "Odtieň",
+    "saturation": "Sýtosť",
+    "lightness": "Svetlosť",
+    "reset": "Obnoviť predvolenú tému",
+    "exportImport": "Export a import",
+    "exportShare": "Zdieľať JSON",
+    "exportCopy": "Kopírovať JSON",
+    "copied": "Téma bola skopírovaná do schránky.",
+    "shareFailed": "Akciu sa nepodarilo dokončiť.",
+    "importLabel": "Importovať tému",
+    "importHint": "Vložte tému LuminaLab vo formáte JSON.",
+    "importPaste": "Prilepiť zo schránky",
+    "importApply": "Importovať tému",
+    "importSuccess": "Téma bola importovaná.",
+    "clipboardEmpty": "Schránka je prázdna.",
+    "errors": {
+      "invalid_json": "Text nie je platný JSON.",
+      "invalid_format": "Toto nie je súbor témy LuminaLab.",
+      "unsupported_version": "Táto verzia témy nie je podporovaná.",
+      "invalid_name": "Názov témy chýba alebo je príliš dlhý.",
+      "invalid_color": "Neplatná hodnota farby pre „{{field}}“.",
+      "invalid_radius": "Polomer rohov musí byť v rozmedzí 0 až 32.",
+      "invalid_font_scale": "Veľkosť textu musí byť v rozmedzí 0,8 až 1,4.",
+      "too_large": "Údaje témy sú príliš veľké."
+    }
+  }
+}

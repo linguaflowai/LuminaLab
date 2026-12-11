@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Zrušit",
+    "back": "Zpět",
+    "close": "Zavřít",
+    "reset": "Obnovit",
+    "copy": "Kopírovat",
+    "share": "Sdílet",
+    "import": "Importovat",
+    "export": "Exportovat"
+  },
+  "home": {
+    "subtitle": "Bezplatný lokální nástroj. Vaše klíče nikdy neopustí vaše zařízení.",
+    "settings": "Nastavení",
+    "themeEditor": "Editor motivů"
+  },
+  "settings": {
+    "title": "Nastavení",
+    "language": "Jazyk",
+    "languageDescription": "Vyberte jazyk aplikace",
+    "appearance": "Vzhled",
+    "themeEditor": "Editor motivů",
+    "themeEditorDescription": "Živá úprava barev, zaoblení rohů a velikosti textu"
+  },
+  "language": {
+    "title": "Jazyk",
+    "search": "Hledat jazyky",
+    "system": "Systémové výchozí",
+    "systemDescription": "Použít jazyk zařízení",
+    "noResults": "Nebyly nalezeny žádné jazyky",
+    "restartTitle": "Vyžadován restart",
+    "restartMessage": "Zavřete aplikaci a znovu ji otevřete, aby se projevilo nové nastavení jazyka."
+  },
+  "theme": {
+    "title": "Editor motivů",
+    "preview": "Živý náhled",
+    "previewTitle": "Ukázková karta",
+    "previewBody": "Takto vypadá text, plochy a tlačítka s vaším motivem.",
+    "previewCaption": "Sekundární doplňkový text",
+    "previewButton": "Ukázkové tlačítko",
+    "presets": "Předvolby",
+    "presetDark": "Tmavý",
+    "presetLight": "Světlý",
+    "presetAmoled": "AMOLED",
+    "name": "Název motivu",
+    "shape": "Tvar a text",
+    "radius": "Zaoblení rohů",
+    "fontScale": "Velikost textu",
+    "colors": {
+      "title": "Barvy",
+      "background": "Pozadí",
+      "surface": "Plocha",
+      "surfaceAlt": "Plocha (alternativní)",
+      "border": "Ohraničení",
+      "textPrimary": "Hlavní text",
+      "textSecondary": "Vedlejší text",
+      "accent": "Akcent",
+      "accentText": "Text na akcentu",
+      "success": "Úspěch",
+      "warning": "Varování",
+      "danger": "Nebezpečí"
+    },
+    "hex": "Hodnota Hex",
+    "hue": "Odstín",
+    "saturation": "Sytost",
+    "lightness": "Světlost",
+    "reset": "Obnovit výchozí motiv",
+    "exportImport": "Export a import",
+    "exportShare": "Sdílet JSON",
+    "exportCopy": "Kopírovat JSON",
+    "copied": "Motiv byl zkopírován do schránky.",
+    "shareFailed": "Akci se nepodařilo dokončit.",
+    "importLabel": "Importovat motiv",
+    "importHint": "Vložte motiv LuminaLab ve formátu JSON.",
+    "importPaste": "Vložit ze schránky",
+    "importApply": "Importovat motiv",
+    "importSuccess": "Motiv byl importován.",
+    "clipboardEmpty": "Schránka je prázdná.",
+    "errors": {
+      "invalid_json": "Text není platný formát JSON.",
+      "invalid_format": "Toto není soubor motivu LuminaLab.",
+      "unsupported_version": "Tato verze motivu není podporována.",
+      "invalid_name": "Název motivu chybí nebo je příliš dlouhý.",
+      "invalid_color": "Neplatná hodnota barvy pro „{{field}}“.",
+      "invalid_radius": "Poloměr rohů musí být v rozmezí 0 až 32.",
+      "invalid_font_scale": "Velikost textu musí být v rozmezí 0,8 až 1,4.",
+      "too_large": "Data motivu jsou příliš velká."
+    }
+  }
+}

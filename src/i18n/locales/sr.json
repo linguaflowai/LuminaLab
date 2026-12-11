@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "У реду",
+    "cancel": "Откажи",
+    "back": "Назад",
+    "close": "Затвори",
+    "reset": "Ресетуј",
+    "copy": "Копирај",
+    "share": "Дели",
+    "import": "Увези",
+    "export": "Извези"
+  },
+  "home": {
+    "subtitle": "Бесплатан, локални алат. Ваши кључеви никада не напуштају ваш уређај.",
+    "settings": "Подешавања",
+    "themeEditor": "Уређивач тема"
+  },
+  "settings": {
+    "title": "Подешавања",
+    "language": "Језик",
+    "languageDescription": "Изаберите језик апликације",
+    "appearance": "Изглед",
+    "themeEditor": "Уређивач тема",
+    "themeEditorDescription": "Уређујте боје, радијус заобљења и величину текста у реалном времену"
+  },
+  "language": {
+    "title": "Језик",
+    "search": "Претражи језике",
+    "system": "Системски подразумевано",
+    "systemDescription": "Прати језик уређаја",
+    "noResults": "Ниједан језик није пронађен",
+    "restartTitle": "Потребно је поновно покретање",
+    "restartMessage": "Затворите апликацију и поново је отворите како би се применила нова усмереност текста."
+  },
+  "theme": {
+    "title": "Уређивач тема",
+    "preview": "Приказ уживо",
+    "previewTitle": "Пример картице",
+    "previewBody": "Овако изгледају текст, површине и дугмад са вашом темом.",
+    "previewCaption": "Секундарни текст савета",
+    "previewButton": "Пример дугмета",
+    "presets": "Шаблони",
+    "presetDark": "Тамно",
+    "presetLight": "Светло",
+    "presetAmoled": "AMOLED",
+    "name": "Назив теме",
+    "shape": "Облик и текст",
+    "radius": "Радијус заобљења",
+    "fontScale": "Величина текста",
+    "colors": {
+      "title": "Боје",
+      "background": "Позадина",
+      "surface": "Површина",
+      "surfaceAlt": "Површина (алтернативна)",
+      "border": "Ивица",
+      "textPrimary": "Главни текст",
+      "textSecondary": "Споредни текст",
+      "accent": "Акцент",
+      "accentText": "Текст на акценту",
+      "success": "Успех",
+      "warning": "Упозорење",
+      "danger": "Опасност"
+    },
+    "hex": "Hex вредност",
+    "hue": "Нијанса",
+    "saturation": "Засићеност",
+    "lightness": "Светлина",
+    "reset": "Врати на подразумевану тему",
+    "exportImport": "Извоз и увоз",
+    "exportShare": "Дели JSON",
+    "exportCopy": "Копирај JSON",
+    "copied": "Тема је копирана у оставу.",
+    "shareFailed": "Радња није могла бити довршена.",
+    "importLabel": "Увези тему",
+    "importHint": "Налепите LuminaLab тему у JSON формату.",
+    "importPaste": "Налепи из оставе",
+    "importApply": "Увези тему",
+    "importSuccess": "Тема је увезена.",
+    "clipboardEmpty": "Остава је празна.",
+    "errors": {
+      "invalid_json": "Текст није важећи JSON.",
+      "invalid_format": "Ово није датотека теме за LuminaLab.",
+      "unsupported_version": "Ова верзија теме није подржана.",
+      "invalid_name": "Назив теме недостаје или је предугачак.",
+      "invalid_color": "Неважећа вредност боје за „{{field}}“.",
+      "invalid_radius": "Радијус угла мора бити између 0 и 32.",
+      "invalid_font_scale": "Величина текста мора бити између 0,8 и 1,4.",
+      "too_large": "Подаци теме су превелики."
+    }
+  }
+}

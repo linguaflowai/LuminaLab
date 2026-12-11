@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Anulează",
+    "back": "Înapoi",
+    "close": "Închide",
+    "reset": "Resetează",
+    "copy": "Copiază",
+    "share": "Distribuie",
+    "import": "Importă",
+    "export": "Exportă"
+  },
+  "home": {
+    "subtitle": "Un instrument gratuit și local. Cheile tale nu părăsesc niciodată dispozitivul.",
+    "settings": "Setări",
+    "themeEditor": "Editor de teme"
+  },
+  "settings": {
+    "title": "Setări",
+    "language": "Limbă",
+    "languageDescription": "Selectează limba aplicației",
+    "appearance": "Aspect",
+    "themeEditor": "Editor de teme",
+    "themeEditorDescription": "Editează culorile, raza colțurilor și dimensiunea textului în timp real"
+  },
+  "language": {
+    "title": "Limbă",
+    "search": "Caută limbi",
+    "system": "Implicit de sistem",
+    "systemDescription": "Folosește limba dispozitivului",
+    "noResults": "Nu s-au găsit limbi",
+    "restartTitle": "Repornire necesară",
+    "restartMessage": "Închide aplicația și redeschide-o pentru a aplica noua direcție a textului."
+  },
+  "theme": {
+    "title": "Editor de teme",
+    "preview": "Previzualizare live",
+    "previewTitle": "Card exemplu",
+    "previewBody": "Așa vor arăta textul, suprafețele și butoanele cu tema ta.",
+    "previewCaption": "Text secundar",
+    "previewButton": "Buton exemplu",
+    "presets": "Șabloane",
+    "presetDark": "Întunecat",
+    "presetLight": "Luminos",
+    "presetAmoled": "AMOLED",
+    "name": "Numele temei",
+    "shape": "Formă și text",
+    "radius": "Raza colțurilor",
+    "fontScale": "Dimensiunea textului",
+    "colors": {
+      "title": "Culori",
+      "background": "Fundal",
+      "surface": "Suprafață",
+      "surfaceAlt": "Suprafață (alternativă)",
+      "border": "Margine",
+      "textPrimary": "Text principal",
+      "textSecondary": "Text secundar",
+      "accent": "Accent",
+      "accentText": "Text pe accent",
+      "success": "Succes",
+      "warning": "Avertisment",
+      "danger": "Pericol"
+    },
+    "hex": "Valoare Hex",
+    "hue": "Nuanță",
+    "saturation": "Saturație",
+    "lightness": "Luminozitate",
+    "reset": "Revenire la tema implicită",
+    "exportImport": "Export și import",
+    "exportShare": "Partajează JSON",
+    "exportCopy": "Copiază JSON",
+    "copied": "Temă copiată în clipboard.",
+    "shareFailed": "Acțiunea nu a putut fi finalizată.",
+    "importLabel": "Importă temă",
+    "importHint": "Inserează o temă LuminaLab în format JSON.",
+    "importPaste": "Lipește din clipboard",
+    "importApply": "Importă temă",
+    "importSuccess": "Temă importată.",
+    "clipboardEmpty": "Clipboardul este gol.",
+    "errors": {
+      "invalid_json": "Textul nu este un JSON valid.",
+      "invalid_format": "Acesta nu este un fișier de temă LuminaLab.",
+      "unsupported_version": "Această versiune de temă nu este acceptată.",
+      "invalid_name": "Numele temei lipsește sau este prea lung.",
+      "invalid_color": "Valoare de culoare nevalidă pentru „{{field}}”.",
+      "invalid_radius": "Raza colțurilor trebuie să fie între 0 și 32.",
+      "invalid_font_scale": "Dimensiunea textului trebuie să fie între 0,8 și 1,4.",
+      "too_large": "Datele temei sunt prea mari."
+    }
+  }
+}
