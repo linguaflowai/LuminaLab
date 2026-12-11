@@ -21,7 +21,8 @@ export function HomeScreen(): ReactElement {
         <AppText variant="caption">{APP_INFO.family}</AppText>
         <AppText style={styles.subtitle}>{t('home.subtitle')}</AppText>
       </View>
-      <AppButton label={t('home.settings')} onPress={() => push('settings')} />
+      <AppButton label={t('home.projects')} onPress={() => push('projects')} />
+      <AppButton label={t('home.settings')} variant="secondary" onPress={() => push('settings')} />
       <AppButton label={t('home.themeEditor')} variant="secondary" onPress={() => push('themeEditor')} />
     </ScreenContainer>
   );

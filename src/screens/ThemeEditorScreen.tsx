@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   preview: { borderWidth: 1, padding: 16, gap: 10 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 6 },
-  presetRow: { flexDirection: 'row', gap: 8 },
-  presetItem: { flex: 1 },
+  presetRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  presetItem: { flexGrow: 1, flexBasis: 100 },
   importInput: { minHeight: 120, textAlignVertical: 'top', fontFamily: 'monospace', textAlign: 'left' },
 });
