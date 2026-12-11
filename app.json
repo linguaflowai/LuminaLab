@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "scheme": "luminalab",
+    "scheme": [
+      "luminalab",
+      "com.luminalab.app"
+    ],
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0A0A0F",
     "newArchEnabled": true,
