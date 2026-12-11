@@ -18,6 +18,7 @@ export const SECRET_KEYS = {
   googleOAuthClientIdAndroid: 'google_oauth_client_id_android',
   googleOAuthClientIdIos: 'google_oauth_client_id_ios',
   googleOAuthClientIdWeb: 'google_oauth_client_id_web',
+  googleRefreshToken: 'google_refresh_token',
 } as const;
 
 export type SecretName = keyof typeof SECRET_KEYS;

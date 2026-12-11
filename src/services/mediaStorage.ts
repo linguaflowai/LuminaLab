@@ -1,0 +1,50 @@
+import { Directory, File, Paths } from 'expo-file-system';
+
+function projectDirectory(projectId: string): Directory {
+  return new Directory(Paths.document, 'media', projectId);
+}
+
+/** Laedt eine Datei (mit Header) direkt in den Medienordner des Projekts. */
+export async function downloadToProject(
+  url: string,
+  projectId: string,
+  filename: string,
+  headers: Record<string, string>,
+): Promise<string> {
+  const directory = projectDirectory(projectId);
+  if (!directory.exists) {
+    directory.create({ intermediates: true });
+  }
+  const destination = new File(directory, filename);
+  const result = await File.downloadFileAsync(url, destination, { headers, idempotent: true });
+  return result.uri;
+}
+
+export function deleteProjectMedia(projectId: string): void {
+  const directory = projectDirectory(projectId);
+  if (directory.exists) {
+    directory.delete();
+  }
+}
+
+export function deleteMediaFile(uri: string): void {
+  const file = new File(uri);
+  if (file.exists) {
+    file.delete();
+  }
+}
+
+/** Schreibt Text in eine Cache-Datei und gibt deren Pfad zurueck. */
+export async function writeCacheTextFile(filename: string, content: string): Promise<string> {
+  const file = new File(Paths.cache, filename);
+  if (file.exists) {
+    file.delete();
+  }
+  file.create();
+  await file.write(content);
+  return file.uri;
+}
+
+export async function readTextFile(uri: string): Promise<string> {
+  return new File(uri).text();
+}
