@@ -139,7 +139,11 @@
     "delete": "מחיקת פרויקט",
     "deleteTitle": "למחוק את הפרויקט?",
     "deleteMessage": "הפרויקט והמדיה שהורדו יוסרו מהמכשיר הזה.",
-    "notFound": "הפרויקט לא נמצא."
+    "notFound": "הפרויקט לא נמצא.",
+    "addFromGallery": "הוספה מהגלריה",
+    "galleryAdded": "נוספו {{count}} פריטים.",
+    "galleryFailed": "לא ניתן היה להוסיף את המדיה.",
+    "googleSetupOptional": "הגדרת Google Photos (אופציונלי)"
   },
   "google": {
     "title": "חיבור ל-Google",
@@ -161,7 +165,10 @@
     "account": "חשבון Google",
     "connected": "מחובר",
     "notConnected": "לא מחובר",
-    "disconnect": "נתק חשבון"
+    "disconnect": "נתק חשבון",
+    "optional": "אופציונלי: באפשרותך להוסיף תמונות וסרטונים מהגלריה שלך ללא כל הגדרה. חיבור זה נדרש אך ורק עבור גישה ישירה לספריית Google Photos שלך.",
+    "showSteps": "הצגת הוראות",
+    "hideSteps": "הסתרת הוראות"
   },
   "photos": {
     "authorizing": "מתחבר ל-Google...",

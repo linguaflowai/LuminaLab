@@ -139,7 +139,11 @@
     "delete": "حذف المشروع",
     "deleteTitle": "هل تريد حذف المشروع؟",
     "deleteMessage": "سيتم حذف المشروع والوسائط التي تم تنزيلها من هذا الجهاز.",
-    "notFound": "المشروع غير موجود."
+    "notFound": "المشروع غير موجود.",
+    "addFromGallery": "إضافة من المعرض",
+    "galleryAdded": "تمت إضافة {{count}} عناصر.",
+    "galleryFailed": "تعذر إضافة الوسائط.",
+    "googleSetupOptional": "إعداد صور Google (اختياري)"
   },
   "google": {
     "title": "ربط حساب Google",
@@ -161,7 +165,10 @@
     "account": "حساب Google",
     "connected": "متصل",
     "notConnected": "غير متصل",
-    "disconnect": "قطع اتصال الحساب"
+    "disconnect": "قطع اتصال الحساب",
+    "optional": "اختياري: يمكنك إضافة الصور ومقاطع الفيديو من معرض صورك دون الحاجة إلى أي إعداد. أنت بحاجة إلى هذا الربط فقط للوصول المباشر إلى مكتبة صور Google الخاصة بك.",
+    "showSteps": "عرض التعليمات",
+    "hideSteps": "إخفاء التعليمات"
   },
   "photos": {
     "authorizing": "جاري تسجيل الدخول إلى Google...",
