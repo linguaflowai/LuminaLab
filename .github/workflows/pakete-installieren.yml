@@ -1,0 +1,51 @@
+name: Pakete installieren
+
+on:
+  workflow_dispatch:
+    inputs:
+      pakete:
+        description: Pakete, durch Leerzeichen getrennt
+        default: expo-clipboard expo-dev-client
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  installieren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Vorhandene Pakete installieren
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Neue Pakete passend zu SDK 57 installieren
+        env:
+          PAKETE: ${{ inputs.pakete }}
+        run: npx expo install $PAKETE
+      - name: Alle Pakete auf SDK 57 abstimmen
+        run: npx expo install --fix
+      - name: Ergebnis speichern
+        env:
+          PAKETE: ${{ inputs.pakete }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen"
+          else
+            git commit -m "Pakete installiert: $PAKETE"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              echo "Versuch $i fehlgeschlagen, neuer Versuch"
+              sleep 5
+            done
+          fi

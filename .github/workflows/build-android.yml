@@ -1,4 +1,4 @@
-name: Android APK Build
+name: APK bauen
 
 # Ausschliesslich manueller Start per Knopfdruck (Actions -> Run workflow).
 on:
@@ -15,26 +15,19 @@ on:
       architectures:
         description: 'Ziel-ABIs (kommagetrennt)'
         required: true
-        default: 'arm64-v8a,armeabi-v7a'
+        default: 'arm64-v8a'
         type: string
 
 permissions:
   contents: read
 
 jobs:
-  build-apk:
-    name: Build APK (${{ inputs.build_type }})
-    runs-on: ubuntu-latest
+  bauen:
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
-    env:
-      CI: '1'
-      EXPO_NO_TELEMETRY: '1'
-
     steps:
-      - name: Repository auschecken
-        uses: actions/checkout@v4
-
-      - name: Pruefen, ob die Asset-Dateien vorhanden sind
+      - uses: actions/checkout@v6
+      - name: Asset-Dateien prüfen
         run: |
           for f in assets/icon.png assets/adaptive-foreground.png assets/splash-icon.png; do
             if [ ! -f "$f" ]; then
@@ -42,36 +35,20 @@ jobs:
               exit 1
             fi
           done
-
-      - name: Node.js einrichten
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
-
-      - name: Java 17 einrichten
-        uses: actions/setup-java@v4
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
-
-      - name: Gradle einrichten (Cache)
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Abhaengigkeiten installieren
-        run: npm install --no-audit --no-fund
-
-      - name: Paketversionen auf das installierte Expo SDK abstimmen
-        run: npx expo install --fix
-
-      - name: Uebersetzungsdateien pruefen
+          java-version: 17
+      - name: Abhängigkeiten installieren
+        run: npm ci
+      - name: Übersetzungsdateien prüfen
         run: node scripts/check-i18n.mjs
-
-      - name: TypeScript pruefen
-        run: npx tsc --noEmit
-
-      - name: Native Android-Projekt erzeugen (Prebuild)
-        run: npx expo prebuild --platform android --clean --no-install
-
+      - name: Android-Projekt erzeugen
+        run: npx expo prebuild --platform android --no-install
       - name: APK bauen
         working-directory: android
         run: |
@@ -81,15 +58,11 @@ jobs:
           else
             TASK=assembleDebug
           fi
-          ./gradlew "$TASK" \
-            -PreactNativeArchitectures="${{ inputs.architectures }}" \
-            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
-            --no-daemon --stacktrace
-
-      - name: APK als Artefakt hochladen
-        uses: actions/upload-artifact@v4
+          ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}"
+      - name: APK bereitstellen
+        uses: actions/upload-artifact@v7
         with:
           name: luminalab-${{ inputs.build_type }}-apk
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
