@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Batal",
+    "back": "Kembali",
+    "close": "Tutup",
+    "reset": "Tetapkan Semula",
+    "copy": "Salin",
+    "share": "Kongsi",
+    "import": "Import",
+    "export": "Eksport"
+  },
+  "home": {
+    "subtitle": "Alat tempatan percuma. Kunci anda tidak akan meninggalkan peranti anda.",
+    "settings": "Tetapan",
+    "themeEditor": "Editor Tema"
+  },
+  "settings": {
+    "title": "Tetapan",
+    "language": "Bahasa",
+    "languageDescription": "Pilih bahasa aplikasi",
+    "appearance": "Paparan",
+    "themeEditor": "Editor Tema",
+    "themeEditorDescription": "Edit warna, jejari bucu dan saiz teks secara langsung"
+  },
+  "language": {
+    "title": "Bahasa",
+    "search": "Cari bahasa",
+    "system": "Lalai sistem",
+    "systemDescription": "Ikut bahasa peranti",
+    "noResults": "Tiada bahasa ditemui",
+    "restartTitle": "Mula semula diperlukan",
+    "restartMessage": "Tutup aplikasi dan buka semula untuk menggunakan arah penulisan baharu."
+  },
+  "theme": {
+    "title": "Editor Tema",
+    "preview": "Pratonton Langsung",
+    "previewTitle": "Kad Contoh",
+    "previewBody": "Beginilah rupa teks, permukaan dan butang dengan tema anda.",
+    "previewCaption": "Teks petunjuk sekunder",
+    "previewButton": "Butang Contoh",
+    "presets": "Pratetap",
+    "presetDark": "Gelap",
+    "presetLight": "Cerah",
+    "presetAmoled": "AMOLED",
+    "name": "Nama tema",
+    "shape": "Bentuk dan Teks",
+    "radius": "Jejari bucu",
+    "fontScale": "Saiz teks",
+    "colors": {
+      "title": "Warna",
+      "background": "Latar belakang",
+      "surface": "Permukaan",
+      "surfaceAlt": "Permukaan (alternatif)",
+      "border": "Sempadan",
+      "textPrimary": "Teks utama",
+      "textSecondary": "Teks sekunder",
+      "accent": "Aksen",
+      "accentText": "Teks pada aksen",
+      "success": "Berjaya",
+      "warning": "Amaran",
+      "danger": "Bahaya"
+    },
+    "hex": "Nilai Hex",
+    "hue": "Rona",
+    "saturation": "Ketepuan",
+    "lightness": "Kecerahan",
+    "reset": "Tetapkan semula kepada tema lalai",
+    "exportImport": "Eksport dan import",
+    "exportShare": "Kongsi JSON",
+    "exportCopy": "Salin JSON",
+    "copied": "Tema disalin ke papan keratan.",
+    "shareFailed": "Tindakan tidak dapat diselesaikan.",
+    "importLabel": "Import tema",
+    "importHint": "Tampal tema LuminaLab dalam format JSON.",
+    "importPaste": "Tampal dari papan keratan",
+    "importApply": "Import tema",
+    "importSuccess": "Tema berjaya diimport.",
+    "clipboardEmpty": "Papan keratan kosong.",
+    "errors": {
+      "invalid_json": "Teks bukan JSON yang sah.",
+      "invalid_format": "Ini bukan fail tema LuminaLab.",
+      "unsupported_version": "Versi tema ini tidak disokong.",
+      "invalid_name": "Nama tema tiada atau terlalu panjang.",
+      "invalid_color": "Nilai warna tidak sah untuk \"{{field}}\".",
+      "invalid_radius": "Jejari bucu mestilah antara 0 dan 32.",
+      "invalid_font_scale": "Skala fon mestilah antara 0.8 dan 1.4.",
+      "too_large": "Data tema terlalu besar."
+    }
+  }
+}
