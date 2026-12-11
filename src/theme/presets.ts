@@ -1,43 +1,44 @@
-import { BACKGROUND_DARK } from './colors';
 import type { ThemeDefinition } from './types';
 
 export type PresetId = 'dark' | 'light' | 'amoled';
 
 export const PRESET_IDS: readonly PresetId[] = ['dark', 'light', 'amoled'];
 
+/** Standard-Dunkelthema, uebernommen aus der Sprachlern-App (Hintergrund entspricht dem Icon-Hintergrund). */
 export const DARK_THEME: ThemeDefinition = {
   name: 'LuminaLab Dark',
   colors: {
-    background: BACKGROUND_DARK,
-    surface: '#14141C',
-    surfaceAlt: '#1D1D28',
-    border: '#2A2A38',
-    textPrimary: '#F2F2F7',
-    textSecondary: '#9A9AA6',
-    accent: '#7C5CFF',
-    accentText: '#FFFFFF',
-    success: '#34C759',
-    warning: '#FFB020',
-    danger: '#FF453A',
+    background: '#050914',
+    surface: '#0B1426',
+    surfaceAlt: '#1A2233',
+    border: '#13314A',
+    textPrimary: '#FFFFFF',
+    textSecondary: '#94A3B8',
+    accent: '#10D9A5',
+    accentText: '#0D1626',
+    success: '#10D9A5',
+    warning: '#F59E0B',
+    danger: '#EF4444',
   },
   radius: 12,
   fontScale: 1,
 };
 
+/** Standard-Hellthema, uebernommen aus der Sprachlern-App. */
 export const LIGHT_THEME: ThemeDefinition = {
   name: 'LuminaLab Light',
   colors: {
-    background: '#F6F6FA',
+    background: '#F2F5FA',
     surface: '#FFFFFF',
-    surfaceAlt: '#ECECF3',
-    border: '#D5D5E0',
-    textPrimary: '#14141C',
-    textSecondary: '#5E5E6E',
-    accent: '#5B3FE0',
-    accentText: '#FFFFFF',
-    success: '#1E9E45',
-    warning: '#B87400',
-    danger: '#D62F26',
+    surfaceAlt: '#E4EAF3',
+    border: '#D5DFEC',
+    textPrimary: '#0D1626',
+    textSecondary: '#58697F',
+    accent: '#12C294',
+    accentText: '#0D1626',
+    success: '#0A7A5C',
+    warning: '#A16207',
+    danger: '#B42318',
   },
   radius: 12,
   fontScale: 1,
