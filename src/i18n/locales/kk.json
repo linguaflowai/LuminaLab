@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Болдырмау",
+    "back": "Артқа",
+    "close": "Жабу",
+    "reset": "Қалпына келтіру",
+    "copy": "Көшіру",
+    "share": "Бөлісу",
+    "import": "Импорттау",
+    "export": "Экспорттау"
+  },
+  "home": {
+    "subtitle": "Тегін, жергілікті құрал. Кілттеріңіз құрылғыңыздан ешқашан шықпайды.",
+    "settings": "Параметрлер",
+    "themeEditor": "Тақырып редакторы"
+  },
+  "settings": {
+    "title": "Параметрлер",
+    "language": "Тіл",
+    "languageDescription": "Қолданба тілін таңдау",
+    "appearance": "Сыртқы түрі",
+    "themeEditor": "Тақырып редакторы",
+    "themeEditorDescription": "Түстерді, бұрыш радиусын және мәтін өлшемін тікелей өңдеу"
+  },
+  "language": {
+    "title": "Тіл",
+    "search": "Тілдерді іздеу",
+    "system": "Жүйелік әдепкі",
+    "systemDescription": "Құрылғы тілін қолдану",
+    "noResults": "Тілдер табылмады",
+    "restartTitle": "Қайта іске қосу қажет",
+    "restartMessage": "Жаңа жазу бағыты қолданылуы үшін қолданбаны жауып, қайта ашыңыз."
+  },
+  "theme": {
+    "title": "Тақырып редакторы",
+    "preview": "Тікелей алдын ала қарау",
+    "previewTitle": "Мысал карта",
+    "previewBody": "Мәтін, беттер және түймелер тақырыбыңызбен осындай болып көрінеді.",
+    "previewCaption": "Қосымша ескерту мәтіні",
+    "previewButton": "Мысал түйме",
+    "presets": "Үлгілер",
+    "presetDark": "Қараңғы",
+    "presetLight": "Ашық",
+    "presetAmoled": "AMOLED",
+    "name": "Тақырып атауы",
+    "shape": "Пішін және мәтін",
+    "radius": "Бұрыш радиусы",
+    "fontScale": "Мәтін өлшемі",
+    "colors": {
+      "title": "Түстер",
+      "background": "Фон",
+      "surface": "Бет",
+      "surfaceAlt": "Бет (балама)",
+      "border": "Жиек",
+      "textPrimary": "Негізгі мәтін",
+      "textSecondary": "Қосымша мәтін",
+      "accent": "Акцент",
+      "accentText": "Акценттегі мәтін",
+      "success": "Сәтті",
+      "warning": "Ескерту",
+      "danger": "Қауіп"
+    },
+    "hex": "Hex мәні",
+    "hue": "Түс реңкі",
+    "saturation": "Қанықтық",
+    "lightness": "Жарықтық",
+    "reset": "Әдепкі тақырыпқа қайтару",
+    "exportImport": "Экспорт және импорт",
+    "exportShare": "JSON бөлісу",
+    "exportCopy": "JSON көшіру",
+    "copied": "Тақырып алмасу буферіне көшірілді.",
+    "shareFailed": "Әрекетті аяқтау мүмкін болмады.",
+    "importLabel": "Тақырыпты импорттау",
+    "importHint": "JSON пішіміндегі LuminaLab тақырыбын қойыңыз.",
+    "importPaste": "Алмасу буферінен қою",
+    "importApply": "Тақырыпты импорттау",
+    "importSuccess": "Тақырып импортталды.",
+    "clipboardEmpty": "Алмасу буфері бос.",
+    "errors": {
+      "invalid_json": "Мәтін жарамды JSON емес.",
+      "invalid_format": "Бұл LuminaLab тақырып файлы емес.",
+      "unsupported_version": "Бұл тақырып нұсқасына қолдау көрсетілмейді.",
+      "invalid_name": "Тақырып атауы жоқ немесе тым ұзын.",
+      "invalid_color": "\"{{field}}\" үшін жарамсыз түс мәні.",
+      "invalid_radius": "Бұрыш радиусы 0 мен 32 арасында болуы керек.",
+      "invalid_font_scale": "Мәтін өлшемі 0,8 бен 1,4 арасында болуы керек.",
+      "too_large": "Тақырып деректері тым үлкен."
+    }
+  }
+}
