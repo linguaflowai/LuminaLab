@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Annuller",
+    "back": "Tilbage",
+    "close": "Luk",
+    "reset": "Nulstil",
+    "copy": "Kopiér",
+    "share": "Del",
+    "import": "Importér",
+    "export": "Exportér"
+  },
+  "home": {
+    "subtitle": "Et gratis, lokalt værktøj. Dine nøgler forlader aldrig din enhed.",
+    "settings": "Indstillinger",
+    "themeEditor": "Temaredigering"
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "language": "Sprog",
+    "languageDescription": "Vælg app-sprog",
+    "appearance": "Udseende",
+    "themeEditor": "Temaredigering",
+    "themeEditorDescription": "Redigér farver, hjørneradius og tekststørrelse live"
+  },
+  "language": {
+    "title": "Sprog",
+    "search": "Søg efter sprog",
+    "system": "Systemstandard",
+    "systemDescription": "Følg enhedens sprog",
+    "noResults": "Ingen sprog fundet",
+    "restartTitle": "Genstart påkrævet",
+    "restartMessage": "Luk appen, og åbn den igen for at anvende den nye skriveretning."
+  },
+  "theme": {
+    "title": "Temaredigering",
+    "preview": "Live-eksempel",
+    "previewTitle": "Eksempelkort",
+    "previewBody": "Sådan ser tekst, flader og knapper ud med dit tema.",
+    "previewCaption": "Sekundær hjælpetekst",
+    "previewButton": "Eksempelknap",
+    "presets": "Skabeloner",
+    "presetDark": "Mørk",
+    "presetLight": "Lys",
+    "presetAmoled": "AMOLED",
+    "name": "Temanavn",
+    "shape": "Form og tekst",
+    "radius": "Hjørneradius",
+    "fontScale": "Tekststørrelse",
+    "colors": {
+      "title": "Farver",
+      "background": "Baggrund",
+      "surface": "Overflade",
+      "surfaceAlt": "Overflade (alternativ)",
+      "border": "Kant",
+      "textPrimary": "Primær tekst",
+      "textSecondary": "Sekundær tekst",
+      "accent": "Accent",
+      "accentText": "Tekst på accent",
+      "success": "Succes",
+      "warning": "Advarsel",
+      "danger": "Fare"
+    },
+    "hex": "Hex-værdi",
+    "hue": "Farvetone",
+    "saturation": "Mætning",
+    "lightness": "Lysstyrke",
+    "reset": "Nulstil til standardtema",
+    "exportImport": "Eksport og import",
+    "exportShare": "Del JSON",
+    "exportCopy": "Kopier JSON",
+    "copied": "Tema kopieret til udklipsholderen.",
+    "shareFailed": "Handlingen kunne ikke fuldføres.",
+    "importLabel": "Importer tema",
+    "importHint": "Indsæt et LuminaLab-tema i JSON-format.",
+    "importPaste": "Indsæt fra udklipsholder",
+    "importApply": "Importer tema",
+    "importSuccess": "Tema importeret.",
+    "clipboardEmpty": "Udklipsholderen er tom.",
+    "errors": {
+      "invalid_json": "Teksten er ikke gyldig JSON.",
+      "invalid_format": "Dette er ikke en LuminaLab-temafil.",
+      "unsupported_version": "Denne temaversion understøttes ikke.",
+      "invalid_name": "Temanavnet mangler eller er for langt.",
+      "invalid_color": "Ugyldig farveværdi for „{{field}}“.",
+      "invalid_radius": "Hjørneradius skal være mellem 0 og 32.",
+      "invalid_font_scale": "Tekststørrelsen skal være mellem 0,8 og 1,4.",
+      "too_large": "Temadataene er for store."
+    }
+  }
+}

@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "Aceptar",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "close": "Cerrar",
+    "reset": "Restablecer",
+    "copy": "Copiar",
+    "share": "Compartir",
+    "import": "Importar",
+    "export": "Exportar"
+  },
+  "home": {
+    "subtitle": "Una herramienta local y gratuita. Tus claves nunca abandonan tu dispositivo.",
+    "settings": "Ajustes",
+    "themeEditor": "Editor de temas"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "languageDescription": "Seleccionar el idioma de la aplicación",
+    "appearance": "Apariencia",
+    "themeEditor": "Editor de temas",
+    "themeEditorDescription": "Edita colores, radio de esquinas y tamaño de texto en tiempo real"
+  },
+  "language": {
+    "title": "Idioma",
+    "search": "Buscar idiomas",
+    "system": "Predeterminado del sistema",
+    "systemDescription": "Usar el idioma del dispositivo",
+    "noResults": "No se encontraron idiomas",
+    "restartTitle": "Reinicio necesario",
+    "restartMessage": "Cierra la aplicación y vuelve a abrirla para aplicar la nueva dirección de escritura."
+  },
+  "theme": {
+    "title": "Editor de temas",
+    "preview": "Vista previa en tiempo real",
+    "previewTitle": "Tarjeta de ejemplo",
+    "previewBody": "Así es como se ven el texto, las superficies y los botones con tu tema.",
+    "previewCaption": "Texto secundario",
+    "previewButton": "Botón de ejemplo",
+    "presets": "Plantillas",
+    "presetDark": "Oscuro",
+    "presetLight": "Claro",
+    "presetAmoled": "AMOLED",
+    "name": "Nombre del tema",
+    "shape": "Forma y texto",
+    "radius": "Radio de esquinas",
+    "fontScale": "Tamaño de texto",
+    "colors": {
+      "title": "Colores",
+      "background": "Fondo",
+      "surface": "Superficie",
+      "surfaceAlt": "Superficie (alternativa)",
+      "border": "Borde",
+      "textPrimary": "Texto principal",
+      "textSecondary": "Texto secundario",
+      "accent": "Acento",
+      "accentText": "Texto sobre acento",
+      "success": "Éxito",
+      "warning": "Advertencia",
+      "danger": "Peligro"
+    },
+    "hex": "Valor Hex",
+    "hue": "Tono",
+    "saturation": "Saturación",
+    "lightness": "Luminosidad",
+    "reset": "Restablecer al tema predeterminado",
+    "exportImport": "Exportar e importar",
+    "exportShare": "Compartir JSON",
+    "exportCopy": "Copiar JSON",
+    "copied": "Tema copiado al portapapeles.",
+    "shareFailed": "No se pudo completar la acción.",
+    "importLabel": "Importar tema",
+    "importHint": "Pega un tema de LuminaLab en formato JSON.",
+    "importPaste": "Pegar desde el portapapeles",
+    "importApply": "Importar tema",
+    "importSuccess": "Tema importado.",
+    "clipboardEmpty": "El portapapeles está vacío.",
+    "errors": {
+      "invalid_json": "El texto no es un JSON válido.",
+      "invalid_format": "Este no es un archivo de tema de LuminaLab.",
+      "unsupported_version": "Esta versión de tema no es compatible.",
+      "invalid_name": "Falta el nombre del tema o es demasiado largo.",
+      "invalid_color": "Valor de color no válido para «{{field}}».",
+      "invalid_radius": "El radio de las esquinas debe estar entre 0 y 32.",
+      "invalid_font_scale": "El tamaño de fuente debe estar entre 0,8 y 1,4.",
+      "too_large": "Los datos del tema son demasiado grandes."
+    }
+  }
+}
