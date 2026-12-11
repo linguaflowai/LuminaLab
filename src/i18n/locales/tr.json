@@ -139,7 +139,11 @@
     "delete": "Projeyi sil",
     "deleteTitle": "Proje silinsin mi?",
     "deleteMessage": "Proje ve indirilen medya bu cihazdan silinecek.",
-    "notFound": "Proje bulunamadı."
+    "notFound": "Proje bulunamadı.",
+    "addFromGallery": "Galeriden ekle",
+    "galleryAdded": "{{count}} öğe eklendi.",
+    "galleryFailed": "Medya dosyaları eklenemedi.",
+    "googleSetupOptional": "Google Fotoğraflar'ı kur (isteğe bağlı)"
   },
   "google": {
     "title": "Google Entegrasyonu",
@@ -161,7 +165,10 @@
     "account": "Google Hesabı",
     "connected": "Bağlı",
     "notConnected": "Bağlı değil",
-    "disconnect": "Hesap bağlantısını kes"
+    "disconnect": "Hesap bağlantısını kes",
+    "optional": "İsteğe bağlı: Galerinizdeki fotoğraf ve videoları herhangi bir kurulum yapmadan ekleyebilirsiniz. Bu bağlantıya yalnızca Google Fotoğraflar kitaplığınıza doğrudan erişmek için ihtiyacınız vardır.",
+    "showSteps": "Adımları göster",
+    "hideSteps": "Adımları gizle"
   },
   "photos": {
     "authorizing": "Google ile oturum açılıyor...",

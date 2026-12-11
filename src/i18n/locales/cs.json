@@ -139,7 +139,11 @@
     "delete": "Smazat projekt",
     "deleteTitle": "Smazat projekt?",
     "deleteMessage": "Projekt a stažená média budou z tohoto zařízení odstraněna.",
-    "notFound": "Projekt nebyl nalezen."
+    "notFound": "Projekt nebyl nalezen.",
+    "addFromGallery": "Přidat z galerie",
+    "galleryAdded": "Bylo přidáno {{count}} položek.",
+    "galleryFailed": "Média se nepodařilo přidat.",
+    "googleSetupOptional": "Nastavit Fotky Google (volitelné)"
   },
   "google": {
     "title": "Propojení s Googlem",
@@ -161,7 +165,10 @@
     "account": "Účet Google",
     "connected": "Připojeno",
     "notConnected": "Nepřipojeno",
-    "disconnect": "Odpojit účet"
+    "disconnect": "Odpojit účet",
+    "optional": "Volitelné: Fotky a videa ze své galerie můžeš přidávat bez jakéhokoli nastavování. Toto propojení potřebuješ pouze pro přímý přístup ke své knihovně Fotek Google.",
+    "showSteps": "Zobrazit návod",
+    "hideSteps": "Skrýt návod"
   },
   "photos": {
     "authorizing": "Přihlašování k účtu Google...",

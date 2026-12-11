@@ -139,7 +139,11 @@
     "delete": "Projekt törlése",
     "deleteTitle": "Törlöd a projektet?",
     "deleteMessage": "A projekt és a letöltött média törlődik erről az eszközről.",
-    "notFound": "A projekt nem található."
+    "notFound": "A projekt nem található.",
+    "addFromGallery": "Hozzáadás a galériából",
+    "galleryAdded": "{{count}} elem hozzáadva.",
+    "galleryFailed": "A médiafájlokat nem sikerült hozzáadni.",
+    "googleSetupOptional": "Google Fotók beállítása (opcionális)"
   },
   "google": {
     "title": "Google-integráció",
@@ -161,7 +165,10 @@
     "account": "Google-fiók",
     "connected": "Csatlakoztatva",
     "notConnected": "Nincs csatlakoztatva",
-    "disconnect": "Fiók leválasztása"
+    "disconnect": "Fiók leválasztása",
+    "optional": "Opcionális: A galériádban lévő fotókat és videókat beállítások nélkül is hozzáadhatod. Erre a kapcsolatra csak akkor van szükséged, ha közvetlenül szeretnéd elérni a Google Fotók könyvtáradat.",
+    "showSteps": "Útmutató megjelenítése",
+    "hideSteps": "Útmutató elrejtése"
   },
   "photos": {
     "authorizing": "Bejelentkezés a Google-ba...",

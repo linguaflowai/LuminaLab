@@ -139,7 +139,11 @@
     "delete": "Șterge proiectul",
     "deleteTitle": "Ștergi proiectul?",
     "deleteMessage": "Proiectul și conținutul media descărcat vor fi șterse de pe acest dispozitiv.",
-    "notFound": "Proiectul nu a fost găsit."
+    "notFound": "Proiectul nu a fost găsit.",
+    "addFromGallery": "Adaugă din galerie",
+    "galleryAdded": "{{count}} elemente adăugate.",
+    "galleryFailed": "Fișierele media nu au putut fi adăugate.",
+    "googleSetupOptional": "Configurează Google Foto (opțional)"
   },
   "google": {
     "title": "Integrare Google",
@@ -161,7 +165,10 @@
     "account": "Cont Google",
     "connected": "Conectat",
     "notConnected": "Neconectat",
-    "disconnect": "Deconectează contul"
+    "disconnect": "Deconectează contul",
+    "optional": "Opțional: Poți adăuga fotografii și videoclipuri din galerie fără nicio configurare. Ai nevoie de această conexiune doar pentru accesul direct la biblioteca ta Google Foto.",
+    "showSteps": "Afișează instrucțiunile",
+    "hideSteps": "Ascunde instrucțiunile"
   },
   "photos": {
     "authorizing": "Conectare la Google...",
