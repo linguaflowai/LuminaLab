@@ -139,7 +139,11 @@
     "delete": "Layihəni sil",
     "deleteTitle": "Layihə silinsin?",
     "deleteMessage": "Layihə və endirilmiş media bu cihazdan silinəcək.",
-    "notFound": "Layihə tapılmadı."
+    "notFound": "Layihə tapılmadı.",
+    "addFromGallery": "Qalereyadan əlavə et",
+    "galleryAdded": "{{count}} element əlavə edildi.",
+    "galleryFailed": "Media fayllarını əlavə etmək mümkün olmadı.",
+    "googleSetupOptional": "Google Fotoşəkilləri quraşdırın (isteğe bağlı)"
   },
   "google": {
     "title": "Google inteqrasiyası",
@@ -161,7 +165,10 @@
     "account": "Google hesabı",
     "connected": "Qoşulub",
     "notConnected": "Qoşulmayıb",
-    "disconnect": "Hesabın əlaqəsini kəs"
+    "disconnect": "Hesabın əlaqəsini kəs",
+    "optional": "İsteğe bağlı: Qalereyanızdakı foto və videoları heç bir quraşdırma etmədən əlavə edə bilərsiniz. Bu bağlantı yalnız Google Fotoşəkillər kitabxananıza birbaşa daxil olmaq üçün lazımdır.",
+    "showSteps": "Təlimatı göstər",
+    "hideSteps": "Təlimatı gizlət"
   },
   "photos": {
     "authorizing": "Google-a daxil olunur...",

@@ -139,7 +139,11 @@
     "delete": "Skrap projek",
     "deleteTitle": "Skrap projek?",
     "deleteMessage": "Die projek en die afgelaaide media sal van hierdie toestel verwyder word.",
-    "notFound": "Projek nie gevind nie."
+    "notFound": "Projek nie gevind nie.",
+    "addFromGallery": "Voeg by vanaf galery",
+    "galleryAdded": "{{count}} items bygevoeg.",
+    "galleryFailed": "Die media kon nie bygevoeg word nie.",
+    "googleSetupOptional": "Stel Google Foto's op (opsioneel)"
   },
   "google": {
     "title": "Google-integrasie",
@@ -161,7 +165,10 @@
     "account": "Google-rekening",
     "connected": "Verbind",
     "notConnected": "Nie verbind nie",
-    "disconnect": "Ontkoppel rekening"
+    "disconnect": "Ontkoppel rekening",
+    "optional": "Opsioneel: Jy kan foto's en video's uit jou galery byvoeg sonder enige opstelling. Jy het slegs hierdie verbinding nodig vir direkte toegang tot jou Google Foto's-mediabiblioteek.",
+    "showSteps": "Wys stappe",
+    "hideSteps": "Versteek stappe"
   },
   "photos": {
     "authorizing": "Meld aan by Google ...",

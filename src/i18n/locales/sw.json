@@ -139,7 +139,11 @@
     "delete": "Futa mradi",
     "deleteTitle": "Futa mradi?",
     "deleteMessage": "Mradi na maudhui yaliyopakuliwa yataondolewa kwenye kifaa hiki.",
-    "notFound": "Mradi haujapatikana."
+    "notFound": "Mradi haujapatikana.",
+    "addFromGallery": "Ongeza kutoka kwenye ghala",
+    "galleryAdded": "Vipengele {{count}} vimeongezwa.",
+    "galleryFailed": "Imeshindikana kuongeza maudhui ya midia.",
+    "googleSetupOptional": "Sanidi Picha za Google (si lazima)"
   },
   "google": {
     "title": "Muunganisho wa Google",
@@ -161,7 +165,10 @@
     "account": "Akaunti ya Google",
     "connected": "Imeunganishwa",
     "notConnected": "Haijaunganishwa",
-    "disconnect": "Tenganisha akaunti"
+    "disconnect": "Tenganisha akaunti",
+    "optional": "Si lazima: Unaweza kuongeza picha na video kutoka kwenye ghala yako bila usanidi wowote. Muunganisho huu unahitajika tu kwa ajili ya kufikia moja kwa moja maktaba yako ya Picha za Google.",
+    "showSteps": "Onyesha maelekezo",
+    "hideSteps": "Ficha maelekezo"
   },
   "photos": {
     "authorizing": "Inaingia kwenye Google...",
