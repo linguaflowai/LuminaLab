@@ -139,7 +139,11 @@
     "delete": "Slett prosjekt",
     "deleteTitle": "Vil du slette prosjektet?",
     "deleteMessage": "Prosjektet og de nedlastede mediene blir fjernet fra denne enheten.",
-    "notFound": "Prosjektet ble ikke funnet."
+    "notFound": "Prosjektet ble ikke funnet.",
+    "addFromGallery": "Legg til fra galleri",
+    "galleryAdded": "{{count}} elementer lagt til.",
+    "galleryFailed": "Kunne ikke legge til mediene.",
+    "googleSetupOptional": "Sett opp Google Foto (valgfritt)"
   },
   "google": {
     "title": "Google-tilkobling",
@@ -161,7 +165,10 @@
     "account": "Google-konto",
     "connected": "Tilkoblet",
     "notConnected": "Ikke tilkoblet",
-    "disconnect": "Koble fra konto"
+    "disconnect": "Koble fra konto",
+    "optional": "Valgfritt: Du kan legge til bilder og videoer fra galleriet ditt uten noe oppsett. Du trenger kun denne tilkoblingen for direkte tilgang til Google Foto-biblioteket ditt.",
+    "showSteps": "Vis veiledning",
+    "hideSteps": "Skjul veiledning"
   },
   "photos": {
     "authorizing": "Logger på Google ...",

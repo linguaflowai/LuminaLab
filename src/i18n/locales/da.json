@@ -139,7 +139,11 @@
     "delete": "Slet projekt",
     "deleteTitle": "Vil du slette projektet?",
     "deleteMessage": "Projektet og de downloadede medier fjernes fra denne enhed.",
-    "notFound": "Projektet blev ikke fundet."
+    "notFound": "Projektet blev ikke fundet.",
+    "addFromGallery": "Tilføj fra galleri",
+    "galleryAdded": "{{count}} elementer tilføjet.",
+    "galleryFailed": "Medierne kunne ikke tilføjes.",
+    "googleSetupOptional": "Opsæt Google Fotos (valgfrit)"
   },
   "google": {
     "title": "Google-integration",
@@ -161,7 +165,10 @@
     "account": "Google-konto",
     "connected": "Forbundet",
     "notConnected": "Ikke forbundet",
-    "disconnect": "Afbryd forbindelse til konto"
+    "disconnect": "Afbryd forbindelse til konto",
+    "optional": "Valgfrit: Du kan tilføje billeder og videoer fra dit galleri uden opsætning. Denne forbindelse er kun nødvendig for direkte adgang til dit Google Fotos-bibliotek.",
+    "showSteps": "Vis vejledning",
+    "hideSteps": "Skjul vejledning"
   },
   "photos": {
     "authorizing": "Logger ind på Google ...",

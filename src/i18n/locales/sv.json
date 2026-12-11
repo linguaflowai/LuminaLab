@@ -139,7 +139,11 @@
     "delete": "Radera projekt",
     "deleteTitle": "Vill du radera projektet?",
     "deleteMessage": "Projektet och de nedladdade medierna tas bort från den här enheten.",
-    "notFound": "Projektet hittades inte."
+    "notFound": "Projektet hittades inte.",
+    "addFromGallery": "Lägg till från galleriet",
+    "galleryAdded": "{{count}} objekt har lagts till.",
+    "galleryFailed": "Det gick inte att lägga till mediefilerna.",
+    "googleSetupOptional": "Konfigurera Google Foton (valfritt)"
   },
   "google": {
     "title": "Google-anslutning",
@@ -161,7 +165,10 @@
     "account": "Google-konto",
     "connected": "Ansluten",
     "notConnected": "Inte ansluten",
-    "disconnect": "Koppla från konto"
+    "disconnect": "Koppla från konto",
+    "optional": "Valfritt: Du kan lägga till foton och videor från ditt galleri utan att konfigurera något. Denna anslutning behövs endast för direkt åtkomst till ditt Google Foton-bibliotek.",
+    "showSteps": "Visa instruktioner",
+    "hideSteps": "Dölj instruktioner"
   },
   "photos": {
     "authorizing": "Loggar in på Google ...",

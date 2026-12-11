@@ -139,7 +139,11 @@
     "delete": "Project verwijderen",
     "deleteTitle": "Project verwijderen?",
     "deleteMessage": "Het project en de gedownloade media worden van dit apparaat verwijderd.",
-    "notFound": "Project niet gevonden."
+    "notFound": "Project niet gevonden.",
+    "addFromGallery": "Toevoegen vanuit galerij",
+    "galleryAdded": "{{count}} items toegevoegd.",
+    "galleryFailed": "De media konden niet worden toegevoegd.",
+    "googleSetupOptional": "Google Foto's instellen (optioneel)"
   },
   "google": {
     "title": "Google-integratie",
@@ -161,7 +165,10 @@
     "account": "Google-account",
     "connected": "Verbonden",
     "notConnected": "Niet verbonden",
-    "disconnect": "Account loskoppelen"
+    "disconnect": "Account loskoppelen",
+    "optional": "Optioneel: je kunt foto's en video's uit je galerij toevoegen zonder enige configuratie. Deze koppeling heb je alleen nodig voor directe toegang tot je Google Foto's-bibliotheek.",
+    "showSteps": "Instructies weergeven",
+    "hideSteps": "Instructies verbergen"
   },
   "photos": {
     "authorizing": "Inloggen bij Google...",

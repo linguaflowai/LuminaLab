@@ -139,7 +139,11 @@
     "delete": "Usuń projekt",
     "deleteTitle": "Usunąć projekt?",
     "deleteMessage": "Projekt oraz pobrane media zostaną usunięte z tego urządzenia.",
-    "notFound": "Nie znaleziono projektu."
+    "notFound": "Nie znaleziono projektu.",
+    "addFromGallery": "Dodaj z galerii",
+    "galleryAdded": "Dodano {{count}} elementów.",
+    "galleryFailed": "Nie udało się dodać plików multimedialnych.",
+    "googleSetupOptional": "Skonfiguruj Zdjęcia Google (opcjonalnie)"
   },
   "google": {
     "title": "Integracja z Google",
@@ -161,7 +165,10 @@
     "account": "Konto Google",
     "connected": "Połączono",
     "notConnected": "Nie połączono",
-    "disconnect": "Odłącz konto"
+    "disconnect": "Odłącz konto",
+    "optional": "Opcjonalnie: zdjęcia i filmy z galerii urządzenia możesz dodawać bez żadnej konfiguracji. To połączenie jest wymagane tylko w celu uzyskania bezpośredniego dostępu do biblioteki Zdjęć Google.",
+    "showSteps": "Pokaż instrukcję",
+    "hideSteps": "Ukryj instrukcję"
   },
   "photos": {
     "authorizing": "Logowanie do Google...",

@@ -139,7 +139,11 @@
     "delete": "Poista projekti",
     "deleteTitle": "Poistetaanko projekti?",
     "deleteMessage": "Projekti ja ladatut mediat poistetaan tältä laitteelta.",
-    "notFound": "Projektia ei löytynyt."
+    "notFound": "Projektia ei löytynyt.",
+    "addFromGallery": "Lisää galleriasta",
+    "galleryAdded": "{{count}} kohdetta lisätty.",
+    "galleryFailed": "Mediatiedostojen lisääminen epäonnistui.",
+    "googleSetupOptional": "Määritä Google Kuvat (valinnainen)"
   },
   "google": {
     "title": "Google-integraatio",
@@ -161,7 +165,10 @@
     "account": "Google-tili",
     "connected": "Yhdistetty",
     "notConnected": "Ei yhdistetty",
-    "disconnect": "Katkaise yhteys tiliin"
+    "disconnect": "Katkaise yhteys tiliin",
+    "optional": "Valinnainen: Voit lisätä valokuvia ja videoita galleriastasi ilman erillisiä asetuksia. Tätä yhteyttä tarvitaan vain, jos haluat käyttää Google Kuvat -kirjastoasi suoraan.",
+    "showSteps": "Näytä ohjeet",
+    "hideSteps": "Piilota ohjeet"
   },
   "photos": {
     "authorizing": "Kirjaudutaan Googleen...",
