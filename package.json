@@ -10,7 +10,7 @@
     "ios": "expo run:ios",
     "prebuild": "expo prebuild --clean",
     "typecheck": "tsc --noEmit",
-    "translate": "node scripts/translate.mjs",
+    "translate": "node scripts/translate-fill.mjs",
     "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
