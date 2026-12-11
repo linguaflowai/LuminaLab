@@ -24,7 +24,7 @@
     "themeEditor": "Themeneditor",
     "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten",
     "google": "Google-Anbindung",
-    "googleDescription": "Client-IDs und Konto für Google Fotos"
+    "googleDescription": "Optional: Google Fotos mit eigener Client-ID"
   },
   "language": {
     "title": "Sprache",
@@ -139,7 +139,11 @@
     "delete": "Projekt löschen",
     "deleteTitle": "Projekt löschen?",
     "deleteMessage": "Das Projekt und die heruntergeladenen Medien werden von diesem Gerät entfernt.",
-    "notFound": "Projekt nicht gefunden."
+    "notFound": "Projekt nicht gefunden.",
+    "addFromGallery": "Aus Galerie hinzufügen",
+    "galleryAdded": "{{count}} Elemente hinzugefügt.",
+    "galleryFailed": "Die Medien konnten nicht hinzugefügt werden.",
+    "googleSetupOptional": "Google Fotos einrichten (optional)"
   },
   "google": {
     "title": "Google-Anbindung",
@@ -161,7 +165,10 @@
     "account": "Google-Konto",
     "connected": "Verbunden",
     "notConnected": "Nicht verbunden",
-    "disconnect": "Konto trennen"
+    "disconnect": "Konto trennen",
+    "optional": "Optional: Fotos und Videos aus deiner Galerie kannst du ohne jede Einrichtung hinzufügen. Diese Anbindung brauchst du nur für den direkten Zugriff auf deine Google-Fotos-Mediathek.",
+    "showSteps": "Anleitung anzeigen",
+    "hideSteps": "Anleitung ausblenden"
   },
   "photos": {
     "authorizing": "Anmeldung bei Google ...",

@@ -24,7 +24,7 @@
     "themeEditor": "Theme editor",
     "themeEditorDescription": "Edit colors, corner radius and text size live",
     "google": "Google connection",
-    "googleDescription": "Client IDs and account for Google Photos"
+    "googleDescription": "Optional: Google Photos with your own client ID"
   },
   "language": {
     "title": "Language",
@@ -139,7 +139,11 @@
     "delete": "Delete project",
     "deleteTitle": "Delete project?",
     "deleteMessage": "The project and its downloaded media will be removed from this device.",
-    "notFound": "Project not found."
+    "notFound": "Project not found.",
+    "addFromGallery": "Add from gallery",
+    "galleryAdded": "{{count}} items added.",
+    "galleryFailed": "The media could not be added.",
+    "googleSetupOptional": "Set up Google Photos (optional)"
   },
   "google": {
     "title": "Google connection",
@@ -161,7 +165,10 @@
     "account": "Google account",
     "connected": "Connected",
     "notConnected": "Not connected",
-    "disconnect": "Disconnect account"
+    "disconnect": "Disconnect account",
+    "optional": "Optional: You can add photos and videos from your gallery without any setup. This connection is only needed for direct access to your Google Photos library.",
+    "showSteps": "Show setup guide",
+    "hideSteps": "Hide setup guide"
   },
   "photos": {
     "authorizing": "Signing in to Google...",
