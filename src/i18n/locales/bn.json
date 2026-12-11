@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "ঠিক আছে",
+    "cancel": "বাতিল",
+    "back": "ফিরে যান",
+    "close": "বন্ধ করুন",
+    "reset": "রিসেট করুন",
+    "copy": "কপি করুন",
+    "share": "শেয়ার করুন",
+    "import": "ইমপোর্ট করুন",
+    "export": "এক্সপোর্ট করুন"
+  },
+  "home": {
+    "subtitle": "একটি বিনামূল্যের, স্থানীয় টুল। আপনার কি (key) কখনোই আপনার ডিভাইস থেকে বাইরে যায় না।",
+    "settings": "সেটিংস",
+    "themeEditor": "থিম এডিটর"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "language": "ভাষা",
+    "languageDescription": "অ্যাপের ভাষা নির্বাচন করুন",
+    "appearance": "অ্যাপের রূপ",
+    "themeEditor": "থিম এডিটর",
+    "themeEditorDescription": "রং, কর্নারের ব্যাসার্ধ এবং লেখার আকার লাইভ এডিট করুন"
+  },
+  "language": {
+    "title": "ভাষা",
+    "search": "ভাষা খুঁজুন",
+    "system": "সিস্টেম ডিফল্ট",
+    "systemDescription": "ডিভাইসের ভাষা অনুসরণ করুন",
+    "noResults": "কোনো ভাষা পাওয়া যায়নি",
+    "restartTitle": "রিস্টার্ট প্রয়োজন",
+    "restartMessage": "নতুন সেটিংস কার্যকর করতে অ্যাপটি বন্ধ করে আবার খুলুন।"
+  },
+  "theme": {
+    "title": "থিম এডিটর",
+    "preview": "লাইভ প্রিভিউ",
+    "previewTitle": "নমুনা কার্ড",
+    "previewBody": "আপনার থিমে টেক্সট, সারফেস এবং বাটনগুলো এমন দেখাবে।",
+    "previewCaption": "সেকেন্ডারি টেক্সট",
+    "previewButton": "নমুনা বাটন",
+    "presets": "প্রিসেট",
+    "presetDark": "ডার্ক",
+    "presetLight": "লাইট",
+    "presetAmoled": "AMOLED",
+    "name": "থিমের নাম",
+    "shape": "আকৃতি এবং টেক্সট",
+    "radius": "কর্নারের ব্যাসার্ধ",
+    "fontScale": "লেখার আকার",
+    "colors": {
+      "title": "রং",
+      "background": "পটভূমি",
+      "surface": "সারফেস",
+      "surfaceAlt": "সারফেস (বিকল্প)",
+      "border": "বর্ডার",
+      "textPrimary": "প্রধান টেক্সট",
+      "textSecondary": "গৌণ টেক্সট",
+      "accent": "অ্যাকসেন্ট",
+      "accentText": "অ্যাকসেন্টের ওপর টেক্সট",
+      "success": "সাফল্য",
+      "warning": "সতর্কতা",
+      "danger": "বিপদ"
+    },
+    "hex": "হেক্স ভ্যালু",
+    "hue": "হিউ",
+    "saturation": "স্যাচুরেশন",
+    "lightness": "লাইটনেস",
+    "reset": "ডিফল্ট থিমে রিসেট করুন",
+    "exportImport": "এক্সপোর্ট এবং ইমপোর্ট",
+    "exportShare": "JSON শেয়ার করুন",
+    "exportCopy": "JSON কপি করুন",
+    "copied": "থিমটি ক্লিপবোর্ডে কপি করা হয়েছে।",
+    "shareFailed": "অ্যাকশনটি সম্পন্ন করা যায়নি।",
+    "importLabel": "থিম ইমপোর্ট করুন",
+    "importHint": "JSON ফরম্যাটে একটি LuminaLab থিম পেস্ট করুন।",
+    "importPaste": "ক্লিপবোর্ড থেকে পেস্ট করুন",
+    "importApply": "থিম ইমপোর্ট করুন",
+    "importSuccess": "থিম ইমপোর্ট করা হয়েছে।",
+    "clipboardEmpty": "ক্লিপবোর্ড খালি।",
+    "errors": {
+      "invalid_json": "টেক্সটটি বৈধ JSON নয়।",
+      "invalid_format": "এটি কোনো LuminaLab থিম ফাইল নয়।",
+      "unsupported_version": "এই থিম সংস্করণটি সমর্থিত নয়।",
+      "invalid_name": "থিমের নাম অনুপস্থিত বা খুব দীর্ঘ।",
+      "invalid_color": "\"{{field}}\"-এর জন্য ভুল রঙের মান।",
+      "invalid_radius": "কর্নার রেডিয়াস 0 থেকে 32-এর মধ্যে হতে হবে।",
+      "invalid_font_scale": "টেক্সটের আকার 0.8 থেকে 1.4-এর মধ্যে হতে হবে।",
+      "too_large": "থিমের ডেটা খুব বড়।"
+    }
+  }
+}

@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "ठीक है",
+    "cancel": "रद्द करें",
+    "back": "वापस",
+    "close": "बंद करें",
+    "reset": "रीसेट करें",
+    "copy": "कॉपी करें",
+    "share": "शेयर करें",
+    "import": "आयात करें",
+    "export": "निर्यात करें"
+  },
+  "home": {
+    "subtitle": "एक मुफ़्त, स्थानीय टूल। आपकी कुंजियाँ कभी भी आपके डिवाइस से बाहर नहीं जाती हैं।",
+    "settings": "सेटिंग्स",
+    "themeEditor": "थीम एडिटर"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "language": "भाषा",
+    "languageDescription": "ऐप की भाषा चुनें",
+    "appearance": "दिखावट",
+    "themeEditor": "थीम एडिटर",
+    "themeEditorDescription": "रंगों, कॉर्नर रेडियस और टेक्स्ट के आकार को लाइव संपादित करें"
+  },
+  "language": {
+    "title": "भाषा",
+    "search": "भाषाएँ खोजें",
+    "system": "सिस्टम डिफ़ॉल्ट",
+    "systemDescription": "डिवाइस की भाषा का उपयोग करें",
+    "noResults": "कोई भाषा नहीं मिली",
+    "restartTitle": "रीस्टार्ट आवश्यक है",
+    "restartMessage": "नई लेखन दिशा लागू करने के लिए ऐप को बंद करें और फिर से खोलें।"
+  },
+  "theme": {
+    "title": "थीम एडिटर",
+    "preview": "लाइव पूर्वावलोकन",
+    "previewTitle": "उदाहरण कार्ड",
+    "previewBody": "आपकी थीम के साथ टेक्स्ट, सतहें और बटन ऐसे दिखेंगे।",
+    "previewCaption": "द्वितीयक संकेत पाठ",
+    "previewButton": "उदाहरण बटन",
+    "presets": "प्रीसेट",
+    "presetDark": "डार्क",
+    "presetLight": "लाइट",
+    "presetAmoled": "AMOLED",
+    "name": "थीम का नाम",
+    "shape": "आकार और टेक्स्ट",
+    "radius": "कॉर्नर रेडियस",
+    "fontScale": "टेक्स्ट का आकार",
+    "colors": {
+      "title": "रंग",
+      "background": "पृष्ठभूमि",
+      "surface": "सतह",
+      "surfaceAlt": "सतह (वैकल्पिक)",
+      "border": "बॉर्डर",
+      "textPrimary": "मुख्य टेक्स्ट",
+      "textSecondary": "द्वितीयक टेक्स्ट",
+      "accent": "एक्सेंट",
+      "accentText": "एक्सेंट पर टेक्स्ट",
+      "success": "सफलता",
+      "warning": "चेतावनी",
+      "danger": "खतरा"
+    },
+    "hex": "Hex मान",
+    "hue": "ह्यू (रंग)",
+    "saturation": "संतृप्ति",
+    "lightness": "चमक",
+    "reset": "डिफ़ॉल्ट थीम पर रीसेट करें",
+    "exportImport": "एक्सपोर्ट और इम्पोर्ट",
+    "exportShare": "JSON साझा करें",
+    "exportCopy": "JSON कॉपी करें",
+    "copied": "थीम क्लिपबोर्ड पर कॉपी कर ली गई है।",
+    "shareFailed": "यह क्रिया पूरी नहीं हो सकी।",
+    "importLabel": "थीम इम्पोर्ट करें",
+    "importHint": "JSON फॉर्मेट में LuminaLab थीम पेस्ट करें।",
+    "importPaste": "क्लिपबोर्ड से पेस्ट करें",
+    "importApply": "थीम इम्पोर्ट करें",
+    "importSuccess": "थीम इम्पोर्ट हो गई है।",
+    "clipboardEmpty": "क्लिपबोर्ड खाली है।",
+    "errors": {
+      "invalid_json": "यह टेक्स्ट एक मान्य JSON नहीं है।",
+      "invalid_format": "यह LuminaLab थीम फ़ाइल नहीं है।",
+      "unsupported_version": "यह थीम वर्ज़न समर्थित नहीं है।",
+      "invalid_name": "थीम का नाम गायब है या बहुत लंबा है।",
+      "invalid_color": "„{{field}}“ के लिए अमान्य रंग मान।",
+      "invalid_radius": "कॉर्नर रेडियस 0 और 32 के बीच होना चाहिए।",
+      "invalid_font_scale": "टेक्स्ट का आकार 0.8 और 1.4 के बीच होना चाहिए।",
+      "too_large": "थीम डेटा बहुत बड़ा है।"
+    }
+  }
+}
