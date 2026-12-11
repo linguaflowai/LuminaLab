@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
-import { Alert, Image, Linking, StyleSheet, View } from 'react-native';
+import { Alert, Image, Linking, Platform, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 
@@ -8,6 +8,7 @@ import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
 import { ScreenContainer } from '../components/ScreenContainer';
 import {
+  addMediaItems,
   deleteMediaItem,
   deleteProject,
   getProject,
@@ -16,8 +17,10 @@ import {
 } from '../db/projectsRepository';
 import { useGooglePhotosImport } from '../hooks/useGooglePhotosImport';
 import { useNavigation } from '../navigation/NavigationContext';
+import { pickFromGallery } from '../services/devicePicker';
 import { deleteMediaFile } from '../services/mediaStorage';
 import { exportProjectJson, shareProjectFile } from '../services/projectExchange';
+import { getSecret } from '../services/secureStorage';
 import { useTheme } from '../theme/ThemeContext';
 import type { MediaItem, Project } from '../types/project';
 
@@ -34,6 +37,7 @@ export function ProjectDetailScreen(): ReactElement {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState<Status>(null);
+  const [googleReady, setGoogleReady] = useState(false);
 
   const reload = useCallback(async (): Promise<void> => {
     try {
@@ -53,11 +57,31 @@ export function ProjectDetailScreen(): ReactElement {
     void reload();
   }, [reload]);
 
+  useEffect(() => {
+    const secretName = Platform.OS === 'ios' ? 'googleOAuthClientIdIos' : 'googleOAuthClientIdAndroid';
+    void getSecret(secretName)
+      .then((value) => setGoogleReady(value !== null))
+      .catch(() => setGoogleReady(false));
+  }, []);
+
   const { state, start, cancel, reset } = useGooglePhotosImport(projectId, () => {
     void reload();
   });
 
   const busy = ['authorizing', 'creating', 'waiting', 'downloading'].includes(state.phase);
+
+  const handleGallery = async (): Promise<void> => {
+    try {
+      const items = await pickFromGallery(projectId);
+      if (items.length > 0) {
+        await addMediaItems(projectId, items);
+        await reload();
+        setStatus({ kind: 'success', text: t('project.galleryAdded', { count: items.length }) });
+      }
+    } catch {
+      setStatus({ kind: 'error', text: t('project.galleryFailed') });
+    }
+  };
 
   const handleSave = async (): Promise<void> => {
     if (name.trim().length === 0) {
@@ -207,14 +231,20 @@ export function ProjectDetailScreen(): ReactElement {
       </View>
 
       <View style={styles.block}>
-        <AppButton
-          label={t('project.addFromGoogle')}
-          onPress={() => {
-            reset();
-            void start();
-          }}
-          disabled={busy}
-        />
+        <AppButton label={t('project.addFromGallery')} onPress={() => void handleGallery()} disabled={busy} />
+        {googleReady ? (
+          <AppButton
+            label={t('project.addFromGoogle')}
+            variant="secondary"
+            onPress={() => {
+              reset();
+              void start();
+            }}
+            disabled={busy}
+          />
+        ) : (
+          <AppButton label={t('project.googleSetupOptional')} variant="secondary" onPress={() => push('googleSetup')} />
+        )}
         {progressText !== null ? (
           <AppText accessibilityLiveRegion="polite">{progressText}</AppText>
         ) : null}

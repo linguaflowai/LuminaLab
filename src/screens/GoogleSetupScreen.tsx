@@ -13,6 +13,7 @@ import { isPlausibleGoogleClientId } from '../services/secureStorage';
 export function GoogleSetupScreen(): ReactElement {
   const { t } = useTranslation();
   const [connected, setConnected] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
 
   useEffect(() => {
     void isGoogleConnected()
@@ -28,13 +29,20 @@ export function GoogleSetupScreen(): ReactElement {
   return (
     <ScreenContainer title={t('google.title')}>
       <AppText>{t('google.intro')}</AppText>
-      <View style={styles.block}>
-        <AppText variant="heading">{t('google.steps')}</AppText>
-        <AppText variant="caption">{t('google.step1')}</AppText>
-        <AppText variant="caption">{t('google.step2', { package: APP_INFO.identifier })}</AppText>
-        <AppText variant="caption">{t('google.step3')}</AppText>
-        <AppText variant="caption">{t('google.step4')}</AppText>
-      </View>
+      <AppText variant="caption">{t('google.optional')}</AppText>
+      <AppButton
+        label={showSteps ? t('google.hideSteps') : t('google.showSteps')}
+        variant="secondary"
+        onPress={() => setShowSteps((prev) => !prev)}
+      />
+      {showSteps ? (
+        <View style={styles.block}>
+          <AppText variant="caption">{t('google.step1')}</AppText>
+          <AppText variant="caption">{t('google.step2', { package: APP_INFO.identifier })}</AppText>
+          <AppText variant="caption">{t('google.step3')}</AppText>
+          <AppText variant="caption">{t('google.step4')}</AppText>
+        </View>
+      ) : null}
       <SecretField
         name="googleOAuthClientIdAndroid"
         label={t('google.clientIdAndroid')}
