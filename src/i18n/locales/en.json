@@ -13,7 +13,8 @@
   "home": {
     "subtitle": "A free, local tool. Your keys never leave your device.",
     "settings": "Settings",
-    "themeEditor": "Theme editor"
+    "themeEditor": "Theme editor",
+    "projects": "Projects"
   },
   "settings": {
     "title": "Settings",
@@ -21,7 +22,9 @@
     "languageDescription": "Choose the app language",
     "appearance": "Appearance",
     "themeEditor": "Theme editor",
-    "themeEditorDescription": "Edit colors, corner radius and text size live"
+    "themeEditorDescription": "Edit colors, corner radius and text size live",
+    "google": "Google connection",
+    "googleDescription": "Client IDs and account for Google Photos"
   },
   "language": {
     "title": "Language",
@@ -86,6 +89,98 @@
       "invalid_radius": "The corner radius must be between 0 and 32.",
       "invalid_font_scale": "The text size must be between 0.8 and 1.4.",
       "too_large": "The theme data is too large."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "newName": "Project name",
+    "create": "Create project",
+    "empty": "No projects yet.",
+    "mediaCount": "Media: {{count}}",
+    "loadFailed": "The data could not be loaded or saved.",
+    "importTitle": "Import project",
+    "importHint": "Import a project file from a collaborator. Media files are not included; only the project data and edits.",
+    "importFile": "Choose project file",
+    "importPasted": "Import pasted JSON",
+    "importSuccess": "Project imported.",
+    "fileFailed": "The file could not be read.",
+    "conflictTitle": "Project already exists",
+    "conflictMessage": "A project with this ID already exists on this device. Replace it or import a copy?",
+    "conflictCopy": "Import copy",
+    "conflictReplace": "Replace",
+    "errors": {
+      "invalid_json": "The text is not valid JSON.",
+      "invalid_format": "This is not a LuminaLab project file.",
+      "unsupported_version": "This project file version is not supported.",
+      "invalid_project": "The project data is invalid.",
+      "invalid_media": "The media entries are invalid.",
+      "too_many_items": "The project contains too many media entries.",
+      "too_large": "The project file is too large."
+    }
+  },
+  "project": {
+    "description": "Description",
+    "savedChanges": "Changes saved.",
+    "saveChanges": "Save changes",
+    "media": "Media",
+    "noMedia": "No media yet.",
+    "image": "Image",
+    "video": "Video",
+    "missingFile": "File is missing on this device",
+    "removeMedia": "Remove",
+    "removeMediaTitle": "Remove this media from the project?",
+    "addFromGoogle": "Add from Google Photos",
+    "collaborate": "Collaboration",
+    "collaborateHint": "The project file contains names, settings and edits, but no media files, keys or tokens.",
+    "shareFile": "Share project file",
+    "copyJson": "Copy project JSON",
+    "copied": "Project copied to the clipboard.",
+    "shareUnavailable": "Sharing is not available.",
+    "delete": "Delete project",
+    "deleteTitle": "Delete project?",
+    "deleteMessage": "The project and its downloaded media will be removed from this device.",
+    "notFound": "Project not found."
+  },
+  "google": {
+    "title": "Google connection",
+    "intro": "LuminaLab uses your own Google OAuth client. Nothing is sent to a LuminaLab server.",
+    "steps": "Setup",
+    "step1": "1. In Google Cloud Console, create a project and enable the Google Photos Picker API.",
+    "step2": "2. Create an OAuth client of type Android with the package name {{package}} and the SHA-1 fingerprint from the build log of the APK workflow.",
+    "step3": "3. On the OAuth consent screen, add your Google account as a test user.",
+    "step4": "4. Enter the client ID below. It is stored encrypted on this device.",
+    "clientIdAndroid": "Android client ID",
+    "clientIdIos": "iOS client ID",
+    "save": "Save securely",
+    "remove": "Remove",
+    "saved": "Saved securely on this device.",
+    "removed": "Removed.",
+    "notSet": "Not set",
+    "invalidValue": "This does not look like a Google client ID.",
+    "storageError": "Secure storage is not available or failed.",
+    "account": "Google account",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "disconnect": "Disconnect account"
+  },
+  "photos": {
+    "authorizing": "Signing in to Google...",
+    "creating": "Preparing the selection...",
+    "waiting": "Choose your media in Google Photos, then return to LuminaLab.",
+    "downloading": "Downloading {{current}} of {{total}}...",
+    "done": "{{count}} items added.",
+    "openAgain": "Open Google Photos again",
+    "someFailed": "Some items could not be downloaded: {{count}}",
+    "errors": {
+      "missing_client_id": "No client ID is saved. Add it in the Google connection settings.",
+      "auth_cancelled": "Sign-in was cancelled.",
+      "auth_failed": "Sign-in failed. Check the client ID, package name and SHA-1 fingerprint.",
+      "api_failed": "Google Photos could not be reached or refused the request.",
+      "timeout": "The selection took too long and was stopped.",
+      "no_items": "Nothing was selected.",
+      "download_failed": "The selected media could not be downloaded.",
+      "cancelled": "Cancelled.",
+      "storage_failed": "The media could not be saved to the project."
     }
   }
 }

@@ -13,7 +13,8 @@
   "home": {
     "subtitle": "Ein kostenloses, lokales Werkzeug. Deine Schlüssel verlassen niemals dein Gerät.",
     "settings": "Einstellungen",
-    "themeEditor": "Themeneditor"
+    "themeEditor": "Themeneditor",
+    "projects": "Projekte"
   },
   "settings": {
     "title": "Einstellungen",
@@ -21,7 +22,9 @@
     "languageDescription": "App-Sprache auswählen",
     "appearance": "Darstellung",
     "themeEditor": "Themeneditor",
-    "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten"
+    "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten",
+    "google": "Google-Anbindung",
+    "googleDescription": "Client-IDs und Konto für Google Fotos"
   },
   "language": {
     "title": "Sprache",
@@ -86,6 +89,98 @@
       "invalid_radius": "Der Eckenradius muss zwischen 0 und 32 liegen.",
       "invalid_font_scale": "Die Textgröße muss zwischen 0,8 und 1,4 liegen.",
       "too_large": "Die Themendaten sind zu groß."
+    }
+  },
+  "projects": {
+    "title": "Projekte",
+    "newName": "Projektname",
+    "create": "Projekt erstellen",
+    "empty": "Noch keine Projekte.",
+    "mediaCount": "Medien: {{count}}",
+    "loadFailed": "Die Daten konnten nicht geladen oder gespeichert werden.",
+    "importTitle": "Projekt importieren",
+    "importHint": "Importiere eine Projektdatei von einer Mitarbeiterin oder einem Mitarbeiter. Medien sind nicht enthalten, nur Projektdaten und Bearbeitungen.",
+    "importFile": "Projektdatei wählen",
+    "importPasted": "Eingefügtes JSON importieren",
+    "importSuccess": "Projekt importiert.",
+    "fileFailed": "Die Datei konnte nicht gelesen werden.",
+    "conflictTitle": "Projekt existiert bereits",
+    "conflictMessage": "Ein Projekt mit dieser ID gibt es auf diesem Gerät schon. Ersetzen oder als Kopie importieren?",
+    "conflictCopy": "Als Kopie importieren",
+    "conflictReplace": "Ersetzen",
+    "errors": {
+      "invalid_json": "Der Text ist kein gültiges JSON.",
+      "invalid_format": "Dies ist keine LuminaLab-Projektdatei.",
+      "unsupported_version": "Diese Version der Projektdatei wird nicht unterstützt.",
+      "invalid_project": "Die Projektdaten sind ungültig.",
+      "invalid_media": "Die Medieneinträge sind ungültig.",
+      "too_many_items": "Das Projekt enthält zu viele Medieneinträge.",
+      "too_large": "Die Projektdatei ist zu groß."
+    }
+  },
+  "project": {
+    "description": "Beschreibung",
+    "savedChanges": "Änderungen gespeichert.",
+    "saveChanges": "Änderungen speichern",
+    "media": "Medien",
+    "noMedia": "Noch keine Medien.",
+    "image": "Bild",
+    "video": "Video",
+    "missingFile": "Datei fehlt auf diesem Gerät",
+    "removeMedia": "Entfernen",
+    "removeMediaTitle": "Dieses Medium aus dem Projekt entfernen?",
+    "addFromGoogle": "Aus Google Fotos hinzufügen",
+    "collaborate": "Zusammenarbeit",
+    "collaborateHint": "Die Projektdatei enthält Namen, Einstellungen und Bearbeitungen, aber keine Mediendateien, Schlüssel oder Tokens.",
+    "shareFile": "Projektdatei teilen",
+    "copyJson": "Projekt-JSON kopieren",
+    "copied": "Projekt in die Zwischenablage kopiert.",
+    "shareUnavailable": "Teilen ist nicht verfügbar.",
+    "delete": "Projekt löschen",
+    "deleteTitle": "Projekt löschen?",
+    "deleteMessage": "Das Projekt und die heruntergeladenen Medien werden von diesem Gerät entfernt.",
+    "notFound": "Projekt nicht gefunden."
+  },
+  "google": {
+    "title": "Google-Anbindung",
+    "intro": "LuminaLab nutzt deinen eigenen Google-OAuth-Client. Es werden keine Daten an einen LuminaLab-Server gesendet.",
+    "steps": "Einrichtung",
+    "step1": "1. Erstelle in der Google Cloud Console ein Projekt und aktiviere die Google Photos Picker API.",
+    "step2": "2. Erstelle einen OAuth-Client vom Typ Android mit dem Paketnamen {{package}} und dem SHA-1-Fingerabdruck aus dem Build-Protokoll des APK-Workflows.",
+    "step3": "3. Füge auf dem OAuth-Zustimmungsbildschirm dein Google-Konto als Testnutzer hinzu.",
+    "step4": "4. Trage unten die Client-ID ein. Sie wird verschlüsselt auf diesem Gerät gespeichert.",
+    "clientIdAndroid": "Android-Client-ID",
+    "clientIdIos": "iOS-Client-ID",
+    "save": "Sicher speichern",
+    "remove": "Entfernen",
+    "saved": "Sicher auf diesem Gerät gespeichert.",
+    "removed": "Entfernt.",
+    "notSet": "Nicht gesetzt",
+    "invalidValue": "Das sieht nicht nach einer Google-Client-ID aus.",
+    "storageError": "Der sichere Speicher ist nicht verfügbar oder fehlgeschlagen.",
+    "account": "Google-Konto",
+    "connected": "Verbunden",
+    "notConnected": "Nicht verbunden",
+    "disconnect": "Konto trennen"
+  },
+  "photos": {
+    "authorizing": "Anmeldung bei Google ...",
+    "creating": "Auswahl wird vorbereitet ...",
+    "waiting": "Wähle deine Medien in Google Fotos aus und kehre dann zu LuminaLab zurück.",
+    "downloading": "Lade {{current}} von {{total}} herunter ...",
+    "done": "{{count}} Elemente hinzugefügt.",
+    "openAgain": "Google Fotos erneut öffnen",
+    "someFailed": "Einige Elemente konnten nicht geladen werden: {{count}}",
+    "errors": {
+      "missing_client_id": "Es ist keine Client-ID gespeichert. Trage sie in den Einstellungen der Google-Anbindung ein.",
+      "auth_cancelled": "Die Anmeldung wurde abgebrochen.",
+      "auth_failed": "Die Anmeldung ist fehlgeschlagen. Prüfe Client-ID, Paketnamen und SHA-1-Fingerabdruck.",
+      "api_failed": "Google Fotos war nicht erreichbar oder hat die Anfrage abgelehnt.",
+      "timeout": "Die Auswahl hat zu lange gedauert und wurde beendet.",
+      "no_items": "Es wurde nichts ausgewählt.",
+      "download_failed": "Die ausgewählten Medien konnten nicht heruntergeladen werden.",
+      "cancelled": "Abgebrochen.",
+      "storage_failed": "Die Medien konnten nicht im Projekt gespeichert werden."
     }
   }
 }
