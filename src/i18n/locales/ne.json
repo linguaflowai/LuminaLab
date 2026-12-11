@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "ठिक छ",
+    "cancel": "रद्द गर्नुहोस्",
+    "back": "पछाडि",
+    "close": "बन्द गर्नुहोस्",
+    "reset": "रिसेट गर्नुहोस्",
+    "copy": "प्रतिलिपि गर्नुहोस्",
+    "share": "सेयर गर्नुहोस्",
+    "import": "आयात गर्नुहोस्",
+    "export": "निर्यात गर्नुहोस्"
+  },
+  "home": {
+    "subtitle": "एउटा नि:शुल्क, स्थानीय उपकरण। तपाईंको कुञ्जीहरू तपाईंको यन्त्रबाट कहिल्यै बाहिर जाँदैनन्।",
+    "settings": "सेटिङहरू",
+    "themeEditor": "थिम सम्पादक"
+  },
+  "settings": {
+    "title": "सेटिङहरू",
+    "language": "भाषा",
+    "languageDescription": "एपको भाषा चयन गर्नुहोस्",
+    "appearance": "देखाइ",
+    "themeEditor": "थिम सम्पादक",
+    "themeEditorDescription": "रङ, कुनाको गोलाइ र पाठको आकार प्रत्यक्ष सम्पादन गर्नुहोस्"
+  },
+  "language": {
+    "title": "भाषा",
+    "search": "भाषाहरू खोज्नुहोस्",
+    "system": "प्रणाली डिफल्ट",
+    "systemDescription": "यन्त्रको भाषा प्रयोग गर्नुहोस्",
+    "noResults": "कुनै भाषा फेला परेन",
+    "restartTitle": "पुनः सुरु गर्न आवश्यक छ",
+    "restartMessage": "नयाँ सेटिङ लागू गर्न एप बन्द गरेर फेरि खोल्नुहोस्।"
+  },
+  "theme": {
+    "title": "थिम सम्पादक",
+    "preview": "प्रत्यक्ष पूर्वावलोकन",
+    "previewTitle": "नमुना कार्ड",
+    "previewBody": "तपाईंको थिममा पाठ, सतह र बटनहरू यसरी देखिनेछन्।",
+    "previewCaption": "सहायक सन्देश",
+    "previewButton": "नमुना बटन",
+    "presets": "प्रिसेटहरू",
+    "presetDark": "गाढा",
+    "presetLight": "उज्यालो",
+    "presetAmoled": "AMOLED",
+    "name": "थिमको नाम",
+    "shape": "आकार र पाठ",
+    "radius": "कुनाको गोलाइ",
+    "fontScale": "पाठको आकार",
+    "colors": {
+      "title": "रङहरू",
+      "background": "पृष्ठभूमि",
+      "surface": "सतह",
+      "surfaceAlt": "सतह (वैकल्पिक)",
+      "border": "किनारा",
+      "textPrimary": "मुख्य पाठ",
+      "textSecondary": "सहायक पाठ",
+      "accent": "एक्सेन्ट",
+      "accentText": "एक्सेन्टमा पाठ",
+      "success": "सफलता",
+      "warning": "चेतावनी",
+      "danger": "खतरा"
+    },
+    "hex": "Hex मान",
+    "hue": "ह्यु (रङ्गको प्रकार)",
+    "saturation": "स्याचुरेसन (गाढापन)",
+    "lightness": "लाइटनेस (चम्किलोपन)",
+    "reset": "पूर्वनिर्धारित थिममा रिसेट गर्नुहोस्",
+    "exportImport": "निर्यात र आयात",
+    "exportShare": "JSON साझा गर्नुहोस्",
+    "exportCopy": "JSON प्रतिलिपि गर्नुहोस्",
+    "copied": "थिम क्लिपबोर्डमा प्रतिलिपि गरियो।",
+    "shareFailed": "कार्य पूरा हुन सकेन।",
+    "importLabel": "थिम आयात गर्नुहोस्",
+    "importHint": "JSON ढाँचामा LuminaLab थिम टाँस्नुहोस्।",
+    "importPaste": "क्लिपबोर्डबाट टाँस्नुहोस्",
+    "importApply": "थिम आयात गर्नुहोस्",
+    "importSuccess": "थिम आयात गरियो।",
+    "clipboardEmpty": "क्लिपबोर्ड खाली छ।",
+    "errors": {
+      "invalid_json": "यो पाठ मान्य JSON होइन।",
+      "invalid_format": "यो LuminaLab थिम फाइल होइन।",
+      "unsupported_version": "यो थिम संस्करण समर्थित छैन।",
+      "invalid_name": "थिमको नाम छुटेको छ वा धेरै लामो छ।",
+      "invalid_color": "„{{field}}“ का लागि अमान्य रङ्ग मान।",
+      "invalid_radius": "कुनाको त्रिज्या ० र ३२ को बीचमा हुनुपर्छ।",
+      "invalid_font_scale": "पाठको आकार ०.८ र १.४ को बीचमा हुनुपर्छ।",
+      "too_large": "थिम डेटा धेरै ठूलो छ।"
+    }
+  }
+}
