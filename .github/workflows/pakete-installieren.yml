@@ -38,16 +38,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Vorhandene Dateien:"
+          ls -la package.json package-lock.json
           echo "Geänderte Dateien:"
           git status --short
           git add package.json package-lock.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen"
-          else
-            git commit -m "Pakete installiert: $PAKETE"
-            for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break
-              echo "Versuch $i fehlgeschlagen, neuer Versuch"
-              sleep 5
-            done
+            exit 0
           fi
+          git commit -m "Pakete installiert: $PAKETE"
+          git show --stat --oneline HEAD
+          # Übrige, nicht benötigte Änderungen verwerfen, damit das Hochladen nicht blockiert wird
+          git reset --hard HEAD
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "Erfolgreich hochgeladen"
+              exit 0
+            fi
+            echo "Versuch $i fehlgeschlagen, neuer Versuch"
+            sleep 5
+          done
+          echo "Hochladen fehlgeschlagen"
+          exit 1
