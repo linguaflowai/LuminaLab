@@ -139,7 +139,11 @@
     "delete": "刪除專案",
     "deleteTitle": "要刪除專案嗎？",
     "deleteMessage": "此專案與已下載的媒體將從此裝置中移除。",
-    "notFound": "找不到專案。"
+    "notFound": "找不到專案。",
+    "addFromGallery": "從相簿新增",
+    "galleryAdded": "已新增 {{count}} 個項目。",
+    "galleryFailed": "無法新增媒體檔案。",
+    "googleSetupOptional": "設定 Google 相簿（選填）"
   },
   "google": {
     "title": "Google 連線",
@@ -161,7 +165,10 @@
     "account": "Google 帳號",
     "connected": "已連線",
     "notConnected": "未連線",
-    "disconnect": "中斷帳號連線"
+    "disconnect": "中斷帳號連線",
+    "optional": "選填：您可以直接新增相簿中的相片和影片，無需進行任何設定。此連線僅用於直接存取您的 Google 相簿媒體庫。",
+    "showSteps": "顯示說明",
+    "hideSteps": "隱藏說明"
   },
   "photos": {
     "authorizing": "正在登入 Google...",

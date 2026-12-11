@@ -139,7 +139,11 @@
     "delete": "Burahin ang proyekto",
     "deleteTitle": "Burahin ang proyekto?",
     "deleteMessage": "Ang proyekto at ang mga na-download na media ay buburahin sa device na ito.",
-    "notFound": "Hindi nahanap ang proyekto."
+    "notFound": "Hindi nahanap ang proyekto.",
+    "addFromGallery": "Idagdag mula sa gallery",
+    "galleryAdded": "Nagdagdag ng {{count}} na item.",
+    "galleryFailed": "Hindi naidagdag ang mga media.",
+    "googleSetupOptional": "I-set up ang Google Photos (opsyonal)"
   },
   "google": {
     "title": "Koneksyon sa Google",
@@ -161,7 +165,10 @@
     "account": "Google Account",
     "connected": "Konektado",
     "notConnected": "Hindi konektado",
-    "disconnect": "I-disconnect ang account"
+    "disconnect": "I-disconnect ang account",
+    "optional": "Opsyonal: Maaari kang magdagdag ng mga larawan at video mula sa iyong gallery nang hindi na kailangang mag-set up. Kailangan mo lang ang koneksyong ito para sa direktang pag-access sa iyong Google Photos media library.",
+    "showSteps": "Ipakita ang mga hakbang",
+    "hideSteps": "Itago ang mga hakbang"
   },
   "photos": {
     "authorizing": "Nag-a-authenticate sa Google...",

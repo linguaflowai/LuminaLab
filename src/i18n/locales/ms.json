@@ -139,7 +139,11 @@
     "delete": "Padam projek",
     "deleteTitle": "Padam projek?",
     "deleteMessage": "Projek dan media yang dimuat turun akan dialih keluar daripada peranti ini.",
-    "notFound": "Projek tidak ditemui."
+    "notFound": "Projek tidak ditemui.",
+    "addFromGallery": "Tambah dari galeri",
+    "galleryAdded": "{{count}} item telah ditambah.",
+    "galleryFailed": "Media gagal ditambah.",
+    "googleSetupOptional": "Sediakan Google Foto (pilihan)"
   },
   "google": {
     "title": "Integrasi Google",
@@ -161,7 +165,10 @@
     "account": "Akaun Google",
     "connected": "Disambungkan",
     "notConnected": "Tidak disambungkan",
-    "disconnect": "Putuskan sambungan akaun"
+    "disconnect": "Putuskan sambungan akaun",
+    "optional": "Pilihan: Anda boleh menambah foto dan video daripada galeri anda tanpa sebarang persediaan. Sambungan ini hanya diperlukan untuk akses terus ke pustaka Google Foto anda.",
+    "showSteps": "Tunjukkan panduan",
+    "hideSteps": "Sembunyikan panduan"
   },
   "photos": {
     "authorizing": "Log masuk ke Google...",

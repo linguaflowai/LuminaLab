@@ -139,7 +139,11 @@
     "delete": "プロジェクトを削除",
     "deleteTitle": "プロジェクトを削除しますか？",
     "deleteMessage": "プロジェクトとダウンロード済みのメディアがこのデバイスから削除されます。",
-    "notFound": "プロジェクトが見つかりません。"
+    "notFound": "プロジェクトが見つかりません。",
+    "addFromGallery": "ギャラリーから追加",
+    "galleryAdded": "{{count}}件のアイテムを追加しました。",
+    "galleryFailed": "メディアを追加できませんでした。",
+    "googleSetupOptional": "Google フォトの設定（任意）"
   },
   "google": {
     "title": "Google連携",
@@ -161,7 +165,10 @@
     "account": "Googleアカウント",
     "connected": "接続済み",
     "notConnected": "未接続",
-    "disconnect": "アカウントの接続を解除"
+    "disconnect": "アカウントの接続を解除",
+    "optional": "任意：ギャラリーの写真や動画は設定なしでも追加できます。この連携は、Google フォトのライブラリに直接アクセスする場合にのみ必要です。",
+    "showSteps": "手順を表示",
+    "hideSteps": "手順を非表示"
   },
   "photos": {
     "authorizing": "Googleにサインイン中...",

@@ -139,7 +139,11 @@
     "delete": "删除项目",
     "deleteTitle": "确定要删除项目吗？",
     "deleteMessage": "该项目及已下载的媒体文件将从本设备中删除。",
-    "notFound": "未找到项目。"
+    "notFound": "未找到项目。",
+    "addFromGallery": "从相册添加",
+    "galleryAdded": "已添加 {{count}} 个项目。",
+    "galleryFailed": "无法添加媒体文件。",
+    "googleSetupOptional": "设置 Google 相册（可选）"
   },
   "google": {
     "title": "Google 连接",
@@ -161,7 +165,10 @@
     "account": "Google 账号",
     "connected": "已连接",
     "notConnected": "未连接",
-    "disconnect": "断开账号连接"
+    "disconnect": "断开账号连接",
+    "optional": "可选：无需任何设置，你即可直接添加相册中的照片和视频。此连接仅用于直接访问你的 Google 相册媒体库。",
+    "showSteps": "查看步骤",
+    "hideSteps": "隐藏步骤"
   },
   "photos": {
     "authorizing": "正在登录 Google...",
