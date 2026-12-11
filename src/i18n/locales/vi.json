@@ -139,7 +139,11 @@
     "delete": "Xóa dự án",
     "deleteTitle": "Xóa dự án?",
     "deleteMessage": "Dự án và các tệp phương tiện đã tải xuống sẽ bị xóa khỏi thiết bị này.",
-    "notFound": "Không tìm thấy dự án."
+    "notFound": "Không tìm thấy dự án.",
+    "addFromGallery": "Thêm từ thư viện",
+    "galleryAdded": "Đã thêm {{count}} mục.",
+    "galleryFailed": "Không thể thêm phương tiện.",
+    "googleSetupOptional": "Thiết lập Google Photos (tùy chọn)"
   },
   "google": {
     "title": "Kết nối Google",
@@ -161,7 +165,10 @@
     "account": "Tài khoản Google",
     "connected": "Đã kết nối",
     "notConnected": "Chưa kết nối",
-    "disconnect": "Ngắt kết nối tài khoản"
+    "disconnect": "Ngắt kết nối tài khoản",
+    "optional": "Tùy chọn: Bạn có thể thêm ảnh và video từ thư viện của mình mà không cần thiết lập gì thêm. Kết nối này chỉ cần thiết nếu bạn muốn truy cập trực tiếp vào thư viện Google Photos của mình.",
+    "showSteps": "Hiển thị hướng dẫn",
+    "hideSteps": "Ẩn hướng dẫn"
   },
   "photos": {
     "authorizing": "Đang đăng nhập vào Google...",

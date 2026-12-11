@@ -139,7 +139,11 @@
     "delete": "Hapus proyek",
     "deleteTitle": "Hapus proyek?",
     "deleteMessage": "Proyek dan media yang diunduh akan dihapus dari perangkat ini.",
-    "notFound": "Proyek tidak ditemukan."
+    "notFound": "Proyek tidak ditemukan.",
+    "addFromGallery": "Tambahkan dari galeri",
+    "galleryAdded": "{{count}} item telah ditambahkan.",
+    "galleryFailed": "Media tidak dapat ditambahkan.",
+    "googleSetupOptional": "Siapkan Google Foto (opsional)"
   },
   "google": {
     "title": "Integrasi Google",
@@ -161,7 +165,10 @@
     "account": "Akun Google",
     "connected": "Terhubung",
     "notConnected": "Tidak terhubung",
-    "disconnect": "Putuskan Akun"
+    "disconnect": "Putuskan Akun",
+    "optional": "Opsional: Anda dapat menambahkan foto dan video dari galeri tanpa pengaturan apa pun. Integrasi ini hanya diperlukan untuk akses langsung ke perpustakaan Google Foto Anda.",
+    "showSteps": "Tampilkan petunjuk",
+    "hideSteps": "Sembunyikan petunjuk"
   },
   "photos": {
     "authorizing": "Masuk ke Google...",
