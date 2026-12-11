@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Tühista",
+    "back": "Tagasi",
+    "close": "Sulge",
+    "reset": "Lähtesta",
+    "copy": "Kopeeri",
+    "share": "Jaga",
+    "import": "Impordi",
+    "export": "Ekspordi"
+  },
+  "home": {
+    "subtitle": "Tasuta kohalik tööriist. Sinu võtmed ei lahku kunagi sinu seadmest.",
+    "settings": "Seaded",
+    "themeEditor": "Teemaredaktor"
+  },
+  "settings": {
+    "title": "Seaded",
+    "language": "Keel",
+    "languageDescription": "Vali rakenduse keel",
+    "appearance": "Välimus",
+    "themeEditor": "Teemaredaktor",
+    "themeEditorDescription": "Muuda reaalajas värve, nurgaraadiust ja tekstisuurust"
+  },
+  "language": {
+    "title": "Keel",
+    "search": "Otsi keeli",
+    "system": "Süsteemi vaikeseade",
+    "systemDescription": "Kasuta seadme keelt",
+    "noResults": "Keeli ei leitud",
+    "restartTitle": "Vajalik on taaskäivitus",
+    "restartMessage": "Uue kirjutussuuna rakendamiseks sulge rakendus ja ava see uuesti."
+  },
+  "theme": {
+    "title": "Teemaredaktor",
+    "preview": "Reaalajas eelvaade",
+    "previewTitle": "Näiskaart",
+    "previewBody": "Nii näevad tekst, pinnad ja nupud sinu teemaga välja.",
+    "previewCaption": "Teisene viitetekst",
+    "previewButton": "Näidisnupp",
+    "presets": "Mallid",
+    "presetDark": "Tume",
+    "presetLight": "Hele",
+    "presetAmoled": "AMOLED",
+    "name": "Teema nimi",
+    "shape": "Kuju ja tekst",
+    "radius": "Nurgaraadius",
+    "fontScale": "Tekstisuurus",
+    "colors": {
+      "title": "Värvid",
+      "background": "Taust",
+      "surface": "Pind",
+      "surfaceAlt": "Pind (alternatiivne)",
+      "border": "Ääris",
+      "textPrimary": "Põhitekst",
+      "textSecondary": "Teisene tekst",
+      "accent": "Aktsentvärv",
+      "accentText": "Aktsentvärvi tekst",
+      "success": "Edukas",
+      "warning": "Hoiatus",
+      "danger": "Ohtlik"
+    },
+    "hex": "Hex-väärtus",
+    "hue": "Värvitoon",
+    "saturation": "Küllastus",
+    "lightness": "Heledus",
+    "reset": "Lähtesta vaiketeemale",
+    "exportImport": "Eksport ja import",
+    "exportShare": "Jaga JSON-faili",
+    "exportCopy": "Kopeeri JSON",
+    "copied": "Teema kopeeritud lõikelauale.",
+    "shareFailed": "Toimingut ei õnnestunud lõpule viia.",
+    "importLabel": "Impordi teema",
+    "importHint": "Kleebi LuminaLab teema JSON-vormingus.",
+    "importPaste": "Kleebi lõikelaualt",
+    "importApply": "Impordi teema",
+    "importSuccess": "Teema imporditud.",
+    "clipboardEmpty": "Lõikelaud on tühi.",
+    "errors": {
+      "invalid_json": "Tekst ei ole kehtiv JSON.",
+      "invalid_format": "See ei ole LuminaLab teemafail.",
+      "unsupported_version": "Seda teema versiooni ei toetata.",
+      "invalid_name": "Teema nimi puudub või on liiga pikk.",
+      "invalid_color": "Kehtetu värviväärtus väljal „{{field}}“.",
+      "invalid_radius": "Nurga raadius peab olema vahemikus 0–32.",
+      "invalid_font_scale": "Teksti suurus peab olema vahemikus 0,8–1,4.",
+      "too_large": "Teema andmed on liiga suured."
+    }
+  }
+}

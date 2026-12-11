@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "Labi",
+    "cancel": "Atcelt",
+    "back": "Atpakaļ",
+    "close": "Aizvērt",
+    "reset": "Atiestatīt",
+    "copy": "Kopēt",
+    "share": "Kopīgot",
+    "import": "Importēt",
+    "export": "Eksportēt"
+  },
+  "home": {
+    "subtitle": "Bezmaksas lokāls rīks. Tavas atslēgas nekad neatstāj ierīci.",
+    "settings": "Iestatījumi",
+    "themeEditor": "Motīvu redaktors"
+  },
+  "settings": {
+    "title": "Iestatījumi",
+    "language": "Valoda",
+    "languageDescription": "Izvēlieties lietotnes valodu",
+    "appearance": "Izskats",
+    "themeEditor": "Motīvu redaktors",
+    "themeEditorDescription": "Rediģējiet krāsas, stūru rādiusu un teksta izmēru reāllaikā"
+  },
+  "language": {
+    "title": "Valoda",
+    "search": "Meklēt valodas",
+    "system": "Sistēmas noklusējums",
+    "systemDescription": "Izmantot ierīces valodu",
+    "noResults": "Valodas nav atrastas",
+    "restartTitle": "Nepieciešama restartēšana",
+    "restartMessage": "Aizveriet lietotni un atveriet to no jauna, lai lietotu jauno rakstības virzienu."
+  },
+  "theme": {
+    "title": "Motīvu redaktors",
+    "preview": "Reāllaika priekšskatījums",
+    "previewTitle": "Piemēra kartīte",
+    "previewBody": "Šādi izskatīsies teksts, laukumi un pogas ar jūsu motīvu.",
+    "previewCaption": "Sekundārais norādes teksts",
+    "previewButton": "Piemēra poga",
+    "presets": "Sagataves",
+    "presetDark": "Tumšs",
+    "presetLight": "Gaišs",
+    "presetAmoled": "AMOLED",
+    "name": "Motīva nosaukums",
+    "shape": "Forma un teksts",
+    "radius": "Stūru rādiuss",
+    "fontScale": "Teksta izmērs",
+    "colors": {
+      "title": "Krāsas",
+      "background": "Fons",
+      "surface": "Virsma",
+      "surfaceAlt": "Virsma (alternatīva)",
+      "border": "Rāmis",
+      "textPrimary": "Galvenais teksts",
+      "textSecondary": "Papildteksts",
+      "accent": "Akcents",
+      "accentText": "Teksts uz akcenta",
+      "success": "Veiksme",
+      "warning": "Brīdinājums",
+      "danger": "Bīstami"
+    },
+    "hex": "Hex vērtība",
+    "hue": "Tonis",
+    "saturation": "Piesātinājums",
+    "lightness": "Spilgtums",
+    "reset": "Atiestatīt uz noklusējuma tēmu",
+    "exportImport": "Eksportēt un importēt",
+    "exportShare": "Kopīgot JSON",
+    "exportCopy": "Kopēt JSON",
+    "copied": "Tēma nokopēta starpliktuvē.",
+    "shareFailed": "Darbību neizdevās pabeigt.",
+    "importLabel": "Importēt tēmu",
+    "importHint": "Ielīmējiet LuminaLab tēmu JSON formātā.",
+    "importPaste": "Ielīmēt no starpliktuves",
+    "importApply": "Importēt tēmu",
+    "importSuccess": "Tēma importēta.",
+    "clipboardEmpty": "Starpliktuve ir tukša.",
+    "errors": {
+      "invalid_json": "Teksts nav derīgs JSON.",
+      "invalid_format": "Šī nav LuminaLab tēmas datne.",
+      "unsupported_version": "Šī tēmas versija netiek atbalstīta.",
+      "invalid_name": "Tēmas nosaukums trūkst vai ir pārāk garš.",
+      "invalid_color": "Nederīga krāsas vērtība laukā “{{field}}”.",
+      "invalid_radius": "Stūra rādiusam jābūt no 0 līdz 32.",
+      "invalid_font_scale": "Teksta mērogam jābūt no 0,8 līdz 1,4.",
+      "too_large": "Tēmas dati ir pārāk lieli."
+    }
+  }
+}

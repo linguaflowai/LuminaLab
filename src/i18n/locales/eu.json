@@ -1,1 +1,91 @@
-{}
+{
+  "common": {
+    "ok": "Ados",
+    "cancel": "Utzi",
+    "back": "Atzera",
+    "close": "Itxi",
+    "reset": "Berrezarri",
+    "copy": "Kopiatu",
+    "share": "Partekatu",
+    "import": "Inportatu",
+    "export": "Esportatu"
+  },
+  "home": {
+    "subtitle": "Doako tresna lokala. Zure gakoek ez dute inoiz zure gailua uzten.",
+    "settings": "Ezarpenak",
+    "themeEditor": "Gaien editorea"
+  },
+  "settings": {
+    "title": "Ezarpenak",
+    "language": "Hizkuntza",
+    "languageDescription": "Hautatu aplikazioaren hizkuntza",
+    "appearance": "Itxura",
+    "themeEditor": "Gaien editorea",
+    "themeEditorDescription": "Editatu koloreak, izkinen erradioa eta testu-tamaina zuzenean"
+  },
+  "language": {
+    "title": "Hizkuntza",
+    "search": "Bilatu hizkuntzak",
+    "system": "Sistemaren lehenetsia",
+    "systemDescription": "Erabili gailuaren hizkuntza",
+    "noResults": "Ez da hizkuntzarik aurkitu",
+    "restartTitle": "Berrabiarazi behar da",
+    "restartMessage": "Itxi aplikazioa eta ireki berriro, hizkuntza-ezarpenak aplikatzeko."
+  },
+  "theme": {
+    "title": "Gaien editorea",
+    "preview": "Zuzeneko aurrebista",
+    "previewTitle": "Adibideko txartela",
+    "previewBody": "Honela ikusiko dira testua, azalerak eta botoiak zure gaiarekin.",
+    "previewCaption": "Bigarren mailako ohar-testua",
+    "previewButton": "Adibideko botoia",
+    "presets": "Aurrezarpenak",
+    "presetDark": "Iluna",
+    "presetLight": "Argia",
+    "presetAmoled": "AMOLED",
+    "name": "Gaiaren izena",
+    "shape": "Forma eta testua",
+    "radius": "Izkinen erradioa",
+    "fontScale": "Testu-tamaina",
+    "colors": {
+      "title": "Koloreak",
+      "background": "Atzeko planoa",
+      "surface": "Gainazala",
+      "surfaceAlt": "Gainazala (alternatiboa)",
+      "border": "Ertza",
+      "textPrimary": "Testu nagusia",
+      "textSecondary": "Bigarren mailako testua",
+      "accent": "Azentu-kolorea",
+      "accentText": "Testua azentu-kolorean",
+      "success": "Arrakasta",
+      "warning": "Abisua",
+      "danger": "Arriskua"
+    },
+    "hex": "Hex balioa",
+    "hue": "Ñabardura",
+    "saturation": "Saturazioa",
+    "lightness": "Argitasuna",
+    "reset": "Berrezarri gai lehenetsira",
+    "exportImport": "Esportatu eta inportatu",
+    "exportShare": "Partekatu JSON",
+    "exportCopy": "Kopiatu JSON",
+    "copied": "Gaia arbelean kopiatu da.",
+    "shareFailed": "Ezin izan da ekintza burutu.",
+    "importLabel": "Inportatu gaia",
+    "importHint": "Itsatsi LuminaLab gai bat JSON formatuan.",
+    "importPaste": "Itsatsi arbeletik",
+    "importApply": "Inportatu gaia",
+    "importSuccess": "Gaia inportatu da.",
+    "clipboardEmpty": "Arbela hutsik dago.",
+    "errors": {
+      "invalid_json": "Testua ez da baliozko JSON bat.",
+      "invalid_format": "Hau ez da LuminaLab gai-fitxategi bat.",
+      "unsupported_version": "Gai-bertsio hau ez da onartzen.",
+      "invalid_name": "Gaiaren izena falta da edo luzeegia da.",
+      "invalid_color": "Kolore-balio baliogabea: „{{field}}“.",
+      "invalid_radius": "Ertz-erradioak 0 eta 32 artekoa izan behar du.",
+      "invalid_font_scale": "Testu-tamainak 0,8 eta 1,4 artekoa izan behar du.",
+      "too_large": "Gaiaren datuak handiegiak dira."
+    }
+  }
+}
