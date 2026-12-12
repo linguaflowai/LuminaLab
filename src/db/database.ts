@@ -1,7 +1,7 @@
 import * as SQLite from 'expo-sqlite';
 
 const DATABASE_NAME = 'luminalab.db';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 let databasePromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
@@ -36,6 +36,21 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
           position INTEGER NOT NULL DEFAULT 0
         );
         CREATE INDEX idx_media_items_project ON media_items(project_id, position);
+      `);
+    }
+    if (current < 2) {
+      await db.execAsync(`
+        ALTER TABLE media_items ADD COLUMN rating INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE media_items ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE media_items ADD COLUMN description TEXT;
+        CREATE TABLE media_tags (
+          media_id TEXT NOT NULL REFERENCES media_items(id) ON DELETE CASCADE,
+          kind TEXT NOT NULL CHECK (kind IN ('color', 'keyword')),
+          tag TEXT NOT NULL,
+          PRIMARY KEY (media_id, kind, tag)
+        );
+        CREATE INDEX idx_media_tags_tag ON media_tags(kind, tag);
+        CREATE INDEX idx_media_items_created ON media_items(created_at);
       `);
     }
     await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
