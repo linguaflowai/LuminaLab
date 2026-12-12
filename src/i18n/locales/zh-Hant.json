@@ -168,7 +168,14 @@
     "disconnect": "中斷帳號連線",
     "optional": "選填：您可以直接新增相簿中的相片和影片，無需進行任何設定。此連線僅用於直接存取您的 Google 相簿媒體庫。",
     "showSteps": "顯示說明",
-    "hideSteps": "隱藏說明"
+    "hideSteps": "隱藏說明",
+    "readyEmbedded": "Google 相簿在此版本的 LuminaLab 中已完成設定。開啟專案並點擊 Google 相簿按鈕，只需登入您的 Google 帳戶即可。",
+    "useOwn": "使用自訂用戶端 ID（專家）",
+    "hideOwn": "隱藏專家選項",
+    "expertShow": "自訂用戶端 ID（專家）",
+    "expertHide": "隱藏專家設定",
+    "builtInYes": "此應用程式版本已內建 Google 用戶端 ID。無需進行任何設定。",
+    "builtInNo": "此應用程式版本未內建 Google 用戶端 ID。輸入自訂 ID 僅適用於進階使用者。"
   },
   "photos": {
     "authorizing": "正在登入 Google...",
@@ -189,5 +196,44 @@
       "cancelled": "已取消。",
       "storage_failed": "無法將媒體儲存至專案中。"
     }
+  },
+  "gallery": {
+    "settings": "設定",
+    "filterLabel": "篩選器",
+    "filters": {
+      "all": "全部",
+      "photos": "照片",
+      "videos": "影片",
+      "favorites": "最愛",
+      "tag": "標籤",
+      "hidden": "已隱藏"
+    },
+    "pickTag": "請選擇標籤以查看符合的媒體。",
+    "noTags": "尚無標籤。您可以在檢視器中為媒體指派標籤。",
+    "loadFromGoogle": "從 Google 相簿載入",
+    "loadFromDevice": "從裝置相簿載入",
+    "deviceAdded": "已新增 {{count}} 個項目。",
+    "deviceFailed": "無法新增媒體。",
+    "emptyAll": "您的圖庫目前為空。請使用上方的按鈕載入照片與影片。",
+    "emptyFiltered": "沒有符合此篩選器的媒體。",
+    "loadFailed": "無法載入圖庫。",
+    "video": "影片",
+    "missingFile": "此裝置上缺少檔案",
+    "ratingLabel": "{{count}} 顆星（滿分 5 顆星）",
+    "openGoogleSettings": "開啟 Google 設定"
+  },
+  "tags": {
+    "colors": {
+      "red": "紅色",
+      "orange": "橙色",
+      "yellow": "黃色",
+      "green": "綠色",
+      "blue": "藍色",
+      "purple": "紫色"
+    }
+  },
+  "viewer": {
+    "notFound": "找不到媒體。",
+    "videoSoon": "影片播放功能將於後續版本推出。"
   }
 }

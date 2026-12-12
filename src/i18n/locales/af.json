@@ -168,7 +168,14 @@
     "disconnect": "Ontkoppel rekening",
     "optional": "Opsioneel: Jy kan foto's en video's uit jou galery byvoeg sonder enige opstelling. Jy het slegs hierdie verbinding nodig vir direkte toegang tot jou Google Foto's-mediabiblioteek.",
     "showSteps": "Wys stappe",
-    "hideSteps": "Versteek stappe"
+    "hideSteps": "Versteek stappe",
+    "readyEmbedded": "Google Foto's is reeds in hierdie weergawe van LuminaLab opgestel. Maak 'n projek oop en tik op die Google Foto's-knoppie. Jy hoef net met jou Google-rekening aan te meld.",
+    "useOwn": "Gebruik eie kliënt-ID (kundiges)",
+    "hideOwn": "Versteek kundige-opsies",
+    "expertShow": "Eie kliënt-ID (kundiges)",
+    "expertHide": "Versteek kundige-instellings",
+    "builtInYes": "Hierdie toepassingweergawe het 'n ingeboude Google-kliënt-ID. Jy hoef niks op te stel nie.",
+    "builtInNo": "Hierdie toepassingweergawe het nie 'n ingeboude Google-kliënt-ID nie. Om jou eie in te voer is slegs vir gevorderde gebruikers bedoel."
   },
   "photos": {
     "authorizing": "Meld aan by Google ...",
@@ -189,5 +196,44 @@
       "cancelled": "Gekanselleer.",
       "storage_failed": "Die media kon nie in die projek gestoor word nie."
     }
+  },
+  "gallery": {
+    "settings": "Instellings",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Alles",
+      "photos": "Foto's",
+      "videos": "Video's",
+      "favorites": "Gunstelinge",
+      "tag": "Merkers",
+      "hidden": "Versteek"
+    },
+    "pickTag": "Kies 'n merker om ooreenstemmende media te sien.",
+    "noTags": "Nog geen merkers nie. Jy kan merkers aan media toewys in die kyker.",
+    "loadFromGoogle": "Laai vanaf Google Foto's",
+    "loadFromDevice": "Laai vanaf toestelgalery",
+    "deviceAdded": "{{count}} elemente bygevoeg.",
+    "deviceFailed": "Die media kon nie bygevoeg word nie.",
+    "emptyAll": "Jou galery is leeg. Laai foto's en video's met die knoppies hierbo.",
+    "emptyFiltered": "Geen media pas by hierdie filter nie.",
+    "loadFailed": "Die galery kon nie gelaai word nie.",
+    "video": "Video",
+    "missingFile": "Lêer ontbreek op hierdie toestel",
+    "ratingLabel": "{{count}} uit 5 sterre",
+    "openGoogleSettings": "Maak Google-instellings oop"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rooi",
+      "orange": "Oranje",
+      "yellow": "Geel",
+      "green": "Groen",
+      "blue": "Blou",
+      "purple": "Pers"
+    }
+  },
+  "viewer": {
+    "notFound": "Media nie gevind nie.",
+    "videoSoon": "Videoterugspeel volg in 'n latere stadium."
   }
 }

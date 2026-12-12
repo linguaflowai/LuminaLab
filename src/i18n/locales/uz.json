@@ -139,7 +139,11 @@
     "delete": "Loyihani o‘chirish",
     "deleteTitle": "Loyihani o‘chirib tashlansinmi?",
     "deleteMessage": "Loyiha va yuklab olingan mediafayllar ushbu qurilmadan o‘chirib tashlanadi.",
-    "notFound": "Loyiha topilmadi."
+    "notFound": "Loyiha topilmadi.",
+    "addFromGallery": "Galereyadan qo'shish",
+    "galleryAdded": "{{count}} ta element qo'shildi.",
+    "galleryFailed": "Media fayllarni qo'shib bo'lmadi.",
+    "googleSetupOptional": "Google Fotos-ni sozlash (ixtiyoriy)"
   },
   "google": {
     "title": "Google integratsiyasi",
@@ -161,7 +165,17 @@
     "account": "Google hisobi",
     "connected": "Ulandi",
     "notConnected": "Ulanmagan",
-    "disconnect": "Hisobni uzish"
+    "disconnect": "Hisobni uzish",
+    "optional": "Ixtiyoriy: Galereyangizdagi foto va videolarni hech qanday sozlashlarsiz qo'shishingiz mumkin. Bu ulanish faqat Google Fotos kutubxonangizga to'g'ridan-to'g'ri kirish uchun kerak.",
+    "showSteps": "Ko'rsatmani ko'rsatish",
+    "hideSteps": "Ko'rsatmani yashirish",
+    "readyEmbedded": "Google Fotos ushbu LuminaLab versiyasida allaqachon sozlangan. Loyihani oching va Google Fotos tugmasini bosing. Faqat Google hisobingiz bilan kirishingiz kerak.",
+    "useOwn": "O'z mijoz ID raqamidan foydalanish (mutaxassislar uchun)",
+    "hideOwn": "Mutaxassis opsiyalarini yashirish",
+    "expertShow": "O'z mijoz ID raqami (mutaxassislar uchun)",
+    "expertHide": "Mutaxassis sozlamalarini yashirish",
+    "builtInYes": "Ilovaning ushbu versiyasida Google mijoz ID raqami mavjud. Hech narsani sozlash shart emas.",
+    "builtInNo": "Ilovaning ushbu versiyasida Google mijoz ID raqami mavjud emas. O'zinikini kiritish faqat tajribali foydalanuvchilar uchun mo'ljallangan."
   },
   "photos": {
     "authorizing": "Google'ga kirilmoqda...",
@@ -182,5 +196,44 @@
       "cancelled": "Bekor qilindi.",
       "storage_failed": "Mediafayllarni loyihada saqlab bo‘lmadi."
     }
+  },
+  "gallery": {
+    "settings": "Sozlamalar",
+    "filterLabel": "Filtr",
+    "filters": {
+      "all": "Barchasi",
+      "photos": "Fotosuratlar",
+      "videos": "Videolar",
+      "favorites": "Saralanganlar",
+      "tag": "Teglar",
+      "hidden": "Yashiringan"
+    },
+    "pickTag": "Mos medialarni ko'rish uchun teg tanlang.",
+    "noTags": "Hozircha teglar yo'q. Medialarga ko'ruvchi oynasida teglar biriktirishingiz mumkin.",
+    "loadFromGoogle": "Google Fotos-dan yuklash",
+    "loadFromDevice": "Qurilma galereyasidan yuklash",
+    "deviceAdded": "{{count}} ta element qo'shildi.",
+    "deviceFailed": "Media fayllarni qo'shib bo'lmadi.",
+    "emptyAll": "Galereyangiz bo'sh. Yuqoridagi tugmalar yordamida foto va videolarni yuklang.",
+    "emptyFiltered": "Bu filtrga mos keladigan media topilmadi.",
+    "loadFailed": "Galereyani yuklab bo'lmadi.",
+    "video": "Video",
+    "missingFile": "Fayl ushbu qurilmada topilmadi",
+    "ratingLabel": "5 yulduzdan {{count}} tasi",
+    "openGoogleSettings": "Google sozlamalarini ochish"
+  },
+  "tags": {
+    "colors": {
+      "red": "Qizil",
+      "orange": "To'q sariq",
+      "yellow": "Sariq",
+      "green": "Yashil",
+      "blue": "Ko'k",
+      "purple": "Binafsharang"
+    }
+  },
+  "viewer": {
+    "notFound": "Media topilmadi.",
+    "videoSoon": "Video ijrosi keyingi bosqichda qoʻshiladi."
   }
 }

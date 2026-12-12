@@ -168,7 +168,14 @@
     "disconnect": "I-disconnect ang account",
     "optional": "Opsyonal: Maaari kang magdagdag ng mga larawan at video mula sa iyong gallery nang hindi na kailangang mag-set up. Kailangan mo lang ang koneksyong ito para sa direktang pag-access sa iyong Google Photos media library.",
     "showSteps": "Ipakita ang mga hakbang",
-    "hideSteps": "Itago ang mga hakbang"
+    "hideSteps": "Itago ang mga hakbang",
+    "readyEmbedded": "Handa na ang Google Photos sa bersyong ito ng LuminaLab. Magbukas ng proyekto at i-tap ang button ng Google Photos. Kailangan mo lamang mag-sign in gamit ang iyong Google account.",
+    "useOwn": "Gumamit ng sariling Client-ID (Eksperto)",
+    "hideOwn": "Itago ang mga opsyon para sa eksperto",
+    "expertShow": "Sariling Client-ID (Eksperto)",
+    "expertHide": "Itago ang mga setting ng eksperto",
+    "builtInYes": "Ang bersyong ito ng app ay may built-in na Google Client-ID. Hindi mo na kailangang mag-setup ng anuman.",
+    "builtInNo": "Ang bersyong ito ng app ay walang built-in na Google Client-ID. Ang paglalagay ng sariling ID ay para lamang sa mga advanced na user."
   },
   "photos": {
     "authorizing": "Nag-a-authenticate sa Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Kinansela.",
       "storage_failed": "Hindi na-save ang media sa proyekto."
     }
+  },
+  "gallery": {
+    "settings": "Mga Setting",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Lahat",
+      "photos": "Mga Larawan",
+      "videos": "Mga Video",
+      "favorites": "Mga Paborito",
+      "tag": "Mga Tag",
+      "hidden": "Nakatago"
+    },
+    "pickTag": "Pumili ng tag para makita ang mga katugmang media.",
+    "noTags": "Wala pang mga tag. Maaari kang magtalaga ng mga tag sa media sa loob ng viewer.",
+    "loadFromGoogle": "I-load mula sa Google Photos",
+    "loadFromDevice": "I-load mula sa gallery ng device",
+    "deviceAdded": "{{count}} na aytem ang naidagdag.",
+    "deviceFailed": "Hindi naidagdag ang media.",
+    "emptyAll": "Walang laman ang iyong gallery. Mag-load ng mga larawan at video gamit ang mga button sa itaas.",
+    "emptyFiltered": "Walang media na tumutugma sa filter na ito.",
+    "loadFailed": "Hindi na-load ang gallery.",
+    "video": "Video",
+    "missingFile": "Nawawala ang file sa device na ito",
+    "ratingLabel": "{{count}} mula sa 5 bituin",
+    "openGoogleSettings": "Buksan ang mga setting ng Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Pula",
+      "orange": "Orange",
+      "yellow": "Dilaw",
+      "green": "Berde",
+      "blue": "Asul",
+      "purple": "Lila"
+    }
+  },
+  "viewer": {
+    "notFound": "Hindi nahanap ang media.",
+    "videoSoon": "Ang pag-playback ng video ay darating sa susunod na update."
   }
 }

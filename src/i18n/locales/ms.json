@@ -168,7 +168,14 @@
     "disconnect": "Putuskan sambungan akaun",
     "optional": "Pilihan: Anda boleh menambah foto dan video daripada galeri anda tanpa sebarang persediaan. Sambungan ini hanya diperlukan untuk akses terus ke pustaka Google Foto anda.",
     "showSteps": "Tunjukkan panduan",
-    "hideSteps": "Sembunyikan panduan"
+    "hideSteps": "Sembunyikan panduan",
+    "readyEmbedded": "Google Photos sudah sedia ada dalam versi LuminaLab ini. Buka projek dan ketik butang Google Photos. Anda hanya perlu log masuk dengan akaun Google anda.",
+    "useOwn": "Gunakan Client ID sendiri (Pakar)",
+    "hideOwn": "Sembunyikan pilihan pakar",
+    "expertShow": "Client ID sendiri (Pakar)",
+    "expertHide": "Sembunyikan tetapan pakar",
+    "builtInYes": "Versi aplikasi ini mempunyai Client ID Google terbina dalam. Anda tidak perlu menyediakan apa-apa.",
+    "builtInNo": "Versi aplikasi ini tidak mempunyai Client ID Google terbina dalam. Memasukkan ID sendiri hanya untuk pengguna lanjutan."
   },
   "photos": {
     "authorizing": "Log masuk ke Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Dibatalkan.",
       "storage_failed": "Media gagal disimpan dalam projek."
     }
+  },
+  "gallery": {
+    "settings": "Tetapan",
+    "filterLabel": "Penapis",
+    "filters": {
+      "all": "Semua",
+      "photos": "Foto",
+      "videos": "Video",
+      "favorites": "Kegemaran",
+      "tag": "Tag",
+      "hidden": "Disembunyikan"
+    },
+    "pickTag": "Pilih tag untuk melihat media yang sepadan.",
+    "noTags": "Tiada tag lagi. Anda boleh menetapkan tag pada media dalam pemapar.",
+    "loadFromGoogle": "Muat daripada Google Photos",
+    "loadFromDevice": "Muat daripada galeri peranti",
+    "deviceAdded": "{{count}} item telah ditambah.",
+    "deviceFailed": "Media gagal ditambah.",
+    "emptyAll": "Galeri anda kosong. Muatkan foto dan video menggunakan butang di atas.",
+    "emptyFiltered": "Tiada media yang sepadan dengan penapis ini.",
+    "loadFailed": "Galeri gagal dimuatkan.",
+    "video": "Video",
+    "missingFile": "Fail tiada pada peranti ini",
+    "ratingLabel": "{{count}} daripada 5 bintang",
+    "openGoogleSettings": "Buka tetapan Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Merah",
+      "orange": "Jingga",
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "blue": "Biru",
+      "purple": "Ungu"
+    }
+  },
+  "viewer": {
+    "notFound": "Media tidak dijumpai.",
+    "videoSoon": "Main balik video akan menyusul dalam kemas kini akan datang."
   }
 }

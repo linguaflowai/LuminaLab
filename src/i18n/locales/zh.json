@@ -168,7 +168,14 @@
     "disconnect": "断开账号连接",
     "optional": "可选：无需任何设置，你即可直接添加相册中的照片和视频。此连接仅用于直接访问你的 Google 相册媒体库。",
     "showSteps": "查看步骤",
-    "hideSteps": "隐藏步骤"
+    "hideSteps": "隐藏步骤",
+    "readyEmbedded": "LuminaLab 的此版本已内置配置好 Google 相册。打开项目并点击 Google 相册按钮，只需登录你的 Google 账号即可。",
+    "useOwn": "使用自定义客户端 ID（专家）",
+    "hideOwn": "隐藏专家选项",
+    "expertShow": "自定义客户端 ID（专家）",
+    "expertHide": "隐藏专家设置",
+    "builtInYes": "此应用版本已内置 Google 客户端 ID。你无需进行任何设置。",
+    "builtInNo": "此应用版本未内置 Google 客户端 ID。输入自定义 ID 仅限高级用户操作。"
   },
   "photos": {
     "authorizing": "正在登录 Google...",
@@ -189,5 +196,44 @@
       "cancelled": "已取消。",
       "storage_failed": "无法将媒体保存到项目中。"
     }
+  },
+  "gallery": {
+    "settings": "设置",
+    "filterLabel": "筛选",
+    "filters": {
+      "all": "全部",
+      "photos": "照片",
+      "videos": "视频",
+      "favorites": "收藏",
+      "tag": "标签",
+      "hidden": "已隐藏"
+    },
+    "pickTag": "选择一个标签以查看相应的媒体。",
+    "noTags": "暂无标签。你可以在查看器中为媒体添加标签。",
+    "loadFromGoogle": "从 Google 相册加载",
+    "loadFromDevice": "从设备相册加载",
+    "deviceAdded": "已添加 {{count}} 个项目。",
+    "deviceFailed": "无法添加媒体。",
+    "emptyAll": "你的图库为空。请使用上方的按钮加载照片和视频。",
+    "emptyFiltered": "没有符合此筛选条件的媒体。",
+    "loadFailed": "无法加载图库。",
+    "video": "视频",
+    "missingFile": "此设备上缺少文件",
+    "ratingLabel": "{{count}} / 5 星",
+    "openGoogleSettings": "打开 Google 设置"
+  },
+  "tags": {
+    "colors": {
+      "red": "红色",
+      "orange": "橙色",
+      "yellow": "黄色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "purple": "紫色"
+    }
+  },
+  "viewer": {
+    "notFound": "未找到媒体。",
+    "videoSoon": "视频播放功能将在后续版本中推出。"
   }
 }

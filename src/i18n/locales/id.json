@@ -168,7 +168,14 @@
     "disconnect": "Putuskan Akun",
     "optional": "Opsional: Anda dapat menambahkan foto dan video dari galeri tanpa pengaturan apa pun. Integrasi ini hanya diperlukan untuk akses langsung ke perpustakaan Google Foto Anda.",
     "showSteps": "Tampilkan petunjuk",
-    "hideSteps": "Sembunyikan petunjuk"
+    "hideSteps": "Sembunyikan petunjuk",
+    "readyEmbedded": "Google Foto sudah siap di versi LuminaLab ini. Buka proyek dan ketuk tombol Google Foto. Anda hanya perlu masuk dengan akun Google Anda.",
+    "useOwn": "Gunakan Client ID sendiri (Ahli)",
+    "hideOwn": "Sembunyikan opsi ahli",
+    "expertShow": "Client ID sendiri (Ahli)",
+    "expertHide": "Sembunyikan pengaturan ahli",
+    "builtInYes": "Versi aplikasi ini sudah memiliki Client ID Google bawaan. Anda tidak perlu mengatur apa pun.",
+    "builtInNo": "Versi aplikasi ini tidak memiliki Client ID Google bawaan. Memasukkan Client ID sendiri hanya ditujukan untuk pengguna tingkat lanjut."
   },
   "photos": {
     "authorizing": "Masuk ke Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Dibatalkan.",
       "storage_failed": "Media tidak dapat disimpan ke dalam proyek."
     }
+  },
+  "gallery": {
+    "settings": "Pengaturan",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Semua",
+      "photos": "Foto",
+      "videos": "Video",
+      "favorites": "Favorit",
+      "tag": "Tag",
+      "hidden": "Disembunyikan"
+    },
+    "pickTag": "Pilih tag untuk melihat media yang sesuai.",
+    "noTags": "Belum ada tag. Anda dapat menetapkan tag pada media di penampil.",
+    "loadFromGoogle": "Muat dari Google Foto",
+    "loadFromDevice": "Muat dari galeri perangkat",
+    "deviceAdded": "{{count}} item ditambahkan.",
+    "deviceFailed": "Media tidak dapat ditambahkan.",
+    "emptyAll": "Galeri Anda kosong. Muat foto dan video menggunakan tombol di atas.",
+    "emptyFiltered": "Tidak ada media yang cocok dengan filter ini.",
+    "loadFailed": "Galeri tidak dapat dimuat.",
+    "video": "Video",
+    "missingFile": "File tidak ditemukan di perangkat ini",
+    "ratingLabel": "{{count}} dari 5 bintang",
+    "openGoogleSettings": "Buka pengaturan Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Merah",
+      "orange": "Jingga",
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "blue": "Biru",
+      "purple": "Ungu"
+    }
+  },
+  "viewer": {
+    "notFound": "Media tidak ditemukan.",
+    "videoSoon": "Pemutaran video akan tersedia di pembaruan mendatang."
   }
 }

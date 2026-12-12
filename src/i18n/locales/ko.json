@@ -168,7 +168,14 @@
     "disconnect": "계정 연결 해제",
     "optional": "선택 사항: 별도의 설정 없이도 기기 갤러리의 사진과 동영상을 추가할 수 있습니다. 이 연결은 Google 포토 라이브러리에 직접 액세스하려는 경우에만 필요합니다.",
     "showSteps": "안내 보기",
-    "hideSteps": "안내 숨기기"
+    "hideSteps": "안내 숨기기",
+    "readyEmbedded": "Google 포토가 이 LuminaLab 버전에 이미 설정되어 있습니다. 프로젝트를 열고 Google 포토 버튼을 탭하세요. Google 계정으로 로그인만 하면 됩니다.",
+    "useOwn": "자체 클라이언트 ID 사용 (전문가용)",
+    "hideOwn": "전문가 옵션 숨기기",
+    "expertShow": "자체 클라이언트 ID (전문가용)",
+    "expertHide": "전문가 설정 숨기기",
+    "builtInYes": "이 앱 버전에는 Google 클라이언트 ID가 내장되어 있습니다. 별도로 설정할 필요가 없습니다.",
+    "builtInNo": "이 앱 버전에는 Google 클라이언트 ID가 내장되어 있지 않습니다. 자체 ID를 입력하는 것은 고급 사용자용입니다."
   },
   "photos": {
     "authorizing": "Google 로그인 중...",
@@ -189,5 +196,44 @@
       "cancelled": "취소되었습니다.",
       "storage_failed": "미디어를 프로젝트에 저장하지 못했습니다."
     }
+  },
+  "gallery": {
+    "settings": "설정",
+    "filterLabel": "필터",
+    "filters": {
+      "all": "전체",
+      "photos": "사진",
+      "videos": "동영상",
+      "favorites": "즐겨찾기",
+      "tag": "태그",
+      "hidden": "숨김"
+    },
+    "pickTag": "일치하는 미디어를 보려면 태그를 선택하세요.",
+    "noTags": "아직 태그가 없습니다. 뷰어에서 미디어에 태그를 지정할 수 있습니다.",
+    "loadFromGoogle": "Google 포토에서 불러오기",
+    "loadFromDevice": "기기 갤러리에서 불러오기",
+    "deviceAdded": "{{count}}개의 항목이 추가되었습니다.",
+    "deviceFailed": "미디어를 추가하지 못했습니다.",
+    "emptyAll": "갤러리가 비어 있습니다. 상단의 버튼을 사용하여 사진과 동영상을 불러오세요.",
+    "emptyFiltered": "이 필터와 일치하는 미디어가 없습니다.",
+    "loadFailed": "갤러리를 불러오지 못했습니다.",
+    "video": "동영상",
+    "missingFile": "이 기기에 파일이 없습니다.",
+    "ratingLabel": "5점 만점에 {{count}}점",
+    "openGoogleSettings": "Google 설정 열기"
+  },
+  "tags": {
+    "colors": {
+      "red": "빨간색",
+      "orange": "주황색",
+      "yellow": "노란색",
+      "green": "초록색",
+      "blue": "파란색",
+      "purple": "보라색"
+    }
+  },
+  "viewer": {
+    "notFound": "미디어를 찾을 수 없습니다.",
+    "videoSoon": "동영상 재생 기능은 추후 업데이트될 예정입니다."
   }
 }

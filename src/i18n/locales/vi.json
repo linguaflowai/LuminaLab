@@ -168,7 +168,14 @@
     "disconnect": "Ngắt kết nối tài khoản",
     "optional": "Tùy chọn: Bạn có thể thêm ảnh và video từ thư viện của mình mà không cần thiết lập gì thêm. Kết nối này chỉ cần thiết nếu bạn muốn truy cập trực tiếp vào thư viện Google Photos của mình.",
     "showSteps": "Hiển thị hướng dẫn",
-    "hideSteps": "Ẩn hướng dẫn"
+    "hideSteps": "Ẩn hướng dẫn",
+    "readyEmbedded": "Google Photos đã được thiết lập sẵn trong phiên bản LuminaLab này. Hãy mở một dự án và nhấn vào nút Google Photos. Bạn chỉ cần đăng nhập bằng tài khoản Google của mình.",
+    "useOwn": "Sử dụng Client ID riêng (Dành cho chuyên gia)",
+    "hideOwn": "Ẩn tùy chọn chuyên gia",
+    "expertShow": "Client ID riêng (Dành cho chuyên gia)",
+    "expertHide": "Ẩn cài đặt chuyên gia",
+    "builtInYes": "Phiên bản ứng dụng này đã tích hợp sẵn Google Client ID. Bạn không cần phải thiết lập gì thêm.",
+    "builtInNo": "Phiên bản ứng dụng này không tích hợp sẵn Google Client ID. Việc nhập ID riêng chỉ dành cho người dùng nâng cao."
   },
   "photos": {
     "authorizing": "Đang đăng nhập vào Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Đã hủy.",
       "storage_failed": "Không thể lưu phương tiện vào dự án."
     }
+  },
+  "gallery": {
+    "settings": "Cài đặt",
+    "filterLabel": "Bộ lọc",
+    "filters": {
+      "all": "Tất cả",
+      "photos": "Ảnh",
+      "videos": "Video",
+      "favorites": "Yêu thích",
+      "tag": "Thẻ",
+      "hidden": "Đã ẩn"
+    },
+    "pickTag": "Chọn một thẻ để xem các tệp phương tiện phù hợp.",
+    "noTags": "Chưa có thẻ nào. Bạn có thể gán thẻ cho tệp phương tiện trong trình xem.",
+    "loadFromGoogle": "Tải từ Google Photos",
+    "loadFromDevice": "Tải từ thư viện thiết bị",
+    "deviceAdded": "Đã thêm {{count}} mục.",
+    "deviceFailed": "Không thể thêm tệp phương tiện.",
+    "emptyAll": "Thư viện của bạn đang trống. Hãy tải ảnh và video bằng các nút ở trên.",
+    "emptyFiltered": "Không có tệp phương tiện nào khớp với bộ lọc này.",
+    "loadFailed": "Không thể tải thư viện.",
+    "video": "Video",
+    "missingFile": "Tệp bị thiếu trên thiết bị này",
+    "ratingLabel": "{{count}} trên 5 sao",
+    "openGoogleSettings": "Mở cài đặt Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Đỏ",
+      "orange": "Cam",
+      "yellow": "Vàng",
+      "green": "Xanh lá",
+      "blue": "Xanh dương",
+      "purple": "Tím"
+    }
+  },
+  "viewer": {
+    "notFound": "Không tìm thấy tệp phương tiện.",
+    "videoSoon": "Tính năng phát video sẽ được cập nhật trong phiên bản sau."
   }
 }

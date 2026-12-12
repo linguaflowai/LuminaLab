@@ -139,7 +139,11 @@
     "delete": "ፕሮጀክት ሰርዝ",
     "deleteTitle": "ፕሮጀክቱ ይጥፋ?",
     "deleteMessage": "ፕሮጀክቱ እና የወረዱት ሚዲያዎች ከዚህ መሣሪያ ላይ ይሰረዛሉ።",
-    "notFound": "ፕሮጀክቱ አልተገኘም።"
+    "notFound": "ፕሮጀክቱ አልተገኘም።",
+    "addFromGallery": "ከጋለሪ ያክሉ",
+    "galleryAdded": "{{count}} እቃዎች ተጨምረዋል።",
+    "galleryFailed": "ሚዲያውን ማከል አልተቻለም።",
+    "googleSetupOptional": "የጎግል ፎቶዎችን ያዋቅሩ (አማራጭ)"
   },
   "google": {
     "title": "የGoogle ግንኙነት",
@@ -161,7 +165,17 @@
     "account": "የGoogle መለያ",
     "connected": "ተገናኝቷል",
     "notConnected": "አልተገናኘም",
-    "disconnect": "መለያውን ያላቅቁ"
+    "disconnect": "መለያውን ያላቅቁ",
+    "optional": "አማራጭ፡ ከጋለሪዎ ፎቶዎችን እና ቪዲዮዎችን ያለ ምንም ማዋቀር ማከል ይችላሉ። ይህ ግንኙነት የሚያስፈልገው በቀጥታ የጎግል ፎቶዎች ሚዲያ ማከማቻዎን ለመድረስ ብቻ ነው።",
+    "showSteps": "መመሪያዎችን አሳይ",
+    "hideSteps": "መመሪያዎችን ደብቅ",
+    "readyEmbedded": "ጎግል ፎቶዎች በዚህ የLuminaLab ስሪት ውስጥ አስቀድሞ ተዋቅሯል። ፕሮጀክት ይክፈቱ እና የጎግል ፎቶዎች አዝራርን ይንኩ። ማድረግ የሚጠበቅብዎት በጎግል መለያዎ መግባት ብቻ ነው።",
+    "useOwn": "የራስዎን የደንበኛ መታወቂያ (Client ID) ይጠቀሙ (ለባለሙያዎች)",
+    "hideOwn": "የባለሙያ አማራጮችን ደብቅ",
+    "expertShow": "የራስዎ የደንበኛ መታወቂያ (Client ID) (ለባለሙያዎች)",
+    "expertHide": "የባለሙያ ቅንብሮችን ደብቅ",
+    "builtInYes": "ይህ የመተግበሪያ ስሪት አብሮ የተሰራ የጎግል ደንበኛ መታወቂያ አለው። ምንም ማዋቀር አያስፈልግዎትም።",
+    "builtInNo": "ይህ የመተግበሪያ ስሪት አብሮ የተሰራ የጎግል ደንበኛ መታወቂያ የለውም። የራስዎን ማስገባት ለላቁ ተጠቃሚዎች ብቻ የታሰበ ነው።"
   },
   "photos": {
     "authorizing": "ወደ Google በመግባት ላይ...",
@@ -182,5 +196,44 @@
       "cancelled": "ተሰርዟል።",
       "storage_failed": "ሚዲያዎቹ በፕሮጀክቱ ውስጥ ሊቀመጡ አልቻሉም።"
     }
+  },
+  "gallery": {
+    "settings": "ቅንብሮች",
+    "filterLabel": "ማጣሪያ",
+    "filters": {
+      "all": "ሁሉም",
+      "photos": "ፎቶዎች",
+      "videos": "ቪዲዮዎች",
+      "favorites": "ተወዳጆች",
+      "tag": "መለያዎች",
+      "hidden": "የተደበቁ"
+    },
+    "pickTag": "ተዛማጅ ሚዲያዎችን ለማየት መለያ ይምረጡ።",
+    "noTags": "እስካሁን ምንም መለያዎች የሉም። ሚዲያዎችን በምልከታ (viewer) ውስጥ ሆነው መለያ መስጠት ይችላሉ።",
+    "loadFromGoogle": "ከጎግል ፎቶዎች ይጫኑ",
+    "loadFromDevice": "ከመሣሪያ ጋለሪ ይጫኑ",
+    "deviceAdded": "{{count}} እቃዎች ተጨምረዋል።",
+    "deviceFailed": "ሚዲያውን ማከል አልተቻለም።",
+    "emptyAll": "ጋለሪዎ ባዶ ነው። ከላይ ያሉትን አዝራሮች በመጠቀም ፎቶዎችን እና ቪዲዮዎችን ይጫኑ።",
+    "emptyFiltered": "ከዚህ ማጣሪያ ጋር የሚስማማ ሚዲያ የለም።",
+    "loadFailed": "ጋለሪውን መጫን አልተቻለም።",
+    "video": "ቪዲዮ",
+    "missingFile": "ፋይሉ በዚህ መሣሪያ ላይ የለም",
+    "ratingLabel": "ከ 5 ኮከቦች {{count}}",
+    "openGoogleSettings": "የጎግል ቅንብሮችን ይክፈቱ"
+  },
+  "tags": {
+    "colors": {
+      "red": "ቀይ",
+      "orange": "ብርቱካናማ",
+      "yellow": "ቢጫ",
+      "green": "አረንጓዴ",
+      "blue": "ሰማያዊ",
+      "purple": "ሐምራዊ"
+    }
+  },
+  "viewer": {
+    "notFound": "ሚዲያው አልተገኘም።",
+    "videoSoon": "የቪዲዮ መልሶ ማጫወት በቅርቡ ይጨመራል።"
   }
 }

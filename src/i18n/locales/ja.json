@@ -168,7 +168,14 @@
     "disconnect": "アカウントの接続を解除",
     "optional": "任意：ギャラリーの写真や動画は設定なしでも追加できます。この連携は、Google フォトのライブラリに直接アクセスする場合にのみ必要です。",
     "showSteps": "手順を表示",
-    "hideSteps": "手順を非表示"
+    "hideSteps": "手順を非表示",
+    "readyEmbedded": "LuminaLabのこのバージョンでは、Googleフォトはすでに設定済みです。プロジェクトを開いてGoogleフォトボタンをタップし、Googleアカウントでログインしてください。",
+    "useOwn": "独自のクライアントIDを使用（上級者向け）",
+    "hideOwn": "上級者向けオプションを非表示",
+    "expertShow": "独自のクライアントID（上級者向け）",
+    "expertHide": "上級者向け設定を非表示",
+    "builtInYes": "このアプリバージョンにはGoogleクライアントIDが組み込まれています。設定は不要です。",
+    "builtInNo": "このアプリバージョンにはGoogleクライアントIDが組み込まれていません。独自の設定を行うのは上級者向けです。"
   },
   "photos": {
     "authorizing": "Googleにサインイン中...",
@@ -189,5 +196,44 @@
       "cancelled": "キャンセルされました。",
       "storage_failed": "メディアをプロジェクトに保存できませんでした。"
     }
+  },
+  "gallery": {
+    "settings": "設定",
+    "filterLabel": "フィルター",
+    "filters": {
+      "all": "すべて",
+      "photos": "写真",
+      "videos": "動画",
+      "favorites": "お気に入り",
+      "tag": "タグ",
+      "hidden": "非表示"
+    },
+    "pickTag": "タグを選択して、一致するメディアを表示します。",
+    "noTags": "タグはまだありません。ビューアーでメディアにタグを割り当てることができます。",
+    "loadFromGoogle": "Googleフォトから読み込む",
+    "loadFromDevice": "端末のギャラリーから読み込む",
+    "deviceAdded": "{{count}}件のアイテムを追加しました。",
+    "deviceFailed": "メディアを追加できませんでした。",
+    "emptyAll": "ギャラリーは空です。上部のボタンから写真や動画を読み込んでください。",
+    "emptyFiltered": "このフィルターに一致するメディアはありません。",
+    "loadFailed": "ギャラリーを読み込めませんでした。",
+    "video": "動画",
+    "missingFile": "この端末にファイルが見つかりません",
+    "ratingLabel": "{{count}} / 5つ星",
+    "openGoogleSettings": "Google設定を開く"
+  },
+  "tags": {
+    "colors": {
+      "red": "赤",
+      "orange": "オレンジ",
+      "yellow": "黄",
+      "green": "緑",
+      "blue": "青",
+      "purple": "紫"
+    }
+  },
+  "viewer": {
+    "notFound": "メディアが見つかりません。",
+    "videoSoon": "動画再生機能は今後のアップデートで追加予定です。"
   }
 }

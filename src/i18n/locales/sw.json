@@ -168,7 +168,14 @@
     "disconnect": "Tenganisha akaunti",
     "optional": "Si lazima: Unaweza kuongeza picha na video kutoka kwenye ghala yako bila usanidi wowote. Muunganisho huu unahitajika tu kwa ajili ya kufikia moja kwa moja maktaba yako ya Picha za Google.",
     "showSteps": "Onyesha maelekezo",
-    "hideSteps": "Ficha maelekezo"
+    "hideSteps": "Ficha maelekezo",
+    "readyEmbedded": "Google Picha tayari imesanidiwa katika toleo hili la LuminaLab. Fungua mradi na uguse kitufe cha Google Picha. Unahitaji tu kuingia ukitumia akaunti yako ya Google.",
+    "useOwn": "Tumia Kitambulisho cha Mteja (Client ID) chako mwenyewe (Wataalamu)",
+    "hideOwn": "Ficha chaguo za wataalamu",
+    "expertShow": "Kitambulisho cha Mteja (Client ID) binafsi (Wataalamu)",
+    "expertHide": "Ficha mipangilio ya wataalamu",
+    "builtInYes": "Toleo hili la programu lina Kitambulisho cha Mteja cha Google kilichojengewa ndani. Huna haja ya kusanidi chochote.",
+    "builtInNo": "Toleo hili la programu halina Kitambulisho cha Mteja cha Google kilichojengewa ndani. Kuweka chako mwenyewe ni kwa ajili ya watumiaji wa juu pekee."
   },
   "photos": {
     "authorizing": "Inaingia kwenye Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Imesitishwa.",
       "storage_failed": "Maudhui hayakuweza kuhifadhiwa kwenye mradi."
     }
+  },
+  "gallery": {
+    "settings": "Mipangilio",
+    "filterLabel": "Vichujio",
+    "filters": {
+      "all": "Zote",
+      "photos": "Picha",
+      "videos": "Video",
+      "favorites": "Vipendwa",
+      "tag": "Lebo",
+      "hidden": "Zilizofichwa"
+    },
+    "pickTag": "Chagua lebo ili kuona midia inayolingana.",
+    "noTags": "Hakuna lebo bado. Unaweza kuweka lebo kwenye midia kupitia kitazamaji.",
+    "loadFromGoogle": "Pakia kutoka Google Picha",
+    "loadFromDevice": "Pakia kutoka kwenye ghala ya kifaa",
+    "deviceAdded": "Vipengee {{count}} vimeongezwa.",
+    "deviceFailed": "Midia haikuweza kuongezwa.",
+    "emptyAll": "Ghala yako iko tupu. Pakia picha na video ukitumia vitufe vilivyo hapo juu.",
+    "emptyFiltered": "Hakuna midia inayolingana na kichujio hiki.",
+    "loadFailed": "Ghala haikuweza kupakiwa.",
+    "video": "Video",
+    "missingFile": "Faili haipo kwenye kifaa hiki",
+    "ratingLabel": "{{count}} kati ya nyota 5",
+    "openGoogleSettings": "Fungua mipangilio ya Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Nyekundu",
+      "orange": "Chungwa",
+      "yellow": "Manjano",
+      "green": "Kijani",
+      "blue": "Bluu",
+      "purple": "Zambarau"
+    }
+  },
+  "viewer": {
+    "notFound": "Midia haijapatikana.",
+    "videoSoon": "Uchezaji wa video utapatikana katika hatua inayofuata."
   }
 }

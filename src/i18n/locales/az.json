@@ -168,7 +168,14 @@
     "disconnect": "Hesabın əlaqəsini kəs",
     "optional": "İsteğe bağlı: Qalereyanızdakı foto və videoları heç bir quraşdırma etmədən əlavə edə bilərsiniz. Bu bağlantı yalnız Google Fotoşəkillər kitabxananıza birbaşa daxil olmaq üçün lazımdır.",
     "showSteps": "Təlimatı göstər",
-    "hideSteps": "Təlimatı gizlət"
+    "hideSteps": "Təlimatı gizlət",
+    "readyEmbedded": "Google Photos, LuminaLab-ın bu versiyasında artıq quraşdırılıb. Layihəni açın və Google Photos düyməsinə toxunun. Sadəcə Google hesabınızla daxil olmalısınız.",
+    "useOwn": "Öz müştəri ID-nizdən istifadə edin (ekspertlər üçün)",
+    "hideOwn": "Ekspert seçimlərini gizlət",
+    "expertShow": "Şəxsi müştəri ID (ekspertlər üçün)",
+    "expertHide": "Ekspert parametrlərini gizlət",
+    "builtInYes": "Bu tətbiq versiyasında Google müştəri ID-si daxil edilib. Heç nəyi tənzimləməyə ehtiyac yoxdur.",
+    "builtInNo": "Bu tətbiq versiyasında Google müştəri ID-si yoxdur. Öz ID-nizi daxil etmək yalnız peşəkarlar üçündür."
   },
   "photos": {
     "authorizing": "Google-a daxil olunur...",
@@ -189,5 +196,44 @@
       "cancelled": "Ləğv edildi.",
       "storage_failed": "Medianı layihədə saxlamaq mümkün olmadı."
     }
+  },
+  "gallery": {
+    "settings": "Parametrlər",
+    "filterLabel": "Filtr",
+    "filters": {
+      "all": "Hamısı",
+      "photos": "Şəkillər",
+      "videos": "Videolar",
+      "favorites": "Seçilmişlər",
+      "tag": "Teqlər",
+      "hidden": "Gizli"
+    },
+    "pickTag": "Uyğun medianı görmək üçün teq seçin.",
+    "noTags": "Hələ ki, teq yoxdur. Media izləyicisində mediaya teq təyin edə bilərsiniz.",
+    "loadFromGoogle": "Google Photos-dan yüklə",
+    "loadFromDevice": "Cihaz qalereyasından yüklə",
+    "deviceAdded": "{{count}} element əlavə edildi.",
+    "deviceFailed": "Medianı əlavə etmək mümkün olmadı.",
+    "emptyAll": "Qalereyanız boşdur. Yuxarıdakı düymələrdən istifadə edərək foto və videolar yükləyin.",
+    "emptyFiltered": "Bu filtrə uyğun heç bir media tapılmadı.",
+    "loadFailed": "Qalereyanı yükləmək mümkün olmadı.",
+    "video": "Video",
+    "missingFile": "Fayl bu cihazda tapılmadı",
+    "ratingLabel": "5 ulduzdan {{count}}",
+    "openGoogleSettings": "Google parametrlərini aç"
+  },
+  "tags": {
+    "colors": {
+      "red": "Qırmızı",
+      "orange": "Narıncı",
+      "yellow": "Sarı",
+      "green": "Yaşıl",
+      "blue": "Mavi",
+      "purple": "Bənövşəyi"
+    }
+  },
+  "viewer": {
+    "notFound": "Media tapılmadı.",
+    "videoSoon": "Video oxutma funksiyası daha sonra əlavə olunacaq."
   }
 }
