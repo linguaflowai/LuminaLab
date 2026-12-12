@@ -168,7 +168,14 @@
     "disconnect": "Odpojit účet",
     "optional": "Volitelné: Fotky a videa ze své galerie můžeš přidávat bez jakéhokoli nastavování. Toto propojení potřebuješ pouze pro přímý přístup ke své knihovně Fotek Google.",
     "showSteps": "Zobrazit návod",
-    "hideSteps": "Skrýt návod"
+    "hideSteps": "Skrýt návod",
+    "readyEmbedded": "Služba Google Fotky je v této verzi aplikace LuminaLab již nastavena. Otevři projekt a klepni na tlačítko Google Fotek. Stačí se jen přihlásit ke svému účtu Google.",
+    "useOwn": "Použít vlastní ID klienta (pro pokročilé)",
+    "hideOwn": "Skrýt možnosti pro pokročilé",
+    "expertShow": "Vlastní ID klienta (pro pokročilé)",
+    "expertHide": "Skrýt nastavení pro pokročilé",
+    "builtInYes": "Tato verze aplikace má zabudované ID klienta Google. Nemusíš nic nastavovat.",
+    "builtInNo": "Tato verze aplikace nemá zabudované ID klienta Google. Zadání vlastního ID je určeno pouze pro zkušené uživatele."
   },
   "photos": {
     "authorizing": "Přihlašování k účtu Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Zrušeno.",
       "storage_failed": "Média se nepodařilo uložit do projektu."
     }
+  },
+  "gallery": {
+    "settings": "Nastavení",
+    "filterLabel": "Filtry",
+    "filters": {
+      "all": "Vše",
+      "photos": "Fotky",
+      "videos": "Videa",
+      "favorites": "Oblíbené",
+      "tag": "Štítky",
+      "hidden": "Skryté"
+    },
+    "pickTag": "Vyber štítek pro zobrazení odpovídajících médií.",
+    "noTags": "Zatím žádné štítky. Štítky můžeš médiím přiřadit v prohlížeči.",
+    "loadFromGoogle": "Načíst z Google Fotek",
+    "loadFromDevice": "Načíst z galerie zařízení",
+    "deviceAdded": "Přidáno {{count}} položek.",
+    "deviceFailed": "Média se nepodařilo přidat.",
+    "emptyAll": "Tvá galerie je prázdná. Načti fotky a videa pomocí tlačítek nahoře.",
+    "emptyFiltered": "Tomuto filtru neodpovídá žádné médium.",
+    "loadFailed": "Galerii se nepodařilo načíst.",
+    "video": "Video",
+    "missingFile": "Soubor v tomto zařízení chybí",
+    "ratingLabel": "{{count}} z 5 hvězdiček",
+    "openGoogleSettings": "Otevřít nastavení Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Červená",
+      "orange": "Oranžová",
+      "yellow": "Žlutá",
+      "green": "Zelená",
+      "blue": "Modrá",
+      "purple": "Fialová"
+    }
+  },
+  "viewer": {
+    "notFound": "Médium nebylo nalezeno.",
+    "videoSoon": "Přehrávání videí bude doplněno v pozdější aktualizaci."
   }
 }

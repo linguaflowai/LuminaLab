@@ -168,7 +168,14 @@
     "disconnect": "Odpojiť účet",
     "optional": "Voliteľné: Fotografie a videá z galérie môžete pridať bez akéhokoľvek nastavovania. Toto prepojenie potrebujete iba na priamy prístup do knižnice Fotiek Google.",
     "showSteps": "Zobraziť návod",
-    "hideSteps": "Skryť návod"
+    "hideSteps": "Skryť návod",
+    "readyEmbedded": "Služba Fotky Google je v tejto verzii aplikácie LuminaLab už nastavená. Otvorte projekt a klepnite na tlačidlo Fotky Google. Stačí sa prihlásiť pomocou svojho účtu Google.",
+    "useOwn": "Použiť vlastné ID klienta (pre expertov)",
+    "hideOwn": "Skryť možnosti pre expertov",
+    "expertShow": "Vlastné ID klienta (pre expertov)",
+    "expertHide": "Skryť nastavenia pre expertov",
+    "builtInYes": "Táto verzia aplikácie má zabudované ID klienta Google. Nemusíte nič nastavovať.",
+    "builtInNo": "Táto verzia aplikácie nemá zabudované ID klienta Google. Zadanie vlastného ID je určené len pre pokročilých používateľov."
   },
   "photos": {
     "authorizing": "Prihlasovanie do Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Zrušené.",
       "storage_failed": "Médiá sa nepodarilo uložiť do projektu."
     }
+  },
+  "gallery": {
+    "settings": "Nastavenia",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Všetky",
+      "photos": "Fotky",
+      "videos": "Videá",
+      "favorites": "Obľúbené",
+      "tag": "Značky",
+      "hidden": "Skryté"
+    },
+    "pickTag": "Vyberte značku, ak chcete zobraziť zodpovedajúce médiá.",
+    "noTags": "Zatiaľ žiadne značky. Médiám môžete priradiť značky v prehliadači.",
+    "loadFromGoogle": "Načítať z Fotiek Google",
+    "loadFromDevice": "Načítať z galérie zariadenia",
+    "deviceAdded": "Pridaných {{count}} položiek.",
+    "deviceFailed": "Médiá sa nepodarilo pridať.",
+    "emptyAll": "Vaša galéria je prázdna. Načítajte fotky a videá pomocou tlačidiel vyššie.",
+    "emptyFiltered": "Tomuto filtru nezodpovedá žiadne médium.",
+    "loadFailed": "Galériu sa nepodarilo načítať.",
+    "video": "Video",
+    "missingFile": "Súbor v tomto zariadení chýba",
+    "ratingLabel": "{{count}} z 5 hviezdičiek",
+    "openGoogleSettings": "Otvoriť nastavenia Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Červená",
+      "orange": "Oranžová",
+      "yellow": "Žltá",
+      "green": "Zelená",
+      "blue": "Modrá",
+      "purple": "Fialová"
+    }
+  },
+  "viewer": {
+    "notFound": "Médium nebolo nájdené.",
+    "videoSoon": "Prehrávanie videa bude pridané v niektorej z budúcich aktualizácií."
   }
 }

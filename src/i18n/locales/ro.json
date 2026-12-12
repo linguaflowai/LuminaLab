@@ -168,7 +168,14 @@
     "disconnect": "Deconectează contul",
     "optional": "Opțional: Poți adăuga fotografii și videoclipuri din galerie fără nicio configurare. Ai nevoie de această conexiune doar pentru accesul direct la biblioteca ta Google Foto.",
     "showSteps": "Afișează instrucțiunile",
-    "hideSteps": "Ascunde instrucțiunile"
+    "hideSteps": "Ascunde instrucțiunile",
+    "readyEmbedded": "Google Foto este deja configurat în această versiune de LuminaLab. Deschide un proiect și apasă pe butonul Google Foto. Trebuie doar să te autentifici cu contul tău Google.",
+    "useOwn": "Folosește propriul Client ID (Experți)",
+    "hideOwn": "Ascunde opțiunile pentru experți",
+    "expertShow": "Propriul Client ID (Experți)",
+    "expertHide": "Ascunde setările pentru experți",
+    "builtInYes": "Această versiune a aplicației are un Client ID Google integrat. Nu trebuie să configurezi nimic.",
+    "builtInNo": "Această versiune a aplicației nu are un Client ID Google integrat. Introducerea unuia propriu este destinată doar utilizatorilor avansați."
   },
   "photos": {
     "authorizing": "Conectare la Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Anulat.",
       "storage_failed": "Conținutul media nu a putut fi salvat în proiect."
     }
+  },
+  "gallery": {
+    "settings": "Setări",
+    "filterLabel": "Filtru",
+    "filters": {
+      "all": "Toate",
+      "photos": "Fotografii",
+      "videos": "Videoclipuri",
+      "favorites": "Favorite",
+      "tag": "Etichete",
+      "hidden": "Ascunse"
+    },
+    "pickTag": "Alege o etichetă pentru a vedea conținutul media corespunzător.",
+    "noTags": "Nicio etichetă încă. Poți atribui etichete fișierelor media în vizualizator.",
+    "loadFromGoogle": "Încarcă din Google Foto",
+    "loadFromDevice": "Încarcă din galeria dispozitivului",
+    "deviceAdded": "{{count}} elemente adăugate.",
+    "deviceFailed": "Fișierele media nu au putut fi adăugate.",
+    "emptyAll": "Galeria ta este goală. Încarcă fotografii și videoclipuri folosind butoanele de mai sus.",
+    "emptyFiltered": "Niciun element media nu se potrivește acestui filtru.",
+    "loadFailed": "Galeria nu a putut fi încărcată.",
+    "video": "Video",
+    "missingFile": "Fișierul lipsește de pe acest dispozitiv",
+    "ratingLabel": "{{count}} din 5 stele",
+    "openGoogleSettings": "Deschide setările Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Roșu",
+      "orange": "Portocaliu",
+      "yellow": "Galben",
+      "green": "Verde",
+      "blue": "Albastru",
+      "purple": "Violet"
+    }
+  },
+  "viewer": {
+    "notFound": "Fișierul media nu a fost găsit.",
+    "videoSoon": "Redarea video va fi disponibilă într-o actualizare viitoare."
   }
 }

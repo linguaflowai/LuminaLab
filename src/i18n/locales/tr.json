@@ -168,7 +168,14 @@
     "disconnect": "Hesap bağlantısını kes",
     "optional": "İsteğe bağlı: Galerinizdeki fotoğraf ve videoları herhangi bir kurulum yapmadan ekleyebilirsiniz. Bu bağlantıya yalnızca Google Fotoğraflar kitaplığınıza doğrudan erişmek için ihtiyacınız vardır.",
     "showSteps": "Adımları göster",
-    "hideSteps": "Adımları gizle"
+    "hideSteps": "Adımları gizle",
+    "readyEmbedded": "Google Fotoğraflar, LuminaLab'in bu sürümünde zaten yapılandırılmıştır. Bir proje açın ve Google Fotoğraflar düğmesine dokunun. Sadece Google hesabınızla oturum açmanız yeterlidir.",
+    "useOwn": "Kendi İstemci Kimliğinizi kullanın (Uzman)",
+    "hideOwn": "Uzman seçeneklerini gizle",
+    "expertShow": "Özel İstemci Kimliği (Uzman)",
+    "expertHide": "Uzman ayarlarını gizle",
+    "builtInYes": "Bu uygulama sürümünde yerleşik bir Google İstemci Kimliği bulunmaktadır. Herhangi bir ayar yapmanıza gerek yoktur.",
+    "builtInNo": "Bu uygulama sürümünde yerleşik bir Google İstemci Kimliği bulunmamaktadır. Kendi kimliğinizi girmek yalnızca ileri düzey kullanıcılar içindir."
   },
   "photos": {
     "authorizing": "Google ile oturum açılıyor...",
@@ -189,5 +196,44 @@
       "cancelled": "İptal edildi.",
       "storage_failed": "Medya projeye kaydedilemedi."
     }
+  },
+  "gallery": {
+    "settings": "Ayarlar",
+    "filterLabel": "Filtre",
+    "filters": {
+      "all": "Tümü",
+      "photos": "Fotoğraflar",
+      "videos": "Videolar",
+      "favorites": "Favoriler",
+      "tag": "Etiketler",
+      "hidden": "Gizli"
+    },
+    "pickTag": "İlgili medyayı görmek için bir etiket seçin.",
+    "noTags": "Henüz etiket yok. Görüntüleyicide medyaya etiket atayabilirsiniz.",
+    "loadFromGoogle": "Google Fotoğraflar'dan yükle",
+    "loadFromDevice": "Cihaz galerisinden yükle",
+    "deviceAdded": "{{count}} öğe eklendi.",
+    "deviceFailed": "Medya eklenemedi.",
+    "emptyAll": "Galeriniz boş. Üstteki düğmeleri kullanarak fotoğraf ve video yükleyin.",
+    "emptyFiltered": "Bu filtreye uyan medya bulunamadı.",
+    "loadFailed": "Galeri yüklenemedi.",
+    "video": "Video",
+    "missingFile": "Dosya bu cihazda bulunamadı",
+    "ratingLabel": "5 üzerinden {{count}} yıldız",
+    "openGoogleSettings": "Google ayarlarını aç"
+  },
+  "tags": {
+    "colors": {
+      "red": "Kırmızı",
+      "orange": "Turuncu",
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "blue": "Mavi",
+      "purple": "Mor"
+    }
+  },
+  "viewer": {
+    "notFound": "Medya bulunamadı.",
+    "videoSoon": "Video oynatma özelliği daha sonraki bir güncellemede eklenecektir."
   }
 }

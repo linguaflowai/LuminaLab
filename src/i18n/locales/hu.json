@@ -168,7 +168,14 @@
     "disconnect": "Fiók leválasztása",
     "optional": "Opcionális: A galériádban lévő fotókat és videókat beállítások nélkül is hozzáadhatod. Erre a kapcsolatra csak akkor van szükséged, ha közvetlenül szeretnéd elérni a Google Fotók könyvtáradat.",
     "showSteps": "Útmutató megjelenítése",
-    "hideSteps": "Útmutató elrejtése"
+    "hideSteps": "Útmutató elrejtése",
+    "readyEmbedded": "A Google Fotók már be van állítva a LuminaLab ezen verziójában. Nyiss meg egy projektet, és koppints a Google Fotók gombra. Csak be kell jelentkezned a Google-fiókodba.",
+    "useOwn": "Saját kliensazonosító használata (szakértőknek)",
+    "hideOwn": "Szakértői beállítások elrejtése",
+    "expertShow": "Saját kliensazonosító (szakértőknek)",
+    "expertHide": "Szakértői beállítások elrejtése",
+    "builtInYes": "Ez az alkalmazásverzió beépített Google kliensazonosítóval rendelkezik. Semmit sem kell beállítanod.",
+    "builtInNo": "Ez az alkalmazásverzió nem tartalmaz beépített Google kliensazonosítót. Saját megadása csak haladó felhasználóknak ajánlott."
   },
   "photos": {
     "authorizing": "Bejelentkezés a Google-ba...",
@@ -189,5 +196,44 @@
       "cancelled": "Megszakítva.",
       "storage_failed": "A médiát nem sikerült menteni a projektbe."
     }
+  },
+  "gallery": {
+    "settings": "Beállítások",
+    "filterLabel": "Szűrő",
+    "filters": {
+      "all": "Összes",
+      "photos": "Fotók",
+      "videos": "Videók",
+      "favorites": "Kedvencek",
+      "tag": "Címkék",
+      "hidden": "Rejtett"
+    },
+    "pickTag": "Válassz ki egy címkét a megfelelő médiafájlok megtekintéséhez.",
+    "noTags": "Még nincsenek címkék. A megtekintőben címkéket rendelhetsz a médiafájlokhoz.",
+    "loadFromGoogle": "Betöltés a Google Fotókból",
+    "loadFromDevice": "Betöltés az eszköz galériájából",
+    "deviceAdded": "{{count}} elem hozzáadva.",
+    "deviceFailed": "A médiafájlokat nem sikerült hozzáadni.",
+    "emptyAll": "A galériád üres. Tölts be fotókat és videókat a fenti gombok segítségével.",
+    "emptyFiltered": "Egyetlen médiafájl sem felel meg ennek a szűrőnek.",
+    "loadFailed": "A galériát nem sikerült betölteni.",
+    "video": "Videó",
+    "missingFile": "A fájl hiányzik erről az eszközről",
+    "ratingLabel": "{{count}} / 5 csillag",
+    "openGoogleSettings": "Google-beállítások megnyitása"
+  },
+  "tags": {
+    "colors": {
+      "red": "Piros",
+      "orange": "Narancssárga",
+      "yellow": "Sárga",
+      "green": "Zöld",
+      "blue": "Kék",
+      "purple": "Lila"
+    }
+  },
+  "viewer": {
+    "notFound": "A médiafájl nem található.",
+    "videoSoon": "A videólejátszás egy későbbi frissítéssel érkezik."
   }
 }
