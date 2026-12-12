@@ -168,7 +168,14 @@
     "disconnect": "נתק חשבון",
     "optional": "אופציונלי: באפשרותך להוסיף תמונות וסרטונים מהגלריה שלך ללא כל הגדרה. חיבור זה נדרש אך ורק עבור גישה ישירה לספריית Google Photos שלך.",
     "showSteps": "הצגת הוראות",
-    "hideSteps": "הסתרת הוראות"
+    "hideSteps": "הסתרת הוראות",
+    "readyEmbedded": "Google Photos כבר מוגדר בגרסה זו של LuminaLab. פתח פרויקט והקש על כפתור Google Photos. כל שעליך לעשות הוא להיכנס באמצעות חשבון ה-Google שלך.",
+    "useOwn": "שימוש במזהה לקוח (Client ID) משלך (למומחים)",
+    "hideOwn": "הסתרת אפשרויות מתקדמות",
+    "expertShow": "מזהה לקוח (Client ID) משלך (למומחים)",
+    "expertHide": "הסתרת הגדרות מומחה",
+    "builtInYes": "לגרסת אפליקציה זו יש מזהה לקוח (Client ID) של Google מובנה. אין צורך להגדיר דבר.",
+    "builtInNo": "לגרסת אפליקציה זו אין מזהה לקוח (Client ID) של Google מובנה. הזנת מזהה משלך מיועדת למשתמשים מתקדמים בלבד."
   },
   "photos": {
     "authorizing": "מתחבר ל-Google...",
@@ -189,5 +196,44 @@
       "cancelled": "בוטל.",
       "storage_failed": "לא ניתן היה לשמור את המדיה בפרויקט."
     }
+  },
+  "gallery": {
+    "settings": "הגדרות",
+    "filterLabel": "סינון",
+    "filters": {
+      "all": "הכל",
+      "photos": "תמונות",
+      "videos": "סרטונים",
+      "favorites": "מועדפים",
+      "tag": "תגיות",
+      "hidden": "מוסתרים"
+    },
+    "pickTag": "בחר תגית כדי להציג מדיה תואמת.",
+    "noTags": "אין עדיין תגיות. ניתן להוסיף תגיות למדיה דרך מסך הצפייה.",
+    "loadFromGoogle": "טעינה מ-Google Photos",
+    "loadFromDevice": "טעינה מגלריית המכשיר",
+    "deviceAdded": "נוספו {{count}} פריטים.",
+    "deviceFailed": "לא ניתן היה להוסיף את המדיה.",
+    "emptyAll": "הגלריה שלך ריקה. טען תמונות וסרטונים באמצעות הכפתורים שלמעלה.",
+    "emptyFiltered": "אין מדיה התואמת לסינון זה.",
+    "loadFailed": "טעינת הגלריה נכשלה.",
+    "video": "סרטון",
+    "missingFile": "הקובץ חסר במכשיר זה",
+    "ratingLabel": "{{count}} מתוך 5 כוכבים",
+    "openGoogleSettings": "פתיחת הגדרות Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "אדום",
+      "orange": "כתום",
+      "yellow": "צהוב",
+      "green": "ירוק",
+      "blue": "כחול",
+      "purple": "סגול"
+    }
+  },
+  "viewer": {
+    "notFound": "המדיה לא נמצאה.",
+    "videoSoon": "הפעלת וידאו תתווסף בעדכון עתידי."
   }
 }

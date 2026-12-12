@@ -168,7 +168,14 @@
     "disconnect": "Prekini vezu sa nalogom",
     "optional": "Opcionalno: Fotografije i videozapise iz svoje galerije možeš dodati bez ikakvog podešavanja. Ova veza ti je potrebna samo za direktan pristup tvojoj biblioteci Google fotografija.",
     "showSteps": "Prikaži upute",
-    "hideSteps": "Sakrij upute"
+    "hideSteps": "Sakrij upute",
+    "readyEmbedded": "Google Photos je u ovoj verziji aplikacije LuminaLab već podešen. Otvori projekat i dodirni dugme Google Photos. Potrebno je samo da se prijaviš svojim Google nalogom.",
+    "useOwn": "Koristi sopstveni Client ID (za napredne korisnike)",
+    "hideOwn": "Sakrij napredne opcije",
+    "expertShow": "Sopstveni Client ID (za napredne korisnike)",
+    "expertHide": "Sakrij napredna podešavanja",
+    "builtInYes": "Ova verzija aplikacije ima ugrađen Google Client ID. Ne moraš ništa da podešavaš.",
+    "builtInNo": "Ova verzija aplikacije nema ugrađen Google Client ID. Unos sopstvenog je namijenjen samo naprednim korisnicima."
   },
   "photos": {
     "authorizing": "Prijava na Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Otkazano.",
       "storage_failed": "Mediji nisu mogli biti sačuvani u projektu."
     }
+  },
+  "gallery": {
+    "settings": "Postavke",
+    "filterLabel": "Filteri",
+    "filters": {
+      "all": "Sve",
+      "photos": "Fotografije",
+      "videos": "Videozapisi",
+      "favorites": "Favoriti",
+      "tag": "Oznake",
+      "hidden": "Sakriveno"
+    },
+    "pickTag": "Izaberi oznaku da vidiš odgovarajuće medije.",
+    "noTags": "Još nema oznaka. Medijima možeš dodijeliti oznake u pregledniku.",
+    "loadFromGoogle": "Učitaj iz Google Photos",
+    "loadFromDevice": "Učitaj iz galerije uređaja",
+    "deviceAdded": "Dodato {{count}} stavki.",
+    "deviceFailed": "Mediji nisu mogli biti dodati.",
+    "emptyAll": "Tvoja galerija je prazna. Učitaj fotografije i videozapise pomoću dugmadi iznad.",
+    "emptyFiltered": "Nijedan medij ne odgovara ovom filteru.",
+    "loadFailed": "Galerija se nije mogla učitati.",
+    "video": "Videozapis",
+    "missingFile": "Datoteka nedostaje na ovom uređaju",
+    "ratingLabel": "{{count}} od 5 zvjezdica",
+    "openGoogleSettings": "Otvori Google postavke"
+  },
+  "tags": {
+    "colors": {
+      "red": "Crvena",
+      "orange": "Narandžasta",
+      "yellow": "Žuta",
+      "green": "Zelena",
+      "blue": "Plava",
+      "purple": "Ljubičasta"
+    }
+  },
+  "viewer": {
+    "notFound": "Medij nije pronađen.",
+    "videoSoon": "Reprodukcija videozapisa biće omogućena u kasnijoj verziji."
   }
 }
