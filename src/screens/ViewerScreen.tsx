@@ -1,23 +1,41 @@
-import { useEffect, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
+import { AppTextInput } from '../components/AppTextInput';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { getMedia } from '../db/projectsRepository';
+import { COLOR_TAG_HEX } from '../config/colorTags';
+import {
+  addTag,
+  deleteMediaItem,
+  getMedia,
+  normalizeKeyword,
+  removeTag,
+  setHidden,
+  setRating,
+} from '../db/projectsRepository';
 import { useNavigation } from '../navigation/NavigationContext';
 import { useTheme } from '../theme/ThemeContext';
-import type { MediaItem } from '../types/project';
+import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
 
 type ViewerState = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; item: MediaItem };
 
-/** Grundgeruest des Betrachters (Anzeige). Sterne, Tags, Ausblenden und Loeschen folgen in Schritt 2. */
+const STARS = [1, 2, 3, 4, 5] as const;
+const CHECK_COLOR = '#FFFFFF';
+
 export function ViewerScreen(): ReactElement {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const { params } = useNavigation();
+  const { params, pop } = useNavigation();
+  const { height } = useWindowDimensions();
   const mediaId = params['id'];
+
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
+  const [keywordInput, setKeywordInput] = useState('');
+  const [notice, setNotice] = useState<string | null>(null);
+  const busyRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -41,6 +59,30 @@ export function ViewerScreen(): ReactElement {
     };
   }, [mediaId]);
 
+  const patchItem = useCallback((patch: Partial<MediaItem>): void => {
+    setState((prev) => (prev.status === 'ready' ? { status: 'ready', item: { ...prev.item, ...patch } } : prev));
+  }, []);
+
+  /** Fuehrt eine Datenbankaenderung genau einmal gleichzeitig aus und meldet Fehler. */
+  const runChange = useCallback(
+    async (action: () => Promise<void>, onSuccess: () => void): Promise<void> => {
+      if (busyRef.current) {
+        return;
+      }
+      busyRef.current = true;
+      setNotice(null);
+      try {
+        await action();
+        onSuccess();
+      } catch {
+        setNotice(t('viewer.saveFailed'));
+      } finally {
+        busyRef.current = false;
+      }
+    },
+    [t],
+  );
+
   if (state.status === 'loading') {
     return (
       <ScreenContainer scroll={false}>
@@ -62,26 +104,226 @@ export function ViewerScreen(): ReactElement {
   }
 
   const { item } = state;
+
+  const handleStar = (value: number): void => {
+    const next = item.rating === value ? 0 : value;
+    void runChange(
+      () => setRating(item.id, next),
+      () => patchItem({ rating: next }),
+    );
+  };
+
+  const handleColor = (color: ColorTag): void => {
+    const has = item.colorTags.includes(color);
+    void runChange(
+      () => (has ? removeTag(item.id, 'color', color) : addTag(item.id, 'color', color)),
+      () =>
+        patchItem({
+          colorTags: has
+            ? item.colorTags.filter((entry) => entry !== color)
+            : COLOR_TAGS.filter((entry) => entry === color || item.colorTags.includes(entry)),
+        }),
+    );
+  };
+
+  const handleAddKeyword = (): void => {
+    const keyword = normalizeKeyword(keywordInput);
+    if (keyword.length === 0) {
+      setKeywordInput('');
+      return;
+    }
+    if (item.keywords.includes(keyword)) {
+      setKeywordInput('');
+      return;
+    }
+    void runChange(
+      () => addTag(item.id, 'keyword', keyword),
+      () => {
+        patchItem({ keywords: [...item.keywords, keyword] });
+        setKeywordInput('');
+      },
+    );
+  };
+
+  const handleRemoveKeyword = (keyword: string): void => {
+    void runChange(
+      () => removeTag(item.id, 'keyword', keyword),
+      () => patchItem({ keywords: item.keywords.filter((entry) => entry !== keyword) }),
+    );
+  };
+
+  const handleToggleHidden = (): void => {
+    const next = !item.hidden;
+    void runChange(
+      () => setHidden(item.id, next),
+      () => patchItem({ hidden: next }),
+    );
+  };
+
+  const handleDelete = (): void => {
+    Alert.alert(t('viewer.deleteTitle'), t('viewer.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('viewer.delete'),
+        style: 'destructive',
+        onPress: () => {
+          void runChange(
+            () => deleteMediaItem(item.id),
+            () => pop(),
+          );
+        },
+      },
+    ]);
+  };
+
+  const imageHeight = Math.round(height * 0.42);
+
   return (
-    <ScreenContainer title={item.filename} scroll={false}>
+    <ScreenContainer title={item.filename}>
       {item.kind === 'image' && item.fileUri !== null ? (
         <Image
           source={{ uri: item.fileUri }}
-          style={styles.image}
+          style={[styles.image, { height: imageHeight, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
           resizeMode="contain"
           accessibilityLabel={item.filename}
         />
       ) : (
-        <View style={styles.center}>
-          <AppText style={styles.text}>{item.fileUri === null ? t('gallery.missingFile') : t('viewer.videoSoon')}</AppText>
+        <View
+          style={[styles.mediaPlaceholder, { height: imageHeight, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
+        >
+          <AppText style={styles.centerText}>{item.fileUri === null ? t('gallery.missingFile') : t('viewer.videoSoon')}</AppText>
         </View>
       )}
+
+      {notice !== null ? (
+        <AppText tone="danger" accessibilityLiveRegion="polite">
+          {notice}
+        </AppText>
+      ) : null}
+      {item.hidden ? <AppText tone="warning">{t('viewer.hiddenNotice')}</AppText> : null}
+
+      <View style={styles.section}>
+        <AppText variant="heading">{t('viewer.rating')}</AppText>
+        <View style={styles.row}>
+          {STARS.map((value) => {
+            const filled = value <= item.rating;
+            return (
+              <Pressable
+                key={value}
+                accessibilityRole="button"
+                accessibilityLabel={t('viewer.starLabel', { count: value })}
+                accessibilityState={{ selected: item.rating === value }}
+                onPress={() => handleStar(value)}
+                style={styles.touch}
+              >
+                <AppText style={[styles.star, { color: filled ? theme.colors.accent : theme.colors.textSecondary }]}>
+                  {filled ? '\u2605' : '\u2606'}
+                </AppText>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <AppText variant="heading">{t('viewer.colorTags')}</AppText>
+        <View style={styles.row}>
+          {COLOR_TAGS.map((color) => {
+            const selected = item.colorTags.includes(color);
+            return (
+              <Pressable
+                key={color}
+                accessibilityRole="button"
+                accessibilityLabel={t(`tags.colors.${color}`)}
+                accessibilityState={{ selected }}
+                onPress={() => handleColor(color)}
+                style={styles.touch}
+              >
+                <View
+                  style={[
+                    styles.colorDot,
+                    {
+                      backgroundColor: COLOR_TAG_HEX[color],
+                      borderColor: selected ? theme.colors.textPrimary : 'transparent',
+                    },
+                  ]}
+                >
+                  {selected ? <AppText style={styles.check}>{'\u2713'}</AppText> : null}
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <AppText variant="heading">{t('viewer.keywords')}</AppText>
+        {item.keywords.length > 0 ? (
+          <View style={styles.wrapRow}>
+            {item.keywords.map((keyword) => (
+              <Pressable
+                key={keyword}
+                accessibilityRole="button"
+                accessibilityLabel={t('viewer.removeKeyword', { name: keyword })}
+                onPress={() => handleRemoveKeyword(keyword)}
+                style={[
+                  styles.keywordChip,
+                  { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius },
+                ]}
+              >
+                <AppText>{`${keyword}  \u00D7`}</AppText>
+              </Pressable>
+            ))}
+          </View>
+        ) : (
+          <AppText variant="caption">{t('viewer.noKeywords')}</AppText>
+        )}
+        <AppTextInput
+          value={keywordInput}
+          onChangeText={setKeywordInput}
+          placeholder={t('viewer.keywordPlaceholder')}
+          maxLength={40}
+          returnKeyType="done"
+          autoCapitalize="none"
+          onSubmitEditing={handleAddKeyword}
+          accessibilityLabel={t('viewer.keywordPlaceholder')}
+        />
+        <AppButton label={t('viewer.addKeyword')} variant="secondary" onPress={handleAddKeyword} />
+      </View>
+
+      {item.description !== null && item.description.length > 0 ? (
+        <View style={styles.section}>
+          <AppText variant="heading">{t('viewer.description')}</AppText>
+          <AppText>{item.description}</AppText>
+        </View>
+      ) : null}
+
+      <View style={styles.section}>
+        <AppButton label={item.hidden ? t('viewer.unhide') : t('viewer.hide')} variant="secondary" onPress={handleToggleHidden} />
+        <AppButton label={t('viewer.delete')} variant="danger" onPress={handleDelete} />
+      </View>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  image: { flex: 1, width: '100%' },
-  text: { textAlign: 'center' },
+  centerText: { textAlign: 'center' },
+  image: { width: '100%' },
+  mediaPlaceholder: { width: '100%', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  section: { gap: 10 },
+  row: { flexDirection: 'row', gap: 4, alignItems: 'center' },
+  wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  touch: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  star: { fontSize: 34, lineHeight: 40 },
+  colorDot: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  check: { color: CHECK_COLOR, fontWeight: '700', fontSize: 16 },
+  keywordChip: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center', borderWidth: 1 },
 });

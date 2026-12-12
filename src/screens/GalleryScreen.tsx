@@ -360,7 +360,12 @@ export function GalleryScreen(): ReactElement {
 
       <View style={styles.importRow}>
         <View style={styles.flex}>
-          <AppButton label={t('gallery.loadFromGoogle')} onPress={handleGoogle} disabled={deviceBusy || googleBusy} />
+          <AppButton
+            label={t('gallery.loadFromGoogle')}
+            onPress={handleGoogle}
+            disabled={deviceBusy || googleBusy}
+            style={styles.flex}
+          />
         </View>
         <View style={styles.flex}>
           <AppButton
@@ -368,6 +373,7 @@ export function GalleryScreen(): ReactElement {
             variant="secondary"
             onPress={() => void handleDevicePick()}
             disabled={deviceBusy || googleBusy}
+            style={styles.flex}
           />
         </View>
       </View>
