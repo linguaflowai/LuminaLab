@@ -110,10 +110,23 @@ export function safeFilename(id: string, filename: string): string {
   return `${prefix}_${cleaned.length > 0 ? cleaned : 'media'}`;
 }
 
-/** Umleitungsadresse fuer OAuth: Android = Paketname, iOS = umgekehrte Client-ID. */
-export function buildRedirectUri(platform: string, packageName: string, clientId: string): string {
-  if (platform === 'ios') {
-    return `${clientId.trim().split('.').reverse().join('.')}:/oauthredirect`;
+/** Liest die Query-Parameter einer Rueckkehr-Adresse (auch mit eigenem Schema wie luminalab://...). */
+export function parseQuery(url: string): Record<string, string> {
+  const hashless = url.split('#')[0] ?? '';
+  const query = hashless.includes('?') ? hashless.slice(hashless.indexOf('?') + 1) : '';
+  const result: Record<string, string> = {};
+  for (const pair of query.split('&')) {
+    if (pair.length === 0) {
+      continue;
+    }
+    const index = pair.indexOf('=');
+    const rawKey = index === -1 ? pair : pair.slice(0, index);
+    const rawValue = index === -1 ? '' : pair.slice(index + 1);
+    try {
+      result[decodeURIComponent(rawKey.replace(/\+/g, ' '))] = decodeURIComponent(rawValue.replace(/\+/g, ' '));
+    } catch {
+      // Ungueltig kodierte Paare werden ignoriert
+    }
   }
-  return `${packageName}:/oauthredirect`;
+  return result;
 }

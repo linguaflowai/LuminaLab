@@ -62,3 +62,24 @@ export function copyIntoProject(sourceUri: string, projectId: string, filename: 
   new File(sourceUri).copy(destination);
   return destination.uri;
 }
+
+/** Schreibt Binaerdaten (z. B. ein exportiertes Bild) in den Medienordner des Projekts. */
+export async function writeBytesToProject(projectId: string, filename: string, bytes: Uint8Array): Promise<string> {
+  const directory = projectDirectory(projectId);
+  if (!directory.exists) {
+    directory.create({ intermediates: true });
+  }
+  const file = new File(directory, filename);
+  if (file.exists) {
+    file.delete();
+  }
+  file.create();
+  await file.write(bytes);
+  return file.uri;
+}
+
+/** Liest eine Datei als Base64-Text (fuer die KI-Analyse). */
+export async function readFileBase64(uri: string): Promise<{ base64: string; size: number }> {
+  const file = new File(uri);
+  return { base64: await file.base64(), size: file.size };
+}

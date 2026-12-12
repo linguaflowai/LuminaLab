@@ -1,7 +1,15 @@
-import type { MediaItem, MediaKind, MediaSource, Project, ProjectBundle } from '../types/project';
+import {
+  COLOR_TAGS,
+  type ColorTag,
+  type MediaItem,
+  type MediaKind,
+  type MediaSource,
+  type Project,
+  type ProjectBundle,
+} from '../types/project';
 
 export const PROJECT_FORMAT = 'luminalab-project';
-export const PROJECT_VERSION = 1;
+export const PROJECT_VERSION = 2;
 export const PROJECT_JSON_MAX_LENGTH = 5_000_000;
 export const MAX_MEDIA_ITEMS = 500;
 const NAME_MAX = 120;
@@ -9,6 +17,8 @@ const DESCRIPTION_MAX = 2000;
 const FILENAME_MAX = 255;
 const MIME_MAX = 100;
 const EDIT_STATE_MAX = 200_000;
+const KEYWORD_MAX = 40;
+const KEYWORDS_PER_ITEM_MAX = 50;
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 export type ProjectImportErrorCode =
@@ -85,6 +95,11 @@ export function serializeBundle(bundle: ProjectBundle, now: number = Date.now())
         editState: item.editState,
         createdAt: item.createdAt,
         position: item.position,
+        rating: item.rating,
+        hidden: item.hidden,
+        description: item.description,
+        colorTags: item.colorTags,
+        keywords: item.keywords,
       })),
     },
     null,
@@ -106,7 +121,7 @@ export function parseProjectJson(raw: string): ProjectBundle {
   if (!isRecord(data) || data.format !== PROJECT_FORMAT) {
     throw new ProjectImportError('invalid_format');
   }
-  if (data.version !== PROJECT_VERSION) {
+  if (data.version !== 1 && data.version !== PROJECT_VERSION) {
     throw new ProjectImportError('unsupported_version');
   }
 
@@ -171,6 +186,42 @@ export function parseProjectJson(raw: string): ProjectBundle {
     ) {
       throw new ProjectImportError('invalid_media');
     }
+    const rating = entry.rating === undefined ? 0 : entry.rating;
+    const ratingOk = typeof rating === 'number' && Number.isInteger(rating) && rating >= 0 && rating <= 5;
+    const hidden = entry.hidden === undefined ? false : entry.hidden;
+    const descriptionRaw = entry.description === undefined || entry.description === null ? null : str(entry.description, 0, DESCRIPTION_MAX);
+    const colorList = entry.colorTags === undefined ? [] : entry.colorTags;
+    const keywordList = entry.keywords === undefined ? [] : entry.keywords;
+    if (
+      !ratingOk ||
+      typeof hidden !== 'boolean' ||
+      (entry.description !== undefined && entry.description !== null && descriptionRaw === null) ||
+      !Array.isArray(colorList) ||
+      !Array.isArray(keywordList) ||
+      keywordList.length > KEYWORDS_PER_ITEM_MAX
+    ) {
+      throw new ProjectImportError('invalid_media');
+    }
+    const colorTags: ColorTag[] = [];
+    for (const c of colorList) {
+      if (typeof c !== 'string' || !(COLOR_TAGS as readonly string[]).includes(c)) {
+        throw new ProjectImportError('invalid_media');
+      }
+      if (!colorTags.includes(c as ColorTag)) {
+        colorTags.push(c as ColorTag);
+      }
+    }
+    const keywords: string[] = [];
+    for (const k of keywordList) {
+      const word = str(k, 1, KEYWORD_MAX);
+      if (word === null) {
+        throw new ProjectImportError('invalid_media');
+      }
+      const normalized = word.toLocaleLowerCase();
+      if (!keywords.includes(normalized)) {
+        keywords.push(normalized);
+      }
+    }
     seen.add(itemId);
     return {
       id: itemId,
@@ -186,6 +237,11 @@ export function parseProjectJson(raw: string): ProjectBundle {
       editState,
       createdAt: itemCreated,
       position: typeof entry.position === 'number' && Number.isInteger(entry.position) ? entry.position : index,
+      rating,
+      hidden,
+      description: descriptionRaw,
+      colorTags,
+      keywords,
     };
   });
 
