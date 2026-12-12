@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { readableTextOn } from '../theme/colorUtils';
 import { useTheme } from '../theme/ThemeContext';
@@ -13,6 +13,7 @@ interface AppButtonProps {
   variant?: ButtonVariant;
   disabled?: boolean;
   accessibilityHint?: string;
+  style?: StyleProp<ViewStyle>;
 }
 
 export function AppButton({
@@ -21,6 +22,7 @@ export function AppButton({
   variant = 'primary',
   disabled = false,
   accessibilityHint,
+  style,
 }: AppButtonProps): ReactElement {
   const { theme } = useTheme();
   const { colors } = theme;
@@ -46,6 +48,7 @@ export function AppButton({
           borderColor: variant === 'secondary' ? colors.border : background,
           opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
         },
+        style,
       ]}
     >
       <AppText style={[styles.label, { color: textColor }]}>{label}</AppText>
