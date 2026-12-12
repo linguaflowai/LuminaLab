@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Mediet hittades inte.",
-    "videoSoon": "Videouppspelning kommer i ett senare skede."
+    "videoSoon": "Videouppspelning kommer i ett senare skede.",
+    "rating": "Betyg",
+    "starLabel": "{{count}} stjärnor",
+    "colorTags": "Färgtaggar",
+    "keywords": "Nyckelord",
+    "noKeywords": "Inga nyckelord än.",
+    "keywordPlaceholder": "Nytt nyckelord",
+    "addKeyword": "Lägg till nyckelord",
+    "removeKeyword": "Ta bort nyckelordet {{name}}",
+    "description": "Beskrivning",
+    "hiddenNotice": "Det här mediet är dolt och visas inte under ”Alla”.",
+    "hide": "Dölj",
+    "unhide": "Visa igen",
+    "delete": "Radera",
+    "deleteTitle": "Vill du radera det här mediet?",
+    "deleteMessage": "Mediet och dess lokala fil tas bort från LuminaLab. Ditt original i enhetsgalleriet eller Google Foton förblir oförändrat.",
+    "saveFailed": "Ändringen kunde inte sparas."
   }
 }

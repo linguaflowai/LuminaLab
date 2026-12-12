@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "המדיה לא נמצאה.",
-    "videoSoon": "הפעלת וידאו תתווסף בעדכון עתידי."
+    "videoSoon": "הפעלת וידאו תתווסף בעדכון עתידי.",
+    "rating": "דירוג",
+    "starLabel": "{{count}} כוכבים",
+    "colorTags": "תגיות צבע",
+    "keywords": "מילות מפתח",
+    "noKeywords": "אין עדיין מילות מפתח.",
+    "keywordPlaceholder": "מילת מפתח חדשה",
+    "addKeyword": "הוספת מילת מפתח",
+    "removeKeyword": "הסרת מילת המפתח {{name}}",
+    "description": "תיאור",
+    "hiddenNotice": "פריט מדיה זה מוסתר ולא יופיע תחת \"הכל\".",
+    "hide": "הסתרה",
+    "unhide": "הצגה מחדש",
+    "delete": "מחיקה",
+    "deleteTitle": "למחוק פריט מדיה זה?",
+    "deleteMessage": "פריט המדיה והקובץ המקומי שלו יוסרו מ-LuminaLab. המקור שלך בגלריית המכשיר או ב-Google Photos יישאר ללא שינוי.",
+    "saveFailed": "שמירת השינוי נכשלה."
   }
 }

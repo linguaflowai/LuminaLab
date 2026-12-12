@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Miðill fannst ekki.",
-    "videoSoon": "Myndbandsspilun verður bætt við síðar."
+    "videoSoon": "Myndbandsspilun verður bætt við síðar.",
+    "rating": "Einkunn",
+    "starLabel": "{{count}} stjörnur",
+    "colorTags": "Litamerki",
+    "keywords": "Lykilorð",
+    "noKeywords": "Engin lykilorð ennþá.",
+    "keywordPlaceholder": "Nýtt lykilorð",
+    "addKeyword": "Bæta við lykilorði",
+    "removeKeyword": "Fjarlægja lykilorðið {{name}}",
+    "description": "Lýsing",
+    "hiddenNotice": "Þessi miðill er falinn og birtist ekki undir „Allt“.",
+    "hide": "Fela",
+    "unhide": "Birta aftur",
+    "delete": "Eyða",
+    "deleteTitle": "Eyða þessum miðli?",
+    "deleteMessage": "Miðlinum og staðbundinni skrá hans verður eytt úr LuminaLab. Upprunalega skráin þín í myndasafni tækisins eða í Google Myndum verður óbreytt.",
+    "saveFailed": "Ekki tókst að vista breytinguna."
   }
 }

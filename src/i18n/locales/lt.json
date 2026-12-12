@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Failas nerastas.",
-    "videoSoon": "Vaizdo įrašų atkūrimas bus pridėtas vėliau."
+    "videoSoon": "Vaizdo įrašų atkūrimas bus pridėtas vėliau.",
+    "rating": "Įvertinimas",
+    "starLabel": "{{count}} žvaigždutės",
+    "colorTags": "Spalvų žymos",
+    "keywords": "Raktažodžiai",
+    "noKeywords": "Raktažodžių dar nėra.",
+    "keywordPlaceholder": "Naujas raktažodis",
+    "addKeyword": "Pridėti raktažodį",
+    "removeKeyword": "Pašalinti raktažodį {{name}}",
+    "description": "Aprašymas",
+    "hiddenNotice": "Šis failas yra paslėptas ir nerodomas skiltyje „Visi“.",
+    "hide": "Slėpti",
+    "unhide": "Rodyti",
+    "delete": "Ištrinti",
+    "deleteTitle": "Ištrinti šį failą?",
+    "deleteMessage": "Failas ir jo vietinė kopija bus pašalinti iš „LuminaLab“. Jūsų originalas įrenginio galerijoje arba „Google“ nuotraukose liks nepakeistas.",
+    "saveFailed": "Nepavyko išsaugoti pakeitimų."
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Medij nije pronađen.",
-    "videoSoon": "Reprodukcija videozapisa biće omogućena u kasnijoj verziji."
+    "videoSoon": "Reprodukcija videozapisa biće omogućena u kasnijoj verziji.",
+    "rating": "Ocjena",
+    "starLabel": "{{count}} zvjezdica",
+    "colorTags": "Oznake u bojama",
+    "keywords": "Ključne riječi",
+    "noKeywords": "Još nema ključnih riječi.",
+    "keywordPlaceholder": "Nova ključna riječ",
+    "addKeyword": "Dodaj ključnu riječ",
+    "removeKeyword": "Ukloni ključnu riječ {{name}}",
+    "description": "Opis",
+    "hiddenNotice": "Ovaj medij je sakriven i neće se prikazivati pod „Sve“.",
+    "hide": "Sakrij",
+    "unhide": "Prikaži ponovo",
+    "delete": "Izbriši",
+    "deleteTitle": "Izbrisati ovaj medij?",
+    "deleteMessage": "Medij i njegova lokalna datoteka bit će uklonjeni iz LuminaLab. Tvoj original u galeriji uređaja ili na Google fotografijama ostat će neizmijenjen.",
+    "saveFailed": "Izmjena nije mogla biti spremljena."
   }
 }

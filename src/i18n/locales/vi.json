@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Không tìm thấy tệp phương tiện.",
-    "videoSoon": "Tính năng phát video sẽ được cập nhật trong phiên bản sau."
+    "videoSoon": "Tính năng phát video sẽ được cập nhật trong phiên bản sau.",
+    "rating": "Đánh giá",
+    "starLabel": "{{count}} sao",
+    "colorTags": "Nhãn màu",
+    "keywords": "Từ khóa",
+    "noKeywords": "Chưa có từ khóa nào.",
+    "keywordPlaceholder": "Từ khóa mới",
+    "addKeyword": "Thêm từ khóa",
+    "removeKeyword": "Xóa từ khóa {{name}}",
+    "description": "Mô tả",
+    "hiddenNotice": "Phương tiện này đang bị ẩn và sẽ không xuất hiện trong mục „Tất cả“.",
+    "hide": "Ẩn",
+    "unhide": "Hiện lại",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa phương tiện này?",
+    "deleteMessage": "Phương tiện và tệp cục bộ của nó sẽ bị xóa khỏi LuminaLab. Bản gốc trong thư viện thiết bị hoặc Google Photos của bạn vẫn được giữ nguyên.",
+    "saveFailed": "Không thể lưu thay đổi."
   }
 }

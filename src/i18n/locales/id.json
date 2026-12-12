@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media tidak ditemukan.",
-    "videoSoon": "Pemutaran video akan tersedia di pembaruan mendatang."
+    "videoSoon": "Pemutaran video akan tersedia di pembaruan mendatang.",
+    "rating": "Penilaian",
+    "starLabel": "{{count}} bintang",
+    "colorTags": "Label warna",
+    "keywords": "Kata kunci",
+    "noKeywords": "Belum ada kata kunci.",
+    "keywordPlaceholder": "Kata kunci baru",
+    "addKeyword": "Tambah kata kunci",
+    "removeKeyword": "Hapus kata kunci {{name}}",
+    "description": "Deskripsi",
+    "hiddenNotice": "Media ini disembunyikan dan tidak akan muncul di bagian \"Semua\".",
+    "hide": "Sembunyikan",
+    "unhide": "Tampilkan kembali",
+    "delete": "Hapus",
+    "deleteTitle": "Hapus media ini?",
+    "deleteMessage": "Media dan file lokalnya akan dihapus dari LuminaLab. File asli di galeri perangkat atau Google Foto Anda tidak akan berubah.",
+    "saveFailed": "Perubahan tidak dapat disimpan."
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Vsebina ni najdena.",
-    "videoSoon": "Predvajanje videoposnetkov bo na voljo v prihodnji posodobitvi."
+    "videoSoon": "Predvajanje videoposnetkov bo na voljo v prihodnji posodobitvi.",
+    "rating": "Ocena",
+    "starLabel": "{{count}} zvezdic",
+    "colorTags": "Barvne oznake",
+    "keywords": "Ključne besede",
+    "noKeywords": "Še ni ključnih besed.",
+    "keywordPlaceholder": "Nova ključna beseda",
+    "addKeyword": "Dodaj ključno besedo",
+    "removeKeyword": "Odstrani ključno besedo {{name}}",
+    "description": "Opis",
+    "hiddenNotice": "Ta medijska datoteka je skrita in se ne prikazuje pod »Vse«.",
+    "hide": "Skrij",
+    "unhide": "Pokaži",
+    "delete": "Izbriši",
+    "deleteTitle": "Želiš izbrisati to medijsko datoteko?",
+    "deleteMessage": "Medijska datoteka in njena lokalna kopija bosta odstranjeni iz aplikacije LuminaLab. Tvoj izvirnik v galeriji naprave ali v Google Fotos bo ostal nespremenjen.",
+    "saveFailed": "Spremembe ni bilo mogoče shraniti."
   }
 }

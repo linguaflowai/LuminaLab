@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Meediumit ei leitud.",
-    "videoSoon": "Video taasesitus lisatakse hilisemas versioonis."
+    "videoSoon": "Video taasesitus lisatakse hilisemas versioonis.",
+    "rating": "Hinnang",
+    "starLabel": "{{count}} tärni",
+    "colorTags": "Värvisildid",
+    "keywords": "Märksõnad",
+    "noKeywords": "Märksõnu veel pole.",
+    "keywordPlaceholder": "Uus märksõna",
+    "addKeyword": "Lisa märksõna",
+    "removeKeyword": "Eemalda märksõna {{name}}",
+    "description": "Kirjeldus",
+    "hiddenNotice": "See meedium on peidetud ja ei ilmu vaates „Kõik“.",
+    "hide": "Peida",
+    "unhide": "Muuda nähtavaks",
+    "delete": "Kustuta",
+    "deleteTitle": "Kas kustutada see meedium?",
+    "deleteMessage": "Meedium ja selle kohalik fail eemaldatakse rakendusest LuminaLab. Sinu originaal seadme galeriis või Google Photos jääb muutmata.",
+    "saveFailed": "Muudatuse salvestamine ebaõnnestus."
   }
 }

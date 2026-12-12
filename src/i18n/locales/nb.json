@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Fant ikke mediet.",
-    "videoSoon": "Videoavspilling kommer i en senere oppdatering."
+    "videoSoon": "Videoavspilling kommer i en senere oppdatering.",
+    "rating": "Vurdering",
+    "starLabel": "{{count}} stjerner",
+    "colorTags": "Fargetagger",
+    "keywords": "Nøkkelord",
+    "noKeywords": "Ingen nøkkelord ennå.",
+    "keywordPlaceholder": "Nytt nøkkelord",
+    "addKeyword": "Legg til nøkkelord",
+    "removeKeyword": "Fjern nøkkelordet {{name}}",
+    "description": "Beskrivelse",
+    "hiddenNotice": "Dette mediet er skjult og vises ikke under «Alle».",
+    "hide": "Skjul",
+    "unhide": "Vis igjen",
+    "delete": "Slett",
+    "deleteTitle": "Vil du slette dette mediet?",
+    "deleteMessage": "Mediet og den lokale filen fjernes fra LuminaLab. Originalen i enhetsgalleriet eller Google Foto forblir uendret.",
+    "saveFailed": "Kunne ikke lagre endringen."
   }
 }

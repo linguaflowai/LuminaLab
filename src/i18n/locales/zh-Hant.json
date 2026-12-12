@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "找不到媒體。",
-    "videoSoon": "影片播放功能將於後續版本推出。"
+    "videoSoon": "影片播放功能將於後續版本推出。",
+    "rating": "評分",
+    "starLabel": "{{count}} 顆星",
+    "colorTags": "顏色標籤",
+    "keywords": "關鍵字",
+    "noKeywords": "尚無關鍵字。",
+    "keywordPlaceholder": "新增關鍵字",
+    "addKeyword": "新增關鍵字",
+    "removeKeyword": "移除關鍵字 {{name}}",
+    "description": "描述",
+    "hiddenNotice": "此媒體已被隱藏，不會顯示在「全部」中。",
+    "hide": "隱藏",
+    "unhide": "取消隱藏",
+    "delete": "刪除",
+    "deleteTitle": "確定要刪除此媒體嗎？",
+    "deleteMessage": "此媒體及其本機檔案將從 LuminaLab 中移除。您在裝置圖庫或 Google 相簿中的原始檔案將保持不變。",
+    "saveFailed": "無法儲存變更。"
   }
 }

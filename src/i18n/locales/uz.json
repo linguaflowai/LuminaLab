@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media topilmadi.",
-    "videoSoon": "Video ijrosi keyingi bosqichda qoʻshiladi."
+    "videoSoon": "Video ijrosi keyingi bosqichda qoʻshiladi.",
+    "rating": "Reyting",
+    "starLabel": "{{count}} ta yulduz",
+    "colorTags": "Rangli teglar",
+    "keywords": "Kalit so‘zlar",
+    "noKeywords": "Hozircha kalit so‘zlar mavjud emas.",
+    "keywordPlaceholder": "Yangi kalit so‘z",
+    "addKeyword": "Kalit so‘z qo‘shish",
+    "removeKeyword": "{{name}} kalit so‘zini olib tashlash",
+    "description": "Tavsif",
+    "hiddenNotice": "Bu media yashiringan va «Barchasi» bo‘limida ko‘rsatilmaydi.",
+    "hide": "Yashirish",
+    "unhide": "Yashirishni bekor qilish",
+    "delete": "O‘chirish",
+    "deleteTitle": "Bu mediani o‘chirishni xohlaysizmi?",
+    "deleteMessage": "Media va uning lokal fayli LuminaLab'dan o‘chiriladi. Qurilmangiz galereyasidagi yoki Google Photos'dagi asl nusxangiz o‘zgarmaydi.",
+    "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi."
   }
 }

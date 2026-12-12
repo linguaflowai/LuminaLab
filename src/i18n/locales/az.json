@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media tapılmadı.",
-    "videoSoon": "Video oxutma funksiyası daha sonra əlavə olunacaq."
+    "videoSoon": "Video oxutma funksiyası daha sonra əlavə olunacaq.",
+    "rating": "Qiymətləndirmə",
+    "starLabel": "{{count}} ulduz",
+    "colorTags": "Rəng etiketləri",
+    "keywords": "Açar sözlər",
+    "noKeywords": "Hələ ki, açar söz yoxdur.",
+    "keywordPlaceholder": "Yeni açar söz",
+    "addKeyword": "Açar söz əlavə et",
+    "removeKeyword": "{{name}} açar sözünü sil",
+    "description": "Təsvir",
+    "hiddenNotice": "Bu media gizlədilib və \"Hamısı\" bölməsində görünmür.",
+    "hide": "Gizlət",
+    "unhide": "Göstər",
+    "delete": "Sil",
+    "deleteTitle": "Bu medianı silmək istəyirsiniz?",
+    "deleteMessage": "Media və onun yerli faylı LuminaLab-dan silinəcək. Cihaz qalereyasındakı və ya Google Foto-dakı orijinal faylınız dəyişməz qalacaq.",
+    "saveFailed": "Dəyişiklik yadda saxlanılmadı."
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "미디어를 찾을 수 없습니다.",
-    "videoSoon": "동영상 재생 기능은 추후 업데이트될 예정입니다."
+    "videoSoon": "동영상 재생 기능은 추후 업데이트될 예정입니다.",
+    "rating": "평점",
+    "starLabel": "별점 {{count}}개",
+    "colorTags": "색상 태그",
+    "keywords": "키워드",
+    "noKeywords": "아직 키워드가 없습니다.",
+    "keywordPlaceholder": "새 키워드",
+    "addKeyword": "키워드 추가",
+    "removeKeyword": "{{name}} 키워드 제거",
+    "description": "설명",
+    "hiddenNotice": "이 미디어는 숨겨져 있으며 '전체'에 표시되지 않습니다.",
+    "hide": "숨기기",
+    "unhide": "숨기기 해제",
+    "delete": "삭제",
+    "deleteTitle": "이 미디어를 삭제하시겠습니까?",
+    "deleteMessage": "미디어와 로컬 파일이 LuminaLab에서 제거됩니다. 기기 갤러리 또는 Google 포토의 원본은 변경되지 않습니다.",
+    "saveFailed": "변경 사항을 저장하지 못했습니다."
   }
 }

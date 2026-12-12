@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media niet gevonden.",
-    "videoSoon": "Het afspelen van video's volgt in een latere update."
+    "videoSoon": "Het afspelen van video's volgt in een latere update.",
+    "rating": "Beoordeling",
+    "starLabel": "{{count}} sterren",
+    "colorTags": "Kleurlabels",
+    "keywords": "Trefwoorden",
+    "noKeywords": "Nog geen trefwoorden.",
+    "keywordPlaceholder": "Nieuw trefwoord",
+    "addKeyword": "Trefwoord toevoegen",
+    "removeKeyword": "Trefwoord {{name}} verwijderen",
+    "description": "Beschrijving",
+    "hiddenNotice": "Dit medium is verborgen en verschijnt niet onder 'Alles'.",
+    "hide": "Verbergen",
+    "unhide": "Zichtbaar maken",
+    "delete": "Verwijderen",
+    "deleteTitle": "Dit medium verwijderen?",
+    "deleteMessage": "Het medium en het bijbehorende lokale bestand worden uit LuminaLab verwijderd. Het origineel in de galerij van je apparaat of in Google Foto's blijft ongewijzigd.",
+    "saveFailed": "De wijziging kon niet worden opgeslagen."
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "メディアが見つかりません。",
-    "videoSoon": "動画再生機能は今後のアップデートで追加予定です。"
+    "videoSoon": "動画再生機能は今後のアップデートで追加予定です。",
+    "rating": "評価",
+    "starLabel": "{{count}}つ星",
+    "colorTags": "カラータグ",
+    "keywords": "キーワード",
+    "noKeywords": "キーワードはまだありません。",
+    "keywordPlaceholder": "新しいキーワード",
+    "addKeyword": "キーワードを追加",
+    "removeKeyword": "キーワード「{{name}}」を削除",
+    "description": "説明",
+    "hiddenNotice": "このメディアは非表示設定のため、「すべて」には表示されません。",
+    "hide": "非表示にする",
+    "unhide": "再表示する",
+    "delete": "削除",
+    "deleteTitle": "このメディアを削除しますか？",
+    "deleteMessage": "メディアとローカルファイルがLuminaLabから削除されます。デバイスのギャラリーやGoogleフォトにある元のファイルは変更されません。",
+    "saveFailed": "変更を保存できませんでした。"
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Ez da edukia aurkitu.",
-    "videoSoon": "Bideoen erreprodukzioa geroagoko urrats batean gehituko da."
+    "videoSoon": "Bideoen erreprodukzioa geroagoko urrats batean gehituko da.",
+    "rating": "Balorazioa",
+    "starLabel": "{{count}} izar",
+    "colorTags": "Kolore-etiketak",
+    "keywords": "Gako-hitzak",
+    "noKeywords": "Oraindik ez dago gako-hitzik.",
+    "keywordPlaceholder": "Gako-hitz berria",
+    "addKeyword": "Gehitu gako-hitza",
+    "removeKeyword": "Kendu {{name}} gako-hitza",
+    "description": "Deskribapena",
+    "hiddenNotice": "Eduki hau ezkutatuta dago eta ez da agertuko «Guztiak» atalean.",
+    "hide": "Ezkutatu",
+    "unhide": "Erakutsi berriro",
+    "delete": "Ezabatu",
+    "deleteTitle": "Eduki hau ezabatu?",
+    "deleteMessage": "Edukia eta bere tokiko fitxategia LuminaLab-etik kenduko dira. Zure jatorrizko fitxategia gailuaren galerian edo Google Argazkietan aldatu gabe geratuko da.",
+    "saveFailed": "Ezin izan da aldaketa gorde."
   }
 }

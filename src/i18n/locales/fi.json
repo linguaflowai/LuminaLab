@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Mediaa ei löytynyt.",
-    "videoSoon": "Videon toisto lisätään myöhemmässä päivityksessä."
+    "videoSoon": "Videon toisto lisätään myöhemmässä päivityksessä.",
+    "rating": "Arvostelu",
+    "starLabel": "{{count}} tähteä",
+    "colorTags": "Väritunnisteet",
+    "keywords": "Avainsanat",
+    "noKeywords": "Ei vielä avainsanoja.",
+    "keywordPlaceholder": "Uusi avainsana",
+    "addKeyword": "Lisää avainsana",
+    "removeKeyword": "Poista avainsana {{name}}",
+    "description": "Kuvaus",
+    "hiddenNotice": "Tämä media on piilotettu, eikä se näy kohdassa \"Kaikki\".",
+    "hide": "Piilota",
+    "unhide": "Palauta näkyviin",
+    "delete": "Poista",
+    "deleteTitle": "Poistetaanko tämä media?",
+    "deleteMessage": "Media ja sen paikallinen tiedosto poistetaan LuminaLabista. Alkuperäinen tiedosto laitteesi galleriassa tai Google Kuvissa säilyy muuttumattomana.",
+    "saveFailed": "Muutoksen tallennus epäonnistui."
   }
 }

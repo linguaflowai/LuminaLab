@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Médium nebylo nalezeno.",
-    "videoSoon": "Přehrávání videí bude doplněno v pozdější aktualizaci."
+    "videoSoon": "Přehrávání videí bude doplněno v pozdější aktualizaci.",
+    "rating": "Hodnocení",
+    "starLabel": "{{count}} hvězdičky",
+    "colorTags": "Barevné štítky",
+    "keywords": "Klíčová slova",
+    "noKeywords": "Zatím žádná klíčová slova.",
+    "keywordPlaceholder": "Nové klíčové slovo",
+    "addKeyword": "Přidat klíčové slovo",
+    "removeKeyword": "Odstranit klíčové slovo {{name}}",
+    "description": "Popis",
+    "hiddenNotice": "Tento soubor je skrytý a nezobrazuje se v sekci „Vše“.",
+    "hide": "Skrýt",
+    "unhide": "Znovu zobrazit",
+    "delete": "Smazat",
+    "deleteTitle": "Smazat tento soubor?",
+    "deleteMessage": "Soubor a jeho lokální kopie budou odstraněny z aplikace LuminaLab. Tvůj originál v galerii zařízení nebo ve Fotkách Google zůstane nedotčen.",
+    "saveFailed": "Změnu se nepodařilo uložit."
   }
 }

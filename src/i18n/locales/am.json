@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "ሚዲያው አልተገኘም።",
-    "videoSoon": "የቪዲዮ መልሶ ማጫወት በቅርቡ ይጨመራል።"
+    "videoSoon": "የቪዲዮ መልሶ ማጫወት በቅርቡ ይጨመራል።",
+    "rating": "ደረጃ",
+    "starLabel": "{{count}} ኮከቦች",
+    "colorTags": "የቀለም መለያዎች",
+    "keywords": "ቁልፍ ቃላት",
+    "noKeywords": "እስካሁን ምንም ቁልፍ ቃላት የሉም።",
+    "keywordPlaceholder": "አዲስ ቁልፍ ቃል",
+    "addKeyword": "ቁልፍ ቃል አክል",
+    "removeKeyword": "ቁልፍ ቃል {{name}} አስወግድ",
+    "description": "መግለጫ",
+    "hiddenNotice": "ይህ ሚዲያ ተደብቋል እና ከ«ሁሉም» ስር አይታይም።",
+    "hide": "ደብቅ",
+    "unhide": "እንደገና አሳይ",
+    "delete": "ሰርዝ",
+    "deleteTitle": "ይህንን ሚዲያ ይሰረዝ?",
+    "deleteMessage": "ሚዲያው እና የውስጥ ፋይሉ ከLuminaLab ይወገዳሉ። በመሳሪያዎ ጋለሪ ወይም በGoogle ፎቶዎች ውስጥ ያለው ዋናው ፋይልዎ ሳይለወጥ ይቆያል።",
+    "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም።"
   }
 }

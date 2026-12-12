@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "A médiafájl nem található.",
-    "videoSoon": "A videólejátszás egy későbbi frissítéssel érkezik."
+    "videoSoon": "A videólejátszás egy későbbi frissítéssel érkezik.",
+    "rating": "Értékelés",
+    "starLabel": "{{count}} csillag",
+    "colorTags": "Színcímkék",
+    "keywords": "Kulcsszavak",
+    "noKeywords": "Még nincsenek kulcsszavak.",
+    "keywordPlaceholder": "Új kulcsszó",
+    "addKeyword": "Kulcsszó hozzáadása",
+    "removeKeyword": "{{name}} kulcsszó eltávolítása",
+    "description": "Leírás",
+    "hiddenNotice": "Ez a média el van rejtve, és nem jelenik meg az „Összes” mappában.",
+    "hide": "Elrejtés",
+    "unhide": "Megjelenítés",
+    "delete": "Törlés",
+    "deleteTitle": "Törlöd ezt a médiát?",
+    "deleteMessage": "A média és a helyi fájlja eltávolításra kerül a LuminaLab alkalmazásból. Az eredeti fájl az eszköz galériájában vagy a Google Fotókban változatlan marad.",
+    "saveFailed": "A módosítást nem sikerült menteni."
   }
 }

@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Fișierul media nu a fost găsit.",
-    "videoSoon": "Redarea video va fi disponibilă într-o actualizare viitoare."
+    "videoSoon": "Redarea video va fi disponibilă într-o actualizare viitoare.",
+    "rating": "Evaluare",
+    "starLabel": "{{count}} stele",
+    "colorTags": "Etichete colorate",
+    "keywords": "Cuvinte cheie",
+    "noKeywords": "Nu există încă niciun cuvânt cheie.",
+    "keywordPlaceholder": "Cuvânt cheie nou",
+    "addKeyword": "Adaugă cuvânt cheie",
+    "removeKeyword": "Elimină cuvântul cheie {{name}}",
+    "description": "Descriere",
+    "hiddenNotice": "Acest element media este ascuns și nu va apărea în „Toate”.",
+    "hide": "Ascunde",
+    "unhide": "Afișează",
+    "delete": "Șterge",
+    "deleteTitle": "Ștergi acest element media?",
+    "deleteMessage": "Elementul media și fișierul său local vor fi eliminate din LuminaLab. Originalul din galeria dispozitivului sau din Google Foto va rămâne neschimbat.",
+    "saveFailed": "Modificarea nu a putut fi salvată."
   }
 }

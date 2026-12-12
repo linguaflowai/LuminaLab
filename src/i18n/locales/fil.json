@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Hindi nahanap ang media.",
-    "videoSoon": "Ang pag-playback ng video ay darating sa susunod na update."
+    "videoSoon": "Ang pag-playback ng video ay darating sa susunod na update.",
+    "rating": "Rating",
+    "starLabel": "{{count}} bituin",
+    "colorTags": "Mga color tag",
+    "keywords": "Mga keyword",
+    "noKeywords": "Wala pang mga keyword.",
+    "keywordPlaceholder": "Bagong keyword",
+    "addKeyword": "Magdagdag ng keyword",
+    "removeKeyword": "Alisin ang keyword na {{name}}",
+    "description": "Paglalarawan",
+    "hiddenNotice": "Nakatago ang media na ito at hindi lalabas sa \"Lahat\".",
+    "hide": "Itago",
+    "unhide": "Ipakita muli",
+    "delete": "Burahin",
+    "deleteTitle": "Burahin ang media na ito?",
+    "deleteMessage": "Ang media at ang lokal na file nito ay aalisin sa LuminaLab. Ang iyong orihinal sa gallery ng device o sa Google Photos ay mananatiling hindi magbabago.",
+    "saveFailed": "Hindi na-save ang pagbabago."
   }
 }

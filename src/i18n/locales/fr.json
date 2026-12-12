@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Média introuvable.",
-    "videoSoon": "La lecture vidéo sera disponible dans une prochaine mise à jour."
+    "videoSoon": "La lecture vidéo sera disponible dans une prochaine mise à jour.",
+    "rating": "Évaluation",
+    "starLabel": "{{count}} étoiles",
+    "colorTags": "Étiquettes de couleur",
+    "keywords": "Mots-clés",
+    "noKeywords": "Aucun mot-clé pour le moment.",
+    "keywordPlaceholder": "Nouveau mot-clé",
+    "addKeyword": "Ajouter un mot-clé",
+    "removeKeyword": "Supprimer le mot-clé {{name}}",
+    "description": "Description",
+    "hiddenNotice": "Ce média est masqué et n'apparaît pas dans « Tous ».",
+    "hide": "Masquer",
+    "unhide": "Afficher",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer ce média ?",
+    "deleteMessage": "Le média et son fichier local seront supprimés de LuminaLab. Votre original dans la galerie de l'appareil ou sur Google Photos restera inchangé.",
+    "saveFailed": "La modification n'a pas pu être enregistrée."
   }
 }

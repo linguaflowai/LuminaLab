@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media nie gevind nie.",
-    "videoSoon": "Videoterugspeel volg in 'n latere stadium."
+    "videoSoon": "Videoterugspeel volg in 'n latere stadium.",
+    "rating": "Gradering",
+    "starLabel": "{{count}} sterre",
+    "colorTags": "Kleurmerkers",
+    "keywords": "Sleutelwoorde",
+    "noKeywords": "Nog geen sleutelwoorde nie.",
+    "keywordPlaceholder": "Nuwe sleutelwoord",
+    "addKeyword": "Voeg sleutelwoord by",
+    "removeKeyword": "Verwyder sleutelwoord {{name}}",
+    "description": "Beskrywing",
+    "hiddenNotice": "Hierdie media is versteek en verskyn nie onder „Alles“ nie.",
+    "hide": "Versteek",
+    "unhide": "Wys weer",
+    "delete": "Vee uit",
+    "deleteTitle": "Vee hierdie media uit?",
+    "deleteMessage": "Die media en sy plaaslike lêer sal uit LuminaLab verwyder word. Jou oorspronklike in die toestelgalery of by Google Foto's bly onveranderd.",
+    "saveFailed": "Die verandering kon nie gestoor word nie."
   }
 }

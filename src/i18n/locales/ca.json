@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "No s'ha trobat el fitxer multimèdia.",
-    "videoSoon": "La reproducció de vídeo estarà disponible més endavant."
+    "videoSoon": "La reproducció de vídeo estarà disponible més endavant.",
+    "rating": "Valoració",
+    "starLabel": "{{count}} estrelles",
+    "colorTags": "Etiquetes de color",
+    "keywords": "Paraules clau",
+    "noKeywords": "Encara no hi ha paraules clau.",
+    "keywordPlaceholder": "Nova paraula clau",
+    "addKeyword": "Afegeix una paraula clau",
+    "removeKeyword": "Elimina la paraula clau {{name}}",
+    "description": "Descripció",
+    "hiddenNotice": "Aquest element multimèdia està ocult i no apareix a «Tots».",
+    "hide": "Oculta",
+    "unhide": "Mostra de nou",
+    "delete": "Elimina",
+    "deleteTitle": "Vols eliminar aquest element multimèdia?",
+    "deleteMessage": "L'element multimèdia i el seu fitxer local s'eliminaran de LuminaLab. L'original a la galeria del dispositiu o a Google Fotos romandrà inalterat.",
+    "saveFailed": "No s'ha pogut desar el canvi."
   }
 }

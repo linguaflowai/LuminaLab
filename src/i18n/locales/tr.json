@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Medya bulunamadı.",
-    "videoSoon": "Video oynatma özelliği daha sonraki bir güncellemede eklenecektir."
+    "videoSoon": "Video oynatma özelliği daha sonraki bir güncellemede eklenecektir.",
+    "rating": "Değerlendirme",
+    "starLabel": "{{count}} yıldız",
+    "colorTags": "Renk etiketleri",
+    "keywords": "Anahtar kelimeler",
+    "noKeywords": "Henüz anahtar kelime yok.",
+    "keywordPlaceholder": "Yeni anahtar kelime",
+    "addKeyword": "Anahtar kelime ekle",
+    "removeKeyword": "{{name}} anahtar kelimesini kaldır",
+    "description": "Açıklama",
+    "hiddenNotice": "Bu medya gizlendi ve \"Tümü\" altında görünmeyecek.",
+    "hide": "Gizle",
+    "unhide": "Göster",
+    "delete": "Sil",
+    "deleteTitle": "Bu medya silinsin mi?",
+    "deleteMessage": "Medya ve yerel dosyası LuminaLab'den kaldırılacak. Cihaz galerinizdeki veya Google Fotoğraflar'daki orijinaliniz değişmeden kalacaktır.",
+    "saveFailed": "Değişiklik kaydedilemedi."
   }
 }

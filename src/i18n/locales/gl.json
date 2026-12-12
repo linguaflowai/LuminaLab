@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Elemento multimedia non atopado.",
-    "videoSoon": "A reprodución de vídeo estará dispoñible nunha futura actualización."
+    "videoSoon": "A reprodución de vídeo estará dispoñible nunha futura actualización.",
+    "rating": "Valoración",
+    "starLabel": "{{count}} estrelas",
+    "colorTags": "Etiquetas de cor",
+    "keywords": "Palabras clave",
+    "noKeywords": "Aínda non hai palabras clave.",
+    "keywordPlaceholder": "Nova palabra clave",
+    "addKeyword": "Engadir palabra clave",
+    "removeKeyword": "Eliminar a palabra clave {{name}}",
+    "description": "Descrición",
+    "hiddenNotice": "Este elemento multimedia está oculto e non aparece en «Todos».",
+    "hide": "Ocultar",
+    "unhide": "Amosar de novo",
+    "delete": "Eliminar",
+    "deleteTitle": "Eliminar este elemento multimedia?",
+    "deleteMessage": "O elemento multimedia e o seu ficheiro local eliminaranse de LuminaLab. O teu orixinal na galería do dispositivo ou en Google Fotos permanecerá intacto.",
+    "saveFailed": "Non se puido gardar o cambio."
   }
 }

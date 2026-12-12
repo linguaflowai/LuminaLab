@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media nuk u gjet.",
-    "videoSoon": "Luajtja e videos do të shtohet në një përditësim të mëvonshëm."
+    "videoSoon": "Luajtja e videos do të shtohet në një përditësim të mëvonshëm.",
+    "rating": "Vlerësimi",
+    "starLabel": "{{count}} yje",
+    "colorTags": "Etiketat me ngjyra",
+    "keywords": "Fjalët kyçe",
+    "noKeywords": "Ende nuk ka fjalë kyçe.",
+    "keywordPlaceholder": "Fjalë kyçe e re",
+    "addKeyword": "Shto fjalë kyçe",
+    "removeKeyword": "Hiq fjalën kyçe {{name}}",
+    "description": "Përshkrimi",
+    "hiddenNotice": "Kjo media është e fshehur dhe nuk shfaqet te \"Të gjitha\".",
+    "hide": "Fshih",
+    "unhide": "Shfaq",
+    "delete": "Fshi",
+    "deleteTitle": "Të fshihet kjo media?",
+    "deleteMessage": "Media dhe skedari i saj lokal do të hiqen nga LuminaLab. Origjinali yt në galerinë e pajisjes ose në Google Photos do të mbetet i pandryshuar.",
+    "saveFailed": "Ndryshimi nuk mund të ruhej."
   }
 }

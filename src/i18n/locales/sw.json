@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Midia haijapatikana.",
-    "videoSoon": "Uchezaji wa video utapatikana katika hatua inayofuata."
+    "videoSoon": "Uchezaji wa video utapatikana katika hatua inayofuata.",
+    "rating": "Ukadiriaji",
+    "starLabel": "Nyota {{count}}",
+    "colorTags": "Lebo za rangi",
+    "keywords": "Maneno muhimu",
+    "noKeywords": "Hakuna maneno muhimu bado.",
+    "keywordPlaceholder": "Neno muhimu jipya",
+    "addKeyword": "Ongeza neno muhimu",
+    "removeKeyword": "Ondoa neno muhimu {{name}}",
+    "description": "Maelezo",
+    "hiddenNotice": "Faili hili limefichwa na halitaonekana chini ya \"Zote\".",
+    "hide": "Ficha",
+    "unhide": "Onyesha tena",
+    "delete": "Futa",
+    "deleteTitle": "Kufuta faili hili?",
+    "deleteMessage": "Faili hili na nakala yake ya ndani zitaondolewa kwenye LuminaLab. Faili lako halisi katika ghala ya kifaa chako au kwenye Google Picha litabaki bila kubadilika.",
+    "saveFailed": "Imeshindwa kuhifadhi mabadiliko."
   }
 }
