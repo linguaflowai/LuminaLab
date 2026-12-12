@@ -1,21 +1,19 @@
 import type { ReactElement } from 'react';
 
+import { GalleryScreen } from '../screens/GalleryScreen';
 import { GoogleSetupScreen } from '../screens/GoogleSetupScreen';
-import { HomeScreen } from '../screens/HomeScreen';
 import { LanguageScreen } from '../screens/LanguageScreen';
-import { ProjectDetailScreen } from '../screens/ProjectDetailScreen';
-import { ProjectsScreen } from '../screens/ProjectsScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { ThemeEditorScreen } from '../screens/ThemeEditorScreen';
+import { ViewerScreen } from '../screens/ViewerScreen';
 import { useNavigation, type ScreenName } from './NavigationContext';
 
 const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
-  home: HomeScreen,
+  gallery: GalleryScreen,
+  viewer: ViewerScreen,
   settings: SettingsScreen,
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,
-  projects: ProjectsScreen,
-  projectDetail: ProjectDetailScreen,
   googleSetup: GoogleSetupScreen,
 };
 

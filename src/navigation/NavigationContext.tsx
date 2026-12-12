@@ -10,14 +10,7 @@ import {
 } from 'react';
 import { BackHandler } from 'react-native';
 
-export type ScreenName =
-  | 'home'
-  | 'settings'
-  | 'themeEditor'
-  | 'language'
-  | 'projects'
-  | 'projectDetail'
-  | 'googleSetup';
+export type ScreenName = 'gallery' | 'viewer' | 'settings' | 'themeEditor' | 'language' | 'googleSetup';
 
 export type ScreenParams = Readonly<Record<string, string>>;
 
@@ -42,7 +35,7 @@ function sameEntry(a: StackEntry, b: StackEntry): boolean {
 }
 
 export function NavigationProvider({ children }: PropsWithChildren): ReactElement {
-  const [stack, setStack] = useState<StackEntry[]>([{ name: 'home', params: EMPTY }]);
+  const [stack, setStack] = useState<StackEntry[]>([{ name: 'gallery', params: EMPTY }]);
 
   const push = useCallback((screen: ScreenName, params: ScreenParams = EMPTY): void => {
     setStack((prev) => {
@@ -70,7 +63,7 @@ export function NavigationProvider({ children }: PropsWithChildren): ReactElemen
   }, [canGoBack, pop]);
 
   const value = useMemo<NavigationValue>(() => {
-    const top = stack[stack.length - 1] ?? { name: 'home' as const, params: EMPTY };
+    const top = stack[stack.length - 1] ?? { name: 'gallery' as const, params: EMPTY };
     return { current: top.name, params: top.params, canGoBack, push, pop };
   }, [stack, canGoBack, push, pop]);
 
