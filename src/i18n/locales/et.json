@@ -168,7 +168,14 @@
     "disconnect": "Katkesta konto ühendus",
     "optional": "Valikuline: fotosid ja videoid saad galeriist lisada ilma igasuguse häälestuseta. Seda ühendust on vaja ainult selleks, et pääseda otse ligi oma Google'i fotode teegile.",
     "showSteps": "Näita juhiseid",
-    "hideSteps": "Peida juhised"
+    "hideSteps": "Peida juhised",
+    "readyEmbedded": "Google Photos on LuminaLabi selles versioonis juba seadistatud. Ava projekt ja puuduta Google Photosi nuppu. Pead vaid oma Google'i kontoga sisse logima.",
+    "useOwn": "Kasuta oma kliendi ID-d (ekspertidele)",
+    "hideOwn": "Peida ekspertvalikud",
+    "expertShow": "Oma kliendi ID (ekspertidele)",
+    "expertHide": "Peida eksperdisätted",
+    "builtInYes": "Sellel rakenduse versioonil on Google'i kliendi ID sisse ehitatud. Midagi pole vaja seadistada.",
+    "builtInNo": "Sellel rakenduse versioonil pole Google'i kliendi ID-d sisse ehitatud. Oma ID sisestamine on mõeldud ainult edasijõudnutele."
   },
   "photos": {
     "authorizing": "Google'isse sisselogimine...",
@@ -189,5 +196,44 @@
       "cancelled": "Tühistatud.",
       "storage_failed": "Meediumite salvestamine projekti nurjus."
     }
+  },
+  "gallery": {
+    "settings": "Seaded",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Kõik",
+      "photos": "Fotod",
+      "videos": "Videod",
+      "favorites": "Lemmikud",
+      "tag": "Sildid",
+      "hidden": "Peidetud"
+    },
+    "pickTag": "Vali silt, et näha sobivaid meediume.",
+    "noTags": "Silte veel pole. Saad meediale silte lisada vaates.",
+    "loadFromGoogle": "Laadi Google Photosist",
+    "loadFromDevice": "Laadi seadme galeriist",
+    "deviceAdded": "{{count}} üksust lisatud.",
+    "deviceFailed": "Meediumite lisamine ebaõnnestus.",
+    "emptyAll": "Sinu galerii on tühi. Laadi fotod ja videod ülalolevate nuppude abil.",
+    "emptyFiltered": "Sellele filtrile ei vasta ükski meedium.",
+    "loadFailed": "Galerii laadimine ebaõnnestus.",
+    "video": "Video",
+    "missingFile": "Fail puudub sellest seadmest",
+    "ratingLabel": "{{count}} tärni 5-st",
+    "openGoogleSettings": "Ava Google'i seaded"
+  },
+  "tags": {
+    "colors": {
+      "red": "Punane",
+      "orange": "Oranž",
+      "yellow": "Kollane",
+      "green": "Roheline",
+      "blue": "Sinine",
+      "purple": "Lilla"
+    }
+  },
+  "viewer": {
+    "notFound": "Meediumit ei leitud.",
+    "videoSoon": "Video taasesitus lisatakse hilisemas versioonis."
   }
 }

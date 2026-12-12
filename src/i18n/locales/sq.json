@@ -168,7 +168,14 @@
     "disconnect": "Shkëput llogarinë",
     "optional": "Opsionale: Mund të shtosh foto dhe video nga galeria jote pa asnjë konfigurim. Kjo lidhje të duhet vetëm për qasje të drejtpërdrejtë në bibliotekën tënde të Google Photos.",
     "showSteps": "Shfaq udhëzimet",
-    "hideSteps": "Fshih udhëzimet"
+    "hideSteps": "Fshih udhëzimet",
+    "readyEmbedded": "Google Photos është konfiguruar tashmë në këtë version të LuminaLab. Hap një projekt dhe prek butonin e Google Photos. Duhet vetëm të identifikohesh me llogarinë tënde të Google.",
+    "useOwn": "Përdor ID-në tënde të klientit (për ekspertë)",
+    "hideOwn": "Fshih opsionet e ekspertit",
+    "expertShow": "ID e klientit (për ekspertë)",
+    "expertHide": "Fshih cilësimet e ekspertit",
+    "builtInYes": "Ky version i aplikacionit ka të integruar një ID klienti nga Google. Nuk ke nevojë të bësh asnjë konfigurim.",
+    "builtInNo": "Ky version i aplikacionit nuk ka të integruar një ID klienti nga Google. Vendosja e një ID-je personale është vetëm për përdoruesit e avancuar."
   },
   "photos": {
     "authorizing": "Po identifikohet te Google...",
@@ -189,5 +196,44 @@
       "cancelled": "U anulua.",
       "storage_failed": "Mediat nuk mund të ruheshin në projekt."
     }
+  },
+  "gallery": {
+    "settings": "Cilësimet",
+    "filterLabel": "Filtri",
+    "filters": {
+      "all": "Të gjitha",
+      "photos": "Foto",
+      "videos": "Video",
+      "favorites": "Të preferuara",
+      "tag": "Etiketat",
+      "hidden": "Të fshehura"
+    },
+    "pickTag": "Zgjidh një etiketë për të parë mediat përkatëse.",
+    "noTags": "Ende nuk ka etiketa. Mund t'u caktosh etiketa mediave te pamja e shikimit.",
+    "loadFromGoogle": "Ngarko nga Google Photos",
+    "loadFromDevice": "Ngarko nga galeria e pajisjes",
+    "deviceAdded": "{{count}} elementë u shtuan.",
+    "deviceFailed": "Mediat nuk mund të shtoheshin.",
+    "emptyAll": "Galeria jote është bosh. Ngarko foto dhe video duke përdorur butonat më sipër.",
+    "emptyFiltered": "Asnjë media nuk përputhet me këtë filtër.",
+    "loadFailed": "Galeria nuk mund të ngarkohej.",
+    "video": "Video",
+    "missingFile": "Skedari mungon në këtë pajisje",
+    "ratingLabel": "{{count}} nga 5 yje",
+    "openGoogleSettings": "Hap cilësimet e Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "E kuqe",
+      "orange": "Portokalli",
+      "yellow": "E verdhë",
+      "green": "E gjelbër",
+      "blue": "E kaltër",
+      "purple": "Vjollcë"
+    }
+  },
+  "viewer": {
+    "notFound": "Media nuk u gjet.",
+    "videoSoon": "Luajtja e videos do të shtohet në një përditësim të mëvonshëm."
   }
 }

@@ -168,7 +168,14 @@
     "disconnect": "Deskonektatu kontua",
     "optional": "Aukerakoa: Zure galeriatik argazkiak eta bideoak gehi ditzakezu inolako konfiguraziorik gabe. Konexio hau zure Google Argazkiak liburutegira zuzenean sartzeko baino ez duzu behar.",
     "showSteps": "Erakutsi argibideak",
-    "hideSteps": "Ezkutatu argibideak"
+    "hideSteps": "Ezkutatu argibideak",
+    "readyEmbedded": "Google Argazkiak lehendik ere konfiguratuta dago LuminaLab-en bertsio honetan. Ireki proiektu bat eta sakatu Google Argazkiak botoia. Zure Google kontuarekin saioa hasi besterik ez duzu egin behar.",
+    "useOwn": "Erabili bezero-ID propioa (Adituak)",
+    "hideOwn": "Ezkutatu aditu-aukerak",
+    "expertShow": "Bezero-ID propioa (Adituak)",
+    "expertHide": "Ezkutatu aditu-ezarpenak",
+    "builtInYes": "Aplikazioaren bertsio honek Google bezero-ID bat dakar barnean. Ez duzu ezer konfiguratu behar.",
+    "builtInNo": "Aplikazioaren bertsio honek ez dakar Google bezero-IDrik barnean. Zurea jartzea erabiltzaile aurreratuentzat pentsatuta dago soilik."
   },
   "photos": {
     "authorizing": "Saioa hasten Google-n...",
@@ -189,5 +196,44 @@
       "cancelled": "Bertan behera utzi da.",
       "storage_failed": "Ezin izan dira eduki multimedia proiektuan gorde."
     }
+  },
+  "gallery": {
+    "settings": "Ezarpenak",
+    "filterLabel": "Iragazkia",
+    "filters": {
+      "all": "Denak",
+      "photos": "Argazkiak",
+      "videos": "Bideoak",
+      "favorites": "Gogokoak",
+      "tag": "Etiketak",
+      "hidden": "Ezkutuan"
+    },
+    "pickTag": "Aukeratu etiketa bat bat datozen edukiak ikusteko.",
+    "noTags": "Oraindik ez dago etiketarik. Ikustailean edukienei etiketak esleitu diezazkiekezu.",
+    "loadFromGoogle": "Kargatu Google Argazkietatik",
+    "loadFromDevice": "Kargatu gailuko galeriatik",
+    "deviceAdded": "{{count}} elementu gehituta.",
+    "deviceFailed": "Ezin izan dira edukiak gehitu.",
+    "emptyAll": "Zure galeria hutsik dago. Kargatu argazkiak eta bideoak goiko botoiak erabiliz.",
+    "emptyFiltered": "Ez dago iragazki honekin bat datorren edukirik.",
+    "loadFailed": "Ezin izan da galeria kargatu.",
+    "video": "Bideoa",
+    "missingFile": "Fitxategia ez dago gailu honetan",
+    "ratingLabel": "{{count}} / 5 izar",
+    "openGoogleSettings": "Ireki Google-ren ezarpenak"
+  },
+  "tags": {
+    "colors": {
+      "red": "Gorria",
+      "orange": "Laranja",
+      "yellow": "Horia",
+      "green": "Berdea",
+      "blue": "Urdina",
+      "purple": "Morea"
+    }
+  },
+  "viewer": {
+    "notFound": "Ez da edukia aurkitu.",
+    "videoSoon": "Bideoen erreprodukzioa geroagoko urrats batean gehituko da."
   }
 }

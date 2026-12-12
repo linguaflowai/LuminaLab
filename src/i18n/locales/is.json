@@ -168,7 +168,14 @@
     "disconnect": "Aftengja reikning",
     "optional": "Valfrjálst: Þú getur bætt við myndum og myndböndum úr myndasafninu þínu án frekari uppsetningar. Þessi tenging er aðeins nauðsynleg til að fá beinan aðgang að Google Myndasafninu þínu.",
     "showSteps": "Sýna leiðbeiningar",
-    "hideSteps": "Fela leiðbeiningar"
+    "hideSteps": "Fela leiðbeiningar",
+    "readyEmbedded": "Google Photos er þegar uppsett í þessari útgáfu af LuminaLab. Opnaðu verkefni og bankaðu á Google Photos hnappinn. Þú þarft aðeins að skrá þig inn með Google-reikningnum þínum.",
+    "useOwn": "Nota eigið viðskiptavinarauðkenni (sérfræðingar)",
+    "hideOwn": "Fela sérfræðistillingar",
+    "expertShow": "Eigið viðskiptavinarauðkenni (sérfræðingar)",
+    "expertHide": "Fela sérfræðistillingar",
+    "builtInYes": "Þessi útgáfa af appinu er með innbyggt Google-viðskiptavinarauðkenni. Þú þarft ekki að setja neitt upp.",
+    "builtInNo": "Þessi útgáfa af appinu er ekki með innbyggt Google-viðskiptavinarauðkenni. Að skrá inn eigið auðkenni er eingöngu ætlað lengra komnum."
   },
   "photos": {
     "authorizing": "Skrái inn á Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Hætt við.",
       "storage_failed": "Ekki tókst að vista miðlana í verkefninu."
     }
+  },
+  "gallery": {
+    "settings": "Stillingar",
+    "filterLabel": "Síur",
+    "filters": {
+      "all": "Allt",
+      "photos": "Myndir",
+      "videos": "Myndbönd",
+      "favorites": "Eftirlæti",
+      "tag": "Merki",
+      "hidden": "Falið"
+    },
+    "pickTag": "Veldu merki til að sjá viðeigandi miðla.",
+    "noTags": "Engin merki ennþá. Þú getur bætt merkjum við miðla í skoðaranum.",
+    "loadFromGoogle": "Hlaða úr Google Photos",
+    "loadFromDevice": "Hlaða úr myndasafni tækis",
+    "deviceAdded": "{{count}} atriðum bætt við.",
+    "deviceFailed": "Ekki tókst að bæta við miðlunum.",
+    "emptyAll": "Myndasafnið þitt er tómt. Hladdu inn myndum og myndböndum með hnöppunum hér að ofan.",
+    "emptyFiltered": "Enginn miðill passar við þessa síu.",
+    "loadFailed": "Ekki tókst að hlaða myndasafninu.",
+    "video": "Myndband",
+    "missingFile": "Skrá vantar á þetta tæki",
+    "ratingLabel": "{{count}} af 5 stjörnum",
+    "openGoogleSettings": "Opna Google-stillingar"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rautt",
+      "orange": "Appelsínugult",
+      "yellow": "Gult",
+      "green": "Grænt",
+      "blue": "Blátt",
+      "purple": "Fjólublátt"
+    }
+  },
+  "viewer": {
+    "notFound": "Miðill fannst ekki.",
+    "videoSoon": "Myndbandsspilun verður bætt við síðar."
   }
 }

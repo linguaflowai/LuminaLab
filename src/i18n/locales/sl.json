@@ -168,7 +168,14 @@
     "disconnect": "Prekini povezavo z računom",
     "optional": "Izbirno: Fotografije in videoposnetke iz svoje galerije lahko dodaš brez kakršnih koli nastavitev. To povezavo potrebuješ le za neposreden dostop do svoje knjižnice Google Photos.",
     "showSteps": "Prikaži navodila",
-    "hideSteps": "Skrij navodila"
+    "hideSteps": "Skrij navodila",
+    "readyEmbedded": "Google Photos je v tej različici aplikacije LuminaLab že nastavljen. Odpri projekt in tapni gumb Google Photos. Prijaviti se moraš le s svojim Google računom.",
+    "useOwn": "Uporabi lastni ID odjemalca (za napredne)",
+    "hideOwn": "Skrij napredne možnosti",
+    "expertShow": "Lastni ID odjemalca (za napredne)",
+    "expertHide": "Skrij napredne nastavitve",
+    "builtInYes": "Ta različica aplikacije ima vgrajen ID odjemalca za Google. Ničesar ni treba nastavljati.",
+    "builtInNo": "Ta različica aplikacije nima vgrajenega ID-ja odjemalca za Google. Vnos lastnega je namenjen samo naprednim uporabnikom."
   },
   "photos": {
     "authorizing": "Prijava v Google ...",
@@ -189,5 +196,44 @@
       "cancelled": "Preklicano.",
       "storage_failed": "Medijev ni bilo mogoče shraniti v projekt."
     }
+  },
+  "gallery": {
+    "settings": "Nastavitve",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Vse",
+      "photos": "Fotografije",
+      "videos": "Videoposnetki",
+      "favorites": "Priljubljene",
+      "tag": "Oznake",
+      "hidden": "Skrito"
+    },
+    "pickTag": "Izberi oznako za prikaz ustreznih vsebin.",
+    "noTags": "Še ni oznak. Vsebini lahko oznake dodeliš v pregledovalniku.",
+    "loadFromGoogle": "Naloži iz Google Photos",
+    "loadFromDevice": "Naloži iz galerije naprave",
+    "deviceAdded": "Dodanih elementov: {{count}}.",
+    "deviceFailed": "Vsebine ni bilo mogoče dodati.",
+    "emptyAll": "Tvoja galerija je prazna. Naloži fotografije in videoposnetke z gumbi zgoraj.",
+    "emptyFiltered": "Nobena vsebina ne ustreza temu filtru.",
+    "loadFailed": "Galerije ni bilo mogoče naložiti.",
+    "video": "Video",
+    "missingFile": "Datoteka manjka v tej napravi",
+    "ratingLabel": "{{count}} od 5 zvezdic",
+    "openGoogleSettings": "Odpri nastavitve za Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rdeča",
+      "orange": "Oranžna",
+      "yellow": "Rumena",
+      "green": "Zelena",
+      "blue": "Modra",
+      "purple": "Vijolična"
+    }
+  },
+  "viewer": {
+    "notFound": "Vsebina ni najdena.",
+    "videoSoon": "Predvajanje videoposnetkov bo na voljo v prihodnji posodobitvi."
   }
 }

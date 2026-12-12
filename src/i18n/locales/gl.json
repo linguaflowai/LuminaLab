@@ -168,7 +168,14 @@
     "disconnect": "Desconectar conta",
     "optional": "Opcional: podes engadir fotos e vídeos da túa galería sen ningunha configuración previa. Esta conexión só é necesaria para acceder directamente á túa biblioteca de Google Fotos.",
     "showSteps": "Mostrar instrucións",
-    "hideSteps": "Agochar instrucións"
+    "hideSteps": "Agochar instrucións",
+    "readyEmbedded": "Google Fotos xa está configurado nesta versión de LuminaLab. Abre un proxecto e toca o botón de Google Fotos. Só tes que iniciar sesión coa túa conta de Google.",
+    "useOwn": "Usar ID de cliente propia (expertos)",
+    "hideOwn": "Ocultar opcións de expertos",
+    "expertShow": "ID de cliente propia (expertos)",
+    "expertHide": "Ocultar axustes de expertos",
+    "builtInYes": "Esta versión da aplicación ten unha ID de cliente de Google integrada. Non tes que configurar nada.",
+    "builtInNo": "Esta versión da aplicación non ten unha ID de cliente de Google integrada. Introducir unha propia está pensado só para usuarios avanzados."
   },
   "photos": {
     "authorizing": "Iniciando sesión en Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Cancelado.",
       "storage_failed": "Non se puideron gardar os ficheiros multimedia no proxecto."
     }
+  },
+  "gallery": {
+    "settings": "Axustes",
+    "filterLabel": "Filtro",
+    "filters": {
+      "all": "Todos",
+      "photos": "Fotos",
+      "videos": "Vídeos",
+      "favorites": "Favoritos",
+      "tag": "Etiquetas",
+      "hidden": "Ocultos"
+    },
+    "pickTag": "Escolle unha etiqueta para ver os elementos multimedia correspondentes.",
+    "noTags": "Aínda non hai etiquetas. Podes asignar etiquetas aos elementos multimedia no visor.",
+    "loadFromGoogle": "Cargar desde Google Fotos",
+    "loadFromDevice": "Cargar desde a galería do dispositivo",
+    "deviceAdded": "{{count}} elementos engadidos.",
+    "deviceFailed": "Non se puideron engadir os elementos multimedia.",
+    "emptyAll": "A túa galería está baleira. Carga fotos e vídeos cos botóns superiores.",
+    "emptyFiltered": "Ningún elemento multimedia coincide con este filtro.",
+    "loadFailed": "Non se puido cargar a galería.",
+    "video": "Vídeo",
+    "missingFile": "Falta o ficheiro neste dispositivo",
+    "ratingLabel": "{{count}} de 5 estrelas",
+    "openGoogleSettings": "Abrir axustes de Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Vermello",
+      "orange": "Laranxa",
+      "yellow": "Amarelo",
+      "green": "Verde",
+      "blue": "Azul",
+      "purple": "Violeta"
+    }
+  },
+  "viewer": {
+    "notFound": "Elemento multimedia non atopado.",
+    "videoSoon": "A reprodución de vídeo estará dispoñible nunha futura actualización."
   }
 }

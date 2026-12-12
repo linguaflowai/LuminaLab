@@ -168,7 +168,14 @@
     "disconnect": "Desconnecta el compte",
     "optional": "Opcional: pots afegir fotos i vídeos de la teva galeria sense cap configuració. Només necessites aquesta connexió per accedir directament a la teva biblioteca de Google Fotos.",
     "showSteps": "Mostra les instruccions",
-    "hideSteps": "Amaga les instruccions"
+    "hideSteps": "Amaga les instruccions",
+    "readyEmbedded": "Google Fotos ja està configurat en aquesta versió de LuminaLab. Obre un projecte i toca el botó de Google Fotos. Només cal que iniciïs sessió amb el teu compte de Google.",
+    "useOwn": "Utilitza un ID de client propi (experts)",
+    "hideOwn": "Amaga les opcions d'expert",
+    "expertShow": "ID de client propi (experts)",
+    "expertHide": "Amaga la configuració d'expert",
+    "builtInYes": "Aquesta versió de l'aplicació té un ID de client de Google integrat. No has de configurar res.",
+    "builtInNo": "Aquesta versió de l'aplicació no té cap ID de client de Google integrat. Introduir-ne un de propi només està pensat per a usuaris avançats."
   },
   "photos": {
     "authorizing": "Iniciant sessió a Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Cancel·lat.",
       "storage_failed": "No s'han pogut desar els fitxers multimèdia al projecte."
     }
+  },
+  "gallery": {
+    "settings": "Configuració",
+    "filterLabel": "Filtre",
+    "filters": {
+      "all": "Tots",
+      "photos": "Fotos",
+      "videos": "Vídeos",
+      "favorites": "Preferits",
+      "tag": "Etiquetes",
+      "hidden": "Ocults"
+    },
+    "pickTag": "Tria una etiqueta per veure els fitxers multimèdia corresponents.",
+    "noTags": "Encara no hi ha etiquetes. Pots assignar etiquetes als fitxers multimèdia des del visor.",
+    "loadFromGoogle": "Carrega des de Google Fotos",
+    "loadFromDevice": "Carrega des de la galeria del dispositiu",
+    "deviceAdded": "S'han afegit {{count}} elements.",
+    "deviceFailed": "No s'han pogut afegir els fitxers multimèdia.",
+    "emptyAll": "La teva galeria és buida. Carrega fotos i vídeos amb els botons de dalt.",
+    "emptyFiltered": "Cap fitxer multimèdia coincideix amb aquest filtre.",
+    "loadFailed": "No s'ha pogut carregar la galeria.",
+    "video": "Vídeo",
+    "missingFile": "Falta el fitxer en aquest dispositiu",
+    "ratingLabel": "{{count}} de 5 estrelles",
+    "openGoogleSettings": "Obre la configuració de Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Vermell",
+      "orange": "Taronja",
+      "yellow": "Groc",
+      "green": "Verd",
+      "blue": "Blau",
+      "purple": "Violeta"
+    }
+  },
+  "viewer": {
+    "notFound": "No s'ha trobat el fitxer multimèdia.",
+    "videoSoon": "La reproducció de vídeo estarà disponible més endavant."
   }
 }

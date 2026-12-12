@@ -168,7 +168,14 @@
     "disconnect": "Atsijungti nuo paskyros",
     "optional": "Nebūtina: nuotraukas ir vaizdo įrašus iš savo galerijos galite pridėti neatlikę jokių nustatymų. Ši sąsaja reikalinga tik tam, kad galėtumėte tiesiogiai pasiekti savo „Google“ nuotraukų biblioteką.",
     "showSteps": "Rodyti instrukciją",
-    "hideSteps": "Slėpti instrukciją"
+    "hideSteps": "Slėpti instrukciją",
+    "readyEmbedded": "„Google“ nuotraukos šioje „LuminaLab“ versijoje jau paruoštos. Atidarykite projektą ir bakstelėkite „Google“ nuotraukų mygtuką. Jums tereikia prisijungti prie savo „Google“ paskyros.",
+    "useOwn": "Naudoti savo kliento ID (ekspertams)",
+    "hideOwn": "Slėpti ekspertų parinktis",
+    "expertShow": "Savas kliento ID (ekspertams)",
+    "expertHide": "Slėpti ekspertų nustatymus",
+    "builtInYes": "Ši programėlės versija turi integruotą „Google“ kliento ID. Nereikia nieko nustatyti.",
+    "builtInNo": "Ši programėlės versija neturi integruoto „Google“ kliento ID. Įvesti savąjį skirta tik pažengusiems vartotojams."
   },
   "photos": {
     "authorizing": "Jungiamasi prie „Google“...",
@@ -189,5 +196,44 @@
       "cancelled": "Atšaukta.",
       "storage_failed": "Nepavyko išsaugoti medijos projekte."
     }
+  },
+  "gallery": {
+    "settings": "Nustatymai",
+    "filterLabel": "Filtrai",
+    "filters": {
+      "all": "Visi",
+      "photos": "Nuotraukos",
+      "videos": "Vaizdo įrašai",
+      "favorites": "Mėgstamiausi",
+      "tag": "Žymos",
+      "hidden": "Paslėpti"
+    },
+    "pickTag": "Pasirinkite žymą, kad pamatytumėte atitinkamus failus.",
+    "noTags": "Žymų dar nėra. Failams žymas galite priskirti peržiūros lange.",
+    "loadFromGoogle": "Įkelti iš „Google“ nuotraukų",
+    "loadFromDevice": "Įkelti iš įrenginio galerijos",
+    "deviceAdded": "Pridėta elementų: {{count}}.",
+    "deviceFailed": "Nepavyko pridėti failų.",
+    "emptyAll": "Jūsų galerija tuščia. Įkelkite nuotraukų ir vaizdo įrašų naudodami viršuje esančius mygtukus.",
+    "emptyFiltered": "Pagal šį filtrą nieko nerasta.",
+    "loadFailed": "Nepavyko įkelti galerijos.",
+    "video": "Vaizdo įrašas",
+    "missingFile": "Šiame įrenginyje failo nėra",
+    "ratingLabel": "{{count}} iš 5 žvaigždučių",
+    "openGoogleSettings": "Atidaryti „Google“ nustatymus"
+  },
+  "tags": {
+    "colors": {
+      "red": "Raudona",
+      "orange": "Oranžinė",
+      "yellow": "Geltona",
+      "green": "Žalia",
+      "blue": "Mėlyna",
+      "purple": "Violetinė"
+    }
+  },
+  "viewer": {
+    "notFound": "Failas nerastas.",
+    "videoSoon": "Vaizdo įrašų atkūrimas bus pridėtas vėliau."
   }
 }

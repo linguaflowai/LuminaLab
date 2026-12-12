@@ -168,7 +168,14 @@
     "disconnect": "Atvienot kontu",
     "optional": "Neobligāti: fotoattēlus un videoklipus no savas galerijas varat pievienot bez jebkādas iestatīšanas. Šis savienojums ir nepieciešams tikai tiešai piekļuvei jūsu Google Fotoattēlu bibliotēkai.",
     "showSteps": "Rādīt instrukciju",
-    "hideSteps": "Paslēpt instrukciju"
+    "hideSteps": "Paslēpt instrukciju",
+    "readyEmbedded": "Google Fotoattēli šajā LuminaLab versijā jau ir iestatīti. Atveriet projektu un pieskarieties Google Fotoattēlu pogai. Jums tikai jāpierakstās ar savu Google kontu.",
+    "useOwn": "Izmantot savu klienta ID (ekspertiem)",
+    "hideOwn": "Paslēpt eksperta opcijas",
+    "expertShow": "Savs klienta ID (ekspertiem)",
+    "expertHide": "Paslēpt eksperta iestatījumus",
+    "builtInYes": "Šajā lietotnes versijā ir iebūvēts Google klienta ID. Nekas nav jāiestata.",
+    "builtInNo": "Šajā lietotnes versijā nav iebūvēts Google klienta ID. Sava ID ievadīšana ir paredzēta tikai pieredzējušiem lietotājiem."
   },
   "photos": {
     "authorizing": "Notiek pieteikšanās Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Atcelts.",
       "storage_failed": "Medijus neizdevās saglabāt projektā."
     }
+  },
+  "gallery": {
+    "settings": "Iestatījumi",
+    "filterLabel": "Filtrs",
+    "filters": {
+      "all": "Visi",
+      "photos": "Fotoattēli",
+      "videos": "Videoklipi",
+      "favorites": "Izlase",
+      "tag": "Birkas",
+      "hidden": "Paslēptie"
+    },
+    "pickTag": "Izvēlieties birku, lai skatītu atbilstošos failus.",
+    "noTags": "Birku vēl nav. Varat piešķirt birkas failiem skatītājā.",
+    "loadFromGoogle": "Ielādēt no Google Fotoattēliem",
+    "loadFromDevice": "Ielādēt no ierīces galerijas",
+    "deviceAdded": "Pievienoti {{count}} vienumi.",
+    "deviceFailed": "Failus neizdevās pievienot.",
+    "emptyAll": "Jūsu galerija ir tukša. Ielādējiet fotoattēlus un videoklipus, izmantojot pogas augšpusē.",
+    "emptyFiltered": "Neviens fails neatbilst šim filtram.",
+    "loadFailed": "Galeriju neizdevās ielādēt.",
+    "video": "Videoklips",
+    "missingFile": "Fails šajā ierīcē nav atrasts",
+    "ratingLabel": "{{count}} no 5 zvaigznēm",
+    "openGoogleSettings": "Atvērt Google iestatījumus"
+  },
+  "tags": {
+    "colors": {
+      "red": "Sarkana",
+      "orange": "Oranža",
+      "yellow": "Dzeltena",
+      "green": "Zaļa",
+      "blue": "Zila",
+      "purple": "Violeta"
+    }
+  },
+  "viewer": {
+    "notFound": "Fails nav atrasts.",
+    "videoSoon": "Video atskaņošana būs pieejama vēlāk."
   }
 }
