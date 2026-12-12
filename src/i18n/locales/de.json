@@ -150,7 +150,7 @@
     "intro": "LuminaLab nutzt deinen eigenen Google-OAuth-Client. Es werden keine Daten an einen LuminaLab-Server gesendet.",
     "steps": "Einrichtung",
     "step1": "1. Erstelle in der Google Cloud Console ein Projekt und aktiviere die Google Photos Picker API.",
-    "step2": "2. Erstelle einen OAuth-Client vom Typ Android mit dem Paketnamen {{package}} und dem SHA-1-Fingerabdruck aus dem Build-Protokoll des APK-Workflows.",
+    "step2": "2. Erstelle einen OAuth-Client vom Typ Android mit dem Paketnamen {{package}} und dem SHA-1-Fingerabdruck des Signaturschlüssels dieser App (siehe Projektdokumentation).",
     "step3": "3. Füge auf dem OAuth-Zustimmungsbildschirm dein Google-Konto als Testnutzer hinzu.",
     "step4": "4. Trage unten die Client-ID ein. Sie wird verschlüsselt auf diesem Gerät gespeichert.",
     "clientIdAndroid": "Android-Client-ID",
@@ -168,7 +168,14 @@
     "disconnect": "Konto trennen",
     "optional": "Optional: Fotos und Videos aus deiner Galerie kannst du ohne jede Einrichtung hinzufügen. Diese Anbindung brauchst du nur für den direkten Zugriff auf deine Google-Fotos-Mediathek.",
     "showSteps": "Anleitung anzeigen",
-    "hideSteps": "Anleitung ausblenden"
+    "hideSteps": "Anleitung ausblenden",
+    "readyEmbedded": "Google Fotos ist in dieser Version von LuminaLab bereits eingerichtet. Öffne ein Projekt und tippe auf den Google-Fotos-Button. Du musst dich nur mit deinem Google-Konto anmelden.",
+    "useOwn": "Eigene Client-ID verwenden (Experten)",
+    "hideOwn": "Experten-Optionen ausblenden",
+    "expertShow": "Eigene Client-ID (Experten)",
+    "expertHide": "Experteneinstellungen ausblenden",
+    "builtInYes": "Diese App-Version hat eine Google-Client-ID eingebaut. Du musst nichts einrichten.",
+    "builtInNo": "Diese App-Version hat keine Google-Client-ID eingebaut. Eine eigene einzutragen ist nur für Fortgeschrittene gedacht."
   },
   "photos": {
     "authorizing": "Anmeldung bei Google ...",
@@ -189,5 +196,44 @@
       "cancelled": "Abgebrochen.",
       "storage_failed": "Die Medien konnten nicht im Projekt gespeichert werden."
     }
+  },
+  "gallery": {
+    "settings": "Einstellungen",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Alle",
+      "photos": "Fotos",
+      "videos": "Videos",
+      "favorites": "Favoriten",
+      "tag": "Tags",
+      "hidden": "Ausgeblendet"
+    },
+    "pickTag": "Wähle ein Tag, um passende Medien zu sehen.",
+    "noTags": "Noch keine Tags. Du kannst Medien im Betrachter Tags zuweisen.",
+    "loadFromGoogle": "Aus Google Fotos laden",
+    "loadFromDevice": "Aus Geräte-Galerie laden",
+    "deviceAdded": "{{count}} Elemente hinzugefügt.",
+    "deviceFailed": "Die Medien konnten nicht hinzugefügt werden.",
+    "emptyAll": "Deine Galerie ist leer. Lade Fotos und Videos mit den Schaltflächen oben.",
+    "emptyFiltered": "Kein Medium passt zu diesem Filter.",
+    "loadFailed": "Die Galerie konnte nicht geladen werden.",
+    "video": "Video",
+    "missingFile": "Datei fehlt auf diesem Gerät",
+    "ratingLabel": "{{count}} von 5 Sternen",
+    "openGoogleSettings": "Google-Einstellungen öffnen"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rot",
+      "orange": "Orange",
+      "yellow": "Gelb",
+      "green": "Grün",
+      "blue": "Blau",
+      "purple": "Violett"
+    }
+  },
+  "viewer": {
+    "notFound": "Medium nicht gefunden.",
+    "videoSoon": "Die Videowiedergabe folgt in einem späteren Schritt."
   }
 }

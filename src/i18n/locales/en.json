@@ -150,7 +150,7 @@
     "intro": "LuminaLab uses your own Google OAuth client. Nothing is sent to a LuminaLab server.",
     "steps": "Setup",
     "step1": "1. In Google Cloud Console, create a project and enable the Google Photos Picker API.",
-    "step2": "2. Create an OAuth client of type Android with the package name {{package}} and the SHA-1 fingerprint from the build log of the APK workflow.",
+    "step2": "2. Create an OAuth client of type Android with the package name {{package}} and the SHA-1 fingerprint of the signing key of this app (see the project documentation).",
     "step3": "3. On the OAuth consent screen, add your Google account as a test user.",
     "step4": "4. Enter the client ID below. It is stored encrypted on this device.",
     "clientIdAndroid": "Android client ID",
@@ -168,7 +168,14 @@
     "disconnect": "Disconnect account",
     "optional": "Optional: You can add photos and videos from your gallery without any setup. This connection is only needed for direct access to your Google Photos library.",
     "showSteps": "Show setup guide",
-    "hideSteps": "Hide setup guide"
+    "hideSteps": "Hide setup guide",
+    "readyEmbedded": "Google Photos is already set up in this version of LuminaLab. Open a project and tap the Google Photos button. You only need to sign in with your Google account.",
+    "useOwn": "Use my own client ID (advanced)",
+    "hideOwn": "Hide advanced options",
+    "expertShow": "Own client ID (experts)",
+    "expertHide": "Hide expert settings",
+    "builtInYes": "This app version has a Google client ID built in. You do not need to set anything up.",
+    "builtInNo": "This app version has no Google client ID built in. Adding your own is only for advanced users."
   },
   "photos": {
     "authorizing": "Signing in to Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Cancelled.",
       "storage_failed": "The media could not be saved to the project."
     }
+  },
+  "gallery": {
+    "settings": "Settings",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "All",
+      "photos": "Photos",
+      "videos": "Videos",
+      "favorites": "Favorites",
+      "tag": "Tags",
+      "hidden": "Hidden"
+    },
+    "pickTag": "Choose a tag to see matching media.",
+    "noTags": "No tags yet. You can add tags to media in the viewer.",
+    "loadFromGoogle": "Load from Google Photos",
+    "loadFromDevice": "Load from device gallery",
+    "deviceAdded": "{{count}} items added.",
+    "deviceFailed": "The media could not be added.",
+    "emptyAll": "Your gallery is empty. Load photos and videos with the buttons above.",
+    "emptyFiltered": "No media matches this filter.",
+    "loadFailed": "The gallery could not be loaded.",
+    "video": "Video",
+    "missingFile": "File is missing on this device",
+    "ratingLabel": "{{count}} of 5 stars",
+    "openGoogleSettings": "Open Google settings"
+  },
+  "tags": {
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple"
+    }
+  },
+  "viewer": {
+    "notFound": "Media not found.",
+    "videoSoon": "Video playback is added in a later step."
   }
 }
