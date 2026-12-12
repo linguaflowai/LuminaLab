@@ -168,7 +168,14 @@
     "disconnect": "Account loskoppelen",
     "optional": "Optioneel: je kunt foto's en video's uit je galerij toevoegen zonder enige configuratie. Deze koppeling heb je alleen nodig voor directe toegang tot je Google Foto's-bibliotheek.",
     "showSteps": "Instructies weergeven",
-    "hideSteps": "Instructies verbergen"
+    "hideSteps": "Instructies verbergen",
+    "readyEmbedded": "Google Foto's is al ingesteld in deze versie van LuminaLab. Open een project en tik op de Google Foto's-knop. Je hoeft je alleen maar aan te melden met je Google-account.",
+    "useOwn": "Eigen client-ID gebruiken (experts)",
+    "hideOwn": "Expertopties verbergen",
+    "expertShow": "Eigen client-ID (experts)",
+    "expertHide": "Expertinstellingen verbergen",
+    "builtInYes": "Deze app-versie heeft een ingebouwde Google-client-ID. Je hoeft niets in te stellen.",
+    "builtInNo": "Deze app-versie heeft geen ingebouwde Google-client-ID. Het invoeren van een eigen ID is alleen bedoeld voor gevorderden."
   },
   "photos": {
     "authorizing": "Inloggen bij Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Geannuleerd.",
       "storage_failed": "De media konden niet in het project worden opgeslagen."
     }
+  },
+  "gallery": {
+    "settings": "Instellingen",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Alle",
+      "photos": "Foto's",
+      "videos": "Video's",
+      "favorites": "Favorieten",
+      "tag": "Tags",
+      "hidden": "Verborgen"
+    },
+    "pickTag": "Kies een tag om bijbehorende media te bekijken.",
+    "noTags": "Nog geen tags. Je kunt media tags toewijzen in de viewer.",
+    "loadFromGoogle": "Laden vanuit Google Foto's",
+    "loadFromDevice": "Laden vanuit apparaatgalerij",
+    "deviceAdded": "{{count}} items toegevoegd.",
+    "deviceFailed": "De media konden niet worden toegevoegd.",
+    "emptyAll": "Je galerij is leeg. Laad foto's en video's met de knoppen hierboven.",
+    "emptyFiltered": "Geen media komen overeen met dit filter.",
+    "loadFailed": "De galerij kon niet worden geladen.",
+    "video": "Video",
+    "missingFile": "Bestand ontbreekt op dit apparaat",
+    "ratingLabel": "{{count}} van 5 sterren",
+    "openGoogleSettings": "Google-instellingen openen"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rood",
+      "orange": "Oranje",
+      "yellow": "Geel",
+      "green": "Groen",
+      "blue": "Blauw",
+      "purple": "Paars"
+    }
+  },
+  "viewer": {
+    "notFound": "Media niet gevonden.",
+    "videoSoon": "Het afspelen van video's volgt in een latere update."
   }
 }

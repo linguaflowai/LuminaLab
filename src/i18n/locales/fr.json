@@ -168,7 +168,14 @@
     "disconnect": "Déconnecter le compte",
     "optional": "Facultatif : vous pouvez ajouter des photos et des vidéos depuis votre galerie sans aucune configuration. Cette connexion n'est nécessaire que pour accéder directement à votre bibliothèque Google Photos.",
     "showSteps": "Afficher les instructions",
-    "hideSteps": "Masquer les instructions"
+    "hideSteps": "Masquer les instructions",
+    "readyEmbedded": "Google Photos est déjà configuré dans cette version de LuminaLab. Ouvrez un projet et appuyez sur le bouton Google Photos. Il vous suffit de vous connecter avec votre compte Google.",
+    "useOwn": "Utiliser un ID client personnalisé (experts)",
+    "hideOwn": "Masquer les options avancées",
+    "expertShow": "ID client personnalisé (experts)",
+    "expertHide": "Masquer les paramètres avancés",
+    "builtInYes": "Cette version de l'application intègre un ID client Google. Aucune configuration n'est requise.",
+    "builtInNo": "Cette version de l'application n'intègre pas d'ID client Google. L'ajout d'un ID personnalisé est réservé aux utilisateurs avancés."
   },
   "photos": {
     "authorizing": "Connexion à Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Annulé.",
       "storage_failed": "Impossible d'enregistrer les médias dans le projet."
     }
+  },
+  "gallery": {
+    "settings": "Paramètres",
+    "filterLabel": "Filtre",
+    "filters": {
+      "all": "Tous",
+      "photos": "Photos",
+      "videos": "Vidéos",
+      "favorites": "Favoris",
+      "tag": "Tags",
+      "hidden": "Masqués"
+    },
+    "pickTag": "Choisissez un tag pour afficher les médias correspondants.",
+    "noTags": "Aucun tag pour le moment. Vous pouvez attribuer des tags aux médias dans la visionneuse.",
+    "loadFromGoogle": "Charger depuis Google Photos",
+    "loadFromDevice": "Charger depuis la galerie de l'appareil",
+    "deviceAdded": "{{count}} éléments ajoutés.",
+    "deviceFailed": "Impossible d'ajouter les médias.",
+    "emptyAll": "Votre galerie est vide. Chargez des photos et des vidéos à l'aide des boutons ci-dessus.",
+    "emptyFiltered": "Aucun média ne correspond à ce filtre.",
+    "loadFailed": "Impossible de charger la galerie.",
+    "video": "Vidéo",
+    "missingFile": "Fichier absent sur cet appareil",
+    "ratingLabel": "{{count}} sur 5 étoiles",
+    "openGoogleSettings": "Ouvrir les paramètres Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "purple": "Violet"
+    }
+  },
+  "viewer": {
+    "notFound": "Média introuvable.",
+    "videoSoon": "La lecture vidéo sera disponible dans une prochaine mise à jour."
   }
 }

@@ -168,7 +168,14 @@
     "disconnect": "Katkaise yhteys tiliin",
     "optional": "Valinnainen: Voit lisätä valokuvia ja videoita galleriastasi ilman erillisiä asetuksia. Tätä yhteyttä tarvitaan vain, jos haluat käyttää Google Kuvat -kirjastoasi suoraan.",
     "showSteps": "Näytä ohjeet",
-    "hideSteps": "Piilota ohjeet"
+    "hideSteps": "Piilota ohjeet",
+    "readyEmbedded": "Google Kuvat on jo määritetty tässä LuminaLab-versiossa. Avaa projekti ja napauta Google Kuvat -painiketta. Sinun tarvitsee vain kirjautua sisään Google-tililläsi.",
+    "useOwn": "Käytä omaa asiakastunnusta (asiantuntijoille)",
+    "hideOwn": "Piilota asiantuntija-asetukset",
+    "expertShow": "Oma asiakastunnus (asiantuntijoille)",
+    "expertHide": "Piilota asiantuntija-asetukset",
+    "builtInYes": "Tässä sovellusversiossa on sisäänrakennettu Google-asiakastunnus. Mitään ei tarvitse määrittää.",
+    "builtInNo": "Tässä sovellusversiossa ei ole sisäänrakennettua Google-asiakastunnusta. Oman tunnuksen syöttäminen on tarkoitettu vain kokeneille käyttäjille."
   },
   "photos": {
     "authorizing": "Kirjaudutaan Googleen...",
@@ -189,5 +196,44 @@
       "cancelled": "Peruutettu.",
       "storage_failed": "Medioiden tallentaminen projektiin epäonnistui."
     }
+  },
+  "gallery": {
+    "settings": "Asetukset",
+    "filterLabel": "Suodatin",
+    "filters": {
+      "all": "Kaikki",
+      "photos": "Kuvat",
+      "videos": "Videot",
+      "favorites": "Suosikit",
+      "tag": "Tunnisteet",
+      "hidden": "Piilotetut"
+    },
+    "pickTag": "Valitse tunniste nähdäksesi vastaavat mediat.",
+    "noTags": "Ei vielä tunnisteita. Voit lisätä tunnisteita medialle katseluohjelmassa.",
+    "loadFromGoogle": "Lataa Google Kuvista",
+    "loadFromDevice": "Lataa laitteen galleriasta",
+    "deviceAdded": "{{count}} kohdetta lisätty.",
+    "deviceFailed": "Medioiden lisääminen epäonnistui.",
+    "emptyAll": "Galleriasi on tyhjä. Lataa kuvia ja videoita yllä olevilla painikkeilla.",
+    "emptyFiltered": "Mikään media ei vastaa tätä suodatinta.",
+    "loadFailed": "Gallerian lataaminen epäonnistui.",
+    "video": "Video",
+    "missingFile": "Tiedosto puuttuu tältä laitteelta",
+    "ratingLabel": "{{count}} / 5 tähteä",
+    "openGoogleSettings": "Avaa Google-asetukset"
+  },
+  "tags": {
+    "colors": {
+      "red": "Punainen",
+      "orange": "Oranssi",
+      "yellow": "Keltainen",
+      "green": "Vihreä",
+      "blue": "Sininen",
+      "purple": "Violetti"
+    }
+  },
+  "viewer": {
+    "notFound": "Mediaa ei löytynyt.",
+    "videoSoon": "Videon toisto lisätään myöhemmässä päivityksessä."
   }
 }

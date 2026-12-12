@@ -168,7 +168,14 @@
     "disconnect": "Desconectar cuenta",
     "optional": "Opcional: puedes añadir fotos y vídeos de tu galería sin necesidad de configuración. Solo necesitas esta conexión para acceder directamente a tu biblioteca de Google Fotos.",
     "showSteps": "Mostrar instrucciones",
-    "hideSteps": "Ocultar instrucciones"
+    "hideSteps": "Ocultar instrucciones",
+    "readyEmbedded": "Google Fotos ya está configurado en esta versión de LuminaLab. Abre un proyecto y toca el botón de Google Fotos. Solo necesitas iniciar sesión con tu cuenta de Google.",
+    "useOwn": "Usar ID de cliente propia (avanzado)",
+    "hideOwn": "Ocultar opciones avanzadas",
+    "expertShow": "ID de cliente propia (avanzado)",
+    "expertHide": "Ocultar ajustes avanzados",
+    "builtInYes": "Esta versión de la aplicación tiene integrada una ID de cliente de Google. No tienes que configurar nada.",
+    "builtInNo": "Esta versión de la aplicación no tiene integrada una ID de cliente de Google. Introducir una propia está pensado solo para usuarios avanzados."
   },
   "photos": {
     "authorizing": "Iniciando sesión en Google...",
@@ -189,5 +196,44 @@
       "cancelled": "Cancelado.",
       "storage_failed": "No se han podido guardar los archivos multimedia en el proyecto."
     }
+  },
+  "gallery": {
+    "settings": "Ajustes",
+    "filterLabel": "Filtro",
+    "filters": {
+      "all": "Todos",
+      "photos": "Fotos",
+      "videos": "Vídeos",
+      "favorites": "Favoritos",
+      "tag": "Etiquetas",
+      "hidden": "Ocultos"
+    },
+    "pickTag": "Elige una etiqueta para ver los archivos multimedia correspondientes.",
+    "noTags": "Aún no hay etiquetas. Puedes asignar etiquetas a los archivos en el visor.",
+    "loadFromGoogle": "Cargar desde Google Fotos",
+    "loadFromDevice": "Cargar desde la galería del dispositivo",
+    "deviceAdded": "{{count}} elementos añadidos.",
+    "deviceFailed": "No se pudieron añadir los archivos multimedia.",
+    "emptyAll": "Tu galería está vacía. Carga fotos y vídeos con los botones de arriba.",
+    "emptyFiltered": "Ningún archivo multimedia coincide con este filtro.",
+    "loadFailed": "No se pudo cargar la galería.",
+    "video": "Vídeo",
+    "missingFile": "El archivo no se encuentra en este dispositivo",
+    "ratingLabel": "{{count}} de 5 estrellas",
+    "openGoogleSettings": "Abrir ajustes de Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rojo",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "blue": "Azul",
+      "purple": "Violeta"
+    }
+  },
+  "viewer": {
+    "notFound": "Archivo multimedia no encontrado.",
+    "videoSoon": "La reproducción de vídeo estará disponible en una futura actualización."
   }
 }

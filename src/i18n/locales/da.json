@@ -168,7 +168,14 @@
     "disconnect": "Afbryd forbindelse til konto",
     "optional": "Valgfrit: Du kan tilføje billeder og videoer fra dit galleri uden opsætning. Denne forbindelse er kun nødvendig for direkte adgang til dit Google Fotos-bibliotek.",
     "showSteps": "Vis vejledning",
-    "hideSteps": "Skjul vejledning"
+    "hideSteps": "Skjul vejledning",
+    "readyEmbedded": "Google Fotos er allerede konfigureret i denne version af LuminaLab. Åbn et projekt og tryk på Google Fotos-knappen. Du skal blot logge ind med din Google-konto.",
+    "useOwn": "Brug eget klient-id (eksperter)",
+    "hideOwn": "Skjul ekspertindstillinger",
+    "expertShow": "Eget klient-id (eksperter)",
+    "expertHide": "Skjul ekspertindstillinger",
+    "builtInYes": "Denne app-version har et indbygget Google-klient-id. Du behøver ikke at konfigurere noget.",
+    "builtInNo": "Denne app-version har ikke et indbygget Google-klient-id. Det er kun beregnet til øvede brugere at indtaste et eget."
   },
   "photos": {
     "authorizing": "Logger ind på Google ...",
@@ -189,5 +196,44 @@
       "cancelled": "Annulleret.",
       "storage_failed": "Medierne kunne ikke gemmes i projektet."
     }
+  },
+  "gallery": {
+    "settings": "Indstillinger",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Alle",
+      "photos": "Fotos",
+      "videos": "Videoer",
+      "favorites": "Favoritter",
+      "tag": "Tags",
+      "hidden": "Skjulte"
+    },
+    "pickTag": "Vælg et tag for at se matchende medier.",
+    "noTags": "Ingen tags endnu. Du kan tildele tags til medier i fremviseren.",
+    "loadFromGoogle": "Indlæs fra Google Fotos",
+    "loadFromDevice": "Indlæs fra enhedens galleri",
+    "deviceAdded": "{{count}} elementer tilføjet.",
+    "deviceFailed": "Medierne kunne ikke tilføjes.",
+    "emptyAll": "Dit galleri er tomt. Indlæs fotos og videoer ved hjælp af knapperne ovenfor.",
+    "emptyFiltered": "Ingen medier matcher dette filter.",
+    "loadFailed": "Galleriet kunne ikke indlæses.",
+    "video": "Video",
+    "missingFile": "Filen mangler på denne enhed",
+    "ratingLabel": "{{count}} ud af 5 stjerner",
+    "openGoogleSettings": "Åbn Google-indstillinger"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rød",
+      "orange": "Orange",
+      "yellow": "Gul",
+      "green": "Grøn",
+      "blue": "Blå",
+      "purple": "Lilla"
+    }
+  },
+  "viewer": {
+    "notFound": "Medie ikke fundet.",
+    "videoSoon": "Videoafspilning tilføjes i en senere opdatering."
   }
 }

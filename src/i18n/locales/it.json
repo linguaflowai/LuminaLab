@@ -168,7 +168,14 @@
     "disconnect": "Disconnetti account",
     "optional": "Facoltativo: puoi aggiungere foto e video dalla tua galleria senza alcuna configurazione. Questa connessione è necessaria solo per l'accesso diretto alla tua libreria di Google Foto.",
     "showSteps": "Mostra istruzioni",
-    "hideSteps": "Nascondi istruzioni"
+    "hideSteps": "Nascondi istruzioni",
+    "readyEmbedded": "Google Foto è già configurato in questa versione di LuminaLab. Apri un progetto e tocca il pulsante Google Foto. Devi solo accedere con il tuo account Google.",
+    "useOwn": "Usa un Client ID personalizzato (esperti)",
+    "hideOwn": "Nascondi opzioni esperti",
+    "expertShow": "Client ID personalizzato (esperti)",
+    "expertHide": "Nascondi impostazioni esperti",
+    "builtInYes": "Questa versione dell'app ha un Client ID Google integrato. Non devi configurare nulla.",
+    "builtInNo": "Questa versione dell'app non ha un Client ID Google integrato. L'inserimento di un ID personalizzato è riservato agli utenti esperti."
   },
   "photos": {
     "authorizing": "Accesso a Google in corso...",
@@ -189,5 +196,44 @@
       "cancelled": "Annullato.",
       "storage_failed": "Impossibile salvare i file multimediali nel progetto."
     }
+  },
+  "gallery": {
+    "settings": "Impostazioni",
+    "filterLabel": "Filtri",
+    "filters": {
+      "all": "Tutti",
+      "photos": "Foto",
+      "videos": "Video",
+      "favorites": "Preferiti",
+      "tag": "Tag",
+      "hidden": "Nascosti"
+    },
+    "pickTag": "Seleziona un tag per visualizzare i file multimediali corrispondenti.",
+    "noTags": "Nessun tag disponibile. Puoi assegnare tag ai file multimediali nel visualizzatore.",
+    "loadFromGoogle": "Carica da Google Foto",
+    "loadFromDevice": "Carica dalla galleria del dispositivo",
+    "deviceAdded": "{{count}} elementi aggiunti.",
+    "deviceFailed": "Impossibile aggiungere i file multimediali.",
+    "emptyAll": "La tua galleria è vuota. Carica foto e video usando i pulsanti in alto.",
+    "emptyFiltered": "Nessun elemento corrisponde a questo filtro.",
+    "loadFailed": "Impossibile caricare la galleria.",
+    "video": "Video",
+    "missingFile": "File mancante sul dispositivo",
+    "ratingLabel": "{{count}} stelle su 5",
+    "openGoogleSettings": "Apri impostazioni Google"
+  },
+  "tags": {
+    "colors": {
+      "red": "Rosso",
+      "orange": "Arancione",
+      "yellow": "Giallo",
+      "green": "Verde",
+      "blue": "Blu",
+      "purple": "Viola"
+    }
+  },
+  "viewer": {
+    "notFound": "Elemento multimediale non trovato.",
+    "videoSoon": "La riproduzione video sarà disponibile in un aggiornamento futuro."
   }
 }

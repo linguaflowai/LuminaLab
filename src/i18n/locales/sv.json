@@ -168,7 +168,14 @@
     "disconnect": "Koppla från konto",
     "optional": "Valfritt: Du kan lägga till foton och videor från ditt galleri utan att konfigurera något. Denna anslutning behövs endast för direkt åtkomst till ditt Google Foton-bibliotek.",
     "showSteps": "Visa instruktioner",
-    "hideSteps": "Dölj instruktioner"
+    "hideSteps": "Dölj instruktioner",
+    "readyEmbedded": "Google Foton är redan konfigurerat i den här versionen av LuminaLab. Öppna ett projekt och tryck på knappen för Google Foton. Du behöver bara logga in med ditt Google-konto.",
+    "useOwn": "Använd eget klient-ID (avancerat)",
+    "hideOwn": "Dölj avancerade alternativ",
+    "expertShow": "Eget klient-ID (avancerat)",
+    "expertHide": "Dölj avancerade inställningar",
+    "builtInYes": "Den här appversionen har ett inbyggt Google-klient-ID. Du behöver inte konfigurera något.",
+    "builtInNo": "Den här appversionen har inget inbyggt Google-klient-ID. Att ange ett eget är endast avsett för avancerade användare."
   },
   "photos": {
     "authorizing": "Loggar in på Google ...",
@@ -189,5 +196,44 @@
       "cancelled": "Avbruten.",
       "storage_failed": "Medierna kunde inte sparas i projektet."
     }
+  },
+  "gallery": {
+    "settings": "Inställningar",
+    "filterLabel": "Filter",
+    "filters": {
+      "all": "Alla",
+      "photos": "Foton",
+      "videos": "Videor",
+      "favorites": "Favoriter",
+      "tag": "Taggar",
+      "hidden": "Dolda"
+    },
+    "pickTag": "Välj en tagg för att se matchande media.",
+    "noTags": "Inga taggar ännu. Du kan tilldela taggar till media i visningsläget.",
+    "loadFromGoogle": "Läs in från Google Foton",
+    "loadFromDevice": "Läs in från enhetens galleri",
+    "deviceAdded": "{{count}} objekt har lagts till.",
+    "deviceFailed": "Det gick inte att lägga till mediet.",
+    "emptyAll": "Ditt galleri är tomt. Läs in foton och videor med knapparna ovan.",
+    "emptyFiltered": "Inget medium matchar detta filter.",
+    "loadFailed": "Det gick inte att läsa in galleriet.",
+    "video": "Video",
+    "missingFile": "Filen saknas på den här enheten",
+    "ratingLabel": "{{count}} av 5 stjärnor",
+    "openGoogleSettings": "Öppna Google-inställningar"
+  },
+  "tags": {
+    "colors": {
+      "red": "Röd",
+      "orange": "Orange",
+      "yellow": "Gul",
+      "green": "Grön",
+      "blue": "Blå",
+      "purple": "Lila"
+    }
+  },
+  "viewer": {
+    "notFound": "Mediet hittades inte.",
+    "videoSoon": "Videouppspelning kommer i ett senare skede."
   }
 }
