@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Medium nicht gefunden.",
-    "videoSoon": "Die Videowiedergabe folgt in einem späteren Schritt."
+    "videoSoon": "Die Videowiedergabe folgt in einem späteren Schritt.",
+    "rating": "Bewertung",
+    "starLabel": "{{count}} Sterne",
+    "colorTags": "Farb-Tags",
+    "keywords": "Schlagwörter",
+    "noKeywords": "Noch keine Schlagwörter.",
+    "keywordPlaceholder": "Neues Schlagwort",
+    "addKeyword": "Schlagwort hinzufügen",
+    "removeKeyword": "Schlagwort {{name}} entfernen",
+    "description": "Beschreibung",
+    "hiddenNotice": "Dieses Medium ist ausgeblendet und erscheint nicht unter „Alle“.",
+    "hide": "Ausblenden",
+    "unhide": "Wieder einblenden",
+    "delete": "Löschen",
+    "deleteTitle": "Dieses Medium löschen?",
+    "deleteMessage": "Das Medium und seine lokale Datei werden aus LuminaLab entfernt. Dein Original in der Geräte-Galerie oder bei Google Fotos bleibt unverändert.",
+    "saveFailed": "Die Änderung konnte nicht gespeichert werden."
   }
 }

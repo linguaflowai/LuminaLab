@@ -234,6 +234,22 @@
   },
   "viewer": {
     "notFound": "Media not found.",
-    "videoSoon": "Video playback is added in a later step."
+    "videoSoon": "Video playback is added in a later step.",
+    "rating": "Rating",
+    "starLabel": "{{count}} stars",
+    "colorTags": "Color tags",
+    "keywords": "Keywords",
+    "noKeywords": "No keywords yet.",
+    "keywordPlaceholder": "New keyword",
+    "addKeyword": "Add keyword",
+    "removeKeyword": "Remove keyword {{name}}",
+    "description": "Description",
+    "hiddenNotice": "This item is hidden and does not appear under All.",
+    "hide": "Hide",
+    "unhide": "Show again",
+    "delete": "Delete",
+    "deleteTitle": "Delete this item?",
+    "deleteMessage": "The item and its local file are removed from LuminaLab. Your original in the device gallery or in Google Photos is not changed.",
+    "saveFailed": "The change could not be saved."
   }
 }
