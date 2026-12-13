@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
+import { MediaInfo } from '../components/MediaInfo';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { COLOR_TAG_HEX } from '../config/colorTags';
 import {
@@ -297,6 +298,8 @@ export function ViewerScreen(): ReactElement {
           <AppText>{item.description}</AppText>
         </View>
       ) : null}
+
+      <MediaInfo item={item} />
 
       <View style={styles.section}>
         <AppButton label={item.hidden ? t('viewer.unhide') : t('viewer.hide')} variant="secondary" onPress={handleToggleHidden} />

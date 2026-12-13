@@ -1,10 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { memo, useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import {
   ActivityIndicator,
   FlatList,
   Image,
-  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -15,16 +14,16 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { IconButton, type IconName } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { APP_INFO } from '../config/appInfo';
 import { COLOR_TAG_HEX } from '../config/colorTags';
 import { addMediaItems, listTags, queryMedia } from '../db/projectsRepository';
-import { useGooglePhotosImport } from '../hooks/useGooglePhotosImport';
+import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
 import { pickFromGallery } from '../services/devicePicker';
+import { backfillTakenAt } from '../services/takenAtBackfill';
 import { getGalleryQuery, setGalleryQuery } from '../state/galleryState';
 import { useTheme } from '../theme/ThemeContext';
 import {
@@ -37,8 +36,8 @@ import {
   type TagCount,
 } from '../types/project';
 
-const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag', 'hidden'];
 const LOGO: ImageSourcePropType = require('../../assets/logo.png') as ImageSourcePropType;
+const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag', 'hidden'];
 const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
   all: 'grid-outline',
   photos: 'image-outline',
@@ -50,7 +49,6 @@ const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
 const COLUMNS = 3;
 const GAP = 4;
 const PADDING = 12;
-const BUSY_PHASES = ['authorizing', 'creating', 'waiting', 'downloading'] as const;
 const OVERLAY_BACKGROUND = 'rgba(0, 0, 0, 0.6)';
 const OVERLAY_TEXT = '#FFFFFF';
 
@@ -69,6 +67,7 @@ interface ChipProps {
 
 function Chip({ label, selected, onPress, dotColor, icon }: ChipProps): ReactElement {
   const { theme } = useTheme();
+  const foreground = selected ? theme.colors.accentText : theme.colors.textPrimary;
   return (
     <Pressable
       accessibilityRole="button"
@@ -86,13 +85,9 @@ function Chip({ label, selected, onPress, dotColor, icon }: ChipProps): ReactEle
       ]}
     >
       {dotColor !== undefined ? <View style={[styles.chipDot, { backgroundColor: dotColor }]} /> : null}
-      {icon !== undefined ? (
-        <Ionicons name={icon} size={20} color={selected ? theme.colors.accentText : theme.colors.textPrimary} />
-      ) : null}
+      {icon !== undefined ? <Ionicons name={icon} size={20} color={foreground} /> : null}
       {icon === undefined || selected ? (
-        <AppText style={{ color: selected ? theme.colors.accentText : theme.colors.textPrimary, fontWeight: '600' }}>
-          {label}
-        </AppText>
+        <AppText style={{ color: foreground, fontWeight: '600' }}>{label}</AppText>
       ) : null}
     </Pressable>
   );
@@ -168,7 +163,7 @@ const MediaTile = memo(function MediaTile({
 });
 
 export function GalleryScreen(): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const { push } = useNavigation();
   const { width } = useWindowDimensions();
@@ -219,9 +214,20 @@ export function GalleryScreen(): ReactElement {
     void load(query);
   }, [query, load]);
 
-  const google = useGooglePhotosImport(LIBRARY_ID, refresh);
-  const googleState = google.state;
-  const googleBusy = (BUSY_PHASES as readonly string[]).includes(googleState.phase);
+  // Traegt das Aufnahmedatum fuer aeltere Medien einmalig nach und laedt die Liste danach neu.
+  useEffect(() => {
+    let active = true;
+    backfillTakenAt()
+      .then((updated) => {
+        if (active && updated > 0) {
+          refresh();
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [refresh]);
 
   const handleOpen = useCallback(
     (id: string): void => {
@@ -231,11 +237,8 @@ export function GalleryScreen(): ReactElement {
   );
 
   const handleDevicePick = async (): Promise<void> => {
-    if (deviceBusy || googleBusy) {
+    if (deviceBusy) {
       return;
-    }
-    if (googleState.phase === 'done' || googleState.phase === 'error') {
-      google.reset();
     }
     setDeviceBusy(true);
     setNotice(null);
@@ -253,14 +256,6 @@ export function GalleryScreen(): ReactElement {
     }
   };
 
-  const handleGoogle = (): void => {
-    if (deviceBusy || googleBusy) {
-      return;
-    }
-    setNotice(null);
-    void google.start();
-  };
-
   const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
@@ -272,90 +267,55 @@ export function GalleryScreen(): ReactElement {
   };
 
   const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
+  const language = i18n.language;
+  const todayLabel = t('gallery.today');
+  const yesterdayLabel = t('gallery.yesterday');
 
-  const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<MediaItem>): ReactElement => (
-      <MediaTile
-        item={item}
-        size={tileSize}
-        accessibilityLabel={
-          item.rating > 0 ? `${item.filename}, ${t('gallery.ratingLabel', { count: item.rating })}` : item.filename
-        }
-        videoLabel={t('gallery.video')}
-        missingLabel={t('gallery.missingFile')}
-        onPress={handleOpen}
-      />
-    ),
+  const rows = useMemo(
+    () => buildRows(items, COLUMNS, { today: todayLabel, yesterday: yesterdayLabel }, language),
+    [items, todayLabel, yesterdayLabel, language],
+  );
+
+  const renderRow = useCallback(
+    ({ item: row }: ListRenderItemInfo<GalleryRow>): ReactElement => {
+      if (row.kind === 'header') {
+        return (
+          <AppText variant="heading" accessibilityRole="header" style={styles.sectionHeader}>
+            {row.title}
+          </AppText>
+        );
+      }
+      return (
+        <View style={styles.tileRow}>
+          {row.items.map((media) => (
+            <MediaTile
+              key={media.id}
+              item={media}
+              size={tileSize}
+              accessibilityLabel={
+                media.rating > 0
+                  ? `${media.filename}, ${t('gallery.ratingLabel', { count: media.rating })}`
+                  : media.filename
+              }
+              videoLabel={t('gallery.video')}
+              missingLabel={t('gallery.missingFile')}
+              onPress={handleOpen}
+            />
+          ))}
+        </View>
+      );
+    },
     [tileSize, t, handleOpen],
   );
 
   const tagLabel = (entry: TagCount): string =>
     entry.kind === 'color' && isColorTag(entry.tag) ? t(`tags.colors.${entry.tag}`) : entry.tag;
 
-  const renderImportStatus = (): ReactElement | null => {
-    if (googleState.phase === 'idle') {
-      return null;
-    }
-    if (googleBusy) {
-      return (
-        <View style={[styles.statusBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius }]}>
-          <View style={styles.statusRow}>
-            <ActivityIndicator color={theme.colors.accent} />
-            <AppText style={styles.flex}>
-              {t(`photos.${googleState.phase}`, { current: googleState.current, total: googleState.total })}
-            </AppText>
-          </View>
-          {googleState.phase === 'waiting' && googleState.pickerUri !== null ? (
-            <AppButton
-              label={t('photos.openAgain')}
-              variant="secondary"
-              onPress={() => {
-                if (googleState.pickerUri !== null) {
-                  void Linking.openURL(googleState.pickerUri).catch(() => undefined);
-                }
-              }}
-            />
-          ) : null}
-          <AppButton label={t('common.cancel')} variant="secondary" onPress={google.cancel} />
-        </View>
-      );
-    }
-    if (googleState.phase === 'done') {
-      return (
-        <View style={[styles.statusBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius }]}>
-          <AppText tone="success">{t('photos.done', { count: googleState.added })}</AppText>
-          {googleState.failed > 0 ? (
-            <AppText variant="caption">{t('photos.someFailed', { count: googleState.failed })}</AppText>
-          ) : null}
-          <AppButton label={t('common.ok')} variant="secondary" onPress={google.reset} />
-        </View>
-      );
-    }
-    const code = googleState.errorCode ?? 'api_failed';
-    const needsSetup = code === 'auth_failed';
-    return (
-      <View style={[styles.statusBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius }]}>
-        <AppText tone="danger">{t(code === 'auth_failed' ? 'google.authFailedHint' : code === 'missing_client_id' ? 'google.unavailableHint' : `photos.errors.${code}`)}</AppText>
-        {needsSetup ? (
-          <AppButton
-            label={t('gallery.openGoogleSettings')}
-            variant="secondary"
-            onPress={() => {
-              google.reset();
-              push('googleSetup');
-            }}
-          />
-        ) : null}
-        <AppButton label={t('common.ok')} variant="secondary" onPress={google.reset} />
-      </View>
-    );
-  };
-
   const emptyText = (): string => {
     if (query.filter === 'tag' && query.tag === null) {
       return tags.length > 0 ? t('gallery.pickTag') : t('gallery.noTags');
     }
-    return query.filter === 'all' ? t('gallery.emptyHint') : t('gallery.emptyFiltered');
+    return query.filter === 'all' ? t('gallery.emptyDevice') : t('gallery.emptyFiltered');
   };
 
   return (
@@ -373,25 +333,22 @@ export function GalleryScreen(): ReactElement {
         </AppText>
       </View>
       <View style={styles.actionRow}>
-        <View style={styles.actionGroup}>
-          <IconButton
-            icon="logo-google"
-            label={t('gallery.loadFromGoogle')}
-            variant="primary"
-            onPress={handleGoogle}
-            disabled={deviceBusy || googleBusy}
-          />
-          <IconButton
-            icon="phone-portrait-outline"
-            label={t('gallery.loadFromDevice')}
-            onPress={() => void handleDevicePick()}
-            disabled={deviceBusy || googleBusy}
-          />
-        </View>
+        <IconButton
+          icon="phone-portrait-outline"
+          label={t('gallery.loadFromDevice')}
+          variant="primary"
+          onPress={() => void handleDevicePick()}
+          disabled={deviceBusy}
+        />
         <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
       </View>
 
-      {renderImportStatus()}
+      {deviceBusy ? (
+        <View style={styles.busyRow}>
+          <ActivityIndicator color={theme.colors.accent} />
+          <AppText variant="caption">{t('gallery.importing')}</AppText>
+        </View>
+      ) : null}
       {notice !== null ? (
         <AppText variant="caption" style={styles.notice} accessibilityLiveRegion="polite">
           {notice}
@@ -430,17 +387,19 @@ export function GalleryScreen(): ReactElement {
         </ScrollView>
       ) : null}
 
-      {loadFailed ? <AppText tone="danger" style={styles.notice}>{t('gallery.loadFailed')}</AppText> : null}
+      {loadFailed ? (
+        <AppText tone="danger" style={styles.notice}>
+          {t('gallery.loadFailed')}
+        </AppText>
+      ) : null}
 
       <FlatList
         style={styles.flex}
-        data={items}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        numColumns={COLUMNS}
-        columnWrapperStyle={styles.columnWrapper}
+        data={rows}
+        keyExtractor={(row) => row.key}
+        renderItem={renderRow}
         contentContainerStyle={styles.listContent}
-        initialNumToRender={18}
+        initialNumToRender={10}
         windowSize={7}
         removeClippedSubviews
         ListEmptyComponent={
@@ -474,9 +433,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: PADDING,
     paddingVertical: 8,
   },
-  actionGroup: { flexDirection: 'row', gap: 8 },
-  statusBox: { marginHorizontal: PADDING, marginBottom: 8, padding: 12, gap: 10, borderWidth: 1 },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  busyRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: PADDING, paddingBottom: 8 },
   notice: { paddingHorizontal: PADDING, paddingBottom: 8 },
   chipScroll: { flexGrow: 0 },
   chipRow: { flexDirection: 'row', gap: 8, paddingHorizontal: PADDING, paddingVertical: 6 },
@@ -491,8 +448,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   chipDot: { width: 12, height: 12, borderRadius: 6 },
-  columnWrapper: { gap: GAP },
   listContent: { padding: PADDING, gap: GAP, flexGrow: 1 },
+  sectionHeader: { paddingTop: 12, paddingBottom: 4 },
+  tileRow: { flexDirection: 'row', gap: GAP },
   tile: { overflow: 'hidden' },
   tileImage: { width: '100%', height: '100%' },
   tilePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 6 },

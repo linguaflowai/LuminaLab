@@ -56,11 +56,6 @@ export function SettingsScreen(): ReactElement {
         onPress={() => push('language')}
       />
       <SettingsRow
-        title={t('settings.google')}
-        description={t('settings.googleDescription')}
-        onPress={() => push('googleSetup')}
-      />
-      <SettingsRow
         title={t('settings.themeEditor')}
         description={t('settings.themeEditorDescription')}
         onPress={() => push('themeEditor')}
