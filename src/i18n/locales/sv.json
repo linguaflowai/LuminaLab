@@ -177,7 +177,22 @@
     "expertShow": "Eget klient-ID (avancerat)",
     "expertHide": "Dölj avancerade inställningar",
     "builtInYes": "Den här appversionen har ett inbyggt Google-klient-ID. Du behöver inte konfigurera något.",
-    "builtInNo": "Den här appversionen har inget inbyggt Google-klient-ID. Att ange ett eget är endast avsett för avancerade användare."
+    "builtInNo": "Den här appversionen har inget inbyggt Google-klient-ID. Att ange ett eget är endast avsett för avancerade användare.",
+    "signIn": "Logga in med Google",
+    "signedIn": "Inloggad med Google.",
+    "authFailedHint": "Inloggningen med Google misslyckades. Försök igen. Om problemet kvarstår kan Google-anslutningen för den här versionen vara felaktigt konfigurerad.",
+    "webIntro": "För utvecklare: Google Foton kräver en OAuth-klient av typen webbapplikation i ett Google Cloud-projekt. Den byggs in i appen så att användare bara behöver logga in.",
+    "webStep1": "1. Skapa ett projekt i Google Cloud Console och aktivera Google Photos Picker API.",
+    "webStep2": "2. Konfigurera OAuth-samtyckesskärmen (användartyp Extern) och lägg till ditt Google-konto som testanvändare.",
+    "webStep3": "3. Skapa en OAuth-klient av typen webbapplikation. Ange exakt den här adressen under Auktoriserade omdirigerings-URI:er:",
+    "webStep4": "4. Ange klient-ID och klienthemlighet nedan, eller låt GitHub bygga in dem vid bygget (variabel GOOGLE_WEB_CLIENT_ID, hemlighet GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Obs: Så länge samtyckesskärmen har publiceringsstatusen Testning avslutar Google auktoriseringen efter sju dagar. Du behöver då logga in igen.",
+    "copyRedirect": "Kopiera omdirigeringsadress",
+    "redirectCopied": "Omdirigeringsadress kopierad.",
+    "clientIdWeb": "Webbklient-ID",
+    "clientSecretWeb": "Webbklienthemlighet",
+    "simpleIntro": "Logga in med ditt Google-konto för att välja foton och videor från Google Foton. Du väljer själv vilka medier som ska användas; LuminaLab får endast tillgång till det du väljer. Ingenting skickas till en LuminaLab-server.",
+    "unavailableHint": "Google Foton är inte konfigurerat i den här versionen. Du kan välja media från enhetens galleri i stället."
   },
   "photos": {
     "authorizing": "Loggar in på Google ...",

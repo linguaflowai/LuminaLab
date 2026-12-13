@@ -177,7 +177,22 @@
     "expertShow": "Egen klient-ID (eksperter)",
     "expertHide": "Skjul ekspertinnstillinger",
     "builtInYes": "Denne appversjonen har en innebygd Google-klient-ID. Du trenger ikke å konfigurere noe.",
-    "builtInNo": "Denne appversjonen har ingen innebygd Google-klient-ID. Å legge inn en egen er kun for viderekomne."
+    "builtInNo": "Denne appversjonen har ingen innebygd Google-klient-ID. Å legge inn en egen er kun for viderekomne.",
+    "signIn": "Logg inn med Google",
+    "signedIn": "Logget inn med Google.",
+    "authFailedHint": "Google-påloggingen mislyktes. Prøv igjen. Hvis problemet vedvarer, kan det hende at Google-integrasjonen i denne versjonen er feilkonfigurert.",
+    "webIntro": "For utviklere: Google Foto trenger en OAuth-klient av typen webapplikasjon i et Google Cloud-prosjekt. Den bygges inn i appen slik at brukere enkelt kan logge inn.",
+    "webStep1": "1. Opprett et prosjekt i Google Cloud Console og aktiver Google Photos Picker API.",
+    "webStep2": "2. Konfigurer OAuth-samtykkeskjermen (brukertype Ekstern) og legg til Google-kontoen din som testbruker.",
+    "webStep3": "3. Opprett en OAuth-klient av typen webapplikasjon. Legg inn nøyaktig denne adressen under autoriserte omdirigerings-URI-er:",
+    "webStep4": "4. Legg inn klient-ID og klienthemmelighet nedenfor, eller la GitHub bygge dem inn under kompilering (variabel GOOGLE_WEB_CLIENT_ID, hemmelighet GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Merk: Så lenge samtykkeskjermen har publiseringsstatus Testing, utløper Googles autorisasjon etter sju dager. Du må da logge inn på nytt.",
+    "copyRedirect": "Kopier omdirigeringsadresse",
+    "redirectCopied": "Omdirigeringsadresse kopiert.",
+    "clientIdWeb": "Web-klient-ID",
+    "clientSecretWeb": "Web-klienthemmelighet",
+    "simpleIntro": "Logg inn med Google-kontoen din for å velge bilder og videoer fra Google Foto. Du velger mediene selv; LuminaLab mottar bare det du velger. Ingenting sendes til en LuminaLab-server.",
+    "unavailableHint": "Google Foto er ikke konfigurert i denne versjonen. Du kan laste opp medier fra enhetens galleri i stedet."
   },
   "photos": {
     "authorizing": "Logger på Google ...",

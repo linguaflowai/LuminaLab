@@ -177,7 +177,22 @@
     "expertShow": "Eigen client-ID (experts)",
     "expertHide": "Expertinstellingen verbergen",
     "builtInYes": "Deze app-versie heeft een ingebouwde Google-client-ID. Je hoeft niets in te stellen.",
-    "builtInNo": "Deze app-versie heeft geen ingebouwde Google-client-ID. Het invoeren van een eigen ID is alleen bedoeld voor gevorderden."
+    "builtInNo": "Deze app-versie heeft geen ingebouwde Google-client-ID. Het invoeren van een eigen ID is alleen bedoeld voor gevorderden.",
+    "signIn": "Inloggen met Google",
+    "signedIn": "Ingelogd bij Google.",
+    "authFailedHint": "Inloggen bij Google is mislukt. Probeer het opnieuw. Als het probleem blijft optreden, is de Google-integratie in deze versie mogelijk onjuist geconfigureerd.",
+    "webIntro": "Voor ontwikkelaars: Google Foto's vereist een OAuth-client van het type webapplicatie in een Google Cloud-project. Deze wordt in de app ingebouwd zodat gebruikers zich eenvoudig kunnen aanmelden.",
+    "webStep1": "1. Maak een project aan in de Google Cloud Console en schakel de Google Photos Picker API in.",
+    "webStep2": "2. Stel het OAuth-toestemmingsscherm in (gebruikerstype Extern) en voeg je Google-account toe als testgebruiker.",
+    "webStep3": "3. Maak een OAuth-client van het type webapplicatie aan. Voer exact dit adres in bij Geautoriseerde omleidings-URI's:",
+    "webStep4": "4. Voer hieronder de client-ID en client-secret in, of laat deze door GitHub inbouwen tijdens de build (variabele GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Opmerking: zolang de status van het toestemmingsscherm op 'Testen' staat, beëindigt Google de autorisatie na zeven dagen. Je moet dan opnieuw inloggen.",
+    "copyRedirect": "Omleidingsadres kopiëren",
+    "redirectCopied": "Omleidingsadres gekopieerd.",
+    "clientIdWeb": "Web-client-ID",
+    "clientSecretWeb": "Web-client-secret",
+    "simpleIntro": "Log in met je Google-account om foto's en video's te kiezen uit Google Foto's. Je kiest de media zelf uit; LuminaLab ontvangt alleen wat jij selecteert. Er wordt niets naar een LuminaLab-server verzonden.",
+    "unavailableHint": "Google Foto's is in deze versie niet geconfigureerd. Je kunt media in plaats daarvan laden via de galerij van je apparaat."
   },
   "photos": {
     "authorizing": "Inloggen bij Google...",

@@ -177,7 +177,22 @@
     "expertShow": "ID client personnalisé (experts)",
     "expertHide": "Masquer les paramètres avancés",
     "builtInYes": "Cette version de l'application intègre un ID client Google. Aucune configuration n'est requise.",
-    "builtInNo": "Cette version de l'application n'intègre pas d'ID client Google. L'ajout d'un ID personnalisé est réservé aux utilisateurs avancés."
+    "builtInNo": "Cette version de l'application n'intègre pas d'ID client Google. L'ajout d'un ID personnalisé est réservé aux utilisateurs avancés.",
+    "signIn": "Se connecter avec Google",
+    "signedIn": "Connecté à Google.",
+    "authFailedHint": "La connexion à Google a échoué. Veuillez réessayer. Si le problème persiste, l'intégration Google de cette version est peut-être mal configurée.",
+    "webIntro": "Pour les développeurs : Google Photos nécessite un client OAuth de type application Web dans un projet Google Cloud. Il est intégré à l'application afin que les utilisateurs puissent se connecter.",
+    "webStep1": "1. Créez un projet dans la console Google Cloud et activez l'API Google Photos Picker.",
+    "webStep2": "2. Configurez l'écran de consentement OAuth (type d'utilisateur Externe) et ajoutez votre compte Google en tant qu'utilisateur de test.",
+    "webStep3": "3. Créez un client OAuth de type application Web. Saisissez exactement cette adresse dans les URI de redirection autorisés :",
+    "webStep4": "4. Saisissez l'ID client et le secret client ci-dessous, ou demandez à GitHub de les intégrer lors de la compilation (variable GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Remarque : tant que l'écran de consentement est en mode Test, Google révoque l'autorisation après sept jours. Vous devrez alors vous reconnecter.",
+    "copyRedirect": "Copier l'adresse de redirection",
+    "redirectCopied": "Adresse de redirection copiée.",
+    "clientIdWeb": "ID client Web",
+    "clientSecretWeb": "Secret client Web",
+    "simpleIntro": "Connectez-vous avec votre compte Google pour sélectionner des photos et des vidéos depuis Google Photos. Vous choisissez vous-même les médias ; LuminaLab ne reçoit que ce que vous sélectionnez. Aucune donnée n'est envoyée vers un serveur LuminaLab.",
+    "unavailableHint": "Google Photos n'est pas configuré dans cette version. Vous pouvez charger des médias depuis la galerie de l'appareil à la place."
   },
   "photos": {
     "authorizing": "Connexion à Google...",

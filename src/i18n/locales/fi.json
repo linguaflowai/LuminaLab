@@ -177,7 +177,22 @@
     "expertShow": "Oma asiakastunnus (asiantuntijoille)",
     "expertHide": "Piilota asiantuntija-asetukset",
     "builtInYes": "Tässä sovellusversiossa on sisäänrakennettu Google-asiakastunnus. Mitään ei tarvitse määrittää.",
-    "builtInNo": "Tässä sovellusversiossa ei ole sisäänrakennettua Google-asiakastunnusta. Oman tunnuksen syöttäminen on tarkoitettu vain kokeneille käyttäjille."
+    "builtInNo": "Tässä sovellusversiossa ei ole sisäänrakennettua Google-asiakastunnusta. Oman tunnuksen syöttäminen on tarkoitettu vain kokeneille käyttäjille.",
+    "signIn": "Kirjaudu sisään Googlella",
+    "signedIn": "Kirjauduttu sisään Googleen.",
+    "authFailedHint": "Google-kirjautuminen epäonnistui. Yritä uudelleen. Jos ongelma jatkuu, tämän version Google-yhteys saattaa olla virheellisesti määritetty.",
+    "webIntro": "Kehittäjille: Google Kuvat vaatii verkkosovellustyyppisen OAuth-asiakasohjelman Google Cloud -projektissa. Se integroidaan sovellukseen, jotta käyttäjien tarvitsee vain kirjautua sisään.",
+    "webStep1": "1. Luo projekti Google Cloud Consolessa ja ota Google Photos Picker API käyttöön.",
+    "webStep2": "2. Määritä OAuth-suostumusnäyttö (käyttäjätyyppi: Ulkoinen) ja lisää Google-tilisi testaajaksi.",
+    "webStep3": "3. Luo verkkosovellustyyppinen OAuth-asiakasohjelma. Lisää valtuutettuihin uudelleenohjaus-URI-osoitteisiin täsmälleen tämä osoite:",
+    "webStep4": "4. Syötä asiakastunnus (Client ID) ja salaisuus (Client Secret) alle tai anna GitHubin lisätä ne koontiversioon (muuttuja GOOGLE_WEB_CLIENT_ID, salaisuus GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Huomautus: Niin kauan kuin suostumusnäytön julkaisutilana on Testaus, Google päättää valtuutuksen seitsemän päivän kuluttua. Tämän jälkeen sinun on kirjauduttava uudelleen sisään.",
+    "copyRedirect": "Kopioi uudelleenohjausosoite",
+    "redirectCopied": "Uudelleenohjausosoite kopioitu.",
+    "clientIdWeb": "Web-asiakastunnus",
+    "clientSecretWeb": "Web-asiakkaan salaisuus",
+    "simpleIntro": "Kirjaudu sisään Google-tililläsi valitaksesi valokuvia ja videoita Google Kuvista. Valitset mediasisällön itse; LuminaLab saa vain valitsemasi tiedostot. Mitään ei lähetetä LuminaLabin palvelimelle.",
+    "unavailableHint": "Google Kuvat ei ole käytettävissä tässä versiossa. Voit ladata mediatiedostoja laitteen galleriasta."
   },
   "photos": {
     "authorizing": "Kirjaudutaan Googleen...",

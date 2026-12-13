@@ -177,7 +177,22 @@
     "expertShow": "Client ID personalizzato (esperti)",
     "expertHide": "Nascondi impostazioni esperti",
     "builtInYes": "Questa versione dell'app ha un Client ID Google integrato. Non devi configurare nulla.",
-    "builtInNo": "Questa versione dell'app non ha un Client ID Google integrato. L'inserimento di un ID personalizzato è riservato agli utenti esperti."
+    "builtInNo": "Questa versione dell'app non ha un Client ID Google integrato. L'inserimento di un ID personalizzato è riservato agli utenti esperti.",
+    "signIn": "Accedi con Google",
+    "signedIn": "Accesso a Google effettuato.",
+    "authFailedHint": "Accesso a Google non riuscito. Riprova. Se il problema persiste, l'integrazione con Google di questa versione potrebbe non essere configurata correttamente.",
+    "webIntro": "Per gli sviluppatori: Google Foto richiede un client OAuth di tipo Applicazione web in un progetto Google Cloud. Viene integrato nell'app affinché gli utenti debbano solo effettuare l'accesso.",
+    "webStep1": "1. Crea un progetto nella Google Cloud Console e attiva l'API Google Photos Picker.",
+    "webStep2": "2. Configura la schermata di consenso OAuth (tipo utente Esterno) e aggiungi il tuo account Google come utente di prova.",
+    "webStep3": "3. Crea un client OAuth di tipo Applicazione web. Inserisci esattamente questo indirizzo come URI di reindirizzamento autorizzati:",
+    "webStep4": "4. Inserisci l'ID client e il segreto client qui sotto, oppure fai in modo che GitHub li integri durante la compilazione (variabile GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Nota: finché la schermata di consenso ha lo stato di pubblicazione Testing, Google interromperà l'autorizzazione dopo sette giorni. In tal caso dovrai effettuare nuovamente l'accesso.",
+    "copyRedirect": "Copia indirizzo di reindirizzamento",
+    "redirectCopied": "Indirizzo di reindirizzamento copiato.",
+    "clientIdWeb": "ID client web",
+    "clientSecretWeb": "Secret client web",
+    "simpleIntro": "Accedi con il tuo account Google per selezionare foto e video da Google Foto. Selezionerai tu stesso i file multimediali; LuminaLab riceverà solo ciò che scegli. Nessun dato verrà inviato a un server LuminaLab.",
+    "unavailableHint": "Google Foto non è configurato in questa versione. Puoi caricare i file multimediali tramite la galleria del dispositivo."
   },
   "photos": {
     "authorizing": "Accesso a Google in corso...",
