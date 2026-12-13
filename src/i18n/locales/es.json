@@ -24,7 +24,9 @@
     "themeEditor": "Editor de temas",
     "themeEditorDescription": "Editar en tiempo real colores, radio de las esquinas y tamaño del texto",
     "google": "Conexión con Google",
-    "googleDescription": "IDs de cliente y cuenta para Google Fotos"
+    "googleDescription": "IDs de cliente y cuenta para Google Fotos",
+    "share": "Compartir",
+    "shareDescription": "Exportar o importar datos de la biblioteca"
   },
   "language": {
     "title": "Idioma",
@@ -252,5 +254,23 @@
     "deleteTitle": "¿Eliminar este elemento multimedia?",
     "deleteMessage": "El elemento multimedia y su archivo local se eliminarán de LuminaLab. Tu original en la galería del dispositivo o en Google Fotos permanecerá intacto.",
     "saveFailed": "No se pudo guardar el cambio."
+  },
+  "share": {
+    "title": "Compartir y colaborar",
+    "exportTitle": "Exportar biblioteca",
+    "exportHint": "El archivo contiene valoraciones, etiquetas, descripciones y ediciones, pero no fotos, vídeos, claves ni tokens.",
+    "exportFile": "Compartir archivo",
+    "exportCopy": "Copiar JSON",
+    "copied": "Copiado al portapapeles.",
+    "shareUnavailable": "La función de compartir no está disponible en este dispositivo.",
+    "importTitle": "Importar",
+    "importHint": "Importa el archivo de un colaborador. Los archivos multimedia no están incluidos; las entradas sin archivo local se mostrarán como faltantes.",
+    "importFile": "Seleccionar archivo",
+    "importClipboard": "Importar desde el portapapeles",
+    "confirmTitle": "¿Aplicar importación?",
+    "confirmMessage": "Se fusionarán {{count}} entradas. Las valoraciones, etiquetas, descripciones y ediciones de los archivos multimedia conocidos se reemplazarán por los valores importados. No se borrará nada.",
+    "confirmApply": "Importar",
+    "importSuccess": "{{count}} entradas fusionadas.",
+    "failed": "No se ha podido completar la acción."
   }
 }

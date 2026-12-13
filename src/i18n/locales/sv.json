@@ -24,7 +24,9 @@
     "themeEditor": "Temaredigerare",
     "themeEditorDescription": "Redigera färger, hörnradie och textstorlek i realtid",
     "google": "Google-anslutning",
-    "googleDescription": "Klient-ID och konto för Google Foton"
+    "googleDescription": "Klient-ID och konto för Google Foton",
+    "share": "Dela",
+    "shareDescription": "Exportera eller importera data från mediebiblioteket"
   },
   "language": {
     "title": "Språk",
@@ -252,5 +254,23 @@
     "deleteTitle": "Vill du radera det här mediet?",
     "deleteMessage": "Mediet och dess lokala fil tas bort från LuminaLab. Ditt original i enhetsgalleriet eller Google Foton förblir oförändrat.",
     "saveFailed": "Ändringen kunde inte sparas."
+  },
+  "share": {
+    "title": "Dela och samarbeta",
+    "exportTitle": "Exportera bibliotek",
+    "exportHint": "Filen innehåller betyg, taggar, beskrivningar och redigeringar, men inga foton, videor, nycklar eller tokens.",
+    "exportFile": "Dela fil",
+    "exportCopy": "Kopiera JSON",
+    "copied": "Kopierat till urklipp.",
+    "shareUnavailable": "Delning är inte tillgänglig på den här enheten.",
+    "importTitle": "Importera",
+    "importHint": "Importera en fil från en kollega. Mediefiler ingår inte; objekt utan lokal fil kommer att markeras som saknade.",
+    "importFile": "Välj fil",
+    "importClipboard": "Importera från urklipp",
+    "confirmTitle": "Vill du genomföra importen?",
+    "confirmMessage": "{{count}} objekt kommer att slås samman. Betyg, taggar, beskrivningar och redigeringar för kända medier ersätts av de importerade värdena. Ingenting kommer att raderas.",
+    "confirmApply": "Importera",
+    "importSuccess": "{{count}} objekt har slagits samman.",
+    "failed": "Åtgärden kunde inte slutföras."
   }
 }

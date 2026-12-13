@@ -24,7 +24,9 @@
     "themeEditor": "Editor temi",
     "themeEditorDescription": "Modifica colori, raggio degli angoli e dimensione del testo in tempo reale",
     "google": "Integrazione Google",
-    "googleDescription": "ID client e account per Google Foto"
+    "googleDescription": "ID client e account per Google Foto",
+    "share": "Condividi",
+    "shareDescription": "Esporta o importa i dati della libreria"
   },
   "language": {
     "title": "Lingua",
@@ -252,5 +254,23 @@
     "deleteTitle": "Eliminare questo elemento?",
     "deleteMessage": "L'elemento e il relativo file locale verranno rimossi da LuminaLab. L'originale nella galleria del dispositivo o su Google Foto rimarrà invariato.",
     "saveFailed": "Impossibile salvare la modifica."
+  },
+  "share": {
+    "title": "Condivisione e collaborazione",
+    "exportTitle": "Esporta libreria",
+    "exportHint": "Il file contiene valutazioni, tag, descrizioni e modifiche, ma non foto, video, chiavi o token.",
+    "exportFile": "Condividi file",
+    "exportCopy": "Copia JSON",
+    "copied": "Copiato negli appunti.",
+    "shareUnavailable": "La condivisione non è disponibile su questo dispositivo.",
+    "importTitle": "Importa",
+    "importHint": "Importa il file di un collaboratore. I file multimediali non sono inclusi; gli elementi senza un file locale verranno contrassegnati come mancanti.",
+    "importFile": "Seleziona file",
+    "importClipboard": "Importa dagli appunti",
+    "confirmTitle": "Applicare l'importazione?",
+    "confirmMessage": "{{count}} elementi verranno uniti. Le valutazioni, i tag, le descrizioni e le modifiche dei file multimediali esistenti verranno sostituiti con i valori importati. Nessun elemento verrà eliminato.",
+    "confirmApply": "Importa",
+    "importSuccess": "{{count}} elementi uniti.",
+    "failed": "Impossibile completare l'azione."
   }
 }

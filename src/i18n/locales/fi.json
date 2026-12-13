@@ -24,7 +24,9 @@
     "themeEditor": "Teemaeditori",
     "themeEditorDescription": "Muokkaa värejä, kulmien pyöreyttä ja tekstin kokoa reaaliajassa",
     "google": "Google-yhteys",
-    "googleDescription": "Asiakastunnukset ja tili Google Kuville"
+    "googleDescription": "Asiakastunnukset ja tili Google Kuville",
+    "share": "Jaa",
+    "shareDescription": "Vie tai tuo mediakirjaston tiedot"
   },
   "language": {
     "title": "Kieli",
@@ -252,5 +254,23 @@
     "deleteTitle": "Poistetaanko tämä media?",
     "deleteMessage": "Media ja sen paikallinen tiedosto poistetaan LuminaLabista. Alkuperäinen tiedosto laitteesi galleriassa tai Google Kuvissa säilyy muuttumattomana.",
     "saveFailed": "Muutoksen tallennus epäonnistui."
+  },
+  "share": {
+    "title": "Jakaminen ja yhteistyö",
+    "exportTitle": "Vie mediakirjasto",
+    "exportHint": "Tiedosto sisältää arvostelut, tunnisteet, kuvaukset ja muokkaukset, mutta ei valokuvia, videoita, avaimia tai tunnuksia.",
+    "exportFile": "Jaa tiedosto",
+    "exportCopy": "Kopioi JSON",
+    "copied": "Kopioitu leikepöydälle.",
+    "shareUnavailable": "Jakaminen ei ole käytettävissä tällä laitteella.",
+    "importTitle": "Tuo",
+    "importHint": "Tuo työtoverin tiedosto. Mediatiedostot eivät sisälly; merkinnät, joille ei löydy paikallista tiedostoa, näytetään puuttuvina.",
+    "importFile": "Valitse tiedosto",
+    "importClipboard": "Tuo leikepöydältä",
+    "confirmTitle": "Käytetäänkö tuontia?",
+    "confirmMessage": "{{count}} merkintää yhdistetään. Tunnettujen medioiden arvostelut, tunnisteet, kuvaukset ja muokkaukset korvataan tuoduilla arvoilla. Mitään ei poisteta.",
+    "confirmApply": "Tuo",
+    "importSuccess": "{{count}} merkintää yhdistetty.",
+    "failed": "Toimintoa ei voitu suorittaa."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Temaredigering",
     "themeEditorDescription": "Rediger farver, hjørneradius og tekststørrelse live",
     "google": "Google-integration",
-    "googleDescription": "Klient-id'er og konto til Google Fotos"
+    "googleDescription": "Klient-id'er og konto til Google Fotos",
+    "share": "Del",
+    "shareDescription": "Eksportér eller importér data fra mediebiblioteket"
   },
   "language": {
     "title": "Sprog",
@@ -252,5 +254,23 @@
     "deleteTitle": "Slet dette medie?",
     "deleteMessage": "Mediet og dets lokale fil fjernes fra LuminaLab. Dit originale medie i enhedens galleri eller Google Fotos forbliver uændret.",
     "saveFailed": "Ændringen kunne ikke gemmes."
+  },
+  "share": {
+    "title": "Deling og samarbejde",
+    "exportTitle": "Eksportér bibliotek",
+    "exportHint": "Filen indeholder vurderinger, tags, beskrivelser og redigeringer, men ikke fotos, videoer, nøgler eller tokens.",
+    "exportFile": "Del fil",
+    "exportCopy": "Kopiér JSON",
+    "copied": "Kopieret til udklipsholderen.",
+    "shareUnavailable": "Deling er ikke tilgængelig på denne enhed.",
+    "importTitle": "Importér",
+    "importHint": "Importér en fil fra en samarbejdspartner. Mediefiler er ikke inkluderet; poster uden en lokal fil vises som manglende.",
+    "importFile": "Vælg fil",
+    "importClipboard": "Importér fra udklipsholder",
+    "confirmTitle": "Vil du anvende importen?",
+    "confirmMessage": "{{count}} poster flettes. Vurderinger, tags, beskrivelser og redigeringer for kendte medier erstattes af de importerede værdier. Intet slettes.",
+    "confirmApply": "Importér",
+    "importSuccess": "{{count}} poster flettet.",
+    "failed": "Handlingen kunne ikke fuldføres."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Edytor motywów",
     "themeEditorDescription": "Edytuj na żywo kolory, promień narożników i rozmiar tekstu",
     "google": "Integracja z Google",
-    "googleDescription": "Identyfikatory klientów i konto Google Zdjęcia"
+    "googleDescription": "Identyfikatory klientów i konto Google Zdjęcia",
+    "share": "Udostępnij",
+    "shareDescription": "Eksportuj lub importuj dane biblioteki"
   },
   "language": {
     "title": "Język",
@@ -252,5 +254,23 @@
     "deleteTitle": "Usunąć ten element?",
     "deleteMessage": "Element i jego lokalny plik zostaną usunięte z LuminaLab. Twój oryginał w galerii urządzenia lub w Zdjęciach Google pozostanie nienaruszony.",
     "saveFailed": "Nie udało się zapisać zmian."
+  },
+  "share": {
+    "title": "Udostępnianie i współpraca",
+    "exportTitle": "Eksportuj bibliotekę",
+    "exportHint": "Plik zawiera oceny, etykiety, opisy i edycje, ale nie zawiera zdjęć, filmów, kluczy ani tokenów.",
+    "exportFile": "Udostępnij plik",
+    "exportCopy": "Kopiuj JSON",
+    "copied": "Skopiowano do schowka.",
+    "shareUnavailable": "Udostępnianie jest niedostępne na tym urządzeniu.",
+    "importTitle": "Importuj",
+    "importHint": "Importuj plik od współpracownika. Pliki multimedialne nie są zawarte; wpisy bez lokalnego pliku zostaną oznaczone jako brakujące.",
+    "importFile": "Wybierz plik",
+    "importClipboard": "Importuj ze schowka",
+    "confirmTitle": "Zastosować import?",
+    "confirmMessage": "Zostanie scalonych {{count}} wpisów. Oceny, etykiety, opisy i edycje znanych mediów zostaną zastąpione zaimportowanymi wartościami. Nic nie zostanie usunięte.",
+    "confirmApply": "Importuj",
+    "importSuccess": "Scalono {{count}} wpisów.",
+    "failed": "Nie udało się ukończyć operacji."
   }
 }

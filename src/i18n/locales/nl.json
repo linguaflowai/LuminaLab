@@ -24,7 +24,9 @@
     "themeEditor": "Thema-editor",
     "themeEditorDescription": "Kleuren, hoekradius en tekstgrootte live bewerken",
     "google": "Google-integratie",
-    "googleDescription": "Client-id's en account voor Google Foto's"
+    "googleDescription": "Client-id's en account voor Google Foto's",
+    "share": "Delen",
+    "shareDescription": "Bibliotheekgegevens exporteren of importeren"
   },
   "language": {
     "title": "Taal",
@@ -252,5 +254,23 @@
     "deleteTitle": "Dit medium verwijderen?",
     "deleteMessage": "Het medium en het bijbehorende lokale bestand worden uit LuminaLab verwijderd. Het origineel in de galerij van je apparaat of in Google Foto's blijft ongewijzigd.",
     "saveFailed": "De wijziging kon niet worden opgeslagen."
+  },
+  "share": {
+    "title": "Delen en samenwerken",
+    "exportTitle": "Bibliotheek exporteren",
+    "exportHint": "Het bestand bevat beoordelingen, tags, beschrijvingen en bewerkingen, maar geen foto's of video's, sleutels of tokens.",
+    "exportFile": "Bestand delen",
+    "exportCopy": "JSON kopiëren",
+    "copied": "Gekopieerd naar het klembord.",
+    "shareUnavailable": "Delen is niet beschikbaar op dit apparaat.",
+    "importTitle": "Importeren",
+    "importHint": "Importeer een bestand van een collega. Mediabestanden zijn niet inbegrepen; items zonder lokaal bestand worden als ontbrekend weergegeven.",
+    "importFile": "Bestand kiezen",
+    "importClipboard": "Importeren vanaf klembord",
+    "confirmTitle": "Import toepassen?",
+    "confirmMessage": "{{count}} items worden samengevoegd. Beoordelingen, tags, beschrijvingen en bewerkingen van bekende media worden vervangen door de geïmporteerde waarden. Er wordt niets verwijderd.",
+    "confirmApply": "Importeren",
+    "importSuccess": "{{count}} items samengevoegd.",
+    "failed": "De actie kon niet worden voltooid."
   }
 }

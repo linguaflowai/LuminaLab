@@ -24,7 +24,9 @@
     "themeEditor": "Éditeur de thème",
     "themeEditorDescription": "Modifier en direct les couleurs, le rayon des coins et la taille du texte",
     "google": "Connexion Google",
-    "googleDescription": "ID client et compte pour Google Photos"
+    "googleDescription": "ID client et compte pour Google Photos",
+    "share": "Partager",
+    "shareDescription": "Exporter ou importer les données de la médiathèque"
   },
   "language": {
     "title": "Langue",
@@ -252,5 +254,23 @@
     "deleteTitle": "Supprimer ce média ?",
     "deleteMessage": "Le média et son fichier local seront supprimés de LuminaLab. Votre original dans la galerie de l'appareil ou sur Google Photos restera inchangé.",
     "saveFailed": "La modification n'a pas pu être enregistrée."
+  },
+  "share": {
+    "title": "Partage et collaboration",
+    "exportTitle": "Exporter la médiathèque",
+    "exportHint": "Le fichier contient les évaluations, les tags, les descriptions et les modifications, mais pas les photos, les vidéos, les clés ou les jetons.",
+    "exportFile": "Partager le fichier",
+    "exportCopy": "Copier le JSON",
+    "copied": "Copié dans le presse-papiers.",
+    "shareUnavailable": "Le partage n'est pas disponible sur cet appareil.",
+    "importTitle": "Importer",
+    "importHint": "Importez le fichier d'un collaborateur. Les fichiers multimédias ne sont pas inclus ; les entrées sans fichier local apparaîtront comme manquantes.",
+    "importFile": "Sélectionner un fichier",
+    "importClipboard": "Importer depuis le presse-papiers",
+    "confirmTitle": "Appliquer l'importation ?",
+    "confirmMessage": "{{count}} entrées vont être fusionnées. Les évaluations, tags, descriptions et modifications des médias connus seront remplacés par les valeurs importées. Rien ne sera supprimé.",
+    "confirmApply": "Importer",
+    "importSuccess": "{{count}} entrées fusionnées.",
+    "failed": "L'action n'a pas pu être effectuée."
   }
 }
