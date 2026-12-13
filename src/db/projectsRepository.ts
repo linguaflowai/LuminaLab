@@ -42,6 +42,7 @@ interface MediaRow {
   rating: number;
   hidden: number;
   description: string | null;
+  taken_at: number | null;
 }
 
 interface TagRow {
@@ -51,7 +52,7 @@ interface TagRow {
 }
 
 const MEDIA_COLUMNS =
-  'id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description';
+  'id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description, taken_at';
 
 function toProject(row: ProjectRow): Project {
   return {
@@ -79,6 +80,7 @@ function toMedia(row: MediaRow, tags: TagRow[]): MediaItem {
     fileUri: row.file_uri,
     editState: row.edit_state,
     createdAt: row.created_at,
+    takenAt: row.taken_at,
     position: row.position,
     rating: row.rating,
     hidden: row.hidden === 1,
@@ -115,7 +117,7 @@ async function loadTags(ids: string[]): Promise<Map<string, TagRow[]>> {
   return map;
 }
 
-/** Medien der Galerie gemaess Filter (neueste zuerst). */
+/** Medien der Galerie gemaess Filter (neueste Aufnahme zuerst). */
 export async function queryMedia(query: GalleryQuery): Promise<MediaItem[]> {
   await ensureLibrary();
   const db = await getDatabase();
@@ -136,7 +138,7 @@ export async function queryMedia(query: GalleryQuery): Promise<MediaItem[]> {
   }
 
   const rows = await db.getAllAsync<MediaRow>(
-    `SELECT ${MEDIA_COLUMNS} FROM media_items WHERE ${where.join(' AND ')} ORDER BY created_at DESC, position DESC`,
+    `SELECT ${MEDIA_COLUMNS} FROM media_items WHERE ${where.join(' AND ')} ORDER BY COALESCE(taken_at, created_at) DESC, position DESC`,
     params,
   );
   const tags = await loadTags(rows.map((r) => r.id));
@@ -179,9 +181,9 @@ export async function addMediaItems(projectId: string, items: NewMediaItem[]): P
       const id = Crypto.randomUUID();
       await db.runAsync(
         `INSERT INTO media_items
-         (id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, 0, 0, NULL)`,
-        [id, projectId, item.kind, item.source, item.filename, item.mimeType, item.width, item.height, item.fileUri, now, position],
+         (id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description, taken_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, 0, 0, NULL, ?)`,
+        [id, projectId, item.kind, item.source, item.filename, item.mimeType, item.width, item.height, item.fileUri, now, position, item.takenAt],
       );
       created.push({
         id,
@@ -195,6 +197,7 @@ export async function addMediaItems(projectId: string, items: NewMediaItem[]): P
         fileUri: item.fileUri,
         editState: null,
         createdAt: now,
+        takenAt: item.takenAt,
         position,
         rating: 0,
         hidden: false,
@@ -217,6 +220,27 @@ export async function setRating(id: string, rating: number): Promise<void> {
 export async function setHidden(id: string, hidden: boolean): Promise<void> {
   const db = await getDatabase();
   await db.runAsync('UPDATE media_items SET hidden = ? WHERE id = ?', [hidden ? 1 : 0, id]);
+}
+
+export async function setTakenAt(id: string, takenAt: number): Promise<void> {
+  const db = await getDatabase();
+  await db.runAsync('UPDATE media_items SET taken_at = ? WHERE id = ?', [takenAt, id]);
+}
+
+export interface MediaMissingTakenAt {
+  id: string;
+  kind: MediaKind;
+  fileUri: string;
+  createdAt: number;
+}
+
+/** Medien mit lokaler Datei, fuer die noch kein Aufnahmedatum ermittelt wurde. */
+export async function listMediaMissingTakenAt(): Promise<MediaMissingTakenAt[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<{ id: string; kind: MediaKind; file_uri: string; created_at: number }>(
+    'SELECT id, kind, file_uri, created_at FROM media_items WHERE taken_at IS NULL AND file_uri IS NOT NULL',
+  );
+  return rows.map((row) => ({ id: row.id, kind: row.kind, fileUri: row.file_uri, createdAt: row.created_at }));
 }
 
 export async function setDescription(id: string, description: string | null): Promise<void> {
@@ -341,14 +365,14 @@ export async function insertProjectBundle(bundle: ProjectBundle, mode: ImportMod
       );
       if (known !== null && known.project_id === projectId) {
         await db.runAsync(
-          'UPDATE media_items SET rating = ?, hidden = ?, description = ?, edit_state = ? WHERE id = ?',
-          [item.rating, item.hidden ? 1 : 0, item.description, item.editState, mediaId],
+          'UPDATE media_items SET rating = ?, hidden = ?, description = ?, edit_state = ?, taken_at = COALESCE(taken_at, ?) WHERE id = ?',
+          [item.rating, item.hidden ? 1 : 0, item.description, item.editState, item.takenAt, mediaId],
         );
       } else if (known === null) {
         await db.runAsync(
           `INSERT INTO media_items
-           (id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description)
-           VALUES (?, ?, ?, 'imported', ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?)`,
+           (id, project_id, kind, source, filename, mime_type, width, height, file_uri, edit_state, created_at, position, rating, hidden, description, taken_at)
+           VALUES (?, ?, ?, 'imported', ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)`,
           [
             mediaId,
             projectId,
@@ -363,6 +387,7 @@ export async function insertProjectBundle(bundle: ProjectBundle, mode: ImportMod
             item.rating,
             item.hidden ? 1 : 0,
             item.description,
+            item.takenAt,
           ],
         );
       } else {
