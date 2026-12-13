@@ -238,7 +238,11 @@
     "missingFile": "File tidak ditemukan di perangkat ini",
     "ratingLabel": "{{count}} dari 5 bintang",
     "openGoogleSettings": "Buka pengaturan Google",
-    "emptyHint": "Galeri Anda kosong. Ketuk ikon Google atau ikon telepon di bagian atas untuk memuat foto dan video."
+    "emptyHint": "Galeri Anda kosong. Ketuk ikon Google atau ikon telepon di bagian atas untuk memuat foto dan video.",
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "importing": "Menambahkan media...",
+    "emptyDevice": "Galeri Anda kosong. Ketuk ikon telepon di bagian atas untuk memilih foto dan video dari perangkat Anda."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Hapus",
     "deleteTitle": "Hapus media ini?",
     "deleteMessage": "Media dan file lokalnya akan dihapus dari LuminaLab. File asli di galeri perangkat atau Google Foto Anda tidak akan berubah.",
-    "saveFailed": "Perubahan tidak dapat disimpan."
+    "saveFailed": "Perubahan tidak dapat disimpan.",
+    "info": "Detail"
   },
   "share": {
     "title": "Berbagi dan Kolaborasi",
@@ -287,5 +292,19 @@
     "confirmApply": "Impor",
     "importSuccess": "{{count}} entri berhasil digabungkan.",
     "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "info": {
+    "taken": "Diambil",
+    "imported": "Ditambahkan ke LuminaLab",
+    "file": "Berkas",
+    "type": "Jenis",
+    "dimensions": "Dimensi",
+    "size": "Ukuran",
+    "duration": "Durasi",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Waktu pajanan",
+    "iso": "ISO",
+    "focal": "Panjang fokus"
   }
 }

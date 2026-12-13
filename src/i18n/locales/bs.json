@@ -238,7 +238,11 @@
     "missingFile": "Datoteka nedostaje na ovom uređaju",
     "ratingLabel": "{{count}} od 5 zvjezdica",
     "openGoogleSettings": "Otvori Google postavke",
-    "emptyHint": "Tvoja galerija je prazna. Dodirni ikonu Googlea ili telefona iznad kako bi učitao/la fotografije i videozapise."
+    "emptyHint": "Tvoja galerija je prazna. Dodirni ikonu Googlea ili telefona iznad kako bi učitao/la fotografije i videozapise.",
+    "today": "Danas",
+    "yesterday": "Jučer",
+    "importing": "Dodavanje medija...",
+    "emptyDevice": "Vaša galerija je prazna. Dodirnite ikonu telefona iznad da odaberete fotografije i videozapise sa svog uređaja."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Izbriši",
     "deleteTitle": "Izbrisati ovaj medij?",
     "deleteMessage": "Medij i njegova lokalna datoteka bit će uklonjeni iz LuminaLab. Tvoj original u galeriji uređaja ili na Google fotografijama ostat će neizmijenjen.",
-    "saveFailed": "Izmjena nije mogla biti spremljena."
+    "saveFailed": "Izmjena nije mogla biti spremljena.",
+    "info": "Detalji"
   },
   "share": {
     "title": "Dijeljenje i saradnja",
@@ -287,5 +292,19 @@
     "confirmApply": "Uvezi",
     "importSuccess": "{{count}} unosa spojeno.",
     "failed": "Radnja nije mogla biti dovršena."
+  },
+  "info": {
+    "taken": "Snimljeno",
+    "imported": "Dodano u LuminaLab",
+    "file": "Datoteka",
+    "type": "Tip",
+    "dimensions": "Dimenzije",
+    "size": "Veličina",
+    "duration": "Trajanje",
+    "camera": "Kamera",
+    "aperture": "Otvor blende",
+    "exposure": "Vrijeme ekspozicije",
+    "iso": "ISO",
+    "focal": "Žižna daljina"
   }
 }

@@ -238,7 +238,11 @@
     "missingFile": "הקובץ חסר במכשיר זה",
     "ratingLabel": "{{count}} מתוך 5 כוכבים",
     "openGoogleSettings": "פתיחת הגדרות Google",
-    "emptyHint": "הגלריה שלך ריקה. הקש על סמל Google או על סמל הטלפון למעלה כדי לטעון תמונות וסרטונים."
+    "emptyHint": "הגלריה שלך ריקה. הקש על סמל Google או על סמל הטלפון למעלה כדי לטעון תמונות וסרטונים.",
+    "today": "היום",
+    "yesterday": "אתמול",
+    "importing": "מוסיף מדיה...",
+    "emptyDevice": "הגלריה שלך ריקה. הקש על סמל הטלפון למעלה כדי לבחור תמונות וסרטונים מהמכשיר שלך."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "מחיקה",
     "deleteTitle": "למחוק פריט מדיה זה?",
     "deleteMessage": "פריט המדיה והקובץ המקומי שלו יוסרו מ-LuminaLab. המקור שלך בגלריית המכשיר או ב-Google Photos יישאר ללא שינוי.",
-    "saveFailed": "שמירת השינוי נכשלה."
+    "saveFailed": "שמירת השינוי נכשלה.",
+    "info": "פרטים"
   },
   "share": {
     "title": "שיתוף ושיתוף פעולה",
@@ -287,5 +292,19 @@
     "confirmApply": "ייבוא",
     "importSuccess": "{{count}} פריטים מוזגו.",
     "failed": "הפעולה לא הושלמה."
+  },
+  "info": {
+    "taken": "צולם",
+    "imported": "נוסף ל-LuminaLab",
+    "file": "קובץ",
+    "type": "סוג",
+    "dimensions": "ממדים",
+    "size": "גודל",
+    "duration": "משך",
+    "camera": "מצלמה",
+    "aperture": "מפתח צמצם",
+    "exposure": "זמן חשיפה",
+    "iso": "ISO",
+    "focal": "אורך מוקד"
   }
 }

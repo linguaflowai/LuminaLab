@@ -238,7 +238,11 @@
     "missingFile": "Tệp bị thiếu trên thiết bị này",
     "ratingLabel": "{{count}} trên 5 sao",
     "openGoogleSettings": "Mở cài đặt Google",
-    "emptyHint": "Thư viện của bạn đang trống. Hãy nhấn vào biểu tượng Google hoặc biểu tượng điện thoại ở phía trên để tải ảnh và video."
+    "emptyHint": "Thư viện của bạn đang trống. Hãy nhấn vào biểu tượng Google hoặc biểu tượng điện thoại ở phía trên để tải ảnh và video.",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "importing": "Đang thêm phương tiện...",
+    "emptyDevice": "Thư viện của bạn đang trống. Nhấn vào biểu tượng điện thoại ở trên để chọn ảnh và video từ thiết bị của bạn."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Xóa",
     "deleteTitle": "Xóa phương tiện này?",
     "deleteMessage": "Phương tiện và tệp cục bộ của nó sẽ bị xóa khỏi LuminaLab. Bản gốc trong thư viện thiết bị hoặc Google Photos của bạn vẫn được giữ nguyên.",
-    "saveFailed": "Không thể lưu thay đổi."
+    "saveFailed": "Không thể lưu thay đổi.",
+    "info": "Chi tiết"
   },
   "share": {
     "title": "Chia sẻ và cộng tác",
@@ -287,5 +292,19 @@
     "confirmApply": "Nhập",
     "importSuccess": "Đã hợp nhất {{count}} mục.",
     "failed": "Không thể hoàn tất thao tác."
+  },
+  "info": {
+    "taken": "Ngày chụp",
+    "imported": "Đã thêm vào LuminaLab",
+    "file": "Tệp",
+    "type": "Loại",
+    "dimensions": "Kích thước",
+    "size": "Dung lượng",
+    "duration": "Thời lượng",
+    "camera": "Máy ảnh",
+    "aperture": "Khẩu độ",
+    "exposure": "Thời gian phơi sáng",
+    "iso": "ISO",
+    "focal": "Tiêu cự"
   }
 }
