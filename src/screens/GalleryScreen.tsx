@@ -332,10 +332,10 @@ export function GalleryScreen(): ReactElement {
       );
     }
     const code = googleState.errorCode ?? 'api_failed';
-    const needsSetup = code === 'missing_client_id' || code === 'auth_failed';
+    const needsSetup = code === 'auth_failed';
     return (
       <View style={[styles.statusBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius }]}>
-        <AppText tone="danger">{t(code === 'auth_failed' ? 'google.authFailedHint' : `photos.errors.${code}`)}</AppText>
+        <AppText tone="danger">{t(code === 'auth_failed' ? 'google.authFailedHint' : code === 'missing_client_id' ? 'google.unavailableHint' : `photos.errors.${code}`)}</AppText>
         {needsSetup ? (
           <AppButton
             label={t('gallery.openGoogleSettings')}

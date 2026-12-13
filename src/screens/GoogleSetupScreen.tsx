@@ -22,7 +22,6 @@ export function GoogleSetupScreen(): ReactElement {
   const [connected, setConnected] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>(null);
-  const [showSteps, setShowSteps] = useState(false);
   const [showExpert, setShowExpert] = useState(false);
   const builtIn = getBuiltInClientId() !== null;
 
@@ -93,36 +92,39 @@ export function GoogleSetupScreen(): ReactElement {
 
   return (
     <ScreenContainer title={t('google.title')}>
-      <AppText>{t('google.optional')}</AppText>
-      <AppText variant="caption">{builtIn ? t('google.builtInYes') : t('google.builtInNo')}</AppText>
+      <AppText>{builtIn ? t('google.simpleIntro') : t('google.unavailableHint')}</AppText>
 
-      <View style={styles.block}>
-        <AppText variant="heading">{t('google.account')}</AppText>
-        <AppText variant="caption">{connected ? t('google.connected') : t('google.notConnected')}</AppText>
-        <AppButton label={t('google.signIn')} onPress={() => void handleSignIn()} disabled={busy} />
-        {connected ? (
-          <AppButton
-            label={t('google.disconnect')}
-            variant="danger"
-            onPress={() => void handleDisconnect()}
-            disabled={busy}
-          />
-        ) : null}
-        {status !== null ? (
-          <AppText accessibilityLiveRegion="polite" tone={status.kind === 'success' ? 'success' : 'danger'}>
-            {status.text}
-          </AppText>
-        ) : null}
-      </View>
+      {builtIn ? (
+        <View style={styles.block}>
+          <AppText variant="heading">{t('google.account')}</AppText>
+          <AppText variant="caption">{connected ? t('google.connected') : t('google.notConnected')}</AppText>
+          <AppButton label={t('google.signIn')} onPress={() => void handleSignIn()} disabled={busy} />
+          {connected ? (
+            <AppButton
+              label={t('google.disconnect')}
+              variant="danger"
+              onPress={() => void handleDisconnect()}
+              disabled={busy}
+            />
+          ) : null}
+        </View>
+      ) : null}
+
+      {status !== null ? (
+        <AppText accessibilityLiveRegion="polite" tone={status.kind === 'success' ? 'success' : 'danger'}>
+          {status.text}
+        </AppText>
+      ) : null}
 
       <View style={styles.block}>
         <AppButton
-          label={showSteps ? t('google.hideSteps') : t('google.showSteps')}
+          label={showExpert ? t('google.expertHide') : t('google.expertShow')}
           variant="secondary"
-          onPress={() => setShowSteps((value) => !value)}
+          onPress={() => setShowExpert((value) => !value)}
         />
-        {showSteps ? (
+        {showExpert ? (
           <View style={styles.block}>
+            <AppText variant="caption">{builtIn ? t('google.builtInYes') : t('google.builtInNo')}</AppText>
             <AppText>{t('google.webIntro')}</AppText>
             <AppText>{t('google.webStep1')}</AppText>
             <AppText>{t('google.webStep2')}</AppText>
@@ -133,18 +135,6 @@ export function GoogleSetupScreen(): ReactElement {
             <AppButton label={t('google.copyRedirect')} variant="secondary" onPress={() => void handleCopyRedirect()} />
             <AppText>{t('google.webStep4')}</AppText>
             <AppText variant="caption">{t('google.webTestingNote')}</AppText>
-          </View>
-        ) : null}
-      </View>
-
-      <View style={styles.block}>
-        <AppButton
-          label={showExpert ? t('google.expertHide') : t('google.expertShow')}
-          variant="secondary"
-          onPress={() => setShowExpert((value) => !value)}
-        />
-        {showExpert ? (
-          <View style={styles.block}>
             <SecretField
               name="googleOAuthClientIdWeb"
               label={t('google.clientIdWeb')}
@@ -157,6 +147,9 @@ export function GoogleSetupScreen(): ReactElement {
               validate={isPlausibleClientSecret}
               secure
             />
+            {!builtIn ? (
+              <AppButton label={t('google.signIn')} onPress={() => void handleSignIn()} disabled={busy} />
+            ) : null}
           </View>
         ) : null}
       </View>
