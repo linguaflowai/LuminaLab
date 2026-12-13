@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
 
 import { GalleryScreen } from '../screens/GalleryScreen';
-import { GoogleSetupScreen } from '../screens/GoogleSetupScreen';
 import { LanguageScreen } from '../screens/LanguageScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { ShareScreen } from '../screens/ShareScreen';
@@ -15,7 +14,6 @@ const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
   settings: SettingsScreen,
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,
-  googleSetup: GoogleSetupScreen,
   share: ShareScreen,
 };
 

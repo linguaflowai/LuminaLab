@@ -16,7 +16,6 @@ export type ScreenName =
   | 'settings'
   | 'themeEditor'
   | 'language'
-  | 'googleSetup'
   | 'share';
 
 export type ScreenParams = Readonly<Record<string, string>>;
