@@ -177,7 +177,22 @@
     "expertShow": "Vlastné ID klienta (pre expertov)",
     "expertHide": "Skryť nastavenia pre expertov",
     "builtInYes": "Táto verzia aplikácie má zabudované ID klienta Google. Nemusíte nič nastavovať.",
-    "builtInNo": "Táto verzia aplikácie nemá zabudované ID klienta Google. Zadanie vlastného ID je určené len pre pokročilých používateľov."
+    "builtInNo": "Táto verzia aplikácie nemá zabudované ID klienta Google. Zadanie vlastného ID je určené len pre pokročilých používateľov.",
+    "signIn": "Prihlásiť sa cez Google",
+    "signedIn": "Prihlásený do Google.",
+    "authFailedHint": "Prihlásenie do Google zlyhalo. Skúste to znova. Ak problém pretrváva, integrácia Google v tejto verzii môže byť nesprávne nastavená.",
+    "webIntro": "Pre vývojárov: Google Fotky vyžadujú OAuth klienta typu webová aplikácia v projekte Google Cloud. Integruje sa do aplikácie, aby sa používatelia mohli jednoducho prihlásiť.",
+    "webStep1": "1. Vytvorte projekt v konzole Google Cloud a aktivujte rozhranie Google Photos Picker API.",
+    "webStep2": "2. Nastavte obrazovku súhlasu OAuth (typ používateľa Externý) a pridajte svoj Google účet ako testovacieho používateľa.",
+    "webStep3": "3. Vytvorte OAuth klienta typu webová aplikácia. Do autorizovaných presmerovacích URI zadajte presne túto adresu:",
+    "webStep4": "4. Zadajte ID klienta a tajný kľúč klienta nižšie, prípadne ich nechajte zabudovať cez GitHub počas zostavovania (premenná GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Poznámka: Kým má obrazovka súhlasu stav Testovanie, Google ukončí autorizáciu po siedmich dňoch. Potom sa budete musieť znova prihlásiť.",
+    "copyRedirect": "Kopírovať adresu presmerovania",
+    "redirectCopied": "Adresa presmerovania skopírovaná.",
+    "clientIdWeb": "ID webového klienta",
+    "clientSecretWeb": "Tajný kľúč webového klienta",
+    "simpleIntro": "Prihláste sa svojím Google účtom a vyberte fotky a videá z Google Fotiek. Médiá vyberáte sami; LuminaLab získa iba to, čo vyberiete. Na server LuminaLab sa neodosiela nič.",
+    "unavailableHint": "Google Fotky nie sú v tejto verzii nastavené. Médiá môžete namiesto toho nahrať z galérie zariadenia."
   },
   "photos": {
     "authorizing": "Prihlasovanie do Google...",

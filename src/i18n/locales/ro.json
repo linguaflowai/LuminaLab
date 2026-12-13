@@ -177,7 +177,22 @@
     "expertShow": "Propriul Client ID (Experți)",
     "expertHide": "Ascunde setările pentru experți",
     "builtInYes": "Această versiune a aplicației are un Client ID Google integrat. Nu trebuie să configurezi nimic.",
-    "builtInNo": "Această versiune a aplicației nu are un Client ID Google integrat. Introducerea unuia propriu este destinată doar utilizatorilor avansați."
+    "builtInNo": "Această versiune a aplicației nu are un Client ID Google integrat. Introducerea unuia propriu este destinată doar utilizatorilor avansați.",
+    "signIn": "Conectare cu Google",
+    "signedIn": "Conectat la Google.",
+    "authFailedHint": "Autentificarea cu Google a eșuat. Te rugăm să încerci din nou. Dacă problema persistă, conexiunea Google pentru această versiune ar putea fi configurată incorect.",
+    "webIntro": "Pentru dezvoltatori: Google Foto necesită un client OAuth de tip aplicație web într-un proiect Google Cloud. Acesta este integrat în aplicație, astfel încât utilizatorii să se poată autentifica simplu.",
+    "webStep1": "1. Creează un proiect în Google Cloud Console și activează API-ul Google Photos Picker.",
+    "webStep2": "2. Configurează ecranul de consimțământ OAuth (tip de utilizator Extern) și adaugă contul tău Google ca utilizator de test.",
+    "webStep3": "3. Creează un client OAuth de tip aplicație web. Introdu exact această adresă la URI-urile de redirecționare autorizate:",
+    "webStep4": "4. Introdu ID-ul clientului și secretul clientului mai jos sau lasă GitHub să le integreze la compilare (variabila GOOGLE_WEB_CLIENT_ID, secretul GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Notă: Atât timp cât ecranul de consimțământ are starea de publicare Testare, Google va anula autorizarea după șapte zile. Va trebui să te reconectezi atunci.",
+    "copyRedirect": "Copiază adresa de redirecționare",
+    "redirectCopied": "Adresa de redirecționare a fost copiată.",
+    "clientIdWeb": "ID client web",
+    "clientSecretWeb": "Secret client web",
+    "simpleIntro": "Conectează-te cu contul tău Google pentru a selecta fotografii și videoclipuri din Google Foto. Tu selectezi conținutul media; LuminaLab primește doar ceea ce alegi. Nimic nu este trimis către niciun server LuminaLab.",
+    "unavailableHint": "Google Foto nu este configurat în această versiune. În schimb, poți încărca conținut media din galeria dispozitivului."
   },
   "photos": {
     "authorizing": "Conectare la Google...",

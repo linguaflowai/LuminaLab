@@ -177,7 +177,22 @@
     "expertShow": "Saját kliensazonosító (szakértőknek)",
     "expertHide": "Szakértői beállítások elrejtése",
     "builtInYes": "Ez az alkalmazásverzió beépített Google kliensazonosítóval rendelkezik. Semmit sem kell beállítanod.",
-    "builtInNo": "Ez az alkalmazásverzió nem tartalmaz beépített Google kliensazonosítót. Saját megadása csak haladó felhasználóknak ajánlott."
+    "builtInNo": "Ez az alkalmazásverzió nem tartalmaz beépített Google kliensazonosítót. Saját megadása csak haladó felhasználóknak ajánlott.",
+    "signIn": "Bejelentkezés Google-lal",
+    "signedIn": "Sikeres Google-bejelentkezés.",
+    "authFailedHint": "A Google-bejelentkezés nem sikerült. Kérjük, próbáld újra. Ha a hiba továbbra is fennáll, lehetséges, hogy a Google-integráció helytelenül van beállítva ebben a verzióban.",
+    "webIntro": "Fejlesztőknek: A Google Fotók használatához egy webalkalmazás típusú OAuth-kliens szükséges egy Google Cloud-projektben. Ez az alkalmazásba kerül beépítésre, így a felhasználóknak csak be kell jelentkezniük.",
+    "webStep1": "1. Hozz létre egy projektet a Google Cloud Console-ban, és engedélyezd a Google Photos Picker API-t.",
+    "webStep2": "2. Állítsd be az OAuth-hozzájárulási képernyőt (Külső felhasználói típus), és add meg a Google-fiókodat tesztfelhasználóként.",
+    "webStep3": "3. Hozz létre egy webalkalmazás típusú OAuth-klienst. Az engedélyezett átirányítási URI-k mezőben pontosan ezt a címet add meg:",
+    "webStep4": "4. Írd be alul a kliensazonosítót és a kliens titkos kulcsot, vagy építtesd be a GitHubbal a build során (GOOGLE_WEB_CLIENT_ID változó, GOOGLE_WEB_CLIENT_SECRET titkos kulcs).",
+    "webTestingNote": "Megjegyzés: Amíg a hozzájárulási képernyő közzétételi állapota „Tesztelés”, a Google hét nap után érvényteleníti az engedélyt. Ezt követően újra be kell jelentkezned.",
+    "copyRedirect": "Átirányítási cím másolása",
+    "redirectCopied": "Az átirányítási cím másolva.",
+    "clientIdWeb": "Webes kliensazonosító",
+    "clientSecretWeb": "Webes kliens titkos kulcs",
+    "simpleIntro": "Jelentkezz be Google-fiókoddal, hogy fotókat és videókat választhass a Google Fotókból. A fájlokat te magad választod ki; a LuminaLab csak azt kapja meg, amit kijelölsz. Semmi sem kerül továbbításra a LuminaLab szervereire.",
+    "unavailableHint": "A Google Fotók nincs beállítva ebben a verzióban. Helyette a készülék galériájából is betölthetsz médiafájlokat."
   },
   "photos": {
     "authorizing": "Bejelentkezés a Google-ba...",

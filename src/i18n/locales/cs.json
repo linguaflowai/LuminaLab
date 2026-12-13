@@ -177,7 +177,22 @@
     "expertShow": "Vlastní ID klienta (pro pokročilé)",
     "expertHide": "Skrýt nastavení pro pokročilé",
     "builtInYes": "Tato verze aplikace má zabudované ID klienta Google. Nemusíš nic nastavovat.",
-    "builtInNo": "Tato verze aplikace nemá zabudované ID klienta Google. Zadání vlastního ID je určeno pouze pro zkušené uživatele."
+    "builtInNo": "Tato verze aplikace nemá zabudované ID klienta Google. Zadání vlastního ID je určeno pouze pro zkušené uživatele.",
+    "signIn": "Přihlásit se pomocí Google",
+    "signedIn": "Přihlášeno k účtu Google.",
+    "authFailedHint": "Přihlášení přes Google se nezdařilo. Zkus to prosím znovu. Pokud problém přetrvává, integrace Google v této verzi možná není správně nastavena.",
+    "webIntro": "Pro vývojáře: Google Fotky vyžadují OAuth klienta typu webová aplikace v projektu Google Cloud. Ten se zabuduje do aplikace, aby se uživatelé mohli jednoduše přihlásit.",
+    "webStep1": "1. V konzoli Google Cloud vytvoř projekt a aktivuj rozhraní Google Photos Picker API.",
+    "webStep2": "2. Nastav obrazovku souhlasu OAuth (typ uživatele Externí) a přidej svůj účet Google jako testovacího uživatele.",
+    "webStep3": "3. Vytvoř OAuth klienta typu webová aplikace. Do pole Autorizované URI přesměrování zadej přesně tuto adresu:",
+    "webStep4": "4. Zadej ID klienta a tajný klíč klienta níže, nebo je nech zabudovat GitHubem při sestavování (proměnná GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Poznámka: Dokud má obrazovka souhlasu stav publikování Testování, Google ukončí autorizaci po sedmi dnech. Poté se budeš muset znovu přihlásit.",
+    "copyRedirect": "Kopírovat adresu přesměrování",
+    "redirectCopied": "Adresa přesměrování byla zkopírována.",
+    "clientIdWeb": "ID webového klienta",
+    "clientSecretWeb": "Tajný klíč webového klienta",
+    "simpleIntro": "Přihlas se svým účtem Google a vybírej fotky a videa z Google Fotek. Média vybíráš sám; LuminaLab obdrží pouze to, co zvolíš. Na žádný server LuminaLab se nic neodesílá.",
+    "unavailableHint": "Google Fotky nejsou v této verzi nastaveny. Média můžeš místo toho načíst z galerie zařízení."
   },
   "photos": {
     "authorizing": "Přihlašování k účtu Google...",

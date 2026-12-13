@@ -177,7 +177,22 @@
     "expertShow": "Özel İstemci Kimliği (Uzman)",
     "expertHide": "Uzman ayarlarını gizle",
     "builtInYes": "Bu uygulama sürümünde yerleşik bir Google İstemci Kimliği bulunmaktadır. Herhangi bir ayar yapmanıza gerek yoktur.",
-    "builtInNo": "Bu uygulama sürümünde yerleşik bir Google İstemci Kimliği bulunmamaktadır. Kendi kimliğinizi girmek yalnızca ileri düzey kullanıcılar içindir."
+    "builtInNo": "Bu uygulama sürümünde yerleşik bir Google İstemci Kimliği bulunmamaktadır. Kendi kimliğinizi girmek yalnızca ileri düzey kullanıcılar içindir.",
+    "signIn": "Google ile giriş yap",
+    "signedIn": "Google ile giriş yapıldı.",
+    "authFailedHint": "Google ile giriş başarısız oldu. Lütfen tekrar dene. Sorun devam ederse, bu sürümün Google bağlantısı yanlış yapılandırılmış olabilir.",
+    "webIntro": "Geliştiriciler için: Google Fotoğraflar, bir Google Cloud projesinde Web uygulaması türünde bir OAuth istemcisine ihtiyaç duyar. Kullanıcıların yalnızca giriş yapabilmesi için uygulamaya entegre edilir.",
+    "webStep1": "1. Google Cloud Console'da bir proje oluştur ve Google Photos Picker API'yi etkinleştir.",
+    "webStep2": "2. OAuth onay ekranını ayarla (Kullanıcı türü: Harici) ve Google hesabını test kullanıcısı olarak ekle.",
+    "webStep3": "3. Web uygulaması türünde bir OAuth istemcisi oluştur. Yetkili yönlendirme URI'leri kısmına tam olarak şu adresi gir:",
+    "webStep4": "4. İstemci Kimliğini ve İstemci Gizli Anahtarını aşağıya gir veya derleme sırasında GitHub tarafından eklenmelerini sağla (GOOGLE_WEB_CLIENT_ID değişkeni, GOOGLE_WEB_CLIENT_SECRET gizli anahtarı).",
+    "webTestingNote": "Not: Onay ekranının yayın durumu Test aşamasında olduğu sürece Google, yetkilendirmeyi yedi gün sonra sonlandırır. Bu durumda tekrar giriş yapman gerekir.",
+    "copyRedirect": "Yönlendirme adresini kopyala",
+    "redirectCopied": "Yönlendirme adresi kopyalandı.",
+    "clientIdWeb": "Web İstemci Kimliği",
+    "clientSecretWeb": "Web İstemci Gizli Anahtarı",
+    "simpleIntro": "Google Fotoğraflar'dan fotoğraf ve video seçmek için Google hesabınla giriş yap. Medyayı kendin seçersin; LuminaLab yalnızca seçtiklerini alır. LuminaLab sunucusuna hiçbir veri gönderilmez.",
+    "unavailableHint": "Google Fotoğraflar bu sürümde yapılandırılmamış. Medyayı bunun yerine cihaz galerisi üzerinden yükleyebilirsin."
   },
   "photos": {
     "authorizing": "Google ile oturum açılıyor...",
