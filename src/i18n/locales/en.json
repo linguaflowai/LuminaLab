@@ -177,7 +177,20 @@
     "expertShow": "Own client ID (experts)",
     "expertHide": "Hide expert settings",
     "builtInYes": "This app version has a Google client ID built in. You do not need to set anything up.",
-    "builtInNo": "This app version has no Google client ID built in. Adding your own is only for advanced users."
+    "builtInNo": "This app version has no Google client ID built in. Adding your own is only for advanced users.",
+    "signIn": "Sign in with Google",
+    "signedIn": "Signed in to Google.",
+    "authFailedHint": "Sign-in failed. Check the client ID, the client secret and the redirect address in Google Cloud Console.",
+    "webIntro": "Google Photos needs an OAuth client of type Web application in your own Google Cloud project. Nothing is sent to a LuminaLab server.",
+    "webStep1": "1. In Google Cloud Console, create a project and enable the Google Photos Picker API.",
+    "webStep2": "2. Set up the OAuth consent screen (user type External) and add your Google account as a test user.",
+    "webStep3": "3. Create an OAuth client of type Web application. Under Authorized redirect URIs enter exactly this address:",
+    "webStep4": "4. Enter the client ID and the client secret under Own client ID (experts), or let GitHub build them into the app.",
+    "webTestingNote": "Note: While the consent screen has the publishing status Testing, Google ends the authorization after seven days. You then sign in again.",
+    "copyRedirect": "Copy redirect address",
+    "redirectCopied": "Redirect address copied.",
+    "clientIdWeb": "Web client ID",
+    "clientSecretWeb": "Web client secret"
   },
   "photos": {
     "authorizing": "Signing in to Google...",
