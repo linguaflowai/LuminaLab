@@ -238,7 +238,11 @@
     "missingFile": "Filen mangler på denne enhed",
     "ratingLabel": "{{count}} ud af 5 stjerner",
     "openGoogleSettings": "Åbn Google-indstillinger",
-    "emptyHint": "Dit galleri er tomt. Tryk på Google-ikonet eller telefon-ikonet øverst for at hente fotos og videoer."
+    "emptyHint": "Dit galleri er tomt. Tryk på Google-ikonet eller telefon-ikonet øverst for at hente fotos og videoer.",
+    "today": "I dag",
+    "yesterday": "I går",
+    "importing": "Tilføjer medier...",
+    "emptyDevice": "Dit galleri er tomt. Tryk på telefonikonet øverst for at vælge billeder og videoer fra din enhed."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Slet",
     "deleteTitle": "Slet dette medie?",
     "deleteMessage": "Mediet og dets lokale fil fjernes fra LuminaLab. Dit originale medie i enhedens galleri eller Google Fotos forbliver uændret.",
-    "saveFailed": "Ændringen kunne ikke gemmes."
+    "saveFailed": "Ændringen kunne ikke gemmes.",
+    "info": "Detaljer"
   },
   "share": {
     "title": "Deling og samarbejde",
@@ -287,5 +292,19 @@
     "confirmApply": "Importér",
     "importSuccess": "{{count}} poster flettet.",
     "failed": "Handlingen kunne ikke fuldføres."
+  },
+  "info": {
+    "taken": "Optaget",
+    "imported": "Tilføjet til LuminaLab",
+    "file": "Fil",
+    "type": "Type",
+    "dimensions": "Dimensioner",
+    "size": "Størrelse",
+    "duration": "Varighed",
+    "camera": "Kamera",
+    "aperture": "Blænde",
+    "exposure": "Eksponeringstid",
+    "iso": "ISO",
+    "focal": "Brændvidde"
   }
 }

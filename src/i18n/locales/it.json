@@ -238,7 +238,11 @@
     "missingFile": "File mancante sul dispositivo",
     "ratingLabel": "{{count}} stelle su 5",
     "openGoogleSettings": "Apri impostazioni Google",
-    "emptyHint": "La tua galleria è vuota. Tocca l'icona di Google o quella del telefono in alto per caricare foto e video."
+    "emptyHint": "La tua galleria è vuota. Tocca l'icona di Google o quella del telefono in alto per caricare foto e video.",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "importing": "Aggiunta file multimediali in corso...",
+    "emptyDevice": "La tua galleria è vuota. Tocca l'icona del telefono in alto per selezionare foto e video dal tuo dispositivo."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Elimina",
     "deleteTitle": "Eliminare questo elemento?",
     "deleteMessage": "L'elemento e il relativo file locale verranno rimossi da LuminaLab. L'originale nella galleria del dispositivo o su Google Foto rimarrà invariato.",
-    "saveFailed": "Impossibile salvare la modifica."
+    "saveFailed": "Impossibile salvare la modifica.",
+    "info": "Dettagli"
   },
   "share": {
     "title": "Condivisione e collaborazione",
@@ -287,5 +292,19 @@
     "confirmApply": "Importa",
     "importSuccess": "{{count}} elementi uniti.",
     "failed": "Impossibile completare l'azione."
+  },
+  "info": {
+    "taken": "Data di scatto",
+    "imported": "Aggiunto a LuminaLab",
+    "file": "File",
+    "type": "Tipo",
+    "dimensions": "Dimensioni",
+    "size": "Dimensioni file",
+    "duration": "Durata",
+    "camera": "Fotocamera",
+    "aperture": "Apertura",
+    "exposure": "Tempo di esposizione",
+    "iso": "ISO",
+    "focal": "Lunghezza focale"
   }
 }

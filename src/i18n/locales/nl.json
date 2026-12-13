@@ -238,7 +238,11 @@
     "missingFile": "Bestand ontbreekt op dit apparaat",
     "ratingLabel": "{{count}} van 5 sterren",
     "openGoogleSettings": "Google-instellingen openen",
-    "emptyHint": "Je galerij is leeg. Tik bovenaan op het Google-icoon of het telefoonicoon om foto's en video's te laden."
+    "emptyHint": "Je galerij is leeg. Tik bovenaan op het Google-icoon of het telefoonicoon om foto's en video's te laden.",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "importing": "Media wordt toegevoegd...",
+    "emptyDevice": "Je galerij is leeg. Tik bovenaan op het telefoonsymbool om foto's en video's van je apparaat te selecteren."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Verwijderen",
     "deleteTitle": "Dit medium verwijderen?",
     "deleteMessage": "Het medium en het bijbehorende lokale bestand worden uit LuminaLab verwijderd. Het origineel in de galerij van je apparaat of in Google Foto's blijft ongewijzigd.",
-    "saveFailed": "De wijziging kon niet worden opgeslagen."
+    "saveFailed": "De wijziging kon niet worden opgeslagen.",
+    "info": "Details"
   },
   "share": {
     "title": "Delen en samenwerken",
@@ -287,5 +292,19 @@
     "confirmApply": "Importeren",
     "importSuccess": "{{count}} items samengevoegd.",
     "failed": "De actie kon niet worden voltooid."
+  },
+  "info": {
+    "taken": "Gemaakt op",
+    "imported": "Toegevoegd aan LuminaLab",
+    "file": "Bestand",
+    "type": "Type",
+    "dimensions": "Afmetingen",
+    "size": "Grootte",
+    "duration": "Duur",
+    "camera": "Camera",
+    "aperture": "Diafragma",
+    "exposure": "Belichtingstijd",
+    "iso": "ISO",
+    "focal": "Brandpuntsafstand"
   }
 }

@@ -238,7 +238,11 @@
     "missingFile": "Tiedosto puuttuu tältä laitteelta",
     "ratingLabel": "{{count}} / 5 tähteä",
     "openGoogleSettings": "Avaa Google-asetukset",
-    "emptyHint": "Galleria on tyhjä. Napauta ylhäällä olevaa Google- tai puhelinkuvaketta ladataksesi valokuvia ja videoita."
+    "emptyHint": "Galleria on tyhjä. Napauta ylhäällä olevaa Google- tai puhelinkuvaketta ladataksesi valokuvia ja videoita.",
+    "today": "Tänään",
+    "yesterday": "Eilen",
+    "importing": "Tuodaan mediaa...",
+    "emptyDevice": "Galleria on tyhjä. Napauta yläreunan puhelinkuvaketta valitaksesi kuvia ja videoita laitteeltasi."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Poista",
     "deleteTitle": "Poistetaanko tämä media?",
     "deleteMessage": "Media ja sen paikallinen tiedosto poistetaan LuminaLabista. Alkuperäinen tiedosto laitteesi galleriassa tai Google Kuvissa säilyy muuttumattomana.",
-    "saveFailed": "Muutoksen tallennus epäonnistui."
+    "saveFailed": "Muutoksen tallennus epäonnistui.",
+    "info": "Tiedot"
   },
   "share": {
     "title": "Jakaminen ja yhteistyö",
@@ -287,5 +292,19 @@
     "confirmApply": "Tuo",
     "importSuccess": "{{count}} merkintää yhdistetty.",
     "failed": "Toimintoa ei voitu suorittaa."
+  },
+  "info": {
+    "taken": "Kuvauspäivä",
+    "imported": "Lisätty LuminaLabiin",
+    "file": "Tiedosto",
+    "type": "Tyyppi",
+    "dimensions": "Mitat",
+    "size": "Koko",
+    "duration": "Kesto",
+    "camera": "Kamera",
+    "aperture": "Aukko",
+    "exposure": "Valotusaika",
+    "iso": "ISO",
+    "focal": "Polttoväli"
   }
 }
