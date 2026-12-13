@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "File is missing on this device",
     "ratingLabel": "{{count}} of 5 stars",
-    "openGoogleSettings": "Open Google settings"
+    "openGoogleSettings": "Open Google settings",
+    "emptyHint": "Your gallery is empty. Tap the Google symbol or the phone symbol at the top to load photos and videos."
   },
   "tags": {
     "colors": {
