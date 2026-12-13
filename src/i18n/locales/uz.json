@@ -24,7 +24,9 @@
     "themeEditor": "Mavzu muharriri",
     "themeEditorDescription": "Ranglar, burchak radiusi va matn hajmini jonli tahrirlash",
     "google": "Google integratsiyasi",
-    "googleDescription": "Google Photos uchun mijoz ID'lari va hisob"
+    "googleDescription": "Google Photos uchun mijoz ID'lari va hisob",
+    "share": "Ulashish",
+    "shareDescription": "Media kutubxonasi maʼlumotlarini eksport yoki import qilish"
   },
   "language": {
     "title": "Til",
@@ -252,5 +254,23 @@
     "deleteTitle": "Bu mediani o‘chirishni xohlaysizmi?",
     "deleteMessage": "Media va uning lokal fayli LuminaLab'dan o‘chiriladi. Qurilmangiz galereyasidagi yoki Google Photos'dagi asl nusxangiz o‘zgarmaydi.",
     "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi."
+  },
+  "share": {
+    "title": "Ulashish va hamkorlik",
+    "exportTitle": "Media kutubxonasini eksport qilish",
+    "exportHint": "Fayl baholar, teglar, tavsiflar va tahrirlarni oʻz ichiga oladi, biroq fotosuratlar, videolar, kalitlar yoki tokenlarni oʻz ichiga olmaydi.",
+    "exportFile": "Faylni ulashish",
+    "exportCopy": "JSON nusxasini olish",
+    "copied": "Vaqtinchalik xotiraga nusxalandi.",
+    "shareUnavailable": "Ushbu qurilmada ulashish funksiyasi mavjud emas.",
+    "importTitle": "Import qilish",
+    "importHint": "Hamkorning faylini import qiling. Media fayllar kiritilmagan; mahalliy fayli mavjud boʻlmagan yozuvlar yoʻq deb belgilanadi.",
+    "importFile": "Faylni tanlash",
+    "importClipboard": "Vaqtinchalik xotiradan import qilish",
+    "confirmTitle": "Import qilinsinmi?",
+    "confirmMessage": "{{count}} ta yozuv birlashtiriladi. Maʼlum medialarning baholari, teglari, tavsiflari va tahrirlari import qilingan qiymatlar bilan almashtiriladi. Hech narsa oʻchirilmaydi.",
+    "confirmApply": "Import qilish",
+    "importSuccess": "{{count}} ta yozuv birlashtirildi.",
+    "failed": "Amalni bajarib boʻlmadi."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Temos redaktorius",
     "themeEditorDescription": "Tiesiogiai redaguokite spalvas, kampų spindulį ir teksto dydį",
     "google": "„Google“ integracija",
-    "googleDescription": "Kliento ID ir paskyra, skirta „Google“ nuotraukoms"
+    "googleDescription": "Kliento ID ir paskyra, skirta „Google“ nuotraukoms",
+    "share": "Bendrinti",
+    "shareDescription": "Eksportuoti arba importuoti mediatekos duomenis"
   },
   "language": {
     "title": "Kalba",
@@ -252,5 +254,23 @@
     "deleteTitle": "Ištrinti šį failą?",
     "deleteMessage": "Failas ir jo vietinė kopija bus pašalinti iš „LuminaLab“. Jūsų originalas įrenginio galerijoje arba „Google“ nuotraukose liks nepakeistas.",
     "saveFailed": "Nepavyko išsaugoti pakeitimų."
+  },
+  "share": {
+    "title": "Bendrinimas ir bendradarbiavimas",
+    "exportTitle": "Eksportuoti mediateką",
+    "exportHint": "Faile yra įverčiai, žymos, aprašymai ir redagavimai, tačiau nėra nuotraukų, vaizdo įrašų, raktų ar prieigos raktų.",
+    "exportFile": "Bendrinti failą",
+    "exportCopy": "Kopijuoti JSON",
+    "copied": "Nukopijuota į iškarpinę.",
+    "shareUnavailable": "Bendrinimas šiame įrenginyje nepasiekiamas.",
+    "importTitle": "Importuoti",
+    "importHint": "Importuokite bendradarbio failą. Medijos failai neįtraukti; įrašai be vietinio failo bus rodomi kaip trūkstami.",
+    "importFile": "Pasirinkti failą",
+    "importClipboard": "Importuoti iš iškarpinės",
+    "confirmTitle": "Taikyti importavimą?",
+    "confirmMessage": "Bus sujungti {{count}} įrašai. Žinomų medijos failų įverčiai, žymos, aprašymai ir redagavimai bus pakeisti importuotomis reikšmėmis. Nieko nebus ištrinta.",
+    "confirmApply": "Importuoti",
+    "importSuccess": "Sujungti {{count}} įrašai.",
+    "failed": "Veiksmo nepavyko užbaigti."
   }
 }

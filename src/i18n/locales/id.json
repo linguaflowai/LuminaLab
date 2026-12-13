@@ -24,7 +24,9 @@
     "themeEditor": "Editor Tema",
     "themeEditorDescription": "Edit warna, radius sudut, dan ukuran teks secara langsung",
     "google": "Koneksi Google",
-    "googleDescription": "ID klien dan akun untuk Google Foto"
+    "googleDescription": "ID klien dan akun untuk Google Foto",
+    "share": "Bagikan",
+    "shareDescription": "Ekspor atau impor data pustaka media"
   },
   "language": {
     "title": "Bahasa",
@@ -252,5 +254,23 @@
     "deleteTitle": "Hapus media ini?",
     "deleteMessage": "Media dan file lokalnya akan dihapus dari LuminaLab. File asli di galeri perangkat atau Google Foto Anda tidak akan berubah.",
     "saveFailed": "Perubahan tidak dapat disimpan."
+  },
+  "share": {
+    "title": "Berbagi dan Kolaborasi",
+    "exportTitle": "Ekspor Pustaka",
+    "exportHint": "File ini berisi penilaian, tag, deskripsi, dan hasil pengeditan, tetapi tidak menyertakan foto, video, kunci, atau token.",
+    "exportFile": "Bagikan file",
+    "exportCopy": "Salin JSON",
+    "copied": "Disalin ke papan klip.",
+    "shareUnavailable": "Fitur berbagi tidak tersedia di perangkat ini.",
+    "importTitle": "Impor",
+    "importHint": "Impor file dari kolaborator. File media tidak disertakan; entri tanpa file lokal akan ditampilkan sebagai hilang.",
+    "importFile": "Pilih file",
+    "importClipboard": "Impor dari papan klip",
+    "confirmTitle": "Terapkan impor?",
+    "confirmMessage": "{{count}} entri akan digabungkan. Penilaian, tag, deskripsi, dan hasil pengeditan dari media yang dikenal akan diganti dengan nilai yang diimpor. Tidak ada data yang akan dihapus.",
+    "confirmApply": "Impor",
+    "importSuccess": "{{count}} entri berhasil digabungkan.",
+    "failed": "Tindakan tidak dapat diselesaikan."
   }
 }

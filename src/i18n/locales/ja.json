@@ -24,7 +24,9 @@
     "themeEditor": "テーマエディタ",
     "themeEditorDescription": "色、角の丸み、文字サイズをリアルタイムで編集",
     "google": "Google連携",
-    "googleDescription": "GoogleフォトのクライアントIDとアカウント設定"
+    "googleDescription": "GoogleフォトのクライアントIDとアカウント設定",
+    "share": "共有",
+    "shareDescription": "メディアライブラリのデータをエクスポートまたはインポート"
   },
   "language": {
     "title": "言語",
@@ -252,5 +254,23 @@
     "deleteTitle": "このメディアを削除しますか？",
     "deleteMessage": "メディアとローカルファイルがLuminaLabから削除されます。デバイスのギャラリーやGoogleフォトにある元のファイルは変更されません。",
     "saveFailed": "変更を保存できませんでした。"
+  },
+  "share": {
+    "title": "共有と共同作業",
+    "exportTitle": "ライブラリをエクスポート",
+    "exportHint": "ファイルには評価、タグ、説明、編集内容が含まれますが、写真や動画、キー、トークンは含まれません。",
+    "exportFile": "ファイルを共有",
+    "exportCopy": "JSONをコピー",
+    "copied": "クリップボードにコピーしました。",
+    "shareUnavailable": "このデバイスでは共有機能を利用できません。",
+    "importTitle": "インポート",
+    "importHint": "共同作業者のファイルをインポートします。メディアファイルは含まれません。ローカルファイルが存在しないエントリは「不明」として表示されます。",
+    "importFile": "ファイルを選択",
+    "importClipboard": "クリップボードからインポート",
+    "confirmTitle": "インポートを適用しますか？",
+    "confirmMessage": "{{count}}件のエントリを統合します。既存メディアの評価、タグ、説明、編集内容は、インポートされた値で上書きされます。データが削除されることはありません。",
+    "confirmApply": "インポート",
+    "importSuccess": "{{count}}件のエントリを統合しました。",
+    "failed": "アクションを完了できませんでした。"
   }
 }

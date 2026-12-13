@@ -24,7 +24,9 @@
     "themeEditor": "Trình chỉnh sửa chủ đề",
     "themeEditorDescription": "Chỉnh sửa trực tiếp màu sắc, bán kính góc và kích thước văn bản",
     "google": "Kết nối Google",
-    "googleDescription": "ID khách hàng và tài khoản cho Google Photos"
+    "googleDescription": "ID khách hàng và tài khoản cho Google Photos",
+    "share": "Chia sẻ",
+    "shareDescription": "Xuất hoặc nhập dữ liệu thư viện"
   },
   "language": {
     "title": "Ngôn ngữ",
@@ -252,5 +254,23 @@
     "deleteTitle": "Xóa phương tiện này?",
     "deleteMessage": "Phương tiện và tệp cục bộ của nó sẽ bị xóa khỏi LuminaLab. Bản gốc trong thư viện thiết bị hoặc Google Photos của bạn vẫn được giữ nguyên.",
     "saveFailed": "Không thể lưu thay đổi."
+  },
+  "share": {
+    "title": "Chia sẻ và cộng tác",
+    "exportTitle": "Xuất thư viện",
+    "exportHint": "Tệp này chứa đánh giá, thẻ, mô tả và các bản chỉnh sửa, nhưng không bao gồm ảnh, video, khóa hoặc mã thông báo.",
+    "exportFile": "Chia sẻ tệp",
+    "exportCopy": "Sao chép JSON",
+    "copied": "Đã sao chép vào bảng tạm.",
+    "shareUnavailable": "Tính năng chia sẻ không khả dụng trên thiết bị này.",
+    "importTitle": "Nhập",
+    "importHint": "Nhập tệp từ cộng tác viên. Tệp đa phương tiện không được bao gồm; các mục không có tệp cục bộ sẽ được hiển thị là thiếu.",
+    "importFile": "Chọn tệp",
+    "importClipboard": "Nhập từ bảng tạm",
+    "confirmTitle": "Áp dụng nhập?",
+    "confirmMessage": "{{count}} mục sẽ được hợp nhất. Đánh giá, thẻ, mô tả và các bản chỉnh sửa của phương tiện hiện có sẽ được thay thế bằng các giá trị đã nhập. Không có dữ liệu nào bị xóa.",
+    "confirmApply": "Nhập",
+    "importSuccess": "Đã hợp nhất {{count}} mục.",
+    "failed": "Không thể hoàn tất thao tác."
   }
 }

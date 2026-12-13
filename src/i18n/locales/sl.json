@@ -24,7 +24,9 @@
     "themeEditor": "Urejevalnik tem",
     "themeEditorDescription": "Urejanje barv, polmera kotov in velikosti besedila v živo",
     "google": "Povezava z Google",
-    "googleDescription": "ID-ji odjemalca in račun za Google Photos"
+    "googleDescription": "ID-ji odjemalca in račun za Google Photos",
+    "share": "Skupna raba",
+    "shareDescription": "Izvoz ali uvoz podatkov knjižnice"
   },
   "language": {
     "title": "Jezik",
@@ -252,5 +254,23 @@
     "deleteTitle": "Želiš izbrisati to medijsko datoteko?",
     "deleteMessage": "Medijska datoteka in njena lokalna kopija bosta odstranjeni iz aplikacije LuminaLab. Tvoj izvirnik v galeriji naprave ali v Google Fotos bo ostal nespremenjen.",
     "saveFailed": "Spremembe ni bilo mogoče shraniti."
+  },
+  "share": {
+    "title": "Skupna raba in sodelovanje",
+    "exportTitle": "Izvoz knjižnice",
+    "exportHint": "Datoteka vsebuje ocene, oznake, opise in popravke, ne vsebuje pa fotografij, videoposnetkov, ključev ali žetonov.",
+    "exportFile": "Deli datoteko",
+    "exportCopy": "Kopiraj JSON",
+    "copied": "Kopirano v odložišče.",
+    "shareUnavailable": "Skupna raba v tej napravi ni na voljo.",
+    "importTitle": "Uvoz",
+    "importHint": "Uvozite datoteko sodelavca. Medijske datoteke niso vključene; vnosi brez lokalne datoteke bodo označeni kot manjkajoči.",
+    "importFile": "Izberi datoteko",
+    "importClipboard": "Uvozi iz odložišča",
+    "confirmTitle": "Uveljaviti uvoz?",
+    "confirmMessage": "Združenih bo {{count}} vnosov. Ocene, oznake, opisi in popravki znanih medijev bodo nadomeščeni z uvoženimi vrednostmi. Nič ne bo izbrisano.",
+    "confirmApply": "Uvozi",
+    "importSuccess": "Združenih {{count}} vnosov.",
+    "failed": "Dejanja ni bilo mogoče dokončati."
   }
 }

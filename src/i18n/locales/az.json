@@ -24,7 +24,9 @@
     "themeEditor": "Mövzu redaktoru",
     "themeEditorDescription": "Rəngləri, künc radiusunu və mətn ölçüsünü canlı redaktə edin",
     "google": "Google inteqrasiyası",
-    "googleDescription": "Google Fotos üçün müştəri ID-ləri və hesab"
+    "googleDescription": "Google Fotos üçün müştəri ID-ləri və hesab",
+    "share": "Paylaş",
+    "shareDescription": "Media kitabxanası məlumatlarını ixrac və ya idxal edin"
   },
   "language": {
     "title": "Dil",
@@ -252,5 +254,23 @@
     "deleteTitle": "Bu medianı silmək istəyirsiniz?",
     "deleteMessage": "Media və onun yerli faylı LuminaLab-dan silinəcək. Cihaz qalereyasındakı və ya Google Foto-dakı orijinal faylınız dəyişməz qalacaq.",
     "saveFailed": "Dəyişiklik yadda saxlanılmadı."
+  },
+  "share": {
+    "title": "Paylaşım və əməkdaşlıq",
+    "exportTitle": "Kitabxananı ixrac et",
+    "exportHint": "Fayl qiymətləndirmələri, teqləri, təsvirləri və düzəlişləri ehtiva edir, lakin foto və ya videoları, açarları və ya tokenləri ehtiva etmir.",
+    "exportFile": "Faylı paylaş",
+    "exportCopy": "JSON-u kopyala",
+    "copied": "Mübadilə buferinə kopyalandı.",
+    "shareUnavailable": "Bu cihazda paylaşım funksiyası əlçatan deyil.",
+    "importTitle": "İdxal et",
+    "importHint": "Həmkarınızın faylını idxal edin. Media faylları daxil deyil; yerli faylı olmayan qeydlər çatışmayan kimi göstəriləcək.",
+    "importFile": "Fayl seç",
+    "importClipboard": "Mübadilə buferindən idxal et",
+    "confirmTitle": "İdxal tətbiq edilsin?",
+    "confirmMessage": "{{count}} qeyd birləşdiriləcək. Məlum mediaların qiymətləndirmələri, teqləri, təsvirləri və düzəlişləri idxal edilmiş dəyərlərlə əvəz olunacaq. Heç nə silinməyəcək.",
+    "confirmApply": "İdxal et",
+    "importSuccess": "{{count}} qeyd birləşdirildi.",
+    "failed": "Əməliyyatı tamamlamaq mümkün olmadı."
   }
 }

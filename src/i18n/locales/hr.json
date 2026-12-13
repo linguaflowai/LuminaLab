@@ -24,7 +24,9 @@
     "themeEditor": "Uređivač tema",
     "themeEditorDescription": "Uređivanje boja, radijusa kutova i veličine teksta uživo",
     "google": "Google povezivanje",
-    "googleDescription": "ID-ovi klijenta i račun za Google fotografije"
+    "googleDescription": "ID-ovi klijenta i račun za Google fotografije",
+    "share": "Dijeljenje",
+    "shareDescription": "Izvoz ili uvoz podataka medijske biblioteke"
   },
   "language": {
     "title": "Jezik",
@@ -252,5 +254,23 @@
     "deleteTitle": "Izbrisati ovaj medijski sadržaj?",
     "deleteMessage": "Medijski sadržaj i njegova lokalna datoteka bit će uklonjeni iz aplikacije LuminaLab. Tvoj izvornik u galeriji uređaja ili na Google fotografijama ostat će nepromijenjen.",
     "saveFailed": "Promjena nije spremljena."
+  },
+  "share": {
+    "title": "Dijeljenje i suradnja",
+    "exportTitle": "Izvezi medijsku biblioteku",
+    "exportHint": "Datoteka sadrži ocjene, oznake, opise i obrade, ali ne i fotografije ili videozapise, ključeve ili tokene.",
+    "exportFile": "Podijeli datoteku",
+    "exportCopy": "Kopiraj JSON",
+    "copied": "Kopirano u međuspremnik.",
+    "shareUnavailable": "Dijeljenje nije dostupno na ovom uređaju.",
+    "importTitle": "Uvoz",
+    "importHint": "Uvezite datoteku suradnika. Medijske datoteke nisu uključene; unosi bez lokalne datoteke bit će označeni kao nedostajući.",
+    "importFile": "Odaberi datoteku",
+    "importClipboard": "Uvezi iz međuspremnika",
+    "confirmTitle": "Primijeniti uvoz?",
+    "confirmMessage": "{{count}} unosa bit će spojeno. Ocjene, oznake, opisi i obrade poznatih medija bit će zamijenjeni uvezenim vrijednostima. Ništa se neće izbrisati.",
+    "confirmApply": "Uvezi",
+    "importSuccess": "{{count}} unosa spojeno.",
+    "failed": "Radnju nije bilo moguće dovršiti."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Redaktuesi i temave",
     "themeEditorDescription": "Modifiko në kohë reale ngjyrat, rrezen e qosheve dhe madhësinë e tekstit",
     "google": "Lidhja me Google",
-    "googleDescription": "ID-të e klientit dhe llogaria për Google Photos"
+    "googleDescription": "ID-të e klientit dhe llogaria për Google Photos",
+    "share": "Ndaj",
+    "shareDescription": "Eksporto ose importo të dhënat e bibliotekës"
   },
   "language": {
     "title": "Gjuha",
@@ -252,5 +254,23 @@
     "deleteTitle": "Të fshihet kjo media?",
     "deleteMessage": "Media dhe skedari i saj lokal do të hiqen nga LuminaLab. Origjinali yt në galerinë e pajisjes ose në Google Photos do të mbetet i pandryshuar.",
     "saveFailed": "Ndryshimi nuk mund të ruhej."
+  },
+  "share": {
+    "title": "Ndaj dhe bashkëpuno",
+    "exportTitle": "Eksporto bibliotekën",
+    "exportHint": "Skedari përmban vlerësime, etiketa, përshkrime dhe përpunime, por jo foto ose video, çelësa apo tokena.",
+    "exportFile": "Ndaj skedarin",
+    "exportCopy": "Kopjo JSON",
+    "copied": "U kopjua në kujtesën e fragmenteve.",
+    "shareUnavailable": "Ndarja nuk është e disponueshme në këtë pajisje.",
+    "importTitle": "Importo",
+    "importHint": "Importo një skedar nga një bashkëpunëtor. Skedarët e mediave nuk përfshihen; hyrjet pa skedar lokal do të shfaqen si të munguara.",
+    "importFile": "Zgjidh skedarin",
+    "importClipboard": "Importo nga kujtesa e fragmenteve",
+    "confirmTitle": "Të zbatohet importi?",
+    "confirmMessage": "{{count}} hyrje do të bashkohen. Vlerësimet, etiketat, përshkrimet dhe përpunimet e mediave të njohura do të zëvendësohen nga vlerat e importuara. Asgjë nuk do të fshihet.",
+    "confirmApply": "Importo",
+    "importSuccess": "{{count}} hyrje u bashkuan.",
+    "failed": "Veprimi nuk mund të përfundohej."
   }
 }

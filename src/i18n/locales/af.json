@@ -24,7 +24,9 @@
     "themeEditor": "Temaredigeerder",
     "themeEditorDescription": "Wysig kleure, hoekradius en teksgrootte lewendig",
     "google": "Google-integrasie",
-    "googleDescription": "Kliënt-ID's en rekening vir Google Foto's"
+    "googleDescription": "Kliënt-ID's en rekening vir Google Foto's",
+    "share": "Deel",
+    "shareDescription": "Voer mediabiblioteek-data uit of in"
   },
   "language": {
     "title": "Taal",
@@ -252,5 +254,23 @@
     "deleteTitle": "Vee hierdie media uit?",
     "deleteMessage": "Die media en sy plaaslike lêer sal uit LuminaLab verwyder word. Jou oorspronklike in die toestelgalery of by Google Foto's bly onveranderd.",
     "saveFailed": "Die verandering kon nie gestoor word nie."
+  },
+  "share": {
+    "title": "Deel en samewerking",
+    "exportTitle": "Voer mediabiblioteek uit",
+    "exportHint": "Die lêer bevat graderings, etikette, beskrywings en bewerkings, maar geen foto's of video's, sleutels of tokens nie.",
+    "exportFile": "Deel lêer",
+    "exportCopy": "Kopieer JSON",
+    "copied": "Na die knipbord gekopieer.",
+    "shareUnavailable": "Deel is nie op hierdie toestel beskikbaar nie.",
+    "importTitle": "Invoer",
+    "importHint": "Voer 'n lêer van 'n medewerker in. Medialêers word nie ingesluit nie; inskrywings sonder 'n plaaslike lêer sal as ontbrekend vertoon word.",
+    "importFile": "Kies lêer",
+    "importClipboard": "Voer vanaf knipbord in",
+    "confirmTitle": "Invoer toepas?",
+    "confirmMessage": "{{count}} inskrywings word saamgesmelt. Graderings, etikette, beskrywings en bewerkings van bekende media word deur die ingevoerde waardes vervang. Niks word uitgevee nie.",
+    "confirmApply": "Invoer",
+    "importSuccess": "{{count}} inskrywings saamgesmelt.",
+    "failed": "Die aksie kon nie voltooi word nie."
   }
 }

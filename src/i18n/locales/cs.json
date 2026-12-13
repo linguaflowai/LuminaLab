@@ -24,7 +24,9 @@
     "themeEditor": "Editor motivů",
     "themeEditorDescription": "Živá úprava barev, zaoblení rohů a velikosti textu",
     "google": "Propojení s Googlem",
-    "googleDescription": "Klientská ID a účet pro Google Fotky"
+    "googleDescription": "Klientská ID a účet pro Google Fotky",
+    "share": "Sdílet",
+    "shareDescription": "Exportovat nebo importovat data knihovny"
   },
   "language": {
     "title": "Jazyk",
@@ -252,5 +254,23 @@
     "deleteTitle": "Smazat tento soubor?",
     "deleteMessage": "Soubor a jeho lokální kopie budou odstraněny z aplikace LuminaLab. Tvůj originál v galerii zařízení nebo ve Fotkách Google zůstane nedotčen.",
     "saveFailed": "Změnu se nepodařilo uložit."
+  },
+  "share": {
+    "title": "Sdílení a spolupráce",
+    "exportTitle": "Exportovat knihovnu",
+    "exportHint": "Soubor obsahuje hodnocení, štítky, popisy a úpravy, ale neobsahuje fotky, videa, klíče ani tokeny.",
+    "exportFile": "Sdílet soubor",
+    "exportCopy": "Kopírovat JSON",
+    "copied": "Zkopírováno do schránky.",
+    "shareUnavailable": "Sdílení není na tomto zařízení k dispozici.",
+    "importTitle": "Importovat",
+    "importHint": "Importujte soubor od kolegy či kolegyně. Mediální soubory nejsou součástí; položky bez lokálního souboru se zobrazí jako chybějící.",
+    "importFile": "Vybrat soubor",
+    "importClipboard": "Importovat ze schránky",
+    "confirmTitle": "Použít import?",
+    "confirmMessage": "Bude sloučeno {{count}} položek. Hodnocení, štítky, popisy a úpravy známých médií budou nahrazeny importovanými hodnotami. Nic nebude smazáno.",
+    "confirmApply": "Importovat",
+    "importSuccess": "Bylo sloučeno {{count}} položek.",
+    "failed": "Akci se nepodařilo dokončit."
   }
 }

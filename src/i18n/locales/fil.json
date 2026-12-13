@@ -24,7 +24,9 @@
     "themeEditor": "Editor ng Tema",
     "themeEditorDescription": "I-edit nang live ang mga kulay, radius ng kanto, at laki ng text",
     "google": "Koneksyon sa Google",
-    "googleDescription": "Mga client ID at account para sa Google Photos"
+    "googleDescription": "Mga client ID at account para sa Google Photos",
+    "share": "Ibahagi",
+    "shareDescription": "Mag-export o mag-import ng data ng media library"
   },
   "language": {
     "title": "Wika",
@@ -252,5 +254,23 @@
     "deleteTitle": "Burahin ang media na ito?",
     "deleteMessage": "Ang media at ang lokal na file nito ay aalisin sa LuminaLab. Ang iyong orihinal sa gallery ng device o sa Google Photos ay mananatiling hindi magbabago.",
     "saveFailed": "Hindi na-save ang pagbabago."
+  },
+  "share": {
+    "title": "Pagbabahagi at Pakikipagtulungan",
+    "exportTitle": "I-export ang Media Library",
+    "exportHint": "Naglalaman ang file ng mga rating, tag, paglalarawan, at mga pagbabago, ngunit walang mga larawan o video, key, o token.",
+    "exportFile": "Ibahagi ang file",
+    "exportCopy": "Kopyahin ang JSON",
+    "copied": "Nakopya sa clipboard.",
+    "shareUnavailable": "Hindi available ang pagbabahagi sa device na ito.",
+    "importTitle": "Mag-import",
+    "importHint": "Mag-import ng file mula sa isang kasamahan. Hindi kasama ang mga media file; ang mga entry na walang lokal na file ay ipapakita bilang nawawala.",
+    "importFile": "Pumili ng file",
+    "importClipboard": "Mag-import mula sa clipboard",
+    "confirmTitle": "Ilapat ang import?",
+    "confirmMessage": "{{count}} na entry ang pagsasamahin. Ang mga rating, tag, paglalarawan, at mga pagbabago ng mga kilalang media ay papalitan ng mga nai-import na halaga. Walang mabubura.",
+    "confirmApply": "Mag-import",
+    "importSuccess": "Pinagsama ang {{count}} na entry.",
+    "failed": "Hindi natapos ang aksyon."
   }
 }

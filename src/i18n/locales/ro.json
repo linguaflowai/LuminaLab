@@ -24,7 +24,9 @@
     "themeEditor": "Editor de teme",
     "themeEditorDescription": "Editează culorile, raza colțurilor și dimensiunea textului în timp real",
     "google": "Conexiune Google",
-    "googleDescription": "ID-uri de client și cont pentru Google Foto"
+    "googleDescription": "ID-uri de client și cont pentru Google Foto",
+    "share": "Partajare",
+    "shareDescription": "Exportă sau importă datele bibliotecii media"
   },
   "language": {
     "title": "Limbă",
@@ -252,5 +254,23 @@
     "deleteTitle": "Ștergi acest element media?",
     "deleteMessage": "Elementul media și fișierul său local vor fi eliminate din LuminaLab. Originalul din galeria dispozitivului sau din Google Foto va rămâne neschimbat.",
     "saveFailed": "Modificarea nu a putut fi salvată."
+  },
+  "share": {
+    "title": "Partajare și colaborare",
+    "exportTitle": "Exportă biblioteca media",
+    "exportHint": "Fișierul conține evaluări, etichete, descrieri și editări, dar nu și fotografii, videoclipuri, chei sau tokenuri.",
+    "exportFile": "Partajează fișierul",
+    "exportCopy": "Copiază JSON",
+    "copied": "Copiat în clipboard.",
+    "shareUnavailable": "Partajarea nu este disponibilă pe acest dispozitiv.",
+    "importTitle": "Importă",
+    "importHint": "Importă un fișier de la un colaborator. Fișierele media nu sunt incluse; intrările fără un fișier local vor fi marcate ca lipsă.",
+    "importFile": "Alege fișierul",
+    "importClipboard": "Importă din clipboard",
+    "confirmTitle": "Aplici importul?",
+    "confirmMessage": "{{count}} intrări vor fi îmbinate. Evaluările, etichetele, descrierile și editările pentru mediile cunoscute vor fi înlocuite cu valorile importate. Nu se va șterge nimic.",
+    "confirmApply": "Importă",
+    "importSuccess": "{{count}} intrări îmbinate.",
+    "failed": "Acțiunea nu a putut fi finalizată."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Gaien editorea",
     "themeEditorDescription": "Editatu koloreak, ertz-erradioa eta testu-tamaina zuzenean",
     "google": "Google integrazioa",
-    "googleDescription": "Google Argazkien bezero-IDak eta kontua"
+    "googleDescription": "Google Argazkien bezero-IDak eta kontua",
+    "share": "Partekatu",
+    "shareDescription": "Liburutegiko datuak esportatu edo inportatu"
   },
   "language": {
     "title": "Hizkuntza",
@@ -252,5 +254,23 @@
     "deleteTitle": "Eduki hau ezabatu?",
     "deleteMessage": "Edukia eta bere tokiko fitxategia LuminaLab-etik kenduko dira. Zure jatorrizko fitxategia gailuaren galerian edo Google Argazkietan aldatu gabe geratuko da.",
     "saveFailed": "Ezin izan da aldaketa gorde."
+  },
+  "share": {
+    "title": "Partekatu eta lankidetzan aritu",
+    "exportTitle": "Esportatu liburutegia",
+    "exportHint": "Fitxategiak balorazioak, etiketak, deskribapenak eta edizioak ditu, baina ez argazkiak, bideoak, gakoak edo tokenak.",
+    "exportFile": "Partekatu fitxategia",
+    "exportCopy": "Kopiatu JSON",
+    "copied": "Arbelean kopiatu da.",
+    "shareUnavailable": "Partekatzea ez dago erabilgarri gailu honetan.",
+    "importTitle": "Inportatu",
+    "importHint": "Inportatu lankide baten fitxategia. Multimedia-fitxategiak ez daude barne; tokiko fitxategirik ez duten sarrerak falta direla adieraziko da.",
+    "importFile": "Aukeratu fitxategia",
+    "importClipboard": "Inportatu arbeletik",
+    "confirmTitle": "Aplikatu inportazioa?",
+    "confirmMessage": "{{count}} sarrera elkartuko dira. Ezagunak diren multimedia-elementuen balorazioak, etiketak, deskribapenak eta edizioak inportatutako balioekin ordezkatuko dira. Ez da ezer ezabatuko.",
+    "confirmApply": "Inportatu",
+    "importSuccess": "{{count}} sarrera elkartu dira.",
+    "failed": "Ezin izan da ekintza burutu."
   }
 }

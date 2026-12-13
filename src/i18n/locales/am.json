@@ -24,7 +24,9 @@
     "themeEditor": "የጭብጥ ማስተካከያ",
     "themeEditorDescription": "ቀለሞችን፣ የማዕዘን ራዲየስ እና የጽሑፍ መጠን በቀጥታ ያስተካክሉ",
     "google": "የጉግል ግንኙነት",
-    "googleDescription": "ለጉግል ፎቶዎች የደንበኛ መታወቂያዎች እና መለያ"
+    "googleDescription": "ለጉግል ፎቶዎች የደንበኛ መታወቂያዎች እና መለያ",
+    "share": "አጋራ",
+    "shareDescription": "የሚዲያ ላይብረሪ ውሂብ ላክ ወይም አስገባ"
   },
   "language": {
     "title": "ቋንቋ",
@@ -252,5 +254,23 @@
     "deleteTitle": "ይህንን ሚዲያ ይሰረዝ?",
     "deleteMessage": "ሚዲያው እና የውስጥ ፋይሉ ከLuminaLab ይወገዳሉ። በመሳሪያዎ ጋለሪ ወይም በGoogle ፎቶዎች ውስጥ ያለው ዋናው ፋይልዎ ሳይለወጥ ይቆያል።",
     "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም።"
+  },
+  "share": {
+    "title": "ማጋራት እና ትብብር",
+    "exportTitle": "የሚዲያ ላይብረሪ ላክ",
+    "exportHint": "ፋይሉ ደረጃ አሰጣጦችን፣ መለያዎችን፣ መግለጫዎችን እና ማስተካከያዎችን ይዟል፤ ነገር ግን ፎቶዎችን፣ ቪዲዮዎችን፣ ቁልፎችን ወይም ቶከኖችን አይይዝም።",
+    "exportFile": "ፋይል አጋራ",
+    "exportCopy": "JSON ቅዳ",
+    "copied": "ወደ ክሊፕቦርድ ተገልብጧል።",
+    "shareUnavailable": "በዚህ መሣሪያ ላይ ማጋራት አይቻልም።",
+    "importTitle": "አስገባ",
+    "importHint": "የስራ ባልደረባን ፋይል አስገባ። የሚዲያ ፋይሎች አልተካተቱም፤ የአካባቢ ፋይል የሌላቸው ግቤቶች እንደጠፉ ይታያሉ።",
+    "importFile": "ፋይል ምረጥ",
+    "importClipboard": "ከክሊፕቦርድ አስገባ",
+    "confirmTitle": "ማስገባት ይፈልጋሉ?",
+    "confirmMessage": "{{count}} ግቤቶች ይጣመራሉ። የታወቁ ሚዲያዎች ደረጃ አሰጣጦች፣ መለያዎች፣ መግለጫዎች እና ማስተካከያዎች በሚገቡት እሴቶች ይተካሉ። ምንም ነገር አይሰረዝም።",
+    "confirmApply": "አስገባ",
+    "importSuccess": "{{count}} ግቤቶች ተጣምረዋል።",
+    "failed": "እርምጃውን ማጠናቀቅ አልተቻለም።"
   }
 }

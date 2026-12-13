@@ -24,7 +24,9 @@
     "themeEditor": "Témaszerkesztő",
     "themeEditorDescription": "Színek, sarokrádiusz és szövegméret élő szerkesztése",
     "google": "Google-kapcsolat",
-    "googleDescription": "Kliensazonosítók és fiók a Google Fotókhoz"
+    "googleDescription": "Kliensazonosítók és fiók a Google Fotókhoz",
+    "share": "Megosztás",
+    "shareDescription": "Médiatár-adatok exportálása vagy importálása"
   },
   "language": {
     "title": "Nyelv",
@@ -252,5 +254,23 @@
     "deleteTitle": "Törlöd ezt a médiát?",
     "deleteMessage": "A média és a helyi fájlja eltávolításra kerül a LuminaLab alkalmazásból. Az eredeti fájl az eszköz galériájában vagy a Google Fotókban változatlan marad.",
     "saveFailed": "A módosítást nem sikerült menteni."
+  },
+  "share": {
+    "title": "Megosztás és együttműködés",
+    "exportTitle": "Médiatár exportálása",
+    "exportHint": "A fájl értékeléseket, címkéket, leírásokat és szerkesztéseket tartalmaz, de fényképeket, videókat, kulcsokat vagy tokeneket nem.",
+    "exportFile": "Fájl megosztása",
+    "exportCopy": "JSON másolása",
+    "copied": "Vágólapra másolva.",
+    "shareUnavailable": "A megosztás ezen az eszközön nem érhető el.",
+    "importTitle": "Importálás",
+    "importHint": "Importálj egy munkatárs által készített fájlt. A médiafájlok nincsenek benne; a helyi fájl nélküli bejegyzések hiányzóként jelennek meg.",
+    "importFile": "Fájl kiválasztása",
+    "importClipboard": "Importálás vágólapról",
+    "confirmTitle": "Alkalmazod az importálást?",
+    "confirmMessage": "{{count}} bejegyzés egyesítésre kerül. Az ismert médiák értékelései, címkéi, leírásai és szerkesztései felülírásra kerülnek az importált értékekkel. Semmi nem lesz törölve.",
+    "confirmApply": "Importálás",
+    "importSuccess": "{{count}} bejegyzés egyesítve.",
+    "failed": "A műveletet nem sikerült befejezni."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Tema Düzenleyici",
     "themeEditorDescription": "Renkleri, köşe yarıçapını ve metin boyutunu canlı olarak düzenleyin",
     "google": "Google Bağlantısı",
-    "googleDescription": "Google Fotoğraflar için istemci kimlikleri ve hesap"
+    "googleDescription": "Google Fotoğraflar için istemci kimlikleri ve hesap",
+    "share": "Paylaş",
+    "shareDescription": "Medya kütüphanesi verilerini dışa veya içe aktarın"
   },
   "language": {
     "title": "Dil",
@@ -252,5 +254,23 @@
     "deleteTitle": "Bu medya silinsin mi?",
     "deleteMessage": "Medya ve yerel dosyası LuminaLab'den kaldırılacak. Cihaz galerinizdeki veya Google Fotoğraflar'daki orijinaliniz değişmeden kalacaktır.",
     "saveFailed": "Değişiklik kaydedilemedi."
+  },
+  "share": {
+    "title": "Paylaşım ve İş Birliği",
+    "exportTitle": "Kütüphaneyi Dışa Aktar",
+    "exportHint": "Dosya; derecelendirmeleri, etiketleri, açıklamaları ve düzenlemeleri içerir ancak fotoğrafları, videoları, anahtarları veya belirteçleri içermez.",
+    "exportFile": "Dosyayı paylaş",
+    "exportCopy": "JSON'u kopyala",
+    "copied": "Panoya kopyalandı.",
+    "shareUnavailable": "Bu cihazda paylaşım kullanılamıyor.",
+    "importTitle": "İçe Aktar",
+    "importHint": "Bir iş arkadaşınızın dosyasını içe aktarın. Medya dosyaları dahil değildir; yerel dosyası bulunmayan öğeler eksik olarak gösterilir.",
+    "importFile": "Dosya seç",
+    "importClipboard": "Panodan içe aktar",
+    "confirmTitle": "İçe aktarılsın mı?",
+    "confirmMessage": "{{count}} öğe birleştirilecek. Bilinen medyanın derecelendirmeleri, etiketleri, açıklamaları ve düzenlemeleri, içe aktarılan değerlerle değiştirilecektir. Hiçbir şey silinmeyecektir.",
+    "confirmApply": "İçe Aktar",
+    "importSuccess": "{{count}} öğe birleştirildi.",
+    "failed": "İşlem tamamlanamadı."
   }
 }

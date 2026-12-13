@@ -24,7 +24,9 @@
     "themeEditor": "主题编辑器",
     "themeEditorDescription": "实时编辑颜色、圆角半径和文字大小",
     "google": "Google 连接",
-    "googleDescription": "配置 Google 相册的客户端 ID 和账号"
+    "googleDescription": "配置 Google 相册的客户端 ID 和账号",
+    "share": "分享",
+    "shareDescription": "导出或导入媒体库数据"
   },
   "language": {
     "title": "语言",
@@ -252,5 +254,23 @@
     "deleteTitle": "删除此媒体？",
     "deleteMessage": "该媒体及其本地文件将从 LuminaLab 中移除。你在设备相册或 Google 相册中的原件将保持不变。",
     "saveFailed": "无法保存更改。"
+  },
+  "share": {
+    "title": "分享与协作",
+    "exportTitle": "导出媒体库",
+    "exportHint": "该文件包含评分、标签、描述和编辑记录，但不包含照片、视频、密钥或令牌。",
+    "exportFile": "分享文件",
+    "exportCopy": "复制 JSON",
+    "copied": "已复制到剪贴板。",
+    "shareUnavailable": "此设备不支持分享功能。",
+    "importTitle": "导入",
+    "importHint": "导入协作伙伴的文件。不包含媒体文件；本地缺失的条目将显示为“缺失”。",
+    "importFile": "选择文件",
+    "importClipboard": "从剪贴板导入",
+    "confirmTitle": "应用导入？",
+    "confirmMessage": "将合并 {{count}} 个条目。已知媒体的评分、标签、描述和编辑记录将被导入的值覆盖。不会删除任何内容。",
+    "confirmApply": "导入",
+    "importSuccess": "已成功合并 {{count}} 个条目。",
+    "failed": "操作无法完成。"
   }
 }

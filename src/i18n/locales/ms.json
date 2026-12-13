@@ -24,7 +24,9 @@
     "themeEditor": "Editor tema",
     "themeEditorDescription": "Edit warna, jejari bucu dan saiz teks secara langsung",
     "google": "Sambungan Google",
-    "googleDescription": "ID pelanggan dan akaun untuk Google Photos"
+    "googleDescription": "ID pelanggan dan akaun untuk Google Photos",
+    "share": "Kongsi",
+    "shareDescription": "Eksport atau import data pustaka media"
   },
   "language": {
     "title": "Bahasa",
@@ -252,5 +254,23 @@
     "deleteTitle": "Padam media ini?",
     "deleteMessage": "Media dan fail tempatannya akan dialih keluar daripada LuminaLab. Fail asal anda dalam galeri peranti atau Google Foto akan kekal tidak berubah.",
     "saveFailed": "Perubahan gagal disimpan."
+  },
+  "share": {
+    "title": "Perkongsian dan Kerjasama",
+    "exportTitle": "Eksport Pustaka",
+    "exportHint": "Fail ini mengandungi penarafan, tag, penerangan dan suntingan, tetapi tidak termasuk foto atau video, kunci atau token.",
+    "exportFile": "Kongsi fail",
+    "exportCopy": "Salin JSON",
+    "copied": "Disalin ke papan keratan.",
+    "shareUnavailable": "Perkongsian tidak tersedia pada peranti ini.",
+    "importTitle": "Import",
+    "importHint": "Import fail daripada rakan sekerja. Fail media tidak disertakan; entri tanpa fail setempat akan dipaparkan sebagai hilang.",
+    "importFile": "Pilih fail",
+    "importClipboard": "Import dari papan keratan",
+    "confirmTitle": "Gunakan import?",
+    "confirmMessage": "{{count}} entri akan digabungkan. Penarafan, tag, penerangan dan suntingan media yang diketahui akan digantikan dengan nilai yang diimport. Tiada apa-apa yang akan dipadamkan.",
+    "confirmApply": "Import",
+    "importSuccess": "{{count}} entri digabungkan.",
+    "failed": "Tindakan tidak dapat diselesaikan."
   }
 }

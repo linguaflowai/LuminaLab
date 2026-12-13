@@ -24,7 +24,9 @@
     "themeEditor": "Teemaredaktor",
     "themeEditorDescription": "Muuda reaalajas värve, nurgaraadiust ja tekstisuurust",
     "google": "Google'i ühendus",
-    "googleDescription": "Google Photosi kliendi ID-d ja konto"
+    "googleDescription": "Google Photosi kliendi ID-d ja konto",
+    "share": "Jaga",
+    "shareDescription": "Ekspordi või impordi meediakogu andmed"
   },
   "language": {
     "title": "Keel",
@@ -252,5 +254,23 @@
     "deleteTitle": "Kas kustutada see meedium?",
     "deleteMessage": "Meedium ja selle kohalik fail eemaldatakse rakendusest LuminaLab. Sinu originaal seadme galeriis või Google Photos jääb muutmata.",
     "saveFailed": "Muudatuse salvestamine ebaõnnestus."
+  },
+  "share": {
+    "title": "Jagamine ja koostöö",
+    "exportTitle": "Ekspordi meediakogu",
+    "exportHint": "Fail sisaldab hinnanguid, silte, kirjeldusi ja muudatusi, kuid mitte fotosid, videosid, võtmeid ega tokeneid.",
+    "exportFile": "Jaga faili",
+    "exportCopy": "Kopeeri JSON",
+    "copied": "Kopeeritud lõikelauale.",
+    "shareUnavailable": "Jagamine pole selles seadmes saadaval.",
+    "importTitle": "Impordi",
+    "importHint": "Impordi kaastöötaja fail. Meediumifailid ei sisaldu; kohaliku failita kirjed kuvatakse puuduvatena.",
+    "importFile": "Vali fail",
+    "importClipboard": "Impordi lõikelaualt",
+    "confirmTitle": "Kas rakendada import?",
+    "confirmMessage": "{{count}} kirjet liidetakse. Teadaolevate meediumite hinnangud, sildid, kirjeldused ja muudatused asendatakse imporditud väärtustega. Midagi ei kustutata.",
+    "confirmApply": "Impordi",
+    "importSuccess": "{{count}} kirjet liidetud.",
+    "failed": "Toimingut ei õnnestunud lõpule viia."
   }
 }

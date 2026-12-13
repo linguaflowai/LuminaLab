@@ -24,7 +24,9 @@
     "themeEditor": "테마 편집기",
     "themeEditorDescription": "색상, 모서리 반경, 텍스트 크기를 실시간으로 편집하세요",
     "google": "Google 연동",
-    "googleDescription": "Google 포토용 클라이언트 ID 및 계정 설정"
+    "googleDescription": "Google 포토용 클라이언트 ID 및 계정 설정",
+    "share": "공유",
+    "shareDescription": "미디어 라이브러리 데이터 내보내기 또는 가져오기"
   },
   "language": {
     "title": "언어",
@@ -252,5 +254,23 @@
     "deleteTitle": "이 미디어를 삭제하시겠습니까?",
     "deleteMessage": "미디어와 로컬 파일이 LuminaLab에서 제거됩니다. 기기 갤러리 또는 Google 포토의 원본은 변경되지 않습니다.",
     "saveFailed": "변경 사항을 저장하지 못했습니다."
+  },
+  "share": {
+    "title": "공유 및 공동 작업",
+    "exportTitle": "라이브러리 내보내기",
+    "exportHint": "이 파일에는 평가, 태그, 설명 및 편집 내용이 포함되지만 사진, 영상, 키 또는 토큰은 포함되지 않습니다.",
+    "exportFile": "파일 공유",
+    "exportCopy": "JSON 복사",
+    "copied": "클립보드에 복사되었습니다.",
+    "shareUnavailable": "이 기기에서는 공유 기능을 사용할 수 없습니다.",
+    "importTitle": "가져오기",
+    "importHint": "동료가 공유한 파일을 가져옵니다. 미디어 파일은 포함되지 않으며, 로컬 파일이 없는 항목은 누락된 것으로 표시됩니다.",
+    "importFile": "파일 선택",
+    "importClipboard": "클립보드에서 가져오기",
+    "confirmTitle": "가져오기를 적용할까요?",
+    "confirmMessage": "{{count}}개의 항목이 병합됩니다. 기존 미디어의 평가, 태그, 설명 및 편집 내용은 가져온 값으로 대체됩니다. 삭제되는 항목은 없습니다.",
+    "confirmApply": "가져오기",
+    "importSuccess": "{{count}}개의 항목이 병합되었습니다.",
+    "failed": "작업을 완료할 수 없습니다."
   }
 }

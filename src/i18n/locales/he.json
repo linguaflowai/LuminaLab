@@ -24,7 +24,9 @@
     "themeEditor": "עורך ערכות נושא",
     "themeEditorDescription": "עריכה בזמן אמת של צבעים, רדיוס פינות וגודל טקסט",
     "google": "קישור ל-Google",
-    "googleDescription": "מזהי לקוח וחשבון עבור Google Photos"
+    "googleDescription": "מזהי לקוח וחשבון עבור Google Photos",
+    "share": "שיתוף",
+    "shareDescription": "ייצוא או ייבוא של נתוני ספריית המדיה"
   },
   "language": {
     "title": "שפה",
@@ -252,5 +254,23 @@
     "deleteTitle": "למחוק פריט מדיה זה?",
     "deleteMessage": "פריט המדיה והקובץ המקומי שלו יוסרו מ-LuminaLab. המקור שלך בגלריית המכשיר או ב-Google Photos יישאר ללא שינוי.",
     "saveFailed": "שמירת השינוי נכשלה."
+  },
+  "share": {
+    "title": "שיתוף ושיתוף פעולה",
+    "exportTitle": "ייצוא ספריית המדיה",
+    "exportHint": "הקובץ מכיל דירוגים, תגיות, תיאורים ועריכות, אך אינו כולל תמונות, סרטונים, מפתחות או אסימונים.",
+    "exportFile": "שיתוף קובץ",
+    "exportCopy": "העתקת JSON",
+    "copied": "הועתק ללוח.",
+    "shareUnavailable": "השיתוף אינו זמין במכשיר זה.",
+    "importTitle": "ייבוא",
+    "importHint": "ייבוא קובץ מעמית לעבודה. קובצי מדיה אינם כלולים; פריטים ללא קובץ מקומי יוצגו כחסרים.",
+    "importFile": "בחירת קובץ",
+    "importClipboard": "ייבוא מהלוח",
+    "confirmTitle": "להחיל את הייבוא?",
+    "confirmMessage": "{{count}} פריטים ימוזגו. דירוגים, תגיות, תיאורים ועריכות של מדיה מוכרת יוחלפו בערכים המיובאים. דבר לא יימחק.",
+    "confirmApply": "ייבוא",
+    "importSuccess": "{{count}} פריטים מוזגו.",
+    "failed": "הפעולה לא הושלמה."
   }
 }

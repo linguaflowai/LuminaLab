@@ -24,7 +24,9 @@
     "themeEditor": "Editor de temes",
     "themeEditorDescription": "Edita en directe els colors, el radi de les cantonades i la mida del text",
     "google": "Integració amb Google",
-    "googleDescription": "IDs de client i compte per a Google Fotos"
+    "googleDescription": "IDs de client i compte per a Google Fotos",
+    "share": "Compartir",
+    "shareDescription": "Exporta o importa dades de la biblioteca multimèdia"
   },
   "language": {
     "title": "Idioma",
@@ -252,5 +254,23 @@
     "deleteTitle": "Vols eliminar aquest element multimèdia?",
     "deleteMessage": "L'element multimèdia i el seu fitxer local s'eliminaran de LuminaLab. L'original a la galeria del dispositiu o a Google Fotos romandrà inalterat.",
     "saveFailed": "No s'ha pogut desar el canvi."
+  },
+  "share": {
+    "title": "Compartir i col·laboració",
+    "exportTitle": "Exporta la biblioteca",
+    "exportHint": "El fitxer conté valoracions, etiquetes, descripcions i edicions, però no fotos, vídeos, claus ni tokens.",
+    "exportFile": "Comparteix el fitxer",
+    "exportCopy": "Copia el JSON",
+    "copied": "Copiat al porta-retalls.",
+    "shareUnavailable": "La funció de compartir no està disponible en aquest dispositiu.",
+    "importTitle": "Importa",
+    "importHint": "Importa un fitxer d'un col·laborador o col·laboradora. Els fitxers multimèdia no s'hi inclouen; les entrades sense fitxer local es mostraran com a absents.",
+    "importFile": "Selecciona un fitxer",
+    "importClipboard": "Importa des del porta-retalls",
+    "confirmTitle": "Voleu aplicar la importació?",
+    "confirmMessage": "Es fusionaran {{count}} entrades. Les valoracions, etiquetes, descripcions i edicions dels fitxers coneguts se substituiran pels valors importats. No s'esborrarà res.",
+    "confirmApply": "Importa",
+    "importSuccess": "S'han fusionat {{count}} entrades.",
+    "failed": "No s'ha pogut completar l'acció."
   }
 }

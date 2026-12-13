@@ -24,7 +24,9 @@
     "themeEditor": "Mhariri wa mandhari",
     "themeEditorDescription": "Hariri rangi, kona na ukubwa wa maandishi moja kwa moja",
     "google": "Muunganisho wa Google",
-    "googleDescription": "Vitambulisho vya mteja na akaunti ya Google Photos"
+    "googleDescription": "Vitambulisho vya mteja na akaunti ya Google Photos",
+    "share": "Shiriki",
+    "shareDescription": "Hamisha au ingiza data ya maktaba ya midia"
   },
   "language": {
     "title": "Lugha",
@@ -252,5 +254,23 @@
     "deleteTitle": "Kufuta faili hili?",
     "deleteMessage": "Faili hili na nakala yake ya ndani zitaondolewa kwenye LuminaLab. Faili lako halisi katika ghala ya kifaa chako au kwenye Google Picha litabaki bila kubadilika.",
     "saveFailed": "Imeshindwa kuhifadhi mabadiliko."
+  },
+  "share": {
+    "title": "Kushiriki na ushirikiano",
+    "exportTitle": "Hamisha maktaba",
+    "exportHint": "Faili hii ina ukadiriaji, lebo, maelezo na marekebisho, lakini si picha au video, funguo au tokeni.",
+    "exportFile": "Shiriki faili",
+    "exportCopy": "Nakili JSON",
+    "copied": "Imenakiliwa kwenye ubao klipu.",
+    "shareUnavailable": "Kushiriki hakupatikani kwenye kifaa hiki.",
+    "importTitle": "Ingiza",
+    "importHint": "Ingiza faili kutoka kwa mfanyakazi mwenza. Faili za midia hazijajumuishwa; viingilio visivyo na faili ya ndani vitaonyeshwa kama havipo.",
+    "importFile": "Chagua faili",
+    "importClipboard": "Ingiza kutoka kwa ubao klipu",
+    "confirmTitle": "Tumia uagizaji?",
+    "confirmMessage": "Viingilio {{count}} vitaunganishwa. Ukadiriaji, lebo, maelezo na marekebisho ya midia inayojulikana vitabadilishwa na maadili yaliyoingizwa. Hakuna kitakachofutwa.",
+    "confirmApply": "Ingiza",
+    "importSuccess": "Viingilio {{count}} vimeunganishwa.",
+    "failed": "Kitendo hakikuweza kukamilika."
   }
 }
