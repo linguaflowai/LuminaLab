@@ -17,6 +17,11 @@ on:
         required: true
         default: 'arm64-v8a'
         type: string
+      google_android_client_id:
+        description: 'Google-Client-ID (Android) für Google Fotos; leer = Repository-Variable GOOGLE_ANDROID_CLIENT_ID'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -25,6 +30,10 @@ jobs:
   bauen:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      # Öffentliche Kennungen (Settings -> Secrets and variables -> Actions -> Variables), optional
+      GOOGLE_ANDROID_CLIENT_ID: ${{ vars.GOOGLE_ANDROID_CLIENT_ID }}
+      GOOGLE_IOS_CLIENT_ID: ${{ vars.GOOGLE_IOS_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v6
       - name: Asset-Dateien prüfen
@@ -48,8 +57,10 @@ jobs:
       - name: Übersetzungsdateien prüfen
         run: node scripts/check-i18n.mjs
       - name: Android-Projekt erzeugen
+        env:
+          GOOGLE_ANDROID_CLIENT_ID: ${{ inputs.google_android_client_id != '' && inputs.google_android_client_id || vars.GOOGLE_ANDROID_CLIENT_ID }}
         run: npx expo prebuild --platform android --no-install
-      - name: Signatur-Fingerabdruck anzeigen (SHA-1 für Google-OAuth)
+      - name: Signatur-Fingerabdruck anzeigen (SHA-1, nur für dich als Entwickler)
         run: |
           keytool -list -v -keystore android/app/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1|SHA-1" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: APK bauen
@@ -61,7 +72,23 @@ jobs:
           else
             TASK=assembleDebug
           fi
-          ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}"
+          # Bis zu 3 Versuche, aber nur wenn der Abruf von Plugins oder Bibliotheken scheitert (Netzwerkfehler).
+          # Echte Kompilierfehler brechen sofort ab, damit keine Actions-Minuten verschwendet werden.
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}" 2>&1 | tee ../gradle.log
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            if ! grep -qE "was not found in any of the following sources|Could not resolve|Could not GET|Could not HEAD|Read timed out|Connection reset|Could not download" ../gradle.log; then
+              exit "$status"
+            fi
+            echo "Abruf der Gradle-Abhängigkeiten gescheitert, neuer Versuch ($attempt von 3)"
+            sleep 30
+          done
+          exit 1
       - name: APK bereitstellen
         uses: actions/upload-artifact@v7
         with:
