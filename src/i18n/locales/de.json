@@ -238,7 +238,11 @@
     "missingFile": "Datei fehlt auf diesem Gerät",
     "ratingLabel": "{{count}} von 5 Sternen",
     "openGoogleSettings": "Google-Einstellungen öffnen",
-    "emptyHint": "Deine Galerie ist leer. Tippe oben auf das Google-Symbol oder das Telefon-Symbol, um Fotos und Videos zu laden."
+    "emptyHint": "Deine Galerie ist leer. Tippe oben auf das Google-Symbol oder das Telefon-Symbol, um Fotos und Videos zu laden.",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "importing": "Medien werden hinzugefügt ...",
+    "emptyDevice": "Deine Galerie ist leer. Tippe oben auf das Telefon-Symbol, um Fotos und Videos von deinem Gerät zu wählen."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Löschen",
     "deleteTitle": "Dieses Medium löschen?",
     "deleteMessage": "Das Medium und seine lokale Datei werden aus LuminaLab entfernt. Dein Original in der Geräte-Galerie oder bei Google Fotos bleibt unverändert.",
-    "saveFailed": "Die Änderung konnte nicht gespeichert werden."
+    "saveFailed": "Die Änderung konnte nicht gespeichert werden.",
+    "info": "Details"
   },
   "share": {
     "title": "Teilen und Zusammenarbeit",
@@ -287,5 +292,19 @@
     "confirmApply": "Importieren",
     "importSuccess": "{{count}} Einträge zusammengeführt.",
     "failed": "Die Aktion konnte nicht abgeschlossen werden."
+  },
+  "info": {
+    "taken": "Aufgenommen",
+    "imported": "Zu LuminaLab hinzugefügt",
+    "file": "Datei",
+    "type": "Typ",
+    "dimensions": "Abmessungen",
+    "size": "Größe",
+    "duration": "Dauer",
+    "camera": "Kamera",
+    "aperture": "Blende",
+    "exposure": "Belichtungszeit",
+    "iso": "ISO",
+    "focal": "Brennweite"
   }
 }

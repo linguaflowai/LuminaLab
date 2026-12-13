@@ -238,7 +238,11 @@
     "missingFile": "File is missing on this device",
     "ratingLabel": "{{count}} of 5 stars",
     "openGoogleSettings": "Open Google settings",
-    "emptyHint": "Your gallery is empty. Tap the Google symbol or the phone symbol at the top to load photos and videos."
+    "emptyHint": "Your gallery is empty. Tap the Google symbol or the phone symbol at the top to load photos and videos.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "importing": "Adding media ...",
+    "emptyDevice": "Your gallery is empty. Tap the phone symbol at the top to choose photos and videos from your device."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Delete",
     "deleteTitle": "Delete this item?",
     "deleteMessage": "The item and its local file are removed from LuminaLab. Your original in the device gallery or in Google Photos is not changed.",
-    "saveFailed": "The change could not be saved."
+    "saveFailed": "The change could not be saved.",
+    "info": "Details"
   },
   "share": {
     "title": "Share and collaborate",
@@ -287,5 +292,19 @@
     "confirmApply": "Import",
     "importSuccess": "{{count}} entries merged.",
     "failed": "The action could not be completed."
+  },
+  "info": {
+    "taken": "Taken",
+    "imported": "Added to LuminaLab",
+    "file": "File",
+    "type": "Type",
+    "dimensions": "Dimensions",
+    "size": "Size",
+    "duration": "Duration",
+    "camera": "Camera",
+    "aperture": "Aperture",
+    "exposure": "Exposure time",
+    "iso": "ISO",
+    "focal": "Focal length"
   }
 }
