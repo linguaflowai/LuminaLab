@@ -10,7 +10,14 @@ import {
 } from 'react';
 import { BackHandler } from 'react-native';
 
-export type ScreenName = 'gallery' | 'viewer' | 'settings' | 'themeEditor' | 'language' | 'googleSetup';
+export type ScreenName =
+  | 'gallery'
+  | 'viewer'
+  | 'settings'
+  | 'themeEditor'
+  | 'language'
+  | 'googleSetup'
+  | 'share';
 
 export type ScreenParams = Readonly<Record<string, string>>;
 

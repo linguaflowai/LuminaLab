@@ -4,6 +4,7 @@ import { GalleryScreen } from '../screens/GalleryScreen';
 import { GoogleSetupScreen } from '../screens/GoogleSetupScreen';
 import { LanguageScreen } from '../screens/LanguageScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { ShareScreen } from '../screens/ShareScreen';
 import { ThemeEditorScreen } from '../screens/ThemeEditorScreen';
 import { ViewerScreen } from '../screens/ViewerScreen';
 import { useNavigation, type ScreenName } from './NavigationContext';
@@ -15,6 +16,7 @@ const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,
   googleSetup: GoogleSetupScreen,
+  share: ShareScreen,
 };
 
 export function ScreenHost(): ReactElement {
