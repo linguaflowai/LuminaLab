@@ -47,27 +47,10 @@ jobs:
         run: npm ci
       - name: Übersetzungsdateien prüfen
         run: node scripts/check-i18n.mjs
-      - name: Google-Konfiguration prüfen
-        env:
-          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-          GOOGLE_WEB_CLIENT_SECRET: ${{ secrets.GOOGLE_WEB_CLIENT_SECRET }}
-        run: |
-          if [ -z "$GOOGLE_WEB_CLIENT_ID" ]; then
-            echo "::warning::Variable GOOGLE_WEB_CLIENT_ID ist nicht gesetzt. Die APK enthält keine Google-Client-ID."
-          fi
-          if [ -z "$GOOGLE_WEB_CLIENT_SECRET" ]; then
-            echo "::warning::Secret GOOGLE_WEB_CLIENT_SECRET ist nicht gesetzt. Die APK enthält kein Client-Secret."
-          fi
       - name: Android-Projekt erzeugen
-        env:
-          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-          GOOGLE_WEB_CLIENT_SECRET: ${{ secrets.GOOGLE_WEB_CLIENT_SECRET }}
         run: npx expo prebuild --platform android --no-install
       - name: APK bauen
         working-directory: android
-        env:
-          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-          GOOGLE_WEB_CLIENT_SECRET: ${{ secrets.GOOGLE_WEB_CLIENT_SECRET }}
         run: |
           chmod +x ./gradlew
           if [ "${{ inputs.build_type }}" = "release" ]; then
