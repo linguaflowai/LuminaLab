@@ -238,7 +238,11 @@
     "missingFile": "Fayl bu cihazda tapılmadı",
     "ratingLabel": "5 ulduzdan {{count}}",
     "openGoogleSettings": "Google parametrlərini aç",
-    "emptyHint": "Qalereyanız boşdur. Şəkil və videoları yükləmək üçün yuxarıdakı Google və ya telefon simvoluna toxunun."
+    "emptyHint": "Qalereyanız boşdur. Şəkil və videoları yükləmək üçün yuxarıdakı Google və ya telefon simvoluna toxunun.",
+    "today": "Bu gün",
+    "yesterday": "Dünən",
+    "importing": "Media əlavə edilir...",
+    "emptyDevice": "Qalereyanız boşdur. Cihazınızdan foto və videolar seçmək üçün yuxarıdakı telefon işarəsinə toxunun."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Sil",
     "deleteTitle": "Bu medianı silmək istəyirsiniz?",
     "deleteMessage": "Media və onun yerli faylı LuminaLab-dan silinəcək. Cihaz qalereyasındakı və ya Google Foto-dakı orijinal faylınız dəyişməz qalacaq.",
-    "saveFailed": "Dəyişiklik yadda saxlanılmadı."
+    "saveFailed": "Dəyişiklik yadda saxlanılmadı.",
+    "info": "Məlumat"
   },
   "share": {
     "title": "Paylaşım və əməkdaşlıq",
@@ -287,5 +292,19 @@
     "confirmApply": "İdxal et",
     "importSuccess": "{{count}} qeyd birləşdirildi.",
     "failed": "Əməliyyatı tamamlamaq mümkün olmadı."
+  },
+  "info": {
+    "taken": "Çəkildiyi tarix",
+    "imported": "LuminaLab-a əlavə edilib",
+    "file": "Fayl",
+    "type": "Növ",
+    "dimensions": "Ölçülər",
+    "size": "Həcm",
+    "duration": "Müddət",
+    "camera": "Kamera",
+    "aperture": "Diafraqma",
+    "exposure": "Ekspozisiya",
+    "iso": "İSO",
+    "focal": "Fokus məsafəsi"
   }
 }

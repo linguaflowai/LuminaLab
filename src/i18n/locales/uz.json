@@ -238,7 +238,11 @@
     "missingFile": "Fayl ushbu qurilmada topilmadi",
     "ratingLabel": "5 yulduzdan {{count}} tasi",
     "openGoogleSettings": "Google sozlamalarini ochish",
-    "emptyHint": "Galereyangiz bo'sh. Fotosurat va videolarni yuklash uchun yuqoridagi Google belgisi yoki telefon belgisini bosing."
+    "emptyHint": "Galereyangiz bo'sh. Fotosurat va videolarni yuklash uchun yuqoridagi Google belgisi yoki telefon belgisini bosing.",
+    "today": "Bugun",
+    "yesterday": "Kecha",
+    "importing": "Media fayllar qo'shilmoqda...",
+    "emptyDevice": "Galereyangiz bo'sh. Qurilmangizdan fotosurat va videolarni tanlash uchun yuqoridagi telefon belgisini bosing."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "O‘chirish",
     "deleteTitle": "Bu mediani o‘chirishni xohlaysizmi?",
     "deleteMessage": "Media va uning lokal fayli LuminaLab'dan o‘chiriladi. Qurilmangiz galereyasidagi yoki Google Photos'dagi asl nusxangiz o‘zgarmaydi.",
-    "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi."
+    "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi.",
+    "info": "Tafsilotlar"
   },
   "share": {
     "title": "Ulashish va hamkorlik",
@@ -287,5 +292,19 @@
     "confirmApply": "Import qilish",
     "importSuccess": "{{count}} ta yozuv birlashtirildi.",
     "failed": "Amalni bajarib boʻlmadi."
+  },
+  "info": {
+    "taken": "Olingan vaqti",
+    "imported": "LuminaLab'ga qo'shildi",
+    "file": "Fayl",
+    "type": "Turi",
+    "dimensions": "O'lchamlari",
+    "size": "Hajmi",
+    "duration": "Davomiyligi",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Ekspozitsiya vaqti",
+    "iso": "ISO",
+    "focal": "Fokus masofasi"
   }
 }

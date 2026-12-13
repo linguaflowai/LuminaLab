@@ -238,7 +238,11 @@
     "missingFile": "Faili haipo kwenye kifaa hiki",
     "ratingLabel": "{{count}} kati ya nyota 5",
     "openGoogleSettings": "Fungua mipangilio ya Google",
-    "emptyHint": "Matunzio yako hayana kitu. Gusa ikoni ya Google au ya simu hapo juu ili kupakia picha na video."
+    "emptyHint": "Matunzio yako hayana kitu. Gusa ikoni ya Google au ya simu hapo juu ili kupakia picha na video.",
+    "today": "Leo",
+    "yesterday": "Jana",
+    "importing": "Inaongeza midia...",
+    "emptyDevice": "Ghala yako haina kitu. Gusa alama ya simu hapo juu ili kuchagua picha na video kutoka kwenye kifaa chako."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Futa",
     "deleteTitle": "Kufuta faili hili?",
     "deleteMessage": "Faili hili na nakala yake ya ndani zitaondolewa kwenye LuminaLab. Faili lako halisi katika ghala ya kifaa chako au kwenye Google Picha litabaki bila kubadilika.",
-    "saveFailed": "Imeshindwa kuhifadhi mabadiliko."
+    "saveFailed": "Imeshindwa kuhifadhi mabadiliko.",
+    "info": "Maelezo"
   },
   "share": {
     "title": "Kushiriki na ushirikiano",
@@ -287,5 +292,19 @@
     "confirmApply": "Ingiza",
     "importSuccess": "Viingilio {{count}} vimeunganishwa.",
     "failed": "Kitendo hakikuweza kukamilika."
+  },
+  "info": {
+    "taken": "Imepigwa",
+    "imported": "Imeongezwa kwenye LuminaLab",
+    "file": "Faili",
+    "type": "Aina",
+    "dimensions": "Vipimo",
+    "size": "Ukubwa",
+    "duration": "Muda",
+    "camera": "Kamera",
+    "aperture": "Kipenyo",
+    "exposure": "Muda wa kufichua",
+    "iso": "ISO",
+    "focal": "Urefu wa odakali"
   }
 }

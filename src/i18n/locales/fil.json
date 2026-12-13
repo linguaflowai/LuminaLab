@@ -238,7 +238,11 @@
     "missingFile": "Nawawala ang file sa device na ito",
     "ratingLabel": "{{count}} mula sa 5 bituin",
     "openGoogleSettings": "Buksan ang mga setting ng Google",
-    "emptyHint": "Walang laman ang iyong gallery. I-tap ang icon ng Google o ang icon ng telepono sa itaas para mag-load ng mga larawan at video."
+    "emptyHint": "Walang laman ang iyong gallery. I-tap ang icon ng Google o ang icon ng telepono sa itaas para mag-load ng mga larawan at video.",
+    "today": "Ngayon",
+    "yesterday": "Kahapon",
+    "importing": "Idinaragdag ang media...",
+    "emptyDevice": "Walang laman ang iyong gallery. I-tap ang icon ng telepono sa itaas para pumili ng mga larawan at video mula sa iyong device."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Burahin",
     "deleteTitle": "Burahin ang media na ito?",
     "deleteMessage": "Ang media at ang lokal na file nito ay aalisin sa LuminaLab. Ang iyong orihinal sa gallery ng device o sa Google Photos ay mananatiling hindi magbabago.",
-    "saveFailed": "Hindi na-save ang pagbabago."
+    "saveFailed": "Hindi na-save ang pagbabago.",
+    "info": "Mga Detalye"
   },
   "share": {
     "title": "Pagbabahagi at Pakikipagtulungan",
@@ -287,5 +292,19 @@
     "confirmApply": "Mag-import",
     "importSuccess": "Pinagsama ang {{count}} na entry.",
     "failed": "Hindi natapos ang aksyon."
+  },
+  "info": {
+    "taken": "Petsa ng pagkuha",
+    "imported": "Idinagdag sa LuminaLab",
+    "file": "File",
+    "type": "Uri",
+    "dimensions": "Mga sukat",
+    "size": "Laki",
+    "duration": "Tagal",
+    "camera": "Kamera",
+    "aperture": "Aperture",
+    "exposure": "Exposure",
+    "iso": "ISO",
+    "focal": "Focal length"
   }
 }

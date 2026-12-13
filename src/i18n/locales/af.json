@@ -238,7 +238,11 @@
     "missingFile": "Lêer ontbreek op hierdie toestel",
     "ratingLabel": "{{count}} uit 5 sterre",
     "openGoogleSettings": "Maak Google-instellings oop",
-    "emptyHint": "Jou galery is leeg. Tik bo op die Google-ikoon of die telefoon-ikoon om foto's en video's te laai."
+    "emptyHint": "Jou galery is leeg. Tik bo op die Google-ikoon of die telefoon-ikoon om foto's en video's te laai.",
+    "today": "Vandag",
+    "yesterday": "Gister",
+    "importing": "Media word bygevoeg ...",
+    "emptyDevice": "Jou galery is leeg. Tik bo op die foon-ikoon om foto's en video's van jou toestel te kies."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Vee uit",
     "deleteTitle": "Vee hierdie media uit?",
     "deleteMessage": "Die media en sy plaaslike lêer sal uit LuminaLab verwyder word. Jou oorspronklike in die toestelgalery of by Google Foto's bly onveranderd.",
-    "saveFailed": "Die verandering kon nie gestoor word nie."
+    "saveFailed": "Die verandering kon nie gestoor word nie.",
+    "info": "Besonderhede"
   },
   "share": {
     "title": "Deel en samewerking",
@@ -287,5 +292,19 @@
     "confirmApply": "Invoer",
     "importSuccess": "{{count}} inskrywings saamgesmelt.",
     "failed": "Die aksie kon nie voltooi word nie."
+  },
+  "info": {
+    "taken": "Geneem",
+    "imported": "By LuminaLab gevoeg",
+    "file": "Lêer",
+    "type": "Tipe",
+    "dimensions": "Afmetings",
+    "size": "Grootte",
+    "duration": "Duur",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Sluitertyd",
+    "iso": "ISO",
+    "focal": "Brandpuntsafstand"
   }
 }

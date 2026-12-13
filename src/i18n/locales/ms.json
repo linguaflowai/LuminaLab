@@ -238,7 +238,11 @@
     "missingFile": "Fail tiada pada peranti ini",
     "ratingLabel": "{{count}} daripada 5 bintang",
     "openGoogleSettings": "Buka tetapan Google",
-    "emptyHint": "Galeri anda kosong. Ketik ikon Google atau ikon telefon di bahagian atas untuk memuatkan foto dan video."
+    "emptyHint": "Galeri anda kosong. Ketik ikon Google atau ikon telefon di bahagian atas untuk memuatkan foto dan video.",
+    "today": "Hari ini",
+    "yesterday": "Semalam",
+    "importing": "Sedang menambah media...",
+    "emptyDevice": "Galeri anda kosong. Ketik ikon telefon di bahagian atas untuk memilih foto dan video daripada peranti anda."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Padam",
     "deleteTitle": "Padam media ini?",
     "deleteMessage": "Media dan fail tempatannya akan dialih keluar daripada LuminaLab. Fail asal anda dalam galeri peranti atau Google Foto akan kekal tidak berubah.",
-    "saveFailed": "Perubahan gagal disimpan."
+    "saveFailed": "Perubahan gagal disimpan.",
+    "info": "Butiran"
   },
   "share": {
     "title": "Perkongsian dan Kerjasama",
@@ -287,5 +292,19 @@
     "confirmApply": "Import",
     "importSuccess": "{{count}} entri digabungkan.",
     "failed": "Tindakan tidak dapat diselesaikan."
+  },
+  "info": {
+    "taken": "Tarikh diambil",
+    "imported": "Ditambah ke LuminaLab",
+    "file": "Fail",
+    "type": "Jenis",
+    "dimensions": "Dimensi",
+    "size": "Saiz",
+    "duration": "Tempoh",
+    "camera": "Kamera",
+    "aperture": "Bukaan",
+    "exposure": "Masa pendedahan",
+    "iso": "ISO",
+    "focal": "Panjang fokus"
   }
 }

@@ -238,7 +238,11 @@
     "missingFile": "この端末にファイルが見つかりません",
     "ratingLabel": "{{count}} / 5つ星",
     "openGoogleSettings": "Google設定を開く",
-    "emptyHint": "ギャラリーは空です。上部のGoogleアイコンまたは電話アイコンをタップして、写真や動画を読み込んでください。"
+    "emptyHint": "ギャラリーは空です。上部のGoogleアイコンまたは電話アイコンをタップして、写真や動画を読み込んでください。",
+    "today": "今日",
+    "yesterday": "昨日",
+    "importing": "メディアを追加中...",
+    "emptyDevice": "ギャラリーは空です。上部の電話アイコンをタップして、デバイスから写真や動画を選択してください。"
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "削除",
     "deleteTitle": "このメディアを削除しますか？",
     "deleteMessage": "メディアとローカルファイルがLuminaLabから削除されます。デバイスのギャラリーやGoogleフォトにある元のファイルは変更されません。",
-    "saveFailed": "変更を保存できませんでした。"
+    "saveFailed": "変更を保存できませんでした。",
+    "info": "詳細"
   },
   "share": {
     "title": "共有と共同作業",
@@ -287,5 +292,19 @@
     "confirmApply": "インポート",
     "importSuccess": "{{count}}件のエントリを統合しました。",
     "failed": "アクションを完了できませんでした。"
+  },
+  "info": {
+    "taken": "撮影日時",
+    "imported": "LuminaLabに追加済み",
+    "file": "ファイル",
+    "type": "種類",
+    "dimensions": "解像度",
+    "size": "サイズ",
+    "duration": "再生時間",
+    "camera": "カメラ",
+    "aperture": "F値",
+    "exposure": "露出時間",
+    "iso": "ISO感度",
+    "focal": "焦点距離"
   }
 }

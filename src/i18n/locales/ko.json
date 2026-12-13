@@ -238,7 +238,11 @@
     "missingFile": "이 기기에 파일이 없습니다.",
     "ratingLabel": "5점 만점에 {{count}}점",
     "openGoogleSettings": "Google 설정 열기",
-    "emptyHint": "갤러리가 비어 있습니다. 상단의 Google 아이콘이나 휴대폰 아이콘을 눌러 사진과 동영상을 불러오세요."
+    "emptyHint": "갤러리가 비어 있습니다. 상단의 Google 아이콘이나 휴대폰 아이콘을 눌러 사진과 동영상을 불러오세요.",
+    "today": "오늘",
+    "yesterday": "어제",
+    "importing": "미디어 추가 중...",
+    "emptyDevice": "갤러리가 비어 있습니다. 기기에서 사진과 동영상을 선택하려면 상단의 전화 아이콘을 누르세요."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "삭제",
     "deleteTitle": "이 미디어를 삭제하시겠습니까?",
     "deleteMessage": "미디어와 로컬 파일이 LuminaLab에서 제거됩니다. 기기 갤러리 또는 Google 포토의 원본은 변경되지 않습니다.",
-    "saveFailed": "변경 사항을 저장하지 못했습니다."
+    "saveFailed": "변경 사항을 저장하지 못했습니다.",
+    "info": "세부 정보"
   },
   "share": {
     "title": "공유 및 공동 작업",
@@ -287,5 +292,19 @@
     "confirmApply": "가져오기",
     "importSuccess": "{{count}}개의 항목이 병합되었습니다.",
     "failed": "작업을 완료할 수 없습니다."
+  },
+  "info": {
+    "taken": "촬영일",
+    "imported": "LuminaLab에 추가됨",
+    "file": "파일",
+    "type": "유형",
+    "dimensions": "해상도",
+    "size": "용량",
+    "duration": "재생 시간",
+    "camera": "카메라",
+    "aperture": "조리개",
+    "exposure": "노출 시간",
+    "iso": "ISO",
+    "focal": "초점 거리"
   }
 }

@@ -238,7 +238,11 @@
     "missingFile": "此设备上缺少文件",
     "ratingLabel": "{{count}} / 5 星",
     "openGoogleSettings": "打开 Google 设置",
-    "emptyHint": "你的相册为空。点击顶部的 Google 图标或手机图标以加载照片和视频。"
+    "emptyHint": "你的相册为空。点击顶部的 Google 图标或手机图标以加载照片和视频。",
+    "today": "今天",
+    "yesterday": "昨天",
+    "importing": "正在添加媒体...",
+    "emptyDevice": "你的相册为空。点击顶部的手机图标，从设备中选择照片和视频。"
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "删除",
     "deleteTitle": "删除此媒体？",
     "deleteMessage": "该媒体及其本地文件将从 LuminaLab 中移除。你在设备相册或 Google 相册中的原件将保持不变。",
-    "saveFailed": "无法保存更改。"
+    "saveFailed": "无法保存更改。",
+    "info": "详细信息"
   },
   "share": {
     "title": "分享与协作",
@@ -287,5 +292,19 @@
     "confirmApply": "导入",
     "importSuccess": "已成功合并 {{count}} 个条目。",
     "failed": "操作无法完成。"
+  },
+  "info": {
+    "taken": "拍摄时间",
+    "imported": "已添加至 LuminaLab",
+    "file": "文件",
+    "type": "类型",
+    "dimensions": "尺寸",
+    "size": "大小",
+    "duration": "时长",
+    "camera": "相机",
+    "aperture": "光圈",
+    "exposure": "曝光时间",
+    "iso": "ISO",
+    "focal": "焦距"
   }
 }

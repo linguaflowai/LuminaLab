@@ -238,7 +238,11 @@
     "missingFile": "ፋይሉ በዚህ መሣሪያ ላይ የለም",
     "ratingLabel": "ከ 5 ኮከቦች {{count}}",
     "openGoogleSettings": "የጎግል ቅንብሮችን ይክፈቱ",
-    "emptyHint": "ጋለሪዎ ባዶ ነው። ፎቶዎችን እና ቪዲዮዎችን ለመጫን ከላይ ያለውን የGoogle ምልክት ወይም የስልክ ምልክት ይንኩ።"
+    "emptyHint": "ጋለሪዎ ባዶ ነው። ፎቶዎችን እና ቪዲዮዎችን ለመጫን ከላይ ያለውን የGoogle ምልክት ወይም የስልክ ምልክት ይንኩ።",
+    "today": "ዛሬ",
+    "yesterday": "ትናንት",
+    "importing": "ሚዲያ እየታከለ ነው...",
+    "emptyDevice": "ጋለሪዎ ባዶ ነው። ከመሣሪያዎ ፎቶዎችን እና ቪዲዮዎችን ለመምረጥ ከላይ ያለውን የስልክ ምልክት ይጫኑ።"
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "ሰርዝ",
     "deleteTitle": "ይህንን ሚዲያ ይሰረዝ?",
     "deleteMessage": "ሚዲያው እና የውስጥ ፋይሉ ከLuminaLab ይወገዳሉ። በመሳሪያዎ ጋለሪ ወይም በGoogle ፎቶዎች ውስጥ ያለው ዋናው ፋይልዎ ሳይለወጥ ይቆያል።",
-    "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም።"
+    "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም።",
+    "info": "ዝርዝሮች"
   },
   "share": {
     "title": "ማጋራት እና ትብብር",
@@ -287,5 +292,19 @@
     "confirmApply": "አስገባ",
     "importSuccess": "{{count}} ግቤቶች ተጣምረዋል።",
     "failed": "እርምጃውን ማጠናቀቅ አልተቻለም።"
+  },
+  "info": {
+    "taken": "የተወሰደበት ቀን",
+    "imported": "ወደ LuminaLab ታክሏል",
+    "file": "ፋይል",
+    "type": "አይነት",
+    "dimensions": "ልኬቶች",
+    "size": "መጠን",
+    "duration": "ቆይታ",
+    "camera": "ካሜራ",
+    "aperture": "አፐርቸር",
+    "exposure": "የተጋላጭነት ጊዜ",
+    "iso": "ISO",
+    "focal": "የትኩረት ርቀት"
   }
 }
