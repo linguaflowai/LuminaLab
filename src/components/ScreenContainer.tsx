@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { I18nManager, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -30,9 +31,11 @@ export function ScreenContainer({ title, scroll = true, children }: ScreenContai
               hitSlop={8}
               style={styles.back}
             >
-              <AppText tone="accent" style={styles.backLabel}>
-                {t('common.back')}
-              </AppText>
+              <Ionicons
+                name={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'}
+                size={28}
+                color={theme.colors.accent}
+              />
             </Pressable>
           ) : null}
           {title !== undefined ? (
@@ -66,10 +69,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    gap: 16,
+    gap: 8,
   },
-  back: { minHeight: 32, justifyContent: 'center' },
-  backLabel: { fontWeight: '600' },
+  back: { minWidth: 40, minHeight: 40, justifyContent: 'center', alignItems: 'center' },
   title: { flex: 1 },
   content: { padding: 16, gap: 16 },
 });
