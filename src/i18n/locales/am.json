@@ -177,7 +177,22 @@
     "expertShow": "የራስዎ የደንበኛ መታወቂያ (Client ID) (ለባለሙያዎች)",
     "expertHide": "የባለሙያ ቅንብሮችን ደብቅ",
     "builtInYes": "ይህ የመተግበሪያ ስሪት አብሮ የተሰራ የጎግል ደንበኛ መታወቂያ አለው። ምንም ማዋቀር አያስፈልግዎትም።",
-    "builtInNo": "ይህ የመተግበሪያ ስሪት አብሮ የተሰራ የጎግል ደንበኛ መታወቂያ የለውም። የራስዎን ማስገባት ለላቁ ተጠቃሚዎች ብቻ የታሰበ ነው።"
+    "builtInNo": "ይህ የመተግበሪያ ስሪት አብሮ የተሰራ የጎግል ደንበኛ መታወቂያ የለውም። የራስዎን ማስገባት ለላቁ ተጠቃሚዎች ብቻ የታሰበ ነው።",
+    "signIn": "በGoogle ይግቡ",
+    "signedIn": "በGoogle ገብተዋል።",
+    "authFailedHint": "ወደ Google መግባት አልተሳካም። እባክዎ እንደገና ይሞክሩ። ችግሩ ከቀጠለ፣ የዚህ ስሪት የGoogle ግንኙነት በትክክል አልተዋቀረም ይሆናል።",
+    "webIntro": "ለገንቢዎች፡ Google ፎቶዎች በGoogle ክላውድ ፕሮጀክት ውስጥ የድር መተግበሪያ ዓይነት OAuth ደንበኛ ይፈልጋል። ተጠቃሚዎች መግባት ብቻ እንዲችሉ በመተግበሪያው ውስጥ ተካትቷል።",
+    "webStep1": "1. በGoogle ክላውድ ኮንሶል ውስጥ ፕሮጀክት ይፍጠሩ እና የGoogle Photos Picker API ያንቁ።",
+    "webStep2": "2. የOAuth ፈቃድ ማያ ገጽን ያዋቅሩ (የተጠቃሚ ዓይነት ውጫዊ) እና የGoogle መለያዎን እንደ የሙከራ ተጠቃሚ ያስገቡ።",
+    "webStep3": "3. የድር መተግበሪያ ዓይነት OAuth ደንበኛ ይፍጠሩ። በተፈቀዱ የማዘዋወሪያ ዩአርአዮች (Redirect URIs) ስር ይህንን አድራሻ በትክክል ያስገቡ፡",
+    "webStep4": "4. የደንበኛ መለያ (Client ID) እና የደንበኛ ምስጢር (Client Secret) ከታች ያስገቡ፣ ወይም በግንባታ ወቅት በGitHub እንዲካተቱ ያድርጉ (ተለዋዋጭ GOOGLE_WEB_CLIENT_ID፣ ሚስጥር GOOGLE_WEB_CLIENT_SECRET)።",
+    "webTestingNote": "ማስታወሻ፡ የፈቃድ ማያ ገጹ የህትመት ሁኔታ 'ሙከራ' (Testing) እስካለ ድረስ፣ Google ከሰባት ቀናት በኋላ ፈቃዱን ያቆመዋል። ከዚያ እንደገና መግባት ይኖርብዎታል።",
+    "copyRedirect": "የማዘዋወሪያ አድራሻውን ይቅዱ",
+    "redirectCopied": "የማዘዋወሪያ አድራሻው ተቀድቷል።",
+    "clientIdWeb": "የድር ደንበኛ መለያ (Client ID)",
+    "clientSecretWeb": "የድር ደንበኛ ምስጢር (Client Secret)",
+    "simpleIntro": "ፎቶዎችን እና ቪዲዮዎችን ከGoogle ፎቶዎች ለመምረጥ በGoogle መለያዎ ይግቡ። የሚዲያ ፋይሎቹን እርስዎው ራስዎ ይመርጣሉ፤ LuminaLab የሚቀበለው እርስዎ የመረጡትን ብቻ ነው። ወደ LuminaLab አገልጋይ የሚላክ ምንም ነገር የለም።",
+    "unavailableHint": "Google ፎቶዎች በዚህ ስሪት ውስጥ አልተዋቀረም። በምትኩ ሚዲያዎችን ከመሣሪያው ጋለሪ መጫን ይችላሉ።"
   },
   "photos": {
     "authorizing": "ወደ Google በመግባት ላይ...",

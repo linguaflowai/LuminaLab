@@ -177,7 +177,22 @@
     "expertShow": "Client ID sendiri (Ahli)",
     "expertHide": "Sembunyikan pengaturan ahli",
     "builtInYes": "Versi aplikasi ini sudah memiliki Client ID Google bawaan. Anda tidak perlu mengatur apa pun.",
-    "builtInNo": "Versi aplikasi ini tidak memiliki Client ID Google bawaan. Memasukkan Client ID sendiri hanya ditujukan untuk pengguna tingkat lanjut."
+    "builtInNo": "Versi aplikasi ini tidak memiliki Client ID Google bawaan. Memasukkan Client ID sendiri hanya ditujukan untuk pengguna tingkat lanjut.",
+    "signIn": "Masuk dengan Google",
+    "signedIn": "Berhasil masuk ke Google.",
+    "authFailedHint": "Masuk ke Google gagal. Silakan coba lagi. Jika masalah berlanjut, integrasi Google untuk versi ini mungkin tidak dikonfigurasi dengan benar.",
+    "webIntro": "Untuk pengembang: Google Foto memerlukan klien OAuth tipe Aplikasi Web dalam proyek Google Cloud. Klien ini disertakan dalam aplikasi agar pengguna dapat masuk dengan mudah.",
+    "webStep1": "1. Buat proyek di Google Cloud Console dan aktifkan Google Photos Picker API.",
+    "webStep2": "2. Konfigurasikan layar persetujuan OAuth (tipe pengguna Eksternal) dan tambahkan akun Google Anda sebagai pengguna uji.",
+    "webStep3": "3. Buat klien OAuth tipe Aplikasi Web. Masukkan alamat persis berikut di bagian URI Pengalihan Resmi:",
+    "webStep4": "4. Masukkan ID Klien dan Rahasia Klien di bawah ini, atau biarkan GitHub memasangnya selama proses build (variabel GOOGLE_WEB_CLIENT_ID, rahasia GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Catatan: Selama status publikasi layar persetujuan adalah Pengujian (Testing), Google akan mengakhiri otorisasi setelah tujuh hari. Anda kemudian harus masuk kembali.",
+    "copyRedirect": "Salin alamat pengalihan",
+    "redirectCopied": "Alamat pengalihan disalin.",
+    "clientIdWeb": "ID Klien Web",
+    "clientSecretWeb": "Rahasia Klien Web",
+    "simpleIntro": "Masuk dengan akun Google Anda untuk memilih foto dan video dari Google Foto. Anda memilih sendiri media tersebut; LuminaLab hanya menerima apa yang Anda pilih. Tidak ada data yang dikirim ke server LuminaLab.",
+    "unavailableHint": "Google Foto tidak dikonfigurasi dalam versi ini. Anda dapat memuat media melalui galeri perangkat sebagai gantinya."
   },
   "photos": {
     "authorizing": "Masuk ke Google...",

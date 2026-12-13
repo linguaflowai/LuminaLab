@@ -177,7 +177,22 @@
     "expertShow": "මගේම Client-ID (විශේෂඥ)",
     "expertHide": "විශේෂඥ සැකසුම් සඟවන්න",
     "builtInYes": "මෙම යෙදුම් සංස්කරණයේ Google Client-ID එකක් අන්තර්ගත වේ. ඔබට කිසිවක් සැකසීමට අවශ්‍ය නැත.",
-    "builtInNo": "මෙම යෙදුම් සංස්කරණයේ Google Client-ID එකක් අන්තර්ගත නොවේ. තමන්ගේම එකක් ඇතුළත් කිරීම උසස් පරිශීලකයින් සඳහා පමණි."
+    "builtInNo": "මෙම යෙදුම් සංස්කරණයේ Google Client-ID එකක් අන්තර්ගත නොවේ. තමන්ගේම එකක් ඇතුළත් කිරීම උසස් පරිශීලකයින් සඳහා පමණි.",
+    "signIn": "Google හරහා පිවිසෙන්න",
+    "signedIn": "Google වෙත පිවිස ඇත.",
+    "authFailedHint": "Google හරහා පිවිසීම අසාර්ථක විය. කරුණාකර නැවත උත්සාහ කරන්න. එය තවදුරටත් අසාර්ථක වන්නේ නම්, මෙම අනුවාදයේ Google සම්බන්ධතාව වැරදි ලෙස සකසා තිබිය හැක.",
+    "webIntro": "සංවර්ධකයන් සඳහා: Google Photos සඳහා Google Cloud ව්‍යාපෘතියක වෙබ් යෙදුම් වර්ගයේ OAuth සේවාදායකයක් (Client) අවශ්‍ය වේ. පරිශීලකයින්ට පිවිසීමට හැකි වන පරිදි එය යෙදුමට ඇතුළත් කර ඇත.",
+    "webStep1": "1. Google Cloud Console හි ව්‍යාපෘතියක් සාදා Google Photos Picker API සක්‍රීය කරන්න.",
+    "webStep2": "2. OAuth අනුමත කිරීමේ තිරය සකසන්න (පරිශීලක වර්ගය බාහිර) සහ ඔබේ Google ගිණුම පරීක්ෂණ පරිශීලකයෙකු ලෙස එක් කරන්න.",
+    "webStep3": "3. වෙබ් යෙදුම් වර්ගයේ OAuth සේවාදායකයක් සාදන්න. බලයලත් යළි-යොමු කිරීමේ URI (Authorized redirect URIs) යටතේ හරියටම මෙම ලිපිනය ඇතුළත් කරන්න:",
+    "webStep4": "4. Client ID සහ Client Secret පහතින් ඇතුළත් කරන්න, නැතහොත් ගොඩනැගීමේදී (Build) GitHub මඟින් ඒවා ඇතුළත් කිරීමට ඉඩ දෙන්න (Variable GOOGLE_WEB_CLIENT_ID, Secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "සටහන: අනුමත කිරීමේ තිරයේ ප්‍රකාශන තත්ත්වය Testing ලෙස පවතින තාක් කල්, දින හතකට පසු Google විසින් අවසර ලබා දීම අවසන් කරයි. එවිට ඔබට නැවත පිවිසීමට සිදුවේ.",
+    "copyRedirect": "යළි-යොමු කිරීමේ ලිපිනය පිටපත් කරන්න",
+    "redirectCopied": "යළි-යොමු කිරීමේ ලිපිනය පිටපත් කරන ලදී.",
+    "clientIdWeb": "Web Client ID",
+    "clientSecretWeb": "Web Client Secret",
+    "simpleIntro": "Google Photos වෙතින් ඡායාරූප සහ වීඩියෝ තෝරා ගැනීමට ඔබේ Google ගිණුමෙන් පිවිසෙන්න. ඔබ මාධ්‍ය ඔබම තෝරා ගනී; LuminaLab වෙත ලැබෙන්නේ ඔබ තෝරා ගන්නා දේ පමණි. කිසිවක් LuminaLab සේවාදායකයකට යවනු නොලැබේ.",
+    "unavailableHint": "මෙම අනුවාදය තුළ Google Photos සකසා නැත. ඒ වෙනුවට ඔබට උපාංගයේ ගැලරිය හරහා මාධ්‍ය ලබා ගත හැක."
   },
   "photos": {
     "authorizing": "Google වෙත පුරමින් සිටී...",

@@ -177,7 +177,22 @@
     "expertShow": "स्वतःची क्लायंट-ID (तज्ज्ञ)",
     "expertHide": "तज्ज्ञ सेटिंग्ज लपवा",
     "builtInYes": "अॅपच्या या आवृत्तीमध्ये Google क्लायंट-ID समाविष्ट आहे. तुम्हाला काहीही सेट करण्याची गरज नाही.",
-    "builtInNo": "अॅपच्या या आवृत्तीमध्ये Google क्लायंट-ID समाविष्ट नाही. स्वतःची आयडी टाकणे केवळ प्रगत वापरकर्त्यांसाठी आहे."
+    "builtInNo": "अॅपच्या या आवृत्तीमध्ये Google क्लायंट-ID समाविष्ट नाही. स्वतःची आयडी टाकणे केवळ प्रगत वापरकर्त्यांसाठी आहे.",
+    "signIn": "Google सह साइन इन करा",
+    "signedIn": "Google मध्ये साइन इन केले आहे.",
+    "authFailedHint": "Google साइन इन अयशस्वी झाले. कृपया पुन्हा प्रयत्न करा. जर समस्या कायम राहिली, तर या आवृत्तीमध्ये Google एकत्रीकरण (integration) चुकीच्या पद्धतीने सेट केले गेले असावे.",
+    "webIntro": "विकसकांसाठी: Google Photos ला Google Cloud प्रोजेक्टमध्ये 'Web application' प्रकारच्या OAuth क्लायंटची आवश्यकता असते. हे ॲपमध्ये समाविष्ट केले जाते जेणेकरून वापरकर्त्यांना फक्त साइन इन करावे लागेल.",
+    "webStep1": "१. Google Cloud Console मध्ये एक प्रोजेक्ट तयार करा आणि Google Photos Picker API सक्षम करा.",
+    "webStep2": "२. OAuth संमती स्क्रीन (Consent screen) सेट करा (वापरकर्ता प्रकार: External) आणि तुमचे Google खाते चाचणी वापरकर्ता म्हणून जोडा.",
+    "webStep3": "३. 'Web application' प्रकारचा OAuth क्लायंट तयार करा. 'Authorized redirect URIs' मध्ये नेमका हा पत्ता टाका:",
+    "webStep4": "४. खाली Client ID आणि Client Secret प्रविष्ट करा, किंवा बिल्ड दरम्यान GitHub द्वारे ते समाविष्ट होऊ द्या (व्हेरिएबल GOOGLE_WEB_CLIENT_ID, सिक्रेट GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "टीप: जोपर्यंत संमती स्क्रीनची प्रकाशन स्थिती 'Testing' आहे, तोपर्यंत Google सात दिवसांनंतर अधिकृतता (authorization) संपवते. त्यानंतर तुम्हाला पुन्हा साइन इन करावे लागेल.",
+    "copyRedirect": "रीडायरेक्ट पत्ता कॉपी करा",
+    "redirectCopied": "रीडायरेक्ट पत्ता कॉपी केला आहे.",
+    "clientIdWeb": "Web Client ID",
+    "clientSecretWeb": "Web Client Secret",
+    "simpleIntro": "Google Photos मधून फोटो आणि व्हिडिओ निवडण्यासाठी तुमच्या Google खात्यासह साइन इन करा. तुम्ही स्वतः मीडिया निवडता; तुम्ही जे निवडाल तेच LuminaLab ला मिळेल. LuminaLab सर्व्हरवर कोणतीही माहिती पाठवली जात नाही.",
+    "unavailableHint": "या आवृत्तीमध्ये Google Photos सेट केलेले नाही. त्याऐवजी तुम्ही डिव्हाइस गॅलरीमधून मीडिया लोड करू शकता."
   },
   "photos": {
     "authorizing": "Google मध्ये साइन इन करत आहे...",

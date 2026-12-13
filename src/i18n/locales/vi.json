@@ -177,7 +177,22 @@
     "expertShow": "Client ID riêng (Dành cho chuyên gia)",
     "expertHide": "Ẩn cài đặt chuyên gia",
     "builtInYes": "Phiên bản ứng dụng này đã tích hợp sẵn Google Client ID. Bạn không cần phải thiết lập gì thêm.",
-    "builtInNo": "Phiên bản ứng dụng này không tích hợp sẵn Google Client ID. Việc nhập ID riêng chỉ dành cho người dùng nâng cao."
+    "builtInNo": "Phiên bản ứng dụng này không tích hợp sẵn Google Client ID. Việc nhập ID riêng chỉ dành cho người dùng nâng cao.",
+    "signIn": "Đăng nhập bằng Google",
+    "signedIn": "Đã đăng nhập bằng Google.",
+    "authFailedHint": "Đăng nhập bằng Google không thành công. Vui lòng thử lại. Nếu sự cố vẫn tiếp diễn, kết nối Google của phiên bản này có thể đã được thiết lập không chính xác.",
+    "webIntro": "Dành cho nhà phát triển: Google Photos cần một OAuth client loại ứng dụng web trong dự án Google Cloud. Client này được tích hợp vào ứng dụng để người dùng chỉ cần đăng nhập.",
+    "webStep1": "1. Tạo một dự án trong Google Cloud Console và bật Google Photos Picker API.",
+    "webStep2": "2. Thiết lập màn hình xin cấp phép OAuth (loại người dùng là Bên ngoài) và thêm tài khoản Google của bạn làm người dùng thử nghiệm.",
+    "webStep3": "3. Tạo một OAuth client loại ứng dụng web. Nhập chính xác địa chỉ này vào mục URI chuyển hướng được ủy quyền:",
+    "webStep4": "4. Nhập Client ID và Client Secret bên dưới, hoặc để GitHub tự động thêm vào khi build (biến GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Lưu ý: Chừng nào màn hình xin cấp phép vẫn ở trạng thái thử nghiệm (Testing), Google sẽ thu hồi quyền truy cập sau bảy ngày. Khi đó bạn sẽ cần đăng nhập lại.",
+    "copyRedirect": "Sao chép địa chỉ chuyển hướng",
+    "redirectCopied": "Đã sao chép địa chỉ chuyển hướng.",
+    "clientIdWeb": "Web Client ID",
+    "clientSecretWeb": "Web Client Secret",
+    "simpleIntro": "Đăng nhập bằng tài khoản Google của bạn để chọn ảnh và video từ Google Photos. Bạn sẽ tự chọn phương tiện; LuminaLab chỉ nhận những gì bạn chọn. Không có dữ liệu nào được gửi đến máy chủ LuminaLab.",
+    "unavailableHint": "Google Photos chưa được thiết lập trong phiên bản này. Thay vào đó, bạn có thể tải phương tiện từ thư viện của thiết bị."
   },
   "photos": {
     "authorizing": "Đang đăng nhập vào Google...",

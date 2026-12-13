@@ -177,7 +177,22 @@
     "expertShow": "O'z mijoz ID raqami (mutaxassislar uchun)",
     "expertHide": "Mutaxassis sozlamalarini yashirish",
     "builtInYes": "Ilovaning ushbu versiyasida Google mijoz ID raqami mavjud. Hech narsani sozlash shart emas.",
-    "builtInNo": "Ilovaning ushbu versiyasida Google mijoz ID raqami mavjud emas. O'zinikini kiritish faqat tajribali foydalanuvchilar uchun mo'ljallangan."
+    "builtInNo": "Ilovaning ushbu versiyasida Google mijoz ID raqami mavjud emas. O'zinikini kiritish faqat tajribali foydalanuvchilar uchun mo'ljallangan.",
+    "signIn": "Google orqali kirish",
+    "signedIn": "Google'ga kirildi.",
+    "authFailedHint": "Google'ga kirish amalga oshmadi. Iltimos, qaytadan urinib ko'ring. Agar xatolik takrorlansa, ushbu versiyadagi Google ulanishi noto'g'ri sozlangan bo'lishi mumkin.",
+    "webIntro": "Dasturchilar uchun: Google Photos uchun Google Cloud loyihasida veb-ilova turidagi OAuth mijozi kerak bo'ladi. U foydalanuvchilar kirishi uchun ilovaga o'rnatiladi.",
+    "webStep1": "1. Google Cloud Console'da loyiha yarating va Google Photos Picker API'ni faollashtiring.",
+    "webStep2": "2. OAuth rozilik ekranini sozlang (foydalanuvchi turi: Tashqi) va Google hisobingizni sinov foydalanuvchisi sifatida qo'shing.",
+    "webStep3": "3. Veb-ilova turidagi OAuth mijozini yarating. Vakolatli yo'naltirish URI'lari (Authorized redirect URIs) qatoriga aynan mana shu manzilni kiriting:",
+    "webStep4": "4. Mijoz identifikatori (Client-ID) va maxfiy kalitini (Client-Secret) pastga kiriting yoki build jarayonida GitHub orqali o'rnatilishiga ruxsat bering (GOOGLE_WEB_CLIENT_ID o'zgaruvchisi, GOOGLE_WEB_CLIENT_SECRET maxfiy kaliti).",
+    "webTestingNote": "Eslatma: Rozilik ekrani sinov (Testing) holatida bo'lsa, Google avtorizatsiyani yetti kundan keyin bekor qiladi. Shundan so'ng qaytadan kirishingiz kerak bo'ladi.",
+    "copyRedirect": "Yo'naltirish manzilini nusxalash",
+    "redirectCopied": "Yo'naltirish manzili nusxalandi.",
+    "clientIdWeb": "Veb mijoz identifikatori (Client-ID)",
+    "clientSecretWeb": "Veb mijozining maxfiy kaliti (Client-Secret)",
+    "simpleIntro": "Google Photos'dan foto va videolar tanlash uchun Google hisobingiz bilan kiring. Medialarni o'zingiz tanlaysiz; LuminaLab faqat siz tanlagan narsalarni oladi. LuminaLab serveriga hech qanday ma'lumot yuborilmaydi.",
+    "unavailableHint": "Google Photos ushbu versiyada sozlanmagan. Buning o'rniga medialarni qurilma galereyasidan yuklashingiz mumkin."
   },
   "photos": {
     "authorizing": "Google'ga kirilmoqda...",

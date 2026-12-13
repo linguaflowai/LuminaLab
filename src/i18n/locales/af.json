@@ -177,7 +177,22 @@
     "expertShow": "Eie kliënt-ID (kundiges)",
     "expertHide": "Versteek kundige-instellings",
     "builtInYes": "Hierdie toepassingweergawe het 'n ingeboude Google-kliënt-ID. Jy hoef niks op te stel nie.",
-    "builtInNo": "Hierdie toepassingweergawe het nie 'n ingeboude Google-kliënt-ID nie. Om jou eie in te voer is slegs vir gevorderde gebruikers bedoel."
+    "builtInNo": "Hierdie toepassingweergawe het nie 'n ingeboude Google-kliënt-ID nie. Om jou eie in te voer is slegs vir gevorderde gebruikers bedoel.",
+    "signIn": "Meld aan met Google",
+    "signedIn": "By Google aangemeld.",
+    "authFailedHint": "Die aanmelding by Google het misluk. Probeer asseblief weer. As dit steeds misluk, is die Google-integrasie van hierdie weergawe moontlik verkeerd opgestel.",
+    "webIntro": "Vir ontwikkelaars: Google Foto's benodig 'n OAuth-kliënt van die tipe webtoepassing in 'n Google Cloud-projek. Dit word in die toepassing ingebou sodat gebruikers net hoef aan te meld.",
+    "webStep1": "1. Skep 'n projek in die Google Cloud Console en aktiveer die Google Photos Picker API.",
+    "webStep2": "2. Stel die OAuth-toestemmingsskerm op (gebruikertipe Ekstern) en voeg jou Google-rekening as 'n toetsgebruiker by.",
+    "webStep3": "3. Skep 'n OAuth-kliënt van die tipe webtoepassing. Voer presies hierdie adres onder Gemagtigde herlei-URI's in:",
+    "webStep4": "4. Voer die kliënt-ID en kliëntgeheim hieronder in, of laat GitHub dit tydens die samestelling (build) inbou (veranderlike GOOGLE_WEB_CLIENT_ID, geheim GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Let wel: Solank die toestemmingsskerm die publikasiestatus Toets het, beëindig Google die magtiging na sewe dae. Jy sal dan weer moet aanmeld.",
+    "copyRedirect": "Kopieer herlei-adres",
+    "redirectCopied": "Herlei-adres gekopieer.",
+    "clientIdWeb": "Web-kliënt-ID",
+    "clientSecretWeb": "Web-kliëntgeheim",
+    "simpleIntro": "Meld aan met jou Google-rekening om foto's en video's uit Google Foto's te kies. Jy kies die media self; LuminaLab ontvang net dit wat jy kies. Niks word na 'n LuminaLab-bediener gestuur nie.",
+    "unavailableHint": "Google Foto's is nie in hierdie weergawe opgestel nie. Jy kan media in plaas daarvan via die toestel se gallery laai."
   },
   "photos": {
     "authorizing": "Meld aan by Google ...",

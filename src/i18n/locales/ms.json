@@ -177,7 +177,22 @@
     "expertShow": "Client ID sendiri (Pakar)",
     "expertHide": "Sembunyikan tetapan pakar",
     "builtInYes": "Versi aplikasi ini mempunyai Client ID Google terbina dalam. Anda tidak perlu menyediakan apa-apa.",
-    "builtInNo": "Versi aplikasi ini tidak mempunyai Client ID Google terbina dalam. Memasukkan ID sendiri hanya untuk pengguna lanjutan."
+    "builtInNo": "Versi aplikasi ini tidak mempunyai Client ID Google terbina dalam. Memasukkan ID sendiri hanya untuk pengguna lanjutan.",
+    "signIn": "Log masuk dengan Google",
+    "signedIn": "Telah log masuk ke Google.",
+    "authFailedHint": "Log masuk Google gagal. Sila cuba lagi. Jika masalah berterusan, sambungan Google untuk versi ini mungkin tidak dikonfigurasikan dengan betul.",
+    "webIntro": "Untuk pembangun: Google Photos memerlukan klien OAuth jenis aplikasi web dalam projek Google Cloud. Ia disepadukan ke dalam aplikasi supaya pengguna hanya perlu log masuk.",
+    "webStep1": "1. Buat projek dalam Google Cloud Console dan aktifkan API Google Photos Picker.",
+    "webStep2": "2. Sediakan skrin persetujuan OAuth (jenis pengguna Luaran) dan masukkan akaun Google anda sebagai pengguna ujian.",
+    "webStep3": "3. Buat klien OAuth jenis aplikasi web. Masukkan alamat ini di bawah URI ubah hala yang dibenarkan:",
+    "webStep4": "4. Masukkan ID Klien dan Rahsia Klien di bawah, atau biarkan GitHub menyepadukannya semasa proses binaan (pemboleh ubah GOOGLE_WEB_CLIENT_ID, rahsia GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Nota: Selagi skrin persetujuan mempunyai status penerbitan Ujian, Google akan menamatkan kebenaran selepas tujuh hari. Anda perlu log masuk semula selepas itu.",
+    "copyRedirect": "Salin alamat ubah hala",
+    "redirectCopied": "Alamat ubah hala telah disalin.",
+    "clientIdWeb": "ID Klien Web",
+    "clientSecretWeb": "Rahsia Klien Web",
+    "simpleIntro": "Log masuk dengan akaun Google anda untuk memilih foto dan video daripada Google Photos. Anda memilih media tersebut sendiri; LuminaLab hanya menerima apa yang anda pilih. Tiada data dihantar ke pelayan LuminaLab.",
+    "unavailableHint": "Google Photos tidak disediakan dalam versi ini. Anda boleh memuatkan media melalui galeri peranti sebagai gantinya."
   },
   "photos": {
     "authorizing": "Log masuk ke Google...",

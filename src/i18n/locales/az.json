@@ -177,7 +177,22 @@
     "expertShow": "Şəxsi müştəri ID (ekspertlər üçün)",
     "expertHide": "Ekspert parametrlərini gizlət",
     "builtInYes": "Bu tətbiq versiyasında Google müştəri ID-si daxil edilib. Heç nəyi tənzimləməyə ehtiyac yoxdur.",
-    "builtInNo": "Bu tətbiq versiyasında Google müştəri ID-si yoxdur. Öz ID-nizi daxil etmək yalnız peşəkarlar üçündür."
+    "builtInNo": "Bu tətbiq versiyasında Google müştəri ID-si yoxdur. Öz ID-nizi daxil etmək yalnız peşəkarlar üçündür.",
+    "signIn": "Google ilə daxil ol",
+    "signedIn": "Google ilə daxil olundu.",
+    "authFailedHint": "Google ilə giriş uğursuz oldu. Zəhmət olmasa yenidən cəhd edin. Əgər yenə alınmasa, bu versiyanın Google bağlantısı düzgün qurulmamış ola bilər.",
+    "webIntro": "İstehsalçılar üçün: Google Photos, Google Cloud layihəsində Veb-tətbiq tipli OAuth müştərisi tələb edir. İstifadəçilərin daxil ola bilməsi üçün bu, tətbiqə inteqrasiya olunur.",
+    "webStep1": "1. Google Cloud Console-da layihə yaradın və Google Photos Picker API-ni aktivləşdirin.",
+    "webStep2": "2. OAuth razılıq ekranını tənzimləyin (İstifadəçi növü: Xarici) və Google hesabınızı sınaq istifadəçisi kimi əlavə edin.",
+    "webStep3": "3. Veb-tətbiq tipli OAuth müştərisi yaradın. Səlahiyyətli yönləndirmə URI-ləri (Authorized redirect URIs) bölməsinə məhz bu ünvanı daxil edin:",
+    "webStep4": "4. Müştəri ID-si və Müştəri Məxfi Kalitini (Client Secret) aşağıya daxil edin və ya GitHub-da qurulum zamanı dəyişənlər vasitəsilə əlavə edin (GOOGLE_WEB_CLIENT_ID dəyişəni, GOOGLE_WEB_CLIENT_SECRET məxfi kaliti).",
+    "webTestingNote": "Qeyd: Razılıq ekranının nəşr statusu Sınaq (Testing) olduğu müddətcə, Google avtorizasiyanı yeddi gündən sonra dayandırır. Bu halda yenidən daxil olmalı olacaqsınız.",
+    "copyRedirect": "Yönləndirmə ünvanını kopyala",
+    "redirectCopied": "Yönləndirmə ünvanı kopyalandı.",
+    "clientIdWeb": "Veb müştəri ID-si",
+    "clientSecretWeb": "Veb müştəri məxfi kaliti",
+    "simpleIntro": "Google Fotos-dan foto və videoları seçmək üçün Google hesabınızla daxil olun. Medianı özünüz seçirsiniz; LuminaLab yalnız seçdiklərinizi alır. LuminaLab serverinə heç bir məlumat göndərilmir.",
+    "unavailableHint": "Google Fotos bu versiyada quraşdırılmayıb. Bunun əvəzinə medianı cihazın qalereyasından yükləyə bilərsiniz."
   },
   "photos": {
     "authorizing": "Google-a daxil olunur...",

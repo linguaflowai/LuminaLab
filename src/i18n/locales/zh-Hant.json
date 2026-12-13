@@ -177,7 +177,22 @@
     "expertShow": "自訂用戶端 ID（專家）",
     "expertHide": "隱藏專家設定",
     "builtInYes": "此應用程式版本已內建 Google 用戶端 ID。無需進行任何設定。",
-    "builtInNo": "此應用程式版本未內建 Google 用戶端 ID。輸入自訂 ID 僅適用於進階使用者。"
+    "builtInNo": "此應用程式版本未內建 Google 用戶端 ID。輸入自訂 ID 僅適用於進階使用者。",
+    "signIn": "使用 Google 登入",
+    "signedIn": "已登入 Google。",
+    "authFailedHint": "Google 登入失敗。請再試一次。若持續失敗，可能是此版本的 Google 整合設定有誤。",
+    "webIntro": "給開發者：Google 相簿需要在 Google Cloud 專案中建立一個「網頁應用程式」類型的 OAuth 用戶端。它將內建於應用程式中，讓使用者只需進行登入即可。",
+    "webStep1": "1. 在 Google Cloud Console 中建立專案並啟用 Google Photos Picker API。",
+    "webStep2": "2. 設定 OAuth 同意畫面（使用者類型為「外部」），並將你的 Google 帳戶新增為測試使用者。",
+    "webStep3": "3. 建立一個「網頁應用程式」類型的 OAuth 用戶端。請在「已授權的重新導向 URI」中填入此位址：",
+    "webStep4": "4. 在下方填入用戶端 ID 與用戶端密鑰，或讓 GitHub 在建置時自動帶入（變數 GOOGLE_WEB_CLIENT_ID、密鑰 GOOGLE_WEB_CLIENT_SECRET）。",
+    "webTestingNote": "提示：只要同意畫面的發布狀態為「測試中」，Google 就會在七天後終止授權。屆時你需重新登入。",
+    "copyRedirect": "複製重新導向位址",
+    "redirectCopied": "已複製重新導向位址。",
+    "clientIdWeb": "網頁用戶端 ID",
+    "clientSecretWeb": "網頁用戶端密鑰",
+    "simpleIntro": "登入你的 Google 帳戶以從 Google 相簿中選取相片與影片。你將自行選取媒體；LuminaLab 僅會接收你所選取的內容。不會有任何資料傳送至 LuminaLab 伺服器。",
+    "unavailableHint": "Google 相簿在此版本中尚未設定。你可以改為透過裝置圖庫載入媒體。"
   },
   "photos": {
     "authorizing": "正在登入 Google...",

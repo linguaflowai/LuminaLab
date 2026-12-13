@@ -177,7 +177,22 @@
     "expertShow": "自定义客户端 ID（专家）",
     "expertHide": "隐藏专家设置",
     "builtInYes": "此应用版本已内置 Google 客户端 ID。你无需进行任何设置。",
-    "builtInNo": "此应用版本未内置 Google 客户端 ID。输入自定义 ID 仅限高级用户操作。"
+    "builtInNo": "此应用版本未内置 Google 客户端 ID。输入自定义 ID 仅限高级用户操作。",
+    "signIn": "使用 Google 账号登录",
+    "signedIn": "已登录 Google 账号。",
+    "authFailedHint": "Google 登录失败，请重试。如果问题持续存在，可能是当前版本的 Google 集成配置有误。",
+    "webIntro": "开发者说明：Google 相册需要 Google Cloud 项目中的“Web 应用”类型 OAuth 客户端。将其集成到应用中后，用户只需登录即可使用。",
+    "webStep1": "1. 在 Google Cloud 控制台中创建一个项目并启用 Google Photos Picker API。",
+    "webStep2": "2. 设置 OAuth 同意屏幕（用户类型选择“外部”），并将您的 Google 账号添加为测试用户。",
+    "webStep3": "3. 创建一个“Web 应用”类型的 OAuth 客户端。在“已获授权的重定向 URI”中准确填入以下地址：",
+    "webStep4": "4. 在下方填入客户端 ID 和客户端密钥，或者在构建时通过 GitHub 注入（变量 GOOGLE_WEB_CLIENT_ID，密钥 GOOGLE_WEB_CLIENT_SECRET）。",
+    "webTestingNote": "提示：只要同意屏幕的发布状态为“测试中”，Google 就会在七天后终止授权。届时您需要重新登录。",
+    "copyRedirect": "复制重定向地址",
+    "redirectCopied": "重定向地址已复制。",
+    "clientIdWeb": "Web 客户端 ID",
+    "clientSecretWeb": "Web 客户端密钥",
+    "simpleIntro": "登录您的 Google 账号以从 Google 相册选择照片和视频。您可自行选择媒体；LuminaLab 仅接收您所选的内容，不会将任何数据发送至 LuminaLab 服务器。",
+    "unavailableHint": "当前版本未配置 Google 相册功能。您可以改用设备相册加载媒体。"
   },
   "photos": {
     "authorizing": "正在登录 Google...",

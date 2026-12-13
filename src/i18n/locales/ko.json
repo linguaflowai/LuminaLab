@@ -177,7 +177,22 @@
     "expertShow": "자체 클라이언트 ID (전문가용)",
     "expertHide": "전문가 설정 숨기기",
     "builtInYes": "이 앱 버전에는 Google 클라이언트 ID가 내장되어 있습니다. 별도로 설정할 필요가 없습니다.",
-    "builtInNo": "이 앱 버전에는 Google 클라이언트 ID가 내장되어 있지 않습니다. 자체 ID를 입력하는 것은 고급 사용자용입니다."
+    "builtInNo": "이 앱 버전에는 Google 클라이언트 ID가 내장되어 있지 않습니다. 자체 ID를 입력하는 것은 고급 사용자용입니다.",
+    "signIn": "Google로 로그인",
+    "signedIn": "Google에 로그인되었습니다.",
+    "authFailedHint": "Google 로그인에 실패했습니다. 다시 시도해 주세요. 계속 실패할 경우, 이 버전의 Google 연동 설정이 올바르지 않을 수 있습니다.",
+    "webIntro": "개발자용: Google 포토를 사용하려면 Google Cloud 프로젝트에서 웹 애플리케이션 유형의 OAuth 클라이언트가 필요합니다. 사용자가 간편하게 로그인할 수 있도록 앱에 내장됩니다.",
+    "webStep1": "1. Google Cloud 콘솔에서 프로젝트를 생성하고 Google Photos Picker API를 활성화하세요.",
+    "webStep2": "2. OAuth 동의 화면을 설정하고(사용자 유형: 외부) 본인의 Google 계정을 테스트 사용자로 등록하세요.",
+    "webStep3": "3. 웹 애플리케이션 유형의 OAuth 클라이언트를 생성하세요. 승인된 리디렉션 URI에 다음 주소를 정확히 입력하세요:",
+    "webStep4": "4. 아래에 클라이언트 ID와 클라이언트 시크릿을 입력하거나, 빌드 시 GitHub에서 설정되도록 하세요(변수: GOOGLE_WEB_CLIENT_ID, 시크릿: GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "참고: 동의 화면의 게시 상태가 '테스트'인 경우, Google은 7일 후에 인증을 만료시킵니다. 이 경우 다시 로그인해야 합니다.",
+    "copyRedirect": "리디렉션 주소 복사",
+    "redirectCopied": "리디렉션 주소가 복사되었습니다.",
+    "clientIdWeb": "웹 클라이언트 ID",
+    "clientSecretWeb": "웹 클라이언트 시크릿",
+    "simpleIntro": "Google 계정으로 로그인하여 Google 포토에서 사진과 동영상을 선택하세요. 미디어는 직접 선택하며, LuminaLab은 사용자가 선택한 항목만 가져옵니다. LuminaLab 서버로 전송되는 데이터는 없습니다.",
+    "unavailableHint": "이 버전에서는 Google 포토가 설정되어 있지 않습니다. 대신 기기 갤러리를 통해 미디어를 불러올 수 있습니다."
   },
   "photos": {
     "authorizing": "Google 로그인 중...",

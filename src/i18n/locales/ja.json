@@ -177,7 +177,22 @@
     "expertShow": "独自のクライアントID（上級者向け）",
     "expertHide": "上級者向け設定を非表示",
     "builtInYes": "このアプリバージョンにはGoogleクライアントIDが組み込まれています。設定は不要です。",
-    "builtInNo": "このアプリバージョンにはGoogleクライアントIDが組み込まれていません。独自の設定を行うのは上級者向けです。"
+    "builtInNo": "このアプリバージョンにはGoogleクライアントIDが組み込まれていません。独自の設定を行うのは上級者向けです。",
+    "signIn": "Googleでログイン",
+    "signedIn": "Googleにログインしました。",
+    "authFailedHint": "Googleへのログインに失敗しました。もう一度お試しください。解決しない場合、このバージョンのGoogle連携設定が正しくない可能性があります。",
+    "webIntro": "開発者向け：Googleフォトを利用するには、Google Cloudプロジェクトで「ウェブアプリケーション」タイプのOAuthクライアントが必要です。ユーザーがログインするだけで利用できるようにするため、アプリに組み込まれます。",
+    "webStep1": "1. Google Cloud Consoleでプロジェクトを作成し、Google Photos Picker APIを有効にします。",
+    "webStep2": "2. OAuth同意画面を設定し（ユーザータイプは「外部」）、ご自身のGoogleアカウントをテストユーザーとして登録します。",
+    "webStep3": "3. 「ウェブアプリケーション」タイプのOAuthクライアントを作成します。承認済みリダイレクトURIに、次のアドレスを正確に入力してください：",
+    "webStep4": "4. クライアントIDとクライアントシークレットを以下に入力するか、ビルド時にGitHubで組み込んでください（変数：GOOGLE_WEB_CLIENT_ID、シークレット：GOOGLE_WEB_CLIENT_SECRET）。",
+    "webTestingNote": "注意：同意画面の公開ステータスが「テスト」の場合、Googleの仕様により7日後に認証が期限切れとなります。その際は再度ログインしてください。",
+    "copyRedirect": "リダイレクトURIをコピー",
+    "redirectCopied": "リダイレクトURIをコピーしました。",
+    "clientIdWeb": "ウェブクライアントID",
+    "clientSecretWeb": "ウェブクライアントシークレット",
+    "simpleIntro": "Googleアカウントでログインして、Googleフォトから写真や動画を選択します。メディアの選択はユーザー自身が行うため、LuminaLabが受け取るのは選択したデータのみです。LuminaLabのサーバーには何も送信されません。",
+    "unavailableHint": "このバージョンではGoogleフォトが設定されていません。代わりに端末のギャラリーからメディアを読み込んでください。"
   },
   "photos": {
     "authorizing": "Googleにサインイン中...",

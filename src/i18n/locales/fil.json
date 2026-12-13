@@ -177,7 +177,22 @@
     "expertShow": "Sariling Client-ID (Eksperto)",
     "expertHide": "Itago ang mga setting ng eksperto",
     "builtInYes": "Ang bersyong ito ng app ay may built-in na Google Client-ID. Hindi mo na kailangang mag-setup ng anuman.",
-    "builtInNo": "Ang bersyong ito ng app ay walang built-in na Google Client-ID. Ang paglalagay ng sariling ID ay para lamang sa mga advanced na user."
+    "builtInNo": "Ang bersyong ito ng app ay walang built-in na Google Client-ID. Ang paglalagay ng sariling ID ay para lamang sa mga advanced na user.",
+    "signIn": "Mag-sign in gamit ang Google",
+    "signedIn": "Nakapag-sign in na sa Google.",
+    "authFailedHint": "Nabigo ang pag-sign in sa Google. Pakisubukang muli. Kung mabigo pa rin, maaaring hindi tama ang pagkaka-set up ng koneksyon sa Google para sa bersyong ito.",
+    "webIntro": "Para sa mga developer: Kailangan ng Google Photos ng OAuth client na may uri na Web application sa isang Google Cloud project. Naka-embed ito sa app para madaling makapag-sign in ang mga user.",
+    "webStep1": "1. Gumawa ng proyekto sa Google Cloud Console at i-activate ang Google Photos Picker API.",
+    "webStep2": "2. I-set up ang OAuth consent screen (uri ng user ay External) at ilagay ang iyong Google account bilang test user.",
+    "webStep3": "3. Gumawa ng OAuth client na may uri na Web application. Ilagay ang eksaktong address na ito sa Authorized redirect URIs:",
+    "webStep4": "4. Ilagay ang Client ID at Client Secret sa ibaba, o hayaan ang GitHub na i-embed ang mga ito sa build (variable na GOOGLE_WEB_CLIENT_ID, secret na GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Tandaan: Hangga't ang consent screen ay nasa status na Testing, wawakasan ng Google ang awtorisasyon pagkatapos ng pitong araw. Kakailanganin mong mag-sign in muli pagkatapos noon.",
+    "copyRedirect": "Kopyahin ang redirect address",
+    "redirectCopied": "Nakopya na ang redirect address.",
+    "clientIdWeb": "Web Client ID",
+    "clientSecretWeb": "Web Client Secret",
+    "simpleIntro": "Mag-sign in gamit ang iyong Google account para pumili ng mga larawan at video mula sa Google Photos. Ikaw ang pipili ng mga media; matatanggap lang ng LuminaLab ang mga pinili mo. Walang ipinapadala sa anumang server ng LuminaLab.",
+    "unavailableHint": "Hindi naka-set up ang Google Photos sa bersyong ito. Maaari kang mag-load ng media mula sa gallery ng iyong device sa halip."
   },
   "photos": {
     "authorizing": "Nag-a-authenticate sa Google...",
