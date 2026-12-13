@@ -65,6 +65,11 @@ export function SettingsScreen(): ReactElement {
         description={t('settings.themeEditorDescription')}
         onPress={() => push('themeEditor')}
       />
+      <SettingsRow
+        title={t('settings.share')}
+        description={t('settings.shareDescription')}
+        onPress={() => push('share')}
+      />
     </ScreenContainer>
   );
 }

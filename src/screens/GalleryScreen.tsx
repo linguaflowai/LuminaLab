@@ -10,6 +10,7 @@ import {
   StyleSheet,
   useWindowDimensions,
   View,
+  type ImageSourcePropType,
   type ListRenderItemInfo,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +38,7 @@ import {
 } from '../types/project';
 
 const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag', 'hidden'];
+const LOGO: ImageSourcePropType = require('../../assets/logo.png') as ImageSourcePropType;
 const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
   all: 'grid-outline',
   photos: 'image-outline',
@@ -358,23 +360,34 @@ export function GalleryScreen(): ReactElement {
 
   return (
     <ScreenContainer scroll={false}>
-      <View style={styles.header}>
-        <AppText variant="title" accessibilityRole="header" style={styles.flex} numberOfLines={1}>
+      <View style={styles.brandRow}>
+        <Image
+          source={LOGO}
+          style={styles.logo}
+          resizeMode="contain"
+          accessibilityIgnoresInvertColors
+          importantForAccessibility="no"
+        />
+        <AppText variant="title" accessibilityRole="header" style={styles.flex} numberOfLines={1} adjustsFontSizeToFit>
           {APP_INFO.name}
         </AppText>
-        <IconButton
-          icon="logo-google"
-          label={t('gallery.loadFromGoogle')}
-          variant="primary"
-          onPress={handleGoogle}
-          disabled={deviceBusy || googleBusy}
-        />
-        <IconButton
-          icon="phone-portrait-outline"
-          label={t('gallery.loadFromDevice')}
-          onPress={() => void handleDevicePick()}
-          disabled={deviceBusy || googleBusy}
-        />
+      </View>
+      <View style={styles.actionRow}>
+        <View style={styles.actionGroup}>
+          <IconButton
+            icon="logo-google"
+            label={t('gallery.loadFromGoogle')}
+            variant="primary"
+            onPress={handleGoogle}
+            disabled={deviceBusy || googleBusy}
+          />
+          <IconButton
+            icon="phone-portrait-outline"
+            label={t('gallery.loadFromDevice')}
+            onPress={() => void handleDevicePick()}
+            disabled={deviceBusy || googleBusy}
+          />
+        </View>
         <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
       </View>
 
@@ -446,14 +459,22 @@ export function GalleryScreen(): ReactElement {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  header: {
+  brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     paddingHorizontal: PADDING,
     paddingTop: 12,
-    paddingBottom: 8,
   },
+  logo: { width: 44, height: 44 },
+  actionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: PADDING,
+    paddingVertical: 8,
+  },
+  actionGroup: { flexDirection: 'row', gap: 8 },
   statusBox: { marginHorizontal: PADDING, marginBottom: 8, padding: 12, gap: 10, borderWidth: 1 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   notice: { paddingHorizontal: PADDING, paddingBottom: 8 },
