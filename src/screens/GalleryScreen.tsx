@@ -335,7 +335,7 @@ export function GalleryScreen(): ReactElement {
     const needsSetup = code === 'missing_client_id' || code === 'auth_failed';
     return (
       <View style={[styles.statusBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius }]}>
-        <AppText tone="danger">{t(`photos.errors.${code}`)}</AppText>
+        <AppText tone="danger">{t(code === 'auth_failed' ? 'google.authFailedHint' : `photos.errors.${code}`)}</AppText>
         {needsSetup ? (
           <AppButton
             label={t('gallery.openGoogleSettings')}
