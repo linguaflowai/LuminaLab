@@ -238,7 +238,11 @@
     "missingFile": "Fails šajā ierīcē nav atrasts",
     "ratingLabel": "{{count}} no 5 zvaigznēm",
     "openGoogleSettings": "Atvērt Google iestatījumus",
-    "emptyHint": "Tava galerija ir tukša. Pieskaries Google ikonai vai tālruņa ikonai augšpusē, lai importētu fotoattēlus un videoklipus."
+    "emptyHint": "Tava galerija ir tukša. Pieskaries Google ikonai vai tālruņa ikonai augšpusē, lai importētu fotoattēlus un videoklipus.",
+    "today": "Šodien",
+    "yesterday": "Vakar",
+    "importing": "Notiek multivides pievienošana...",
+    "emptyDevice": "Tava galerija ir tukša. Pieskaries tālruņa ikonai augšpusē, lai atlasītu fotoattēlus un videoklipus no savas ierīces."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Dzēst",
     "deleteTitle": "Dzēst šo failu?",
     "deleteMessage": "Fails un tā lokālā datne tiks noņemta no LuminaLab. Oriģināls ierīces galerijā vai Google Fotos paliks nemainīgs.",
-    "saveFailed": "Izmaiņas neizdevās saglabāt."
+    "saveFailed": "Izmaiņas neizdevās saglabāt.",
+    "info": "Informācija"
   },
   "share": {
     "title": "Kopīgošana un sadarbība",
@@ -287,5 +292,19 @@
     "confirmApply": "Importēt",
     "importSuccess": "Apvienoti {{count}} ieraksti.",
     "failed": "Darbību neizdevās pabeigt."
+  },
+  "info": {
+    "taken": "Uzņemts",
+    "imported": "Pievienots LuminaLab",
+    "file": "Fails",
+    "type": "Tips",
+    "dimensions": "Izmēri",
+    "size": "Izmērs",
+    "duration": "Ilgums",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Ekspozīcijas laiks",
+    "iso": "ISO",
+    "focal": "Fokusa attālums"
   }
 }

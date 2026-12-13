@@ -238,7 +238,11 @@
     "missingFile": "Fișierul lipsește de pe acest dispozitiv",
     "ratingLabel": "{{count}} din 5 stele",
     "openGoogleSettings": "Deschide setările Google",
-    "emptyHint": "Galeria ta este goală. Atinge pictograma Google sau pictograma telefonului din partea de sus pentru a încărca fotografii și videoclipuri."
+    "emptyHint": "Galeria ta este goală. Atinge pictograma Google sau pictograma telefonului din partea de sus pentru a încărca fotografii și videoclipuri.",
+    "today": "Astăzi",
+    "yesterday": "Ieri",
+    "importing": "Se adaugă conținutul media...",
+    "emptyDevice": "Galeria ta este goală. Atinge pictograma telefonului din partea de sus pentru a selecta fotografii și videoclipuri de pe dispozitivul tău."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Șterge",
     "deleteTitle": "Ștergi acest element media?",
     "deleteMessage": "Elementul media și fișierul său local vor fi eliminate din LuminaLab. Originalul din galeria dispozitivului sau din Google Foto va rămâne neschimbat.",
-    "saveFailed": "Modificarea nu a putut fi salvată."
+    "saveFailed": "Modificarea nu a putut fi salvată.",
+    "info": "Detalii"
   },
   "share": {
     "title": "Partajare și colaborare",
@@ -287,5 +292,19 @@
     "confirmApply": "Importă",
     "importSuccess": "{{count}} intrări îmbinate.",
     "failed": "Acțiunea nu a putut fi finalizată."
+  },
+  "info": {
+    "taken": "Data capturii",
+    "imported": "Adăugat în LuminaLab",
+    "file": "Fișier",
+    "type": "Tip",
+    "dimensions": "Dimensiuni",
+    "size": "Mărime",
+    "duration": "Durată",
+    "camera": "Cameră",
+    "aperture": "Diafragmă",
+    "exposure": "Timp de expunere",
+    "iso": "ISO",
+    "focal": "Distanță focală"
   }
 }

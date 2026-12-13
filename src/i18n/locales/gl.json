@@ -238,7 +238,11 @@
     "missingFile": "Falta o ficheiro neste dispositivo",
     "ratingLabel": "{{count}} de 5 estrelas",
     "openGoogleSettings": "Abrir axustes de Google",
-    "emptyHint": "A túa galería está baleira. Toca na icona de Google ou na do teléfono na parte superior para cargar fotos e vídeos."
+    "emptyHint": "A túa galería está baleira. Toca na icona de Google ou na do teléfono na parte superior para cargar fotos e vídeos.",
+    "today": "Hoxe",
+    "yesterday": "Onte",
+    "importing": "Engadindo contido multimedia...",
+    "emptyDevice": "A túa galería está baleira. Toca a icona do teléfono na parte superior para escoller fotos e vídeos do teu dispositivo."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Eliminar",
     "deleteTitle": "Eliminar este elemento multimedia?",
     "deleteMessage": "O elemento multimedia e o seu ficheiro local eliminaranse de LuminaLab. O teu orixinal na galería do dispositivo ou en Google Fotos permanecerá intacto.",
-    "saveFailed": "Non se puido gardar o cambio."
+    "saveFailed": "Non se puido gardar o cambio.",
+    "info": "Detalles"
   },
   "share": {
     "title": "Compartir e colaboración",
@@ -287,5 +292,19 @@
     "confirmApply": "Importar",
     "importSuccess": "{{count}} entradas combinadas.",
     "failed": "Non foi posible completar a acción."
+  },
+  "info": {
+    "taken": "Capturado",
+    "imported": "Engadido a LuminaLab",
+    "file": "Ficheiro",
+    "type": "Tipo",
+    "dimensions": "Dimensións",
+    "size": "Tamaño",
+    "duration": "Duración",
+    "camera": "Cámara",
+    "aperture": "Apertura",
+    "exposure": "Tempo de exposición",
+    "iso": "ISO",
+    "focal": "Distancia focal"
   }
 }

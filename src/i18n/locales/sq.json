@@ -238,7 +238,11 @@
     "missingFile": "Skedari mungon në këtë pajisje",
     "ratingLabel": "{{count}} nga 5 yje",
     "openGoogleSettings": "Hap cilësimet e Google",
-    "emptyHint": "Galeria juaj është bosh. Prekni ikonën e Google ose ikonën e telefonit lart për të ngarkuar foto dhe video."
+    "emptyHint": "Galeria juaj është bosh. Prekni ikonën e Google ose ikonën e telefonit lart për të ngarkuar foto dhe video.",
+    "today": "Sot",
+    "yesterday": "Dje",
+    "importing": "Po shtohen mediat...",
+    "emptyDevice": "Galeria juaj është bosh. Prekni ikonën e telefonit lart për të zgjedhur foto dhe video nga pajisja juaj."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Fshi",
     "deleteTitle": "Të fshihet kjo media?",
     "deleteMessage": "Media dhe skedari i saj lokal do të hiqen nga LuminaLab. Origjinali yt në galerinë e pajisjes ose në Google Photos do të mbetet i pandryshuar.",
-    "saveFailed": "Ndryshimi nuk mund të ruhej."
+    "saveFailed": "Ndryshimi nuk mund të ruhej.",
+    "info": "Detajet"
   },
   "share": {
     "title": "Ndaj dhe bashkëpuno",
@@ -287,5 +292,19 @@
     "confirmApply": "Importo",
     "importSuccess": "{{count}} hyrje u bashkuan.",
     "failed": "Veprimi nuk mund të përfundohej."
+  },
+  "info": {
+    "taken": "Shkrepur",
+    "imported": "Shtuar në LuminaLab",
+    "file": "Skedari",
+    "type": "Lloji",
+    "dimensions": "Përmasat",
+    "size": "Madhësia",
+    "duration": "Kohëzgjatja",
+    "camera": "Kamera",
+    "aperture": "Hapja e diafragmës",
+    "exposure": "Koha e ekspozimit",
+    "iso": "ISO",
+    "focal": "Gjatësia fokale"
   }
 }

@@ -238,7 +238,11 @@
     "missingFile": "Šiame įrenginyje failo nėra",
     "ratingLabel": "{{count}} iš 5 žvaigždučių",
     "openGoogleSettings": "Atidaryti „Google“ nustatymus",
-    "emptyHint": "Jūsų galerija tuščia. Bakstelėkite „Google“ arba telefono piktogramą viršuje, kad įkeltumėte nuotraukas ir vaizdo įrašus."
+    "emptyHint": "Jūsų galerija tuščia. Bakstelėkite „Google“ arba telefono piktogramą viršuje, kad įkeltumėte nuotraukas ir vaizdo įrašus.",
+    "today": "Šiandien",
+    "yesterday": "Vakar",
+    "importing": "Importuojami failai...",
+    "emptyDevice": "Jūsų galerija tuščia. Bakstelėkite telefono piktogramą viršuje, kad pasirinktumėte nuotraukas ir vaizdo įrašus iš savo įrenginio."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Ištrinti",
     "deleteTitle": "Ištrinti šį failą?",
     "deleteMessage": "Failas ir jo vietinė kopija bus pašalinti iš „LuminaLab“. Jūsų originalas įrenginio galerijoje arba „Google“ nuotraukose liks nepakeistas.",
-    "saveFailed": "Nepavyko išsaugoti pakeitimų."
+    "saveFailed": "Nepavyko išsaugoti pakeitimų.",
+    "info": "Išsami informacija"
   },
   "share": {
     "title": "Bendrinimas ir bendradarbiavimas",
@@ -287,5 +292,19 @@
     "confirmApply": "Importuoti",
     "importSuccess": "Sujungti {{count}} įrašai.",
     "failed": "Veiksmo nepavyko užbaigti."
+  },
+  "info": {
+    "taken": "Nufotografuota",
+    "imported": "Pridėta į LuminaLab",
+    "file": "Failas",
+    "type": "Tipas",
+    "dimensions": "Matmenys",
+    "size": "Dydis",
+    "duration": "Trukmė",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Išlaikymas",
+    "iso": "ISO",
+    "focal": "Židinio nuotolis"
   }
 }

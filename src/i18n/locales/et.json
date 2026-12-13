@@ -238,7 +238,11 @@
     "missingFile": "Fail puudub sellest seadmest",
     "ratingLabel": "{{count}} tärni 5-st",
     "openGoogleSettings": "Ava Google'i seaded",
-    "emptyHint": "Sinu galerii on tühi. Puuduta ülalolevat Google'i ikooni või telefoni ikooni, et laadida fotosid ja videosid."
+    "emptyHint": "Sinu galerii on tühi. Puuduta ülalolevat Google'i ikooni või telefoni ikooni, et laadida fotosid ja videosid.",
+    "today": "Täna",
+    "yesterday": "Eile",
+    "importing": "Meediumite lisamine...",
+    "emptyDevice": "Sinu galerii on tühi. Puuduta ülal asuvat telefoniikooni, et valida oma seadmest fotosid ja videoid."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Kustuta",
     "deleteTitle": "Kas kustutada see meedium?",
     "deleteMessage": "Meedium ja selle kohalik fail eemaldatakse rakendusest LuminaLab. Sinu originaal seadme galeriis või Google Photos jääb muutmata.",
-    "saveFailed": "Muudatuse salvestamine ebaõnnestus."
+    "saveFailed": "Muudatuse salvestamine ebaõnnestus.",
+    "info": "Üksikasjad"
   },
   "share": {
     "title": "Jagamine ja koostöö",
@@ -287,5 +292,19 @@
     "confirmApply": "Impordi",
     "importSuccess": "{{count}} kirjet liidetud.",
     "failed": "Toimingut ei õnnestunud lõpule viia."
+  },
+  "info": {
+    "taken": "Pildistatud",
+    "imported": "Lisatud rakendusse LuminaLab",
+    "file": "Fail",
+    "type": "Tüüp",
+    "dimensions": "Mõõtmed",
+    "size": "Suurus",
+    "duration": "Kestus",
+    "camera": "Kaamera",
+    "aperture": "Ava",
+    "exposure": "Säriaeg",
+    "iso": "ISO",
+    "focal": "Fookuskaugus"
   }
 }

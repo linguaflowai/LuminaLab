@@ -238,7 +238,11 @@
     "missingFile": "A fájl hiányzik erről az eszközről",
     "ratingLabel": "{{count}} / 5 csillag",
     "openGoogleSettings": "Google-beállítások megnyitása",
-    "emptyHint": "A galériád üres. Koppints fent a Google vagy a telefon ikonra a fényképek és videók betöltéséhez."
+    "emptyHint": "A galériád üres. Koppints fent a Google vagy a telefon ikonra a fényképek és videók betöltéséhez.",
+    "today": "Ma",
+    "yesterday": "Tegnap",
+    "importing": "Média importálása...",
+    "emptyDevice": "A galériád üres. Koppints a fenti telefon ikonra, hogy fotókat és videókat válassz az eszközödről."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Törlés",
     "deleteTitle": "Törlöd ezt a médiát?",
     "deleteMessage": "A média és a helyi fájlja eltávolításra kerül a LuminaLab alkalmazásból. Az eredeti fájl az eszköz galériájában vagy a Google Fotókban változatlan marad.",
-    "saveFailed": "A módosítást nem sikerült menteni."
+    "saveFailed": "A módosítást nem sikerült menteni.",
+    "info": "Részletek"
   },
   "share": {
     "title": "Megosztás és együttműködés",
@@ -287,5 +292,19 @@
     "confirmApply": "Importálás",
     "importSuccess": "{{count}} bejegyzés egyesítve.",
     "failed": "A műveletet nem sikerült befejezni."
+  },
+  "info": {
+    "taken": "Készült",
+    "imported": "Hozzáadva a LuminaLab alkalmazáshoz",
+    "file": "Fájl",
+    "type": "Típus",
+    "dimensions": "Méretek",
+    "size": "Méret",
+    "duration": "Időtartam",
+    "camera": "Kamera",
+    "aperture": "Rekeszérték",
+    "exposure": "Expozíciós idő",
+    "iso": "ISO",
+    "focal": "Gyújtótávolság"
   }
 }

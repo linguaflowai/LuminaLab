@@ -238,7 +238,11 @@
     "missingFile": "Soubor v tomto zařízení chybí",
     "ratingLabel": "{{count}} z 5 hvězdiček",
     "openGoogleSettings": "Otevřít nastavení Google",
-    "emptyHint": "Tvá galerie je prázdná. Klepni na ikonu Google nebo ikonu telefonu v horní části a načti fotky a videa."
+    "emptyHint": "Tvá galerie je prázdná. Klepni na ikonu Google nebo ikonu telefonu v horní části a načti fotky a videa.",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "importing": "Přidávání médií...",
+    "emptyDevice": "Tvá galerie je prázdná. Klepnutím na ikonu telefonu nahoře vybereš fotky a videa ze svého zařízení."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Smazat",
     "deleteTitle": "Smazat tento soubor?",
     "deleteMessage": "Soubor a jeho lokální kopie budou odstraněny z aplikace LuminaLab. Tvůj originál v galerii zařízení nebo ve Fotkách Google zůstane nedotčen.",
-    "saveFailed": "Změnu se nepodařilo uložit."
+    "saveFailed": "Změnu se nepodařilo uložit.",
+    "info": "Podrobnosti"
   },
   "share": {
     "title": "Sdílení a spolupráce",
@@ -287,5 +292,19 @@
     "confirmApply": "Importovat",
     "importSuccess": "Bylo sloučeno {{count}} položek.",
     "failed": "Akci se nepodařilo dokončit."
+  },
+  "info": {
+    "taken": "Pořízeno",
+    "imported": "Přidáno do LuminaLab",
+    "file": "Soubor",
+    "type": "Typ",
+    "dimensions": "Rozměry",
+    "size": "Velikost",
+    "duration": "Délka",
+    "camera": "Fotoaparát",
+    "aperture": "Clona",
+    "exposure": "Expoziční čas",
+    "iso": "ISO",
+    "focal": "Ohnisková vzdálenost"
   }
 }

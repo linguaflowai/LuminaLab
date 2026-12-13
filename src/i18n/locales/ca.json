@@ -238,7 +238,11 @@
     "missingFile": "Falta el fitxer en aquest dispositiu",
     "ratingLabel": "{{count}} de 5 estrelles",
     "openGoogleSettings": "Obre la configuració de Google",
-    "emptyHint": "La teva galeria és buida. Toca la icona de Google o la del telèfon a la part superior per carregar fotos i vídeos."
+    "emptyHint": "La teva galeria és buida. Toca la icona de Google o la del telèfon a la part superior per carregar fotos i vídeos.",
+    "today": "Avui",
+    "yesterday": "Ahir",
+    "importing": "S'estan afegint fitxers multimèdia...",
+    "emptyDevice": "La teva galeria és buida. Toca la icona del telèfon a la part superior per triar fotos i vídeos del teu dispositiu."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Elimina",
     "deleteTitle": "Vols eliminar aquest element multimèdia?",
     "deleteMessage": "L'element multimèdia i el seu fitxer local s'eliminaran de LuminaLab. L'original a la galeria del dispositiu o a Google Fotos romandrà inalterat.",
-    "saveFailed": "No s'ha pogut desar el canvi."
+    "saveFailed": "No s'ha pogut desar el canvi.",
+    "info": "Detalls"
   },
   "share": {
     "title": "Compartir i col·laboració",
@@ -287,5 +292,19 @@
     "confirmApply": "Importa",
     "importSuccess": "S'han fusionat {{count}} entrades.",
     "failed": "No s'ha pogut completar l'acció."
+  },
+  "info": {
+    "taken": "Data de captura",
+    "imported": "Afegit a LuminaLab",
+    "file": "Fitxer",
+    "type": "Tipus",
+    "dimensions": "Dimensions",
+    "size": "Mida",
+    "duration": "Durada",
+    "camera": "Càmera",
+    "aperture": "Obertura",
+    "exposure": "Temps d'exposició",
+    "iso": "ISO",
+    "focal": "Distància focal"
   }
 }

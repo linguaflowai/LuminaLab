@@ -238,7 +238,11 @@
     "missingFile": "Dosya bu cihazda bulunamadı",
     "ratingLabel": "5 üzerinden {{count}} yıldız",
     "openGoogleSettings": "Google ayarlarını aç",
-    "emptyHint": "Galeriniz boş. Fotoğraf ve videoları yüklemek için üst kısımdaki Google veya telefon simgesine dokunun."
+    "emptyHint": "Galeriniz boş. Fotoğraf ve videoları yüklemek için üst kısımdaki Google veya telefon simgesine dokunun.",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "importing": "Medya ekleniyor...",
+    "emptyDevice": "Galeriniz boş. Cihazınızdan fotoğraf ve video seçmek için üstteki telefon simgesine dokunun."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Sil",
     "deleteTitle": "Bu medya silinsin mi?",
     "deleteMessage": "Medya ve yerel dosyası LuminaLab'den kaldırılacak. Cihaz galerinizdeki veya Google Fotoğraflar'daki orijinaliniz değişmeden kalacaktır.",
-    "saveFailed": "Değişiklik kaydedilemedi."
+    "saveFailed": "Değişiklik kaydedilemedi.",
+    "info": "Ayrıntılar"
   },
   "share": {
     "title": "Paylaşım ve İş Birliği",
@@ -287,5 +292,19 @@
     "confirmApply": "İçe Aktar",
     "importSuccess": "{{count}} öğe birleştirildi.",
     "failed": "İşlem tamamlanamadı."
+  },
+  "info": {
+    "taken": "Çekim tarihi",
+    "imported": "LuminaLab'e eklendi",
+    "file": "Dosya",
+    "type": "Tür",
+    "dimensions": "Boyutlar",
+    "size": "Boyut",
+    "duration": "Süre",
+    "camera": "Kamera",
+    "aperture": "Diyafram",
+    "exposure": "Pozlama süresi",
+    "iso": "ISO",
+    "focal": "Odak uzaklığı"
   }
 }

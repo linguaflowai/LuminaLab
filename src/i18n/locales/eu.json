@@ -238,7 +238,11 @@
     "missingFile": "Fitxategia ez dago gailu honetan",
     "ratingLabel": "{{count}} / 5 izar",
     "openGoogleSettings": "Ireki Google-ren ezarpenak",
-    "emptyHint": "Zure galeria hutsik dago. Sakatu goiko Google ikonoa edo telefonoaren ikonoa argazkiak eta bideoak kargatzeko."
+    "emptyHint": "Zure galeria hutsik dago. Sakatu goiko Google ikonoa edo telefonoaren ikonoa argazkiak eta bideoak kargatzeko.",
+    "today": "Gaur",
+    "yesterday": "Atzo",
+    "importing": "Multimedia-fitxategiak gehitzen...",
+    "emptyDevice": "Zure galeria hutsik dago. Sakatu goiko telefonoaren ikonoa zure gailutik argazkiak eta bideoak aukeratzeko."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Ezabatu",
     "deleteTitle": "Eduki hau ezabatu?",
     "deleteMessage": "Edukia eta bere tokiko fitxategia LuminaLab-etik kenduko dira. Zure jatorrizko fitxategia gailuaren galerian edo Google Argazkietan aldatu gabe geratuko da.",
-    "saveFailed": "Ezin izan da aldaketa gorde."
+    "saveFailed": "Ezin izan da aldaketa gorde.",
+    "info": "Xehetasunak"
   },
   "share": {
     "title": "Partekatu eta lankidetzan aritu",
@@ -287,5 +292,19 @@
     "confirmApply": "Inportatu",
     "importSuccess": "{{count}} sarrera elkartu dira.",
     "failed": "Ezin izan da ekintza burutu."
+  },
+  "info": {
+    "taken": "Aterata",
+    "imported": "LuminaLab-era gehitu da",
+    "file": "Fitxategia",
+    "type": "Mota",
+    "dimensions": "Neurriak",
+    "size": "Tamaina",
+    "duration": "Iraupena",
+    "camera": "Kamera",
+    "aperture": "Diafragma",
+    "exposure": "Esposizio-denbora",
+    "iso": "ISO",
+    "focal": "Foku-distantzia"
   }
 }

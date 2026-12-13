@@ -238,7 +238,11 @@
     "missingFile": "Skrá vantar á þetta tæki",
     "ratingLabel": "{{count}} af 5 stjörnum",
     "openGoogleSettings": "Opna Google-stillingar",
-    "emptyHint": "Galleríið þitt er tómt. Pikkaðu á Google-táknið eða símatáknið efst til að hlaða inn myndum og myndskeiðum."
+    "emptyHint": "Galleríið þitt er tómt. Pikkaðu á Google-táknið eða símatáknið efst til að hlaða inn myndum og myndskeiðum.",
+    "today": "Í dag",
+    "yesterday": "Í gær",
+    "importing": "Flyt inn miðla...",
+    "emptyDevice": "Myndasafnið þitt er tómt. Pikkaðu á símtáknið efst til að velja myndir og myndbönd úr tækinu þínu."
   },
   "tags": {
     "colors": {
@@ -268,7 +272,8 @@
     "delete": "Eyða",
     "deleteTitle": "Eyða þessum miðli?",
     "deleteMessage": "Miðlinum og staðbundinni skrá hans verður eytt úr LuminaLab. Upprunalega skráin þín í myndasafni tækisins eða í Google Myndum verður óbreytt.",
-    "saveFailed": "Ekki tókst að vista breytinguna."
+    "saveFailed": "Ekki tókst að vista breytinguna.",
+    "info": "Upplýsingar"
   },
   "share": {
     "title": "Deiling og samvinna",
@@ -287,5 +292,19 @@
     "confirmApply": "Flytja inn",
     "importSuccess": "{{count}} færslum bætt við.",
     "failed": "Ekki tókst að ljúka aðgerðinni."
+  },
+  "info": {
+    "taken": "Tekið",
+    "imported": "Bætt við LuminaLab",
+    "file": "Skrá",
+    "type": "Tegund",
+    "dimensions": "Upplausn",
+    "size": "Stærð",
+    "duration": "Lengd",
+    "camera": "Myndavél",
+    "aperture": "Ljósop",
+    "exposure": "Lýsingartími",
+    "iso": "ISO",
+    "focal": "Brennivídd"
   }
 }
