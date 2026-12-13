@@ -24,7 +24,9 @@
     "themeEditor": "Themeneditor",
     "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten",
     "google": "Google-Anbindung",
-    "googleDescription": "Optional: Google Fotos mit eigener Client-ID"
+    "googleDescription": "Optional: Google Fotos mit eigener Client-ID",
+    "share": "Teilen",
+    "shareDescription": "Mediathek-Daten exportieren oder importieren"
   },
   "language": {
     "title": "Sprache",
@@ -252,5 +254,23 @@
     "deleteTitle": "Dieses Medium löschen?",
     "deleteMessage": "Das Medium und seine lokale Datei werden aus LuminaLab entfernt. Dein Original in der Geräte-Galerie oder bei Google Fotos bleibt unverändert.",
     "saveFailed": "Die Änderung konnte nicht gespeichert werden."
+  },
+  "share": {
+    "title": "Teilen und Zusammenarbeit",
+    "exportTitle": "Mediathek exportieren",
+    "exportHint": "Die Datei enthält Bewertungen, Tags, Beschreibungen und Bearbeitungen, aber keine Fotos oder Videos, Schlüssel oder Tokens.",
+    "exportFile": "Datei teilen",
+    "exportCopy": "JSON kopieren",
+    "copied": "In die Zwischenablage kopiert.",
+    "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
+    "importTitle": "Importieren",
+    "importHint": "Importiere eine Datei einer Mitarbeiterin oder eines Mitarbeiters. Mediendateien sind nicht enthalten; Einträge ohne lokale Datei werden als fehlend angezeigt.",
+    "importFile": "Datei wählen",
+    "importClipboard": "Aus Zwischenablage importieren",
+    "confirmTitle": "Import anwenden?",
+    "confirmMessage": "{{count}} Einträge werden zusammengeführt. Bewertungen, Tags, Beschreibungen und Bearbeitungen bekannter Medien werden durch die importierten Werte ersetzt. Es wird nichts gelöscht.",
+    "confirmApply": "Importieren",
+    "importSuccess": "{{count}} Einträge zusammengeführt.",
+    "failed": "Die Aktion konnte nicht abgeschlossen werden."
   }
 }

@@ -24,7 +24,9 @@
     "themeEditor": "Theme editor",
     "themeEditorDescription": "Edit colors, corner radius and text size live",
     "google": "Google connection",
-    "googleDescription": "Optional: Google Photos with your own client ID"
+    "googleDescription": "Optional: Google Photos with your own client ID",
+    "share": "Share",
+    "shareDescription": "Export or import library data"
   },
   "language": {
     "title": "Language",
@@ -252,5 +254,23 @@
     "deleteTitle": "Delete this item?",
     "deleteMessage": "The item and its local file are removed from LuminaLab. Your original in the device gallery or in Google Photos is not changed.",
     "saveFailed": "The change could not be saved."
+  },
+  "share": {
+    "title": "Share and collaborate",
+    "exportTitle": "Export library",
+    "exportHint": "The file contains ratings, tags, descriptions and edits, but no photos or videos, keys or tokens.",
+    "exportFile": "Share file",
+    "exportCopy": "Copy JSON",
+    "copied": "Copied to the clipboard.",
+    "shareUnavailable": "Sharing is not available on this device.",
+    "importTitle": "Import",
+    "importHint": "Import a file from a collaborator. Media files are not included; entries without a local file show as missing.",
+    "importFile": "Choose file",
+    "importClipboard": "Import from clipboard",
+    "confirmTitle": "Apply import?",
+    "confirmMessage": "{{count}} entries will be merged. Ratings, tags, descriptions and edits of known media are replaced by the imported values. Nothing is deleted.",
+    "confirmApply": "Import",
+    "importSuccess": "{{count}} entries merged.",
+    "failed": "The action could not be completed."
   }
 }
