@@ -180,17 +180,19 @@
     "builtInNo": "Diese App-Version hat keine Google-Client-ID eingebaut. Eine eigene einzutragen ist nur für Fortgeschrittene gedacht.",
     "signIn": "Mit Google anmelden",
     "signedIn": "Bei Google angemeldet.",
-    "authFailedHint": "Die Anmeldung ist fehlgeschlagen. Prüfe Client-ID, Client-Secret und Weiterleitungsadresse in der Google Cloud Console.",
-    "webIntro": "Für Google Fotos brauchst du in deinem eigenen Google-Cloud-Projekt einen OAuth-Client vom Typ Webanwendung. Es wird nichts an einen LuminaLab-Server gesendet.",
+    "authFailedHint": "Die Anmeldung bei Google ist fehlgeschlagen. Versuche es bitte erneut. Scheitert es weiterhin, ist die Google-Anbindung dieser Version möglicherweise falsch eingerichtet.",
+    "webIntro": "Für Entwickler: Google Fotos braucht einen OAuth-Client vom Typ Webanwendung in einem Google-Cloud-Projekt. Er wird in die App eingebaut, damit Nutzer sich nur anmelden müssen.",
     "webStep1": "1. Erstelle in der Google Cloud Console ein Projekt und aktiviere die Google Photos Picker API.",
     "webStep2": "2. Richte den OAuth-Zustimmungsbildschirm ein (Nutzertyp Extern) und trage dein Google-Konto als Testnutzer ein.",
     "webStep3": "3. Erstelle einen OAuth-Client vom Typ Webanwendung. Trage unter Autorisierte Weiterleitungs-URIs genau diese Adresse ein:",
-    "webStep4": "4. Trage Client-ID und Client-Secret unter Eigene Client-ID (Experten) ein, oder lass sie von GitHub beim Build in die App einbauen.",
+    "webStep4": "4. Trage Client-ID und Client-Secret unten ein, oder lass sie von GitHub beim Build einbauen (Variable GOOGLE_WEB_CLIENT_ID, Secret GOOGLE_WEB_CLIENT_SECRET).",
     "webTestingNote": "Hinweis: Solange der Zustimmungsbildschirm den Veröffentlichungsstatus Testing hat, beendet Google die Autorisierung nach sieben Tagen. Du meldest dich dann erneut an.",
     "copyRedirect": "Weiterleitungsadresse kopieren",
     "redirectCopied": "Weiterleitungsadresse kopiert.",
     "clientIdWeb": "Web-Client-ID",
-    "clientSecretWeb": "Web-Client-Secret"
+    "clientSecretWeb": "Web-Client-Secret",
+    "simpleIntro": "Melde dich mit deinem Google-Konto an, um Fotos und Videos aus Google Fotos zu wählen. Du wählst die Medien selbst aus; LuminaLab erhält nur, was du auswählst. Es wird nichts an einen LuminaLab-Server gesendet.",
+    "unavailableHint": "Google Fotos ist in dieser Version nicht eingerichtet. Du kannst Medien stattdessen über die Geräte-Galerie laden."
   },
   "photos": {
     "authorizing": "Anmeldung bei Google ...",

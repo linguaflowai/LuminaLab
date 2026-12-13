@@ -180,17 +180,19 @@
     "builtInNo": "This app version has no Google client ID built in. Adding your own is only for advanced users.",
     "signIn": "Sign in with Google",
     "signedIn": "Signed in to Google.",
-    "authFailedHint": "Sign-in failed. Check the client ID, the client secret and the redirect address in Google Cloud Console.",
-    "webIntro": "Google Photos needs an OAuth client of type Web application in your own Google Cloud project. Nothing is sent to a LuminaLab server.",
+    "authFailedHint": "Signing in to Google failed. Please try again. If it keeps failing, the Google connection of this version may be set up incorrectly.",
+    "webIntro": "For developers: Google Photos needs one OAuth client of type Web application in a Google Cloud project. It is built into the app, so users only sign in.",
     "webStep1": "1. In Google Cloud Console, create a project and enable the Google Photos Picker API.",
     "webStep2": "2. Set up the OAuth consent screen (user type External) and add your Google account as a test user.",
     "webStep3": "3. Create an OAuth client of type Web application. Under Authorized redirect URIs enter exactly this address:",
-    "webStep4": "4. Enter the client ID and the client secret under Own client ID (experts), or let GitHub build them into the app.",
+    "webStep4": "4. Enter the client ID and the client secret below, or let GitHub build them into the app (variable GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
     "webTestingNote": "Note: While the consent screen has the publishing status Testing, Google ends the authorization after seven days. You then sign in again.",
     "copyRedirect": "Copy redirect address",
     "redirectCopied": "Redirect address copied.",
     "clientIdWeb": "Web client ID",
-    "clientSecretWeb": "Web client secret"
+    "clientSecretWeb": "Web client secret",
+    "simpleIntro": "Sign in with your Google account to choose photos and videos from Google Photos. You pick the items yourself; LuminaLab only receives what you select. Nothing is sent to a LuminaLab server.",
+    "unavailableHint": "Google Photos is not set up in this version. You can load media from the device gallery instead."
   },
   "photos": {
     "authorizing": "Signing in to Google...",
