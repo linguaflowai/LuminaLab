@@ -220,7 +220,8 @@
     "video": "वीडियो",
     "missingFile": "इस डिवाइस पर फ़ाइल मौजूद नहीं है",
     "ratingLabel": "5 में से {{count}} स्टार",
-    "openGoogleSettings": "Google सेटिंग्स खोलें"
+    "openGoogleSettings": "Google सेटिंग्स खोलें",
+    "emptyHint": "आपकी गैलरी खाली है। फ़ोटो और वीडियो लोड करने के लिए ऊपर दिए गए Google आइकन या फ़ोन आइकन पर टैप करें।"
   },
   "tags": {
     "colors": {

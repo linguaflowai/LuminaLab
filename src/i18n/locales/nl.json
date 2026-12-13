@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Bestand ontbreekt op dit apparaat",
     "ratingLabel": "{{count}} van 5 sterren",
-    "openGoogleSettings": "Google-instellingen openen"
+    "openGoogleSettings": "Google-instellingen openen",
+    "emptyHint": "Je galerij is leeg. Tik bovenaan op het Google-icoon of het telefoonicoon om foto's en video's te laden."
   },
   "tags": {
     "colors": {

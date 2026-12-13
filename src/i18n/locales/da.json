@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Filen mangler på denne enhed",
     "ratingLabel": "{{count}} ud af 5 stjerner",
-    "openGoogleSettings": "Åbn Google-indstillinger"
+    "openGoogleSettings": "Åbn Google-indstillinger",
+    "emptyHint": "Dit galleri er tomt. Tryk på Google-ikonet eller telefon-ikonet øverst for at hente fotos og videoer."
   },
   "tags": {
     "colors": {

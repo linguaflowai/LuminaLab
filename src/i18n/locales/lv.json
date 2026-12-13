@@ -220,7 +220,8 @@
     "video": "Videoklips",
     "missingFile": "Fails šajā ierīcē nav atrasts",
     "ratingLabel": "{{count}} no 5 zvaigznēm",
-    "openGoogleSettings": "Atvērt Google iestatījumus"
+    "openGoogleSettings": "Atvērt Google iestatījumus",
+    "emptyHint": "Tava galerija ir tukša. Pieskaries Google ikonai vai tālruņa ikonai augšpusē, lai importētu fotoattēlus un videoklipus."
   },
   "tags": {
     "colors": {

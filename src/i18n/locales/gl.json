@@ -220,7 +220,8 @@
     "video": "Vídeo",
     "missingFile": "Falta o ficheiro neste dispositivo",
     "ratingLabel": "{{count}} de 5 estrelas",
-    "openGoogleSettings": "Abrir axustes de Google"
+    "openGoogleSettings": "Abrir axustes de Google",
+    "emptyHint": "A túa galería está baleira. Toca na icona de Google ou na do teléfono na parte superior para cargar fotos e vídeos."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "동영상",
     "missingFile": "이 기기에 파일이 없습니다.",
     "ratingLabel": "5점 만점에 {{count}}점",
-    "openGoogleSettings": "Google 설정 열기"
+    "openGoogleSettings": "Google 설정 열기",
+    "emptyHint": "갤러리가 비어 있습니다. 상단의 Google 아이콘이나 휴대폰 아이콘을 눌러 사진과 동영상을 불러오세요."
   },
   "tags": {
     "colors": {

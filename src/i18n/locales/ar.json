@@ -220,7 +220,8 @@
     "video": "فيديو",
     "missingFile": "الملف غير موجود على هذا الجهاز",
     "ratingLabel": "{{count}} من 5 نجوم",
-    "openGoogleSettings": "فتح إعدادات Google"
+    "openGoogleSettings": "فتح إعدادات Google",
+    "emptyHint": "معرضك فارغ. اضغط على أيقونة Google أو أيقونة الهاتف في الأعلى لتحميل الصور ومقاطع الفيديو."
   },
   "tags": {
     "colors": {

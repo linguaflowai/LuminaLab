@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Faili haipo kwenye kifaa hiki",
     "ratingLabel": "{{count}} kati ya nyota 5",
-    "openGoogleSettings": "Fungua mipangilio ya Google"
+    "openGoogleSettings": "Fungua mipangilio ya Google",
+    "emptyHint": "Matunzio yako hayana kitu. Gusa ikoni ya Google au ya simu hapo juu ili kupakia picha na video."
   },
   "tags": {
     "colors": {

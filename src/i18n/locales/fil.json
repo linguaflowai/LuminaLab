@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Nawawala ang file sa device na ito",
     "ratingLabel": "{{count}} mula sa 5 bituin",
-    "openGoogleSettings": "Buksan ang mga setting ng Google"
+    "openGoogleSettings": "Buksan ang mga setting ng Google",
+    "emptyHint": "Walang laman ang iyong gallery. I-tap ang icon ng Google o ang icon ng telepono sa itaas para mag-load ng mga larawan at video."
   },
   "tags": {
     "colors": {

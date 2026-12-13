@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Skedari mungon në këtë pajisje",
     "ratingLabel": "{{count}} nga 5 yje",
-    "openGoogleSettings": "Hap cilësimet e Google"
+    "openGoogleSettings": "Hap cilësimet e Google",
+    "emptyHint": "Galeria juaj është bosh. Prekni ikonën e Google ose ikonën e telefonit lart për të ngarkuar foto dhe video."
   },
   "tags": {
     "colors": {

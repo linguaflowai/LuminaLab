@@ -220,7 +220,8 @@
     "video": "動画",
     "missingFile": "この端末にファイルが見つかりません",
     "ratingLabel": "{{count}} / 5つ星",
-    "openGoogleSettings": "Google設定を開く"
+    "openGoogleSettings": "Google設定を開く",
+    "emptyHint": "ギャラリーは空です。上部のGoogleアイコンまたは電話アイコンをタップして、写真や動画を読み込んでください。"
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Tệp bị thiếu trên thiết bị này",
     "ratingLabel": "{{count}} trên 5 sao",
-    "openGoogleSettings": "Mở cài đặt Google"
+    "openGoogleSettings": "Mở cài đặt Google",
+    "emptyHint": "Thư viện của bạn đang trống. Hãy nhấn vào biểu tượng Google hoặc biểu tượng điện thoại ở phía trên để tải ảnh và video."
   },
   "tags": {
     "colors": {

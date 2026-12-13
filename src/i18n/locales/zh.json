@@ -220,7 +220,8 @@
     "video": "视频",
     "missingFile": "此设备上缺少文件",
     "ratingLabel": "{{count}} / 5 星",
-    "openGoogleSettings": "打开 Google 设置"
+    "openGoogleSettings": "打开 Google 设置",
+    "emptyHint": "你的相册为空。点击顶部的 Google 图标或手机图标以加载照片和视频。"
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Tiedosto puuttuu tältä laitteelta",
     "ratingLabel": "{{count}} / 5 tähteä",
-    "openGoogleSettings": "Avaa Google-asetukset"
+    "openGoogleSettings": "Avaa Google-asetukset",
+    "emptyHint": "Galleria on tyhjä. Napauta ylhäällä olevaa Google- tai puhelinkuvaketta ladataksesi valokuvia ja videoita."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "ቪዲዮ",
     "missingFile": "ፋይሉ በዚህ መሣሪያ ላይ የለም",
     "ratingLabel": "ከ 5 ኮከቦች {{count}}",
-    "openGoogleSettings": "የጎግል ቅንብሮችን ይክፈቱ"
+    "openGoogleSettings": "የጎግል ቅንብሮችን ይክፈቱ",
+    "emptyHint": "ጋለሪዎ ባዶ ነው። ፎቶዎችን እና ቪዲዮዎችን ለመጫን ከላይ ያለውን የGoogle ምልክት ወይም የስልክ ምልክት ይንኩ።"
   },
   "tags": {
     "colors": {

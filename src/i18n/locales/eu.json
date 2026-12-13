@@ -220,7 +220,8 @@
     "video": "Bideoa",
     "missingFile": "Fitxategia ez dago gailu honetan",
     "ratingLabel": "{{count}} / 5 izar",
-    "openGoogleSettings": "Ireki Google-ren ezarpenak"
+    "openGoogleSettings": "Ireki Google-ren ezarpenak",
+    "emptyHint": "Zure galeria hutsik dago. Sakatu goiko Google ikonoa edo telefonoaren ikonoa argazkiak eta bideoak kargatzeko."
   },
   "tags": {
     "colors": {

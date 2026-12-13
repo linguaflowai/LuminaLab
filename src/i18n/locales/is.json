@@ -220,7 +220,8 @@
     "video": "Myndband",
     "missingFile": "Skrá vantar á þetta tæki",
     "ratingLabel": "{{count}} af 5 stjörnum",
-    "openGoogleSettings": "Opna Google-stillingar"
+    "openGoogleSettings": "Opna Google-stillingar",
+    "emptyHint": "Galleríið þitt er tómt. Pikkaðu á Google-táknið eða símatáknið efst til að hlaða inn myndum og myndskeiðum."
   },
   "tags": {
     "colors": {

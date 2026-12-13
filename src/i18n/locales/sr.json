@@ -220,7 +220,8 @@
     "video": "Видео-запис",
     "missingFile": "Датотека недостаје на овом уређају",
     "ratingLabel": "{{count}} од 5 звездица",
-    "openGoogleSettings": "Отвори Google подешавања"
+    "openGoogleSettings": "Отвори Google подешавања",
+    "emptyHint": "Ваша галерија је празна. Додирните икону Google-а или телефона на врху да бисте учитали фотографије и видео записе."
   },
   "tags": {
     "colors": {

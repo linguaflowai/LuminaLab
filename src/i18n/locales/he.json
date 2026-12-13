@@ -220,7 +220,8 @@
     "video": "סרטון",
     "missingFile": "הקובץ חסר במכשיר זה",
     "ratingLabel": "{{count}} מתוך 5 כוכבים",
-    "openGoogleSettings": "פתיחת הגדרות Google"
+    "openGoogleSettings": "פתיחת הגדרות Google",
+    "emptyHint": "הגלריה שלך ריקה. הקש על סמל Google או על סמל הטלפון למעלה כדי לטעון תמונות וסרטונים."
   },
   "tags": {
     "colors": {

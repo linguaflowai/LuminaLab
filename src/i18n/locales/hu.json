@@ -220,7 +220,8 @@
     "video": "Videó",
     "missingFile": "A fájl hiányzik erről az eszközről",
     "ratingLabel": "{{count}} / 5 csillag",
-    "openGoogleSettings": "Google-beállítások megnyitása"
+    "openGoogleSettings": "Google-beállítások megnyitása",
+    "emptyHint": "A galériád üres. Koppints fent a Google vagy a telefon ikonra a fényképek és videók betöltéséhez."
   },
   "tags": {
     "colors": {

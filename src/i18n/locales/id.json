@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "File tidak ditemukan di perangkat ini",
     "ratingLabel": "{{count}} dari 5 bintang",
-    "openGoogleSettings": "Buka pengaturan Google"
+    "openGoogleSettings": "Buka pengaturan Google",
+    "emptyHint": "Galeri Anda kosong. Ketuk ikon Google atau ikon telepon di bagian atas untuk memuat foto dan video."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "වීඩියෝ",
     "missingFile": "මෙම උපාංගයේ ගොනුව හමු නොවීය",
     "ratingLabel": "තරු 5 න් {{count}} ක්",
-    "openGoogleSettings": "Google සැකසුම් විවෘත කරන්න"
+    "openGoogleSettings": "Google සැකසුම් විවෘත කරන්න",
+    "emptyHint": "ඔබේ ගැලරිය හිස්ය. ඡායාරූප සහ වීඩියෝ උඩුගත කිරීමට ඉහළින් ඇති Google සංකේතය හෝ දුරකථන සංකේතය මත තට්ටු කරන්න."
   },
   "tags": {
     "colors": {

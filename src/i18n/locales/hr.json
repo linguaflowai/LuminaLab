@@ -220,7 +220,8 @@
     "video": "Videozapis",
     "missingFile": "Datoteka nedostaje na ovom uređaju",
     "ratingLabel": "{{count}} od 5 zvjezdica",
-    "openGoogleSettings": "Otvori Google postavke"
+    "openGoogleSettings": "Otvori Google postavke",
+    "emptyHint": "Tvoja galerija je prazna. Dodirni ikonu Googlea ili ikonu telefona pri vrhu kako bi učitao/la fotografije i videozapise."
   },
   "tags": {
     "colors": {

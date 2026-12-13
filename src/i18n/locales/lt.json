@@ -220,7 +220,8 @@
     "video": "Vaizdo įrašas",
     "missingFile": "Šiame įrenginyje failo nėra",
     "ratingLabel": "{{count}} iš 5 žvaigždučių",
-    "openGoogleSettings": "Atidaryti „Google“ nustatymus"
+    "openGoogleSettings": "Atidaryti „Google“ nustatymus",
+    "emptyHint": "Jūsų galerija tuščia. Bakstelėkite „Google“ arba telefono piktogramą viršuje, kad įkeltumėte nuotraukas ir vaizdo įrašus."
   },
   "tags": {
     "colors": {

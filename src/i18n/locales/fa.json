@@ -220,7 +220,8 @@
     "video": "ویدیو",
     "missingFile": "فایل در این دستگاه موجود نیست",
     "ratingLabel": "{{count}} از ۵ ستاره",
-    "openGoogleSettings": "باز کردن تنظیمات Google"
+    "openGoogleSettings": "باز کردن تنظیمات Google",
+    "emptyHint": "گالری شما خالی است. برای بارگذاری عکس‌ها و ویدیوها، روی نماد Google یا نماد تلفن در بالا ضربه بزنید."
   },
   "tags": {
     "colors": {

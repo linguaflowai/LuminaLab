@@ -220,7 +220,8 @@
     "video": "Wideo",
     "missingFile": "Plik nie istnieje na tym urządzeniu",
     "ratingLabel": "{{count}} na 5 gwiazdek",
-    "openGoogleSettings": "Otwórz ustawienia Google"
+    "openGoogleSettings": "Otwórz ustawienia Google",
+    "emptyHint": "Twoja galeria jest pusta. Stuknij ikonę Google lub telefonu u góry, aby załadować zdjęcia i filmy."
   },
   "tags": {
     "colors": {

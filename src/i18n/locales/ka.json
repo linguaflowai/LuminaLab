@@ -220,7 +220,8 @@
     "video": "ვიდეო",
     "missingFile": "ფაილი არ არის ამ მოწყობილობაზე",
     "ratingLabel": "{{count}} 5-დან",
-    "openGoogleSettings": "Google-ის პარამეტრების გახსნა"
+    "openGoogleSettings": "Google-ის პარამეტრების გახსნა",
+    "emptyHint": "თქვენი გალერეა ცარიელია. ფოტოებისა და ვიდეოების ჩასატვირთად შეეხეთ ზემოთ მოცემულ Google-ის ან ტელეფონის ხატულას."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Fail puudub sellest seadmest",
     "ratingLabel": "{{count}} tärni 5-st",
-    "openGoogleSettings": "Ava Google'i seaded"
+    "openGoogleSettings": "Ava Google'i seaded",
+    "emptyHint": "Sinu galerii on tühi. Puuduta ülalolevat Google'i ikooni või telefoni ikooni, et laadida fotosid ja videosid."
   },
   "tags": {
     "colors": {

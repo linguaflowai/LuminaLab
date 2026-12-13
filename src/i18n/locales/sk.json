@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Súbor v tomto zariadení chýba",
     "ratingLabel": "{{count}} z 5 hviezdičiek",
-    "openGoogleSettings": "Otvoriť nastavenia Google"
+    "openGoogleSettings": "Otvoriť nastavenia Google",
+    "emptyHint": "Tvoja galéria je prázdna. Klepni na ikonu Google alebo ikonu telefónu v hornej časti a načítaj fotky a videá."
   },
   "tags": {
     "colors": {

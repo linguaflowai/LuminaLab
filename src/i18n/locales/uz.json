@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Fayl ushbu qurilmada topilmadi",
     "ratingLabel": "5 yulduzdan {{count}} tasi",
-    "openGoogleSettings": "Google sozlamalarini ochish"
+    "openGoogleSettings": "Google sozlamalarini ochish",
+    "emptyHint": "Galereyangiz bo'sh. Fotosurat va videolarni yuklash uchun yuqoridagi Google belgisi yoki telefon belgisini bosing."
   },
   "tags": {
     "colors": {

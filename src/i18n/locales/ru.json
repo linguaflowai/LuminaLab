@@ -220,7 +220,8 @@
     "video": "Видео",
     "missingFile": "Файл отсутствует на этом устройстве",
     "ratingLabel": "{{count}} из 5 звезд",
-    "openGoogleSettings": "Открыть настройки Google"
+    "openGoogleSettings": "Открыть настройки Google",
+    "emptyHint": "Ваша галерея пуста. Нажмите на значок Google или значок телефона в верхней части экрана, чтобы загрузить фото и видео."
   },
   "tags": {
     "colors": {

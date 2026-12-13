@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Lêer ontbreek op hierdie toestel",
     "ratingLabel": "{{count}} uit 5 sterre",
-    "openGoogleSettings": "Maak Google-instellings oop"
+    "openGoogleSettings": "Maak Google-instellings oop",
+    "emptyHint": "Jou galery is leeg. Tik bo op die Google-ikoon of die telefoon-ikoon om foto's en video's te laai."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Soubor v tomto zařízení chybí",
     "ratingLabel": "{{count}} z 5 hvězdiček",
-    "openGoogleSettings": "Otevřít nastavení Google"
+    "openGoogleSettings": "Otevřít nastavení Google",
+    "emptyHint": "Tvá galerie je prázdná. Klepni na ikonu Google nebo ikonu telefonu v horní části a načti fotky a videa."
   },
   "tags": {
     "colors": {

@@ -220,7 +220,8 @@
     "video": "影片",
     "missingFile": "此裝置上缺少檔案",
     "ratingLabel": "{{count}} 顆星（滿分 5 顆星）",
-    "openGoogleSettings": "開啟 Google 設定"
+    "openGoogleSettings": "開啟 Google 設定",
+    "emptyHint": "你的圖庫目前是空的。請點擊上方的 Google 圖示或手機圖示來載入相片和影片。"
   },
   "tags": {
     "colors": {

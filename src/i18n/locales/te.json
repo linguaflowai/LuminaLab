@@ -220,7 +220,8 @@
     "video": "వీడియో",
     "missingFile": "ఈ పరికరంలో ఫైల్ లేదు",
     "ratingLabel": "5కి {{count}} నక్షత్రాలు",
-    "openGoogleSettings": "Google సెట్టింగ్‌లను తెరవండి"
+    "openGoogleSettings": "Google సెట్టింగ్‌లను తెరవండి",
+    "emptyHint": "మీ గ్యాలరీ ఖాళీగా ఉంది. ఫోటోలు మరియు వీడియోలను లోడ్ చేయడానికి పైన ఉన్న Google చిహ్నం లేదా ఫోన్ చిహ్నాన్ని నొక్కండి."
   },
   "tags": {
     "colors": {

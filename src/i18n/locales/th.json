@@ -220,7 +220,8 @@
     "video": "วิดีโอ",
     "missingFile": "ไม่พบไฟล์บนอุปกรณ์นี้",
     "ratingLabel": "{{count}} จาก 5 ดาว",
-    "openGoogleSettings": "เปิดการตั้งค่า Google"
+    "openGoogleSettings": "เปิดการตั้งค่า Google",
+    "emptyHint": "แกลเลอรีของคุณว่างเปล่า แตะที่ไอคอน Google หรือไอคอนโทรศัพท์ด้านบนเพื่อนำเข้ารูปภาพและวิดีโอ"
   },
   "tags": {
     "colors": {

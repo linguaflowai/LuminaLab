@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Fișierul lipsește de pe acest dispozitiv",
     "ratingLabel": "{{count}} din 5 stele",
-    "openGoogleSettings": "Deschide setările Google"
+    "openGoogleSettings": "Deschide setările Google",
+    "emptyHint": "Galeria ta este goală. Atinge pictograma Google sau pictograma telefonului din partea de sus pentru a încărca fotografii și videoclipuri."
   },
   "tags": {
     "colors": {

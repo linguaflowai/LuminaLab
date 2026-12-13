@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Fayl bu cihazda tapılmadı",
     "ratingLabel": "5 ulduzdan {{count}}",
-    "openGoogleSettings": "Google parametrlərini aç"
+    "openGoogleSettings": "Google parametrlərini aç",
+    "emptyHint": "Qalereyanız boşdur. Şəkil və videoları yükləmək üçün yuxarıdakı Google və ya telefon simvoluna toxunun."
   },
   "tags": {
     "colors": {

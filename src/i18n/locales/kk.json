@@ -220,7 +220,8 @@
     "video": "Видео",
     "missingFile": "Файл бұл құрылғыда жоқ",
     "ratingLabel": "5 жұлдыздан {{count}}",
-    "openGoogleSettings": "Google параметрлерін ашу"
+    "openGoogleSettings": "Google параметрлерін ашу",
+    "emptyHint": "Галереяңыз бос. Фотосуреттер мен бейнелерді жүктеу үшін жоғарыдағы Google белгішесін немесе телефон белгішесін түртіңіз."
   },
   "tags": {
     "colors": {

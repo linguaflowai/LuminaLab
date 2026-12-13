@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "File mancante sul dispositivo",
     "ratingLabel": "{{count}} stelle su 5",
-    "openGoogleSettings": "Apri impostazioni Google"
+    "openGoogleSettings": "Apri impostazioni Google",
+    "emptyHint": "La tua galleria è vuota. Tocca l'icona di Google o quella del telefono in alto per caricare foto e video."
   },
   "tags": {
     "colors": {

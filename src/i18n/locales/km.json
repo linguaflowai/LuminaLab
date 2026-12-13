@@ -220,7 +220,8 @@
     "video": "វីដេអូ",
     "missingFile": "ឯកសារមិនមាននៅលើឧបករណ៍នេះទេ",
     "ratingLabel": "{{count}} ក្នុងចំណោមផ្កាយ ៥",
-    "openGoogleSettings": "បើកការកំណត់ Google"
+    "openGoogleSettings": "បើកការកំណត់ Google",
+    "emptyHint": "វិចិត្រសាលរបស់អ្នកទទេស្អាត។ សូមចុចលើរូបតំណាង Google ឬរូបតំណាងទូរសព្ទនៅខាងលើ ដើម្បីផ្ទុករូបភាព និងវីដេអូ។"
   },
   "tags": {
     "colors": {

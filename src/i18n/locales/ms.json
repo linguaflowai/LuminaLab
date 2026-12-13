@@ -220,7 +220,8 @@
     "video": "Video",
     "missingFile": "Fail tiada pada peranti ini",
     "ratingLabel": "{{count}} daripada 5 bintang",
-    "openGoogleSettings": "Buka tetapan Google"
+    "openGoogleSettings": "Buka tetapan Google",
+    "emptyHint": "Galeri anda kosong. Ketik ikon Google atau ikon telefon di bahagian atas untuk memuatkan foto dan video."
   },
   "tags": {
     "colors": {

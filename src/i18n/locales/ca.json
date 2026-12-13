@@ -220,7 +220,8 @@
     "video": "Vídeo",
     "missingFile": "Falta el fitxer en aquest dispositiu",
     "ratingLabel": "{{count}} de 5 estrelles",
-    "openGoogleSettings": "Obre la configuració de Google"
+    "openGoogleSettings": "Obre la configuració de Google",
+    "emptyHint": "La teva galeria és buida. Toca la icona de Google o la del telèfon a la part superior per carregar fotos i vídeos."
   },
   "tags": {
     "colors": {

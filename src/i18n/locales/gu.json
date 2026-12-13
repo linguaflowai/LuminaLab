@@ -220,7 +220,8 @@
     "video": "વિડિઓ",
     "missingFile": "આ ડિવાઇસ પર ફાઇલ ખૂટે છે",
     "ratingLabel": "5 માંથી {{count}} સ્ટાર",
-    "openGoogleSettings": "Google સેટિંગ્સ ખોલો"
+    "openGoogleSettings": "Google સેટિંગ્સ ખોલો",
+    "emptyHint": "તમારી ગેલેરી ખાલી છે. ફોટા અને વીડિયો લોડ કરવા માટે ઉપરના Google આયકન અથવા ફોન આયકન પર ટેપ કરો."
   },
   "tags": {
     "colors": {

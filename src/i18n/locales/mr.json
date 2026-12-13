@@ -220,7 +220,8 @@
     "video": "व्हिडिओ",
     "missingFile": "या डिव्हाइसवर फाइल सापडत नाही",
     "ratingLabel": "५ पैकी {{count}} तारे",
-    "openGoogleSettings": "Google सेटिंग्ज उघडा"
+    "openGoogleSettings": "Google सेटिंग्ज उघडा",
+    "emptyHint": "तुमची गॅलरी रिकामी आहे. फोटो आणि व्हिडिओ लोड करण्यासाठी वर असलेल्या Google आयकॉनवर किंवा फोन आयकॉनवर टॅप करा."
   },
   "tags": {
     "colors": {
