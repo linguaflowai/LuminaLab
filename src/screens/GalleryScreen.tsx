@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { memo, useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import {
   ActivityIndicator,
@@ -15,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
+import { IconButton, type IconName } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { APP_INFO } from '../config/appInfo';
 import { COLOR_TAG_HEX } from '../config/colorTags';
@@ -35,6 +37,14 @@ import {
 } from '../types/project';
 
 const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag', 'hidden'];
+const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
+  all: 'grid-outline',
+  photos: 'image-outline',
+  videos: 'videocam-outline',
+  favorites: 'star-outline',
+  tag: 'pricetags-outline',
+  hidden: 'eye-off-outline',
+};
 const COLUMNS = 3;
 const GAP = 4;
 const PADDING = 12;
@@ -51,9 +61,11 @@ interface ChipProps {
   selected: boolean;
   onPress: () => void;
   dotColor?: string;
+  /** Mit Symbol zeigt nur die gewaehlte Schaltflaeche zusaetzlich ihren Text. */
+  icon?: IconName;
 }
 
-function Chip({ label, selected, onPress, dotColor }: ChipProps): ReactElement {
+function Chip({ label, selected, onPress, dotColor, icon }: ChipProps): ReactElement {
   const { theme } = useTheme();
   return (
     <Pressable
@@ -72,9 +84,14 @@ function Chip({ label, selected, onPress, dotColor }: ChipProps): ReactElement {
       ]}
     >
       {dotColor !== undefined ? <View style={[styles.chipDot, { backgroundColor: dotColor }]} /> : null}
-      <AppText style={{ color: selected ? theme.colors.accentText : theme.colors.textPrimary, fontWeight: '600' }}>
-        {label}
-      </AppText>
+      {icon !== undefined ? (
+        <Ionicons name={icon} size={20} color={selected ? theme.colors.accentText : theme.colors.textPrimary} />
+      ) : null}
+      {icon === undefined || selected ? (
+        <AppText style={{ color: selected ? theme.colors.accentText : theme.colors.textPrimary, fontWeight: '600' }}>
+          {label}
+        </AppText>
+      ) : null}
     </Pressable>
   );
 }
@@ -336,7 +353,7 @@ export function GalleryScreen(): ReactElement {
     if (query.filter === 'tag' && query.tag === null) {
       return tags.length > 0 ? t('gallery.pickTag') : t('gallery.noTags');
     }
-    return query.filter === 'all' ? t('gallery.emptyAll') : t('gallery.emptyFiltered');
+    return query.filter === 'all' ? t('gallery.emptyHint') : t('gallery.emptyFiltered');
   };
 
   return (
@@ -345,37 +362,20 @@ export function GalleryScreen(): ReactElement {
         <AppText variant="title" accessibilityRole="header" style={styles.flex} numberOfLines={1}>
           {APP_INFO.name}
         </AppText>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('gallery.settings')}
-          onPress={() => push('settings')}
-          hitSlop={8}
-          style={styles.settingsButton}
-        >
-          <AppText tone="accent" style={styles.settingsLabel}>
-            {t('gallery.settings')}
-          </AppText>
-        </Pressable>
-      </View>
-
-      <View style={styles.importRow}>
-        <View style={styles.flex}>
-          <AppButton
-            label={t('gallery.loadFromGoogle')}
-            onPress={handleGoogle}
-            disabled={deviceBusy || googleBusy}
-            style={styles.flex}
-          />
-        </View>
-        <View style={styles.flex}>
-          <AppButton
-            label={t('gallery.loadFromDevice')}
-            variant="secondary"
-            onPress={() => void handleDevicePick()}
-            disabled={deviceBusy || googleBusy}
-            style={styles.flex}
-          />
-        </View>
+        <IconButton
+          icon="logo-google"
+          label={t('gallery.loadFromGoogle')}
+          variant="primary"
+          onPress={handleGoogle}
+          disabled={deviceBusy || googleBusy}
+        />
+        <IconButton
+          icon="phone-portrait-outline"
+          label={t('gallery.loadFromDevice')}
+          onPress={() => void handleDevicePick()}
+          disabled={deviceBusy || googleBusy}
+        />
+        <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
       </View>
 
       {renderImportStatus()}
@@ -396,6 +396,7 @@ export function GalleryScreen(): ReactElement {
           <Chip
             key={filter}
             label={t(`gallery.filters.${filter}`)}
+            icon={FILTER_ICONS[filter]}
             selected={query.filter === filter}
             onPress={() => selectFilter(filter)}
           />
@@ -448,14 +449,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 8,
     paddingHorizontal: PADDING,
     paddingTop: 12,
     paddingBottom: 8,
   },
-  settingsButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
-  settingsLabel: { fontWeight: '600' },
-  importRow: { flexDirection: 'row', gap: 8, paddingHorizontal: PADDING, paddingBottom: 8 },
   statusBox: { marginHorizontal: PADDING, marginBottom: 8, padding: 12, gap: 10, borderWidth: 1 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   notice: { paddingHorizontal: PADDING, paddingBottom: 8 },
@@ -465,8 +463,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    minHeight: 40,
-    paddingHorizontal: 14,
+    minHeight: 44,
+    minWidth: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
     borderWidth: 1,
   },
   chipDot: { width: 12, height: 12, borderRadius: 6 },
