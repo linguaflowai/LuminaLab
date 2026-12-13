@@ -22,3 +22,7 @@ Teil der LinguaflowAI-Familie. Kostenlose, serverlose Open-Source-App (Bring-You
 - Vor dem ersten Build: Workflow "Pakete installieren" mit der neuen Standardliste ausfuehren
 - Google Cloud: Photos Picker API aktivieren, OAuth-Client "Android" mit Paketname `com.luminalab.app` und dem SHA-1 aus dem Build-Protokoll anlegen
 - iOS: Das Schema der umgekehrten iOS-Client-ID muss bei `scheme` in `app.json` eingetragen werden (zur Build-Zeit)
+
+## Google Fotos fuer Nutzer ohne Einrichtung
+
+Einmalig durch den Entwickler: In der Google Cloud Console einen OAuth-Client "Android" mit Paketname `com.luminalab.app` und dem SHA-1 aus der Job-Zusammenfassung des Workflows "APK bauen" anlegen. Die Client-ID als Repository-Variable `GOOGLE_ANDROID_CLIENT_ID` hinterlegen (Settings, Secrets and variables, Actions, Variables) und die APK neu bauen. Danach muessen Nutzer nur noch ihr Google-Konto anmelden. Eigene Client-IDs bleiben als Expertenoption moeglich.
