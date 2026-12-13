@@ -177,7 +177,22 @@
     "expertShow": "Savs klienta ID (ekspertiem)",
     "expertHide": "Paslēpt eksperta iestatījumus",
     "builtInYes": "Šajā lietotnes versijā ir iebūvēts Google klienta ID. Nekas nav jāiestata.",
-    "builtInNo": "Šajā lietotnes versijā nav iebūvēts Google klienta ID. Sava ID ievadīšana ir paredzēta tikai pieredzējušiem lietotājiem."
+    "builtInNo": "Šajā lietotnes versijā nav iebūvēts Google klienta ID. Sava ID ievadīšana ir paredzēta tikai pieredzējušiem lietotājiem.",
+    "signIn": "Pierakstīties ar Google",
+    "signedIn": "Pierakstījāties pakalpojumā Google.",
+    "authFailedHint": "Pierakstīšanās pakalpojumā Google neizdevās. Lūdzu, mēģiniet vēlreiz. Ja problēma joprojām pastāv, šīs versijas Google integrācija var būt nepareizi konfigurēta.",
+    "webIntro": "Izstrādātājiem: Google Photos ir nepieciešams tīmekļa lietotnes tipa OAuth klients Google Cloud projektā. Tas tiek iebūvēts lietotnē, lai lietotājiem būtu tikai jāpierakstās.",
+    "webStep1": "1. Izveidojiet projektu Google Cloud Console un iespējojiet Google Photos Picker API.",
+    "webStep2": "2. Iestatiet OAuth piekrišanas ekrānu (lietotāja tips: ārējais) un pievienojiet savu Google kontu kā testa lietotāju.",
+    "webStep3": "3. Izveidojiet tīmekļa lietotnes tipa OAuth klientu. Autorizēto pāradresācijas URI laukā ievadiet tieši šo adresi:",
+    "webStep4": "4. Ievadiet klienta ID un klienta noslēpumu zemāk vai ļaujiet GitHub tos iebūvēt būvēšanas laikā (mainīgais GOOGLE_WEB_CLIENT_ID, noslēpums GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Piezīme: kamēr piekrišanas ekrāna publicēšanas statuss ir Testing (Testēšana), Google pārtrauc autorizāciju pēc septiņām dienām. Pēc tam jums būs jāpierakstās no jauna.",
+    "copyRedirect": "Kopēt pāradresācijas adresi",
+    "redirectCopied": "Pāradresācijas adrese kopēta.",
+    "clientIdWeb": "Tīmekļa klienta ID",
+    "clientSecretWeb": "Tīmekļa klienta noslēpums",
+    "simpleIntro": "Pierakstieties ar savu Google kontu, lai atlasītu fotoattēlus un videoklipus no Google Photos. Jūs pats izvēlaties multividi; LuminaLab saņem tikai to, ko esat atlasījis. Nekas netiek nosūtīts uz LuminaLab serveri.",
+    "unavailableHint": "Google Photos šajā versijā nav iestatīts. Tā vietā varat ielādēt multividi no ierīces galerijas."
   },
   "photos": {
     "authorizing": "Notiek pieteikšanās Google...",

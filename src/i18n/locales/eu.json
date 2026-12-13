@@ -177,7 +177,22 @@
     "expertShow": "Bezero-ID propioa (Adituak)",
     "expertHide": "Ezkutatu aditu-ezarpenak",
     "builtInYes": "Aplikazioaren bertsio honek Google bezero-ID bat dakar barnean. Ez duzu ezer konfiguratu behar.",
-    "builtInNo": "Aplikazioaren bertsio honek ez dakar Google bezero-IDrik barnean. Zurea jartzea erabiltzaile aurreratuentzat pentsatuta dago soilik."
+    "builtInNo": "Aplikazioaren bertsio honek ez dakar Google bezero-IDrik barnean. Zurea jartzea erabiltzaile aurreratuentzat pentsatuta dago soilik.",
+    "signIn": "Hasi saioa Google-rekin",
+    "signedIn": "Google-n saioa hasita.",
+    "authFailedHint": "Google-ko saio-hasierak huts egin du. Mesedez, saiatu berriro. Arazoak jarraitzen badu, baliteke bertsio honetako Google-ren integrazioa gaizki konfiguratuta egotea.",
+    "webIntro": "Garatzaileentzat: Google Photos-ek web-aplikazio motako OAuth bezero bat behar du Google Cloud proiektu batean. Aplikazioan txertatzen da erabiltzaileek saioa hasi besterik egin behar ez dezaten.",
+    "webStep1": "1. Sortu proiektu bat Google Cloud Console-n eta aktibatu Google Photos Picker APIa.",
+    "webStep2": "2. Konfiguratu OAuth baimen-pantaila (erabiltzaile mota: Kanpokoa) eta gehitu zure Google kontua probako erabiltzaile gisa.",
+    "webStep3": "3. Sortu web-aplikazio motako OAuth bezero bat. Sartu helbide hau baimendutako birbideratze-URI gisa:",
+    "webStep4": "4. Sartu bezeroaren IDa eta bezeroaren sekretua behean, edo utzi GitHub-i eraikuntzan txertatzen (GOOGLE_WEB_CLIENT_ID aldagaia, GOOGLE_WEB_CLIENT_SECRET sekretua).",
+    "webTestingNote": "Oharra: Baimen-pantailaren argitalpen-egoera 'Probak' (Testing) denean, Google-k zazpi egunen buruan baimena baliogabetzen du. Ondoren, berriro hasi beharko duzu saioa.",
+    "copyRedirect": "Kopiatu birbideratze-helbidea",
+    "redirectCopied": "Birbideratze-helbidea kopiatuta.",
+    "clientIdWeb": "Web bezeroaren IDa",
+    "clientSecretWeb": "Web bezeroaren sekretua",
+    "simpleIntro": "Hasi saioa zure Google kontuarekin Google Photos-eko argazki eta bideoak hautatzeko. Multimedia zuk zeuk hautatzen duzu; LuminaLab-ek zuk aukeratutakoa bakarrik jasotzen du. Ez da ezer bidaltzen LuminaLab-en zerbitzari batera.",
+    "unavailableHint": "Google Photos ez dago konfiguratuta bertsio honetan. Horren ordez, multimedia gailuaren galeriatik karga dezakezu."
   },
   "photos": {
     "authorizing": "Saioa hasten Google-n...",

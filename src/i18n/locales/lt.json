@@ -177,7 +177,22 @@
     "expertShow": "Savas kliento ID (ekspertams)",
     "expertHide": "Slėpti ekspertų nustatymus",
     "builtInYes": "Ši programėlės versija turi integruotą „Google“ kliento ID. Nereikia nieko nustatyti.",
-    "builtInNo": "Ši programėlės versija neturi integruoto „Google“ kliento ID. Įvesti savąjį skirta tik pažengusiems vartotojams."
+    "builtInNo": "Ši programėlės versija neturi integruoto „Google“ kliento ID. Įvesti savąjį skirta tik pažengusiems vartotojams.",
+    "signIn": "Prisijungti naudojant „Google“",
+    "signedIn": "Prisijungta prie „Google“.",
+    "authFailedHint": "Nepavyko prisijungti prie „Google“. Bandykite dar kartą. Jei problema išlieka, šios versijos „Google“ integracija gali būti nustatyta netinkamai.",
+    "webIntro": "Kūrėjams: „Google Photos“ reikia „OAuth“ kliento (žiniatinklio programos tipo) „Google Cloud“ projekte. Jis įtraukiamas į programėlę, kad naudotojams tereikėtų prisijungti.",
+    "webStep1": "1. „Google Cloud“ konsolėje sukurkite projektą ir suaktyvinkite „Google Photos Picker API“.",
+    "webStep2": "2. Nustatykite „OAuth“ sutikimo ekraną (naudotojo tipas – išorinis) ir įtraukite savo „Google“ paskyrą kaip bandomąjį naudotoją.",
+    "webStep3": "3. Sukurkite žiniatinklio programos tipo „OAuth“ klientą. Įgaliotų nukreipimo URI lauke įveskite būtent šį adresą:",
+    "webStep4": "4. Įveskite kliento ID („Client ID“) ir kliento paslaptį („Client Secret“) žemiau arba leiskite „GitHub“ juos įtraukti kūrimo metu (kintamasis GOOGLE_WEB_CLIENT_ID, paslaptis GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Pastaba: kol sutikimo ekrano publikavimo būsena yra „Testing“, „Google“ autorizaciją nutraukia po septynių dienų. Tada reikės prisijungti iš naujo.",
+    "copyRedirect": "Kopijuoti nukreipimo adresą",
+    "redirectCopied": "Nukreipimo adresas nukopijuotas.",
+    "clientIdWeb": "Žiniatinklio kliento ID",
+    "clientSecretWeb": "Žiniatinklio kliento paslaptis",
+    "simpleIntro": "Prisijunkite prie savo „Google“ paskyros, kad galėtumėte pasirinkti nuotraukas ir vaizdo įrašus iš „Google Photos“. Mediją pasirenkate patys; „LuminaLab“ gauna tik tai, ką pasirinksite. Į „LuminaLab“ serverį niekas nesiunčiama.",
+    "unavailableHint": "„Google Photos“ šioje versijoje nenustatytos. Mediją galite įkelti iš įrenginio galerijos."
   },
   "photos": {
     "authorizing": "Jungiamasi prie „Google“...",

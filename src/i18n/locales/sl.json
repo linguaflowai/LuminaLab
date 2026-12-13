@@ -177,7 +177,22 @@
     "expertShow": "Lastni ID odjemalca (za napredne)",
     "expertHide": "Skrij napredne nastavitve",
     "builtInYes": "Ta različica aplikacije ima vgrajen ID odjemalca za Google. Ničesar ni treba nastavljati.",
-    "builtInNo": "Ta različica aplikacije nima vgrajenega ID-ja odjemalca za Google. Vnos lastnega je namenjen samo naprednim uporabnikom."
+    "builtInNo": "Ta različica aplikacije nima vgrajenega ID-ja odjemalca za Google. Vnos lastnega je namenjen samo naprednim uporabnikom.",
+    "signIn": "Prijava z Google",
+    "signedIn": "Prijavljeni v Google.",
+    "authFailedHint": "Prijava v Google ni uspela. Poskusite znova. Če težava ni odpravljena, je povezava z Googlom v tej različici morda napačno nastavljena.",
+    "webIntro": "Za razvijalce: Google Photos potrebuje odjemalca OAuth vrste spletna aplikacija v projektu Google Cloud. V aplikacijo je vgrajen zato, da se uporabniki lahko prijavijo.",
+    "webStep1": "1. V konzoli Google Cloud ustvarite projekt in omogočite API Google Photos Picker.",
+    "webStep2": "2. Nastavite zaslon za soglasje OAuth (vrsta uporabnika: Zunanji) in dodajte svoj Google račun kot preizkusnega uporabnika.",
+    "webStep3": "3. Ustvarite odjemalca OAuth vrste spletna aplikacija. V polje Avtorizirani URI-ji za preusmeritev vnesite natančno ta naslov:",
+    "webStep4": "4. ID odjemalca in tajni ključ odjemalca vnesite spodaj ali pa ju pustite, da ju GitHub vgradi med gradnjo (spremenljivka GOOGLE_WEB_CLIENT_ID, tajni ključ GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Opomba: Dokler ima zaslon za soglasje status objave Preizkušanje, Google po sedmih dneh prekine avtorizacijo. Takrat se morate ponovno prijaviti.",
+    "copyRedirect": "Kopiraj naslov za preusmeritev",
+    "redirectCopied": "Naslov za preusmeritev je kopiran.",
+    "clientIdWeb": "ID spletnega odjemalca",
+    "clientSecretWeb": "Tajni ključ spletnega odjemalca",
+    "simpleIntro": "Prijavite se z Google računom, da izberete fotografije in videoposnetke iz storitve Google Photos. Medije izberete sami; LuminaLab prejme samo tisto, kar izberete. Na strežnik LuminaLab se ne pošlje ničesar.",
+    "unavailableHint": "Google Photos v tej različici ni nastavljen. Medije lahko namesto tega naložite prek galerije naprave."
   },
   "photos": {
     "authorizing": "Prijava v Google ...",

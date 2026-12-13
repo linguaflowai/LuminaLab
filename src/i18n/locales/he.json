@@ -177,7 +177,22 @@
     "expertShow": "מזהה לקוח (Client ID) משלך (למומחים)",
     "expertHide": "הסתרת הגדרות מומחה",
     "builtInYes": "לגרסת אפליקציה זו יש מזהה לקוח (Client ID) של Google מובנה. אין צורך להגדיר דבר.",
-    "builtInNo": "לגרסת אפליקציה זו אין מזהה לקוח (Client ID) של Google מובנה. הזנת מזהה משלך מיועדת למשתמשים מתקדמים בלבד."
+    "builtInNo": "לגרסת אפליקציה זו אין מזהה לקוח (Client ID) של Google מובנה. הזנת מזהה משלך מיועדת למשתמשים מתקדמים בלבד.",
+    "signIn": "התחברות באמצעות Google",
+    "signedIn": "מחובר ל-Google.",
+    "authFailedHint": "הכניסה ל-Google נכשלה. אנא נסה שוב. אם הבעיה נמשכת, ייתכן שחיבור ה-Google בגרסה זו אינו מוגדר כהלכה.",
+    "webIntro": "למפתחים: Google Photos דורש לקוח OAuth מסוג אפליקציית אינטרנט בפרויקט Google Cloud. הוא משולב באפליקציה כדי לאפשר למשתמשים להתחבר.",
+    "webStep1": "1. צור פרויקט ב-Google Cloud Console והפעל את ה-API של Google Photos Picker.",
+    "webStep2": "2. הגדר את מסך ההסכמה של OAuth (סוג משתמש חיצוני) והוסף את חשבון ה-Google שלך כמשתמש בדיקה.",
+    "webStep3": "3. צור לקוח OAuth מסוג אפליקציית אינטרנט. הזן בדיוק כתובת זו תחת כתובות ה-URL המורשות להפניה מחדש:",
+    "webStep4": "4. הזן את מזהה הלקוח (Client-ID) וסוד הלקוח (Client-Secret) למטה, או אפשר ל-GitHub להטמיע אותם במהלך הבנייה (משתנה GOOGLE_WEB_CLIENT_ID, סוד GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "הערה: כל עוד מצב הפרסום של מסך ההסכמה הוא Testing, Google תסיים את ההרשאה לאחר שבעה ימים. לאחר מכן תצטרך להתחבר מחדש.",
+    "copyRedirect": "העתק כתובת הפניה מחדש",
+    "redirectCopied": "כתובת ההפניה מחדש הועתקה.",
+    "clientIdWeb": "מזהה לקוח אינטרנט",
+    "clientSecretWeb": "סוד לקוח אינטרנט",
+    "simpleIntro": "התחבר עם חשבון ה-Google שלך כדי לבחור תמונות וסרטונים מ-Google Photos. אתה בוחר את המדיה בעצמך; LuminaLab מקבלת רק את מה שבחרת. שום דבר לא נשלח לשרת של LuminaLab.",
+    "unavailableHint": "Google Photos אינו מוגדר בגרסה זו. תוכל לטעון מדיה דרך גלריית המכשיר במקום זאת."
   },
   "photos": {
     "authorizing": "מתחבר ל-Google...",

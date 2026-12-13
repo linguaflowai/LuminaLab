@@ -177,7 +177,22 @@
     "expertShow": "Eigið viðskiptavinarauðkenni (sérfræðingar)",
     "expertHide": "Fela sérfræðistillingar",
     "builtInYes": "Þessi útgáfa af appinu er með innbyggt Google-viðskiptavinarauðkenni. Þú þarft ekki að setja neitt upp.",
-    "builtInNo": "Þessi útgáfa af appinu er ekki með innbyggt Google-viðskiptavinarauðkenni. Að skrá inn eigið auðkenni er eingöngu ætlað lengra komnum."
+    "builtInNo": "Þessi útgáfa af appinu er ekki með innbyggt Google-viðskiptavinarauðkenni. Að skrá inn eigið auðkenni er eingöngu ætlað lengra komnum.",
+    "signIn": "Skrá inn með Google",
+    "signedIn": "Skráður inn með Google.",
+    "authFailedHint": "Innskráning með Google mistókst. Vinsamlegast reyndu aftur. Ef hún mistekst enn, gæti Google-tenging þessarar útgáfu verið rangt uppsett.",
+    "webIntro": "Fyrir þróunaraðila: Google Myndir þarfnast OAuth-biðlara af gerðinni vefforrit í Google Cloud verkefni. Hann er innbyggður í forritið svo notendur þurfi aðeins að skrá sig inn.",
+    "webStep1": "1. Búðu til verkefni í Google Cloud Console og virkjaðu Google Photos Picker API.",
+    "webStep2": "2. Settu upp OAuth-samþykkisskjáinn (notendagerð Ytri) og skráðu Google-reikninginn þinn sem prófunarnotanda.",
+    "webStep3": "3. Búðu til OAuth-biðlara af gerðinni vefforrit. Skráðu nákvæmlega þetta vistfang undir heimilaðar áframsendislóðir (Redirect URIs):",
+    "webStep4": "4. Sláðu inn auðkenni biðlara (Client ID) og leynilykil (Client Secret) hér að neðan, eða láttu GitHub bæta þeim við við samsetningu (breyta GOOGLE_WEB_CLIENT_ID, leynilykill GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Athugið: Á meðan samþykkisskjárinn er með stöðuna Testing, afturkallar Google heimildina eftir sjö daga. Þú þarft þá að skrá þig inn aftur.",
+    "copyRedirect": "Afrita áframsendislóð",
+    "redirectCopied": "Áframsendislóð afrituð.",
+    "clientIdWeb": "Vef-auðkenni biðlara",
+    "clientSecretWeb": "Vef-leynilykill biðlara",
+    "simpleIntro": "Skráðu þig inn með Google-reikningnum þínum til að velja myndir og myndskeið úr Google Myndum. Þú velur miðlana sjálf(ur); LuminaLab fær aðeins það sem þú velur. Ekkert er sent á netþjón LuminaLab.",
+    "unavailableHint": "Google Myndir eru ekki uppsettar í þessari útgáfu. Þú getur hlaðið inn miðlum úr myndasafni tækisins í staðinn."
   },
   "photos": {
     "authorizing": "Skrái inn á Google...",

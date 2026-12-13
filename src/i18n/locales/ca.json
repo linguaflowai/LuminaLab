@@ -177,7 +177,22 @@
     "expertShow": "ID de client propi (experts)",
     "expertHide": "Amaga la configuració d'expert",
     "builtInYes": "Aquesta versió de l'aplicació té un ID de client de Google integrat. No has de configurar res.",
-    "builtInNo": "Aquesta versió de l'aplicació no té cap ID de client de Google integrat. Introduir-ne un de propi només està pensat per a usuaris avançats."
+    "builtInNo": "Aquesta versió de l'aplicació no té cap ID de client de Google integrat. Introduir-ne un de propi només està pensat per a usuaris avançats.",
+    "signIn": "Inicia la sessió amb Google",
+    "signedIn": "S'ha iniciat la sessió amb Google.",
+    "authFailedHint": "No s'ha pogut iniciar la sessió amb Google. Torna-ho a provar. Si continua fallant, és possible que la connexió de Google d'aquesta versió estigui mal configurada.",
+    "webIntro": "Per a desenvolupadors: Google Fotos necessita un client OAuth de tipus aplicació web en un projecte de Google Cloud. S'integra a l'aplicació perquè els usuaris només hagin d'iniciar la sessió.",
+    "webStep1": "1. Crea un projecte a la Google Cloud Console i activa l'API Google Photos Picker.",
+    "webStep2": "2. Configura la pantalla de consentiment d'OAuth (tipus d'usuari extern) i afegeix el teu compte de Google com a usuari de prova.",
+    "webStep3": "3. Crea un client OAuth de tipus aplicació web. Introdueix exactament aquesta adreça a les URI de redirecció autoritzades:",
+    "webStep4": "4. Introdueix l'ID de client i el secret de client a continuació, o fes que GitHub els integri durant la compilació (variable GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Nota: Mentre la pantalla de consentiment estigui en estat de prova (Testing), Google finalitzarà l'autorització al cap de set dies. Llavors hauràs de tornar a iniciar la sessió.",
+    "copyRedirect": "Copia l'adreça de redirecció",
+    "redirectCopied": "S'ha copiat l'adreça de redirecció.",
+    "clientIdWeb": "ID de client web",
+    "clientSecretWeb": "Secret de client web",
+    "simpleIntro": "Inicia la sessió amb el teu compte de Google per seleccionar fotos i vídeos de Google Fotos. Tu mateix selecciones els fitxers multimèdia; LuminaLab només rep allò que selecciones. No s'envia res a cap servidor de LuminaLab.",
+    "unavailableHint": "Google Fotos no està configurat en aquesta versió. En el seu lloc, pots carregar fitxers multimèdia des de la galeria del dispositiu."
   },
   "photos": {
     "authorizing": "Iniciant sessió a Google...",

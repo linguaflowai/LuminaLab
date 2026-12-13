@@ -177,7 +177,22 @@
     "expertShow": "ID de cliente propia (expertos)",
     "expertHide": "Ocultar axustes de expertos",
     "builtInYes": "Esta versión da aplicación ten unha ID de cliente de Google integrada. Non tes que configurar nada.",
-    "builtInNo": "Esta versión da aplicación non ten unha ID de cliente de Google integrada. Introducir unha propia está pensado só para usuarios avanzados."
+    "builtInNo": "Esta versión da aplicación non ten unha ID de cliente de Google integrada. Introducir unha propia está pensado só para usuarios avanzados.",
+    "signIn": "Iniciar sesión con Google",
+    "signedIn": "Sesión iniciada en Google.",
+    "authFailedHint": "Non se puido iniciar sesión en Google. Téntao de novo. Se o problema persiste, é posible que a integración de Google nesta versión estea mal configurada.",
+    "webIntro": "Para programadores: Google Fotos precisa dun cliente OAuth do tipo aplicación web nun proxecto de Google Cloud. Incorpórase na aplicación para que os usuarios só teñan que iniciar sesión.",
+    "webStep1": "1. Crea un proxecto en Google Cloud Console e activa a API de Google Photos Picker.",
+    "webStep2": "2. Configura a pantalla de consentimento de OAuth (tipo de usuario Externo) e engade a túa conta de Google como usuario de proba.",
+    "webStep3": "3. Crea un cliente OAuth do tipo aplicación web. Introduce exactamente este enderezo en URIs de redirección autorizados:",
+    "webStep4": "4. Introduce o ID de cliente e o segredo de cliente a continuación, ou deixa que GitHub os incorpore durante a compilación (variable GOOGLE_WEB_CLIENT_ID, secret GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Nota: Mentres a pantalla de consentimento estea no estado de proba (Testing), Google finaliza a autorización despois de sete días. Terás que volver iniciar sesión entón.",
+    "copyRedirect": "Copiar enderezo de redirección",
+    "redirectCopied": "Enderezo de redirección copiado.",
+    "clientIdWeb": "ID de cliente web",
+    "clientSecretWeb": "Segredo de cliente web",
+    "simpleIntro": "Inicia sesión coa túa conta de Google para seleccionar fotos e vídeos de Google Fotos. Ti escolles os ficheiros multimedia; LuminaLab só recibe o que seleccionas. Non se envía nada a ningún servidor de LuminaLab.",
+    "unavailableHint": "Google Fotos non está configurado nesta versión. Podes cargar ficheiros multimedia desde a galería do dispositivo no seu lugar."
   },
   "photos": {
     "authorizing": "Iniciando sesión en Google...",

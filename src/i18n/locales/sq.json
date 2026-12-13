@@ -177,7 +177,22 @@
     "expertShow": "ID e klientit (për ekspertë)",
     "expertHide": "Fshih cilësimet e ekspertit",
     "builtInYes": "Ky version i aplikacionit ka të integruar një ID klienti nga Google. Nuk ke nevojë të bësh asnjë konfigurim.",
-    "builtInNo": "Ky version i aplikacionit nuk ka të integruar një ID klienti nga Google. Vendosja e një ID-je personale është vetëm për përdoruesit e avancuar."
+    "builtInNo": "Ky version i aplikacionit nuk ka të integruar një ID klienti nga Google. Vendosja e një ID-je personale është vetëm për përdoruesit e avancuar.",
+    "signIn": "Identifikohu me Google",
+    "signedIn": "Je identifikuar me Google.",
+    "authFailedHint": "Identifikimi me Google dështoi. Të lutemi provo sërish. Nëse dështon përsëri, lidhja me Google në këtë version mund të mos jetë konfiguruar si duhet.",
+    "webIntro": "Për zhvilluesit: Google Photos ka nevojë për një klient OAuth të llojit aplikacion ueb në një projekt të Google Cloud. Ai integrohet në aplikacion në mënyrë që përdoruesit të mund të identifikohen.",
+    "webStep1": "1. Krijo një projekt në Konsolën e Google Cloud dhe aktivizo API-në e Google Photos Picker.",
+    "webStep2": "2. Konfiguro ekranin e pëlqimit OAuth (lloji i përdoruesit: i jashtëm) dhe shto llogarinë tënde të Google si përdorues prove.",
+    "webStep3": "3. Krijo një klient OAuth të llojit aplikacion ueb. Shto saktësisht këtë adresë te URI-të e autorizuara të ridrejtimit:",
+    "webStep4": "4. Vendos ID-në e klientit dhe sekretin e klientit më poshtë, ose lejo GitHub t'i përfshijë gjatë ndërtimit (variabla GOOGLE_WEB_CLIENT_ID, sekreti GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Shënim: Për sa kohë që ekrani i pëlqimit është në gjendjen e testimit, Google e ndërpret autorizimin pas shtatë ditësh. Më pas do të duhet të identifikohesh sërish.",
+    "copyRedirect": "Kopjo adresën e ridrejtimit",
+    "redirectCopied": "Adresa e ridrejtimit u kopjua.",
+    "clientIdWeb": "ID-ja e klientit ueb",
+    "clientSecretWeb": "Sekreti i klientit ueb",
+    "simpleIntro": "Identifikohu me llogarinë tënde të Google për të zgjedhur foto dhe video nga Google Photos. Ti i zgjedh vetë mediat; LuminaLab merr vetëm atë që zgjedh ti. Asgjë nuk dërgohet në ndonjë server të LuminaLab.",
+    "unavailableHint": "Google Photos nuk është konfiguruar në këtë version. Në vend të kësaj, mund të ngarkosh media përmes galerisë së pajisjes."
   },
   "photos": {
     "authorizing": "Po identifikohet te Google...",

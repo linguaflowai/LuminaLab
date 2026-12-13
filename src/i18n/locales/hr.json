@@ -177,7 +177,22 @@
     "expertShow": "Vlastiti ID klijenta (za stručnjake)",
     "expertHide": "Sakrij stručne postavke",
     "builtInYes": "Ova verzija aplikacije ima ugrađen Google ID klijenta. Ne morate ništa postavljati.",
-    "builtInNo": "Ova verzija aplikacije nema ugrađen Google ID klijenta. Unos vlastitog namijenjen je samo naprednim korisnicima."
+    "builtInNo": "Ova verzija aplikacije nema ugrađen Google ID klijenta. Unos vlastitog namijenjen je samo naprednim korisnicima.",
+    "signIn": "Prijavi se putem Googlea",
+    "signedIn": "Prijavljeni ste putem Googlea.",
+    "authFailedHint": "Prijava putem Googlea nije uspjela. Pokušajte ponovno. Ako se problem nastavi, Googleova integracija u ovoj verziji možda nije ispravno postavljena.",
+    "webIntro": "Za programere: Google Photos zahtijeva OAuth klijent tipa web-aplikacija unutar Google Cloud projekta. Ugrađuje se u aplikaciju kako bi se korisnici mogli prijaviti.",
+    "webStep1": "1. Izradite projekt u Google Cloud Consoleu i omogućite Google Photos Picker API.",
+    "webStep2": "2. Postavite zaslon za pristanak za OAuth (vrsta korisnika: vanjski) i dodajte svoj Google račun kao testnog korisnika.",
+    "webStep3": "3. Izradite OAuth klijent tipa web-aplikacija. Unesite točno ovu adresu pod ovlaštene URI-je za preusmjeravanje:",
+    "webStep4": "4. Unesite ID klijenta i tajni ključ klijenta u nastavku ili dopustite GitHubu da ih ugradi tijekom izrade (varijabla GOOGLE_WEB_CLIENT_ID, tajni ključ GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Napomena: Sve dok je status objave zaslona za pristanak na testiranju, Google prekida autorizaciju nakon sedam dana. Tada ćete se morati ponovno prijaviti.",
+    "copyRedirect": "Kopiraj adresu za preusmjeravanje",
+    "redirectCopied": "Adresa za preusmjeravanje je kopirana.",
+    "clientIdWeb": "ID web-klijenta",
+    "clientSecretWeb": "Tajni ključ web-klijenta",
+    "simpleIntro": "Prijavite se svojim Google računom kako biste odabrali fotografije i videozapise iz Google Photos. Sami birate medije; LuminaLab prima samo ono što odaberete. Ništa se ne šalje na poslužitelj LuminaLaba.",
+    "unavailableHint": "Google Photos nije postavljen u ovoj verziji. Umjesto toga možete učitati medije iz galerije uređaja."
   },
   "photos": {
     "authorizing": "Prijava na Google...",

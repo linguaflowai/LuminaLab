@@ -177,7 +177,22 @@
     "expertShow": "Oma kliendi ID (ekspertidele)",
     "expertHide": "Peida eksperdisätted",
     "builtInYes": "Sellel rakenduse versioonil on Google'i kliendi ID sisse ehitatud. Midagi pole vaja seadistada.",
-    "builtInNo": "Sellel rakenduse versioonil pole Google'i kliendi ID-d sisse ehitatud. Oma ID sisestamine on mõeldud ainult edasijõudnutele."
+    "builtInNo": "Sellel rakenduse versioonil pole Google'i kliendi ID-d sisse ehitatud. Oma ID sisestamine on mõeldud ainult edasijõudnutele.",
+    "signIn": "Logi sisse Google'iga",
+    "signedIn": "Google'isse sisse logitud.",
+    "authFailedHint": "Google'iga sisselogimine ebaõnnestus. Palun proovi uuesti. Kui see ikka ebaõnnestub, võib selle versiooni Google'i ühendus olla valesti seadistatud.",
+    "webIntro": "Arendajatele: Google Photos vajab Google Cloudi projektis veebirakenduse tüüpi OAuth-klienti. See integreeritakse rakendusse, et kasutajad saaksid sisse logida.",
+    "webStep1": "1. Loo Google Cloud Console'is projekt ja aktiveeri Google Photos Picker API.",
+    "webStep2": "2. Seadista OAuth-nõusolekukuva (kasutajatüüp Väline) ja lisa oma Google'i konto testkasutajaks.",
+    "webStep3": "3. Loo veebirakenduse tüüpi OAuth-klient. Sisesta volitatud ümbersuunamise URI-de väljale täpselt see aadress:",
+    "webStep4": "4. Sisesta kliendi ID ja kliendi saladus (Client Secret) allpool või lase need GitHubil koostamise ajal lisada (muutuja GOOGLE_WEB_CLIENT_ID, saladus GOOGLE_WEB_CLIENT_SECRET).",
+    "webTestingNote": "Märkus: seni, kuni nõusolekukuva avaldamise olek on Testimine (Testing), lõpetab Google autoriseerimise seitsme päeva pärast. Seejärel pead uuesti sisse logima.",
+    "copyRedirect": "Kopeeri ümbersuunamise aadress",
+    "redirectCopied": "Ümbersuunamise aadress on kopeeritud.",
+    "clientIdWeb": "Veebikliendi ID",
+    "clientSecretWeb": "Veebikliendi saladus",
+    "simpleIntro": "Logi oma Google'i kontoga sisse, et valida fotosid ja videosid teenusest Google Photos. Sa valid meediumid ise; LuminaLab saab ainult seda, mida valid. LuminaLabi serverisse ei saadeta midagi.",
+    "unavailableHint": "Google Photos ei ole selles versioonis seadistatud. Saad meediume laadida seadme galeriist."
   },
   "photos": {
     "authorizing": "Google'isse sisselogimine...",
