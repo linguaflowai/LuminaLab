@@ -31,6 +31,8 @@ export interface MediaItem {
   /** Bearbeitungszustand des Medien-Editors (JSON-Text), null = unbearbeitet. */
   editState: string | null;
   createdAt: number;
+  /** Aufnahmezeitpunkt (Exif bzw. Video-Header), null = unbekannt */
+  takenAt: number | null;
   position: number;
   /** Sternebewertung 0 (keine) bis 5 */
   rating: number;
@@ -48,6 +50,7 @@ export interface NewMediaItem {
   width: number | null;
   height: number | null;
   fileUri: string;
+  takenAt: number | null;
 }
 
 export interface ProjectBundle {
