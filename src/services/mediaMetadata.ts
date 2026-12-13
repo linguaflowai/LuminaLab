@@ -1,0 +1,350 @@
+import * as FileSystem from 'expo-file-system';
+
+import type { MediaKind } from '../types/project';
+
+/** Aus der Mediendatei gelesene Angaben. Fehlende Werte sind null. */
+export interface MediaMetadata {
+  /** Aufnahmezeitpunkt in Millisekunden seit 1970 */
+  takenAt: number | null;
+  sizeBytes: number | null;
+  camera: string | null;
+  fNumber: number | null;
+  /** Belichtungszeit in Sekunden */
+  exposureSeconds: number | null;
+  iso: number | null;
+  focalLengthMm: number | null;
+  durationMs: number | null;
+}
+
+export const EMPTY_METADATA: Readonly<MediaMetadata> = {
+  takenAt: null,
+  sizeBytes: null,
+  camera: null,
+  fNumber: null,
+  exposureSeconds: null,
+  iso: null,
+  focalLengthMm: null,
+  durationMs: null,
+};
+
+interface ReadHandle {
+  offset: number | null;
+  readonly size: number | null;
+  readBytes(length: number): Uint8Array | Promise<Uint8Array>;
+  close(): void;
+}
+
+const JPEG_HEAD_BYTES = 262_144;
+const MP4_MOOV_BYTES = 4096;
+const MAX_TOP_LEVEL_BOXES = 64;
+const MP4_EPOCH_OFFSET_SECONDS = 2_082_844_800;
+const MIN_PLAUSIBLE_TIME = Date.UTC(1990, 0, 1);
+const DAY_MS = 86_400_000;
+const TYPE_SIZES: Readonly<Record<number, number>> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+
+function isPlausibleTime(ms: number): boolean {
+  return Number.isFinite(ms) && ms >= MIN_PLAUSIBLE_TIME && ms <= Date.now() + DAY_MS;
+}
+
+function openHandle(file: FileSystem.File): ReadHandle {
+  // Neuere Versionen verlangen einen Modus, aeltere kennen FileMode nicht: beides wird abgedeckt.
+  const mode = (FileSystem as unknown as { FileMode?: { ReadOnly?: unknown } }).FileMode?.ReadOnly;
+  const opener = file as unknown as { open: (openMode?: unknown) => ReadHandle };
+  return opener.open(mode);
+}
+
+async function readRange(handle: ReadHandle, offset: number, length: number, size: number): Promise<Uint8Array> {
+  if (offset < 0 || offset >= size || length <= 0) {
+    return new Uint8Array(0);
+  }
+  handle.offset = offset;
+  return handle.readBytes(Math.min(length, size - offset));
+}
+
+function view(bytes: Uint8Array): DataView {
+  return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+}
+
+function fourCC(dv: DataView, position: number): string {
+  return String.fromCharCode(
+    dv.getUint8(position),
+    dv.getUint8(position + 1),
+    dv.getUint8(position + 2),
+    dv.getUint8(position + 3),
+  );
+}
+
+/* ----------------------------- JPEG / Exif ----------------------------- */
+
+interface IfdEntry {
+  type: number;
+  count: number;
+  dataOffset: number;
+}
+
+function readIfd(dv: DataView, tiffStart: number, ifdOffset: number, little: boolean): Map<number, IfdEntry> {
+  const entries = new Map<number, IfdEntry>();
+  const base = tiffStart + ifdOffset;
+  const count = dv.getUint16(base, little);
+  for (let index = 0; index < count && index < 512; index += 1) {
+    const position = base + 2 + index * 12;
+    const tag = dv.getUint16(position, little);
+    const type = dv.getUint16(position + 2, little);
+    const valueCount = dv.getUint32(position + 4, little);
+    const unit = TYPE_SIZES[type];
+    if (unit === undefined) {
+      continue;
+    }
+    const total = unit * valueCount;
+    const dataOffset = total <= 4 ? position + 8 : tiffStart + dv.getUint32(position + 8, little);
+    entries.set(tag, { type, count: valueCount, dataOffset });
+  }
+  return entries;
+}
+
+function readAscii(dv: DataView, entry: IfdEntry | undefined): string | null {
+  if (entry === undefined || entry.type !== 2) {
+    return null;
+  }
+  const length = Math.min(entry.count, 64);
+  let text = '';
+  for (let index = 0; index < length; index += 1) {
+    const code = dv.getUint8(entry.dataOffset + index);
+    if (code === 0) {
+      break;
+    }
+    text += String.fromCharCode(code);
+  }
+  const trimmed = text.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function readNumber(dv: DataView, entry: IfdEntry | undefined, little: boolean): number | null {
+  if (entry === undefined || entry.count < 1) {
+    return null;
+  }
+  if (entry.type === 3) {
+    return dv.getUint16(entry.dataOffset, little);
+  }
+  if (entry.type === 4) {
+    return dv.getUint32(entry.dataOffset, little);
+  }
+  if (entry.type === 5) {
+    const denominator = dv.getUint32(entry.dataOffset + 4, little);
+    return denominator === 0 ? null : dv.getUint32(entry.dataOffset, little) / denominator;
+  }
+  return null;
+}
+
+function parseExifDate(text: string | null, offsetText: string | null): number | null {
+  if (text === null) {
+    return null;
+  }
+  const match = /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(text);
+  if (match === null) {
+    return null;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const offset = offsetText === null ? null : /^([+-])(\d{2}):(\d{2})$/.exec(offsetText);
+  let value: number;
+  if (offset !== null) {
+    const sign = offset[1] === '-' ? -1 : 1;
+    const minutes = Number(offset[2]) * 60 + Number(offset[3]);
+    value = Date.UTC(year, month - 1, day, hour, minute, second) - sign * minutes * 60_000;
+  } else {
+    value = new Date(year, month - 1, day, hour, minute, second).getTime();
+  }
+  return isPlausibleTime(value) ? value : null;
+}
+
+function joinCamera(make: string | null, model: string | null): string | null {
+  if (model === null) {
+    return make;
+  }
+  if (make === null || model.toLowerCase().startsWith(make.toLowerCase())) {
+    return model;
+  }
+  return `${make} ${model}`;
+}
+
+function parseJpegExif(bytes: Uint8Array): Partial<MediaMetadata> {
+  const result: Partial<MediaMetadata> = {};
+  try {
+    const dv = view(bytes);
+    if (bytes.length < 4 || dv.getUint8(0) !== 0xff || dv.getUint8(1) !== 0xd8) {
+      return result;
+    }
+    let position = 2;
+    while (position + 4 <= bytes.length) {
+      if (dv.getUint8(position) !== 0xff) {
+        break;
+      }
+      const marker = dv.getUint8(position + 1);
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        position += 2;
+        continue;
+      }
+      if (marker === 0xda) {
+        break;
+      }
+      const segmentLength = dv.getUint16(position + 2);
+      if (marker === 0xe1 && segmentLength >= 14 && fourCC(dv, position + 4) === 'Exif') {
+        readTiff(dv, position + 10, result);
+        break;
+      }
+      position += 2 + segmentLength;
+    }
+  } catch {
+    // Beschaedigte oder abgeschnittene Exif-Daten: bisher Gelesenes bleibt erhalten
+  }
+  return result;
+}
+
+function readTiff(dv: DataView, tiffStart: number, result: Partial<MediaMetadata>): void {
+  const order = dv.getUint16(tiffStart);
+  const little = order === 0x4949;
+  if (!little && order !== 0x4d4d) {
+    return;
+  }
+  if (dv.getUint16(tiffStart + 2, little) !== 42) {
+    return;
+  }
+  const ifd0 = readIfd(dv, tiffStart, dv.getUint32(tiffStart + 4, little), little);
+  result.camera = joinCamera(readAscii(dv, ifd0.get(0x010f)), readAscii(dv, ifd0.get(0x0110)));
+  const pointer = readNumber(dv, ifd0.get(0x8769), little);
+  let exif = new Map<number, IfdEntry>();
+  if (pointer !== null) {
+    exif = readIfd(dv, tiffStart, pointer, little);
+  }
+  const offsetText = readAscii(dv, exif.get(0x9011)) ?? readAscii(dv, exif.get(0x9010));
+  result.takenAt =
+    parseExifDate(readAscii(dv, exif.get(0x9003)), offsetText) ??
+    parseExifDate(readAscii(dv, exif.get(0x9004)), offsetText) ??
+    parseExifDate(readAscii(dv, ifd0.get(0x0132)), null);
+  result.exposureSeconds = readNumber(dv, exif.get(0x829a), little);
+  result.fNumber = readNumber(dv, exif.get(0x829d), little);
+  result.iso = readNumber(dv, exif.get(0x8827), little);
+  result.focalLengthMm = readNumber(dv, exif.get(0x920a), little);
+}
+
+/* ------------------------------- MP4 / MOV ------------------------------ */
+
+function parseMoov(body: Uint8Array): Partial<MediaMetadata> {
+  const result: Partial<MediaMetadata> = {};
+  try {
+    const dv = view(body);
+    let position = 0;
+    while (position + 8 <= body.length) {
+      const boxSize = dv.getUint32(position);
+      if (boxSize < 8) {
+        break;
+      }
+      if (fourCC(dv, position + 4) === 'mvhd') {
+        const version = dv.getUint8(position + 8);
+        let creation: number;
+        let timescale: number;
+        let duration: number;
+        if (version === 1) {
+          creation = dv.getUint32(position + 12) * 4_294_967_296 + dv.getUint32(position + 16);
+          timescale = dv.getUint32(position + 28);
+          duration = dv.getUint32(position + 32) * 4_294_967_296 + dv.getUint32(position + 36);
+        } else {
+          creation = dv.getUint32(position + 12);
+          timescale = dv.getUint32(position + 20);
+          duration = dv.getUint32(position + 24);
+        }
+        const takenAt = (creation - MP4_EPOCH_OFFSET_SECONDS) * 1000;
+        result.takenAt = creation > 0 && isPlausibleTime(takenAt) ? takenAt : null;
+        result.durationMs = timescale > 0 && duration > 0 ? Math.round((duration / timescale) * 1000) : null;
+        return result;
+      }
+      position += boxSize;
+    }
+  } catch {
+    // Unerwarteter Aufbau: keine Angaben
+  }
+  return result;
+}
+
+async function readMp4(handle: ReadHandle, size: number): Promise<Partial<MediaMetadata>> {
+  let offset = 0;
+  for (let guard = 0; guard < MAX_TOP_LEVEL_BOXES && offset + 8 <= size; guard += 1) {
+    const head = await readRange(handle, offset, 16, size);
+    if (head.length < 8) {
+      break;
+    }
+    const dv = view(head);
+    let boxSize = dv.getUint32(0);
+    const type = fourCC(dv, 4);
+    let headerLength = 8;
+    if (boxSize === 1) {
+      if (head.length < 16) {
+        break;
+      }
+      boxSize = dv.getUint32(8) * 4_294_967_296 + dv.getUint32(12);
+      headerLength = 16;
+    } else if (boxSize === 0) {
+      boxSize = size - offset;
+    }
+    if (boxSize < headerLength) {
+      break;
+    }
+    if (type === 'moov') {
+      const body = await readRange(handle, offset + headerLength, Math.min(boxSize - headerLength, MP4_MOOV_BYTES), size);
+      return parseMoov(body);
+    }
+    offset += boxSize;
+  }
+  return {};
+}
+
+/* -------------------------------- Zugriff ------------------------------- */
+
+/**
+ * Liest Aufnahmedatum und technische Angaben direkt aus der lokalen Mediendatei.
+ * Unterstuetzt JPEG (Exif) und MP4/MOV. Bei allen anderen Formaten oder Fehlern
+ * bleiben die Werte null; es wird nie eine Ausnahme geworfen.
+ */
+export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<MediaMetadata> {
+  const result: MediaMetadata = { ...EMPTY_METADATA };
+  try {
+    const file = new FileSystem.File(uri);
+    if (!file.exists) {
+      return result;
+    }
+    const size = Number(file.size ?? 0);
+    result.sizeBytes = size > 0 ? size : null;
+    if (size <= 0) {
+      return result;
+    }
+    const handle = openHandle(file);
+    try {
+      const found =
+        kind === 'image'
+          ? parseJpegExif(await readRange(handle, 0, JPEG_HEAD_BYTES, size))
+          : await readMp4(handle, size);
+      return { ...result, ...stripNulls(found) };
+    } finally {
+      handle.close();
+    }
+  } catch {
+    return result;
+  }
+}
+
+function stripNulls(value: Partial<MediaMetadata>): Partial<MediaMetadata> {
+  const cleaned: Partial<MediaMetadata> = {};
+  if (value.takenAt !== undefined && value.takenAt !== null) cleaned.takenAt = value.takenAt;
+  if (value.camera !== undefined && value.camera !== null) cleaned.camera = value.camera;
+  if (value.fNumber !== undefined && value.fNumber !== null) cleaned.fNumber = value.fNumber;
+  if (value.exposureSeconds !== undefined && value.exposureSeconds !== null) cleaned.exposureSeconds = value.exposureSeconds;
+  if (value.iso !== undefined && value.iso !== null) cleaned.iso = value.iso;
+  if (value.focalLengthMm !== undefined && value.focalLengthMm !== null) cleaned.focalLengthMm = value.focalLengthMm;
+  if (value.durationMs !== undefined && value.durationMs !== null) cleaned.durationMs = value.durationMs;
+  return cleaned;
+}

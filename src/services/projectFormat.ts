@@ -94,6 +94,7 @@ export function serializeBundle(bundle: ProjectBundle, now: number = Date.now())
         height: item.height,
         editState: item.editState,
         createdAt: item.createdAt,
+        takenAt: item.takenAt,
         position: item.position,
         rating: item.rating,
         hidden: item.hidden,
@@ -166,6 +167,7 @@ export function parseProjectJson(raw: string): ProjectBundle {
     const width = dimension(entry.width);
     const height = dimension(entry.height);
     const itemCreated = timestamp(entry.createdAt);
+    const itemTaken = entry.takenAt === undefined || entry.takenAt === null ? null : timestamp(entry.takenAt);
     const editState =
       entry.editState === null || entry.editState === undefined
         ? null
@@ -182,6 +184,7 @@ export function parseProjectJson(raw: string): ProjectBundle {
       width === undefined ||
       height === undefined ||
       itemCreated === null ||
+      (entry.takenAt !== undefined && entry.takenAt !== null && itemTaken === null) ||
       editState === undefined
     ) {
       throw new ProjectImportError('invalid_media');
@@ -236,6 +239,7 @@ export function parseProjectJson(raw: string): ProjectBundle {
       fileUri: null,
       editState,
       createdAt: itemCreated,
+      takenAt: itemTaken,
       position: typeof entry.position === 'number' && Number.isInteger(entry.position) ? entry.position : index,
       rating,
       hidden,

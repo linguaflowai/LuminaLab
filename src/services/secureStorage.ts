@@ -2,7 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 /**
  * Zentrale, ausschliessliche Ablage fuer alle Geheimnisse der Nutzer
- * (BYOK-API-Schluessel und Google-OAuth-Client-IDs).
+ * (BYOK-API-Schluessel).
  *
  * Alle Werte werden ueber expo-secure-store gespeichert:
  * - iOS: Keychain (hier mit WHEN_UNLOCKED_THIS_DEVICE_ONLY, kein iCloud-/Backup-Transfer)
@@ -15,11 +15,6 @@ import * as SecureStore from 'expo-secure-store';
 export const SECRET_KEYS = {
   geminiApiKey: 'gemini_api_key',
   openaiApiKey: 'openai_api_key',
-  googleOAuthClientIdAndroid: 'google_oauth_client_id_android',
-  googleOAuthClientIdIos: 'google_oauth_client_id_ios',
-  googleOAuthClientIdWeb: 'google_oauth_client_id_web',
-  googleOAuthClientSecretWeb: 'google_oauth_client_secret_web',
-  googleRefreshToken: 'google_refresh_token',
 } as const;
 
 export type SecretName = keyof typeof SECRET_KEYS;
@@ -125,9 +120,4 @@ export function maskSecret(value: string): string {
     return '\u2022\u2022\u2022\u2022';
   }
   return `\u2022\u2022\u2022\u2022${value.slice(-4)}`;
-}
-
-/** Formale Plausibilitaetspruefung einer Google-OAuth-Client-ID (keine Online-Validierung). */
-export function isPlausibleGoogleClientId(value: string): boolean {
-  return /^[0-9]+-[a-z0-9_]+\.apps\.googleusercontent\.com$/i.test(value.trim());
 }
