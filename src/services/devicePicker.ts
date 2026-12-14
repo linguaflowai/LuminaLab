@@ -1,23 +1,50 @@
 import * as Crypto from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
 
+import { consumeSharedMedia } from '../../modules/luminalab-video';
 import type { NewMediaItem } from '../types/project';
 import { safeFilename } from './filenames';
 import { copyIntoProject } from './mediaStorage';
 import { readMediaMetadata } from './mediaMetadata';
 
-function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video'): string {
+function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): string | null {
+  if (!exif) {
+    return null;
+  }
+  const raw = exif['DateTimeOriginal'] ?? exif['DateTimeDigitized'] ?? exif['DateTime'];
+  if (typeof raw !== 'string') {
+    return null;
+  }
+  const match = raw.trim().match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+  if (!match) {
+    return null;
+  }
+  const iso = `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}`;
+  const parsed = new Date(iso);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
+
+function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video', takenAt: string | null): string {
   const fallbackExt = kind === 'video' ? '.mp4' : '.jpg';
-  const fallback = `${kind}-${new Date().toISOString().slice(0, 10)}${fallbackExt}`;
+  const prefix = kind === 'video' ? 'Video' : 'Foto';
+  const datePart = (takenAt ?? new Date().toISOString()).slice(0, 10);
+  const fallback = `${prefix}_${datePart}${fallbackExt}`;
+
   if (!rawName || rawName.trim().length === 0) {
     return fallback;
   }
-  // Erkennt reine UUID-Dateinamen von Android Cloud-Pickern und macht sie lesbar
-  const isUuidName = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.[a-z0-9]+)?$/i.test(rawName.trim());
-  if (isUuidName) {
+
+  const base = rawName.replace(/\.[a-z0-9]+$/i, '').trim();
+  const isCryptic =
+    /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(base) ||
+    /^[0-9a-f]{24,}$/i.test(base) ||
+    /^\d{10,}$/.test(base);
+
+  if (isCryptic) {
     const extMatch = rawName.match(/\.[a-z0-9]+$/i);
-    return `${kind}-${new Date().toISOString().slice(0, 10)}${extMatch ? extMatch[0] : fallbackExt}`;
+    return `${prefix}_${datePart}${extMatch ? extMatch[0].toLowerCase() : fallbackExt}`;
   }
+
   return rawName;
 }
 
@@ -30,7 +57,7 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
     mediaTypes: ['images', 'videos'],
     allowsMultipleSelection: true,
     selectionLimit: 0,
-    exif: false,
+    exif: true,
     quality: 1,
     videoExportPreset: ImagePicker.VideoExportPreset.Passthrough,
   });
@@ -41,16 +68,46 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
   for (const asset of result.assets) {
     const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
     const kind = isVideo ? 'video' : 'image';
-    const filename = cleanDisplayName(asset.fileName, kind);
-    const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), filename));
-    const metadata = await readMediaMetadata(fileUri, kind);
+    const exifDate = parsePickerExifDate(asset.exif);
+    const tempName = cleanDisplayName(asset.fileName, kind, exifDate);
+    const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
+    const metadata = exifDate !== null ? { takenAt: exifDate } : await readMediaMetadata(fileUri, kind);
+    const finalName = cleanDisplayName(asset.fileName, kind, metadata.takenAt);
     items.push({
       kind,
       source: 'local',
-      filename,
+      filename: finalName,
       mimeType: asset.mimeType ?? (isVideo ? 'video/mp4' : 'image/jpeg'),
       width: asset.width > 0 ? asset.width : null,
       height: asset.height > 0 ? asset.height : null,
+      fileUri,
+      takenAt: metadata.takenAt,
+    });
+  }
+  return items;
+}
+
+/** Verarbeitet Bilder und Videos, die ueber "Teilen -> LuminaLab" gesendet wurden. */
+export async function importSharedMedia(projectId: string): Promise<NewMediaItem[]> {
+  const entries = consumeSharedMedia();
+  if (entries.length === 0) {
+    return [];
+  }
+  const items: NewMediaItem[] = [];
+  for (const entry of entries) {
+    const isVideo = entry.mimeType.startsWith('video/') || /\.(mp4|mov|mkv|avi|webm)$/i.test(entry.filename);
+    const kind = isVideo ? 'video' : 'image';
+    const tempName = cleanDisplayName(entry.filename, kind, null);
+    const fileUri = await copyIntoProject(entry.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
+    const metadata = await readMediaMetadata(fileUri, kind);
+    const finalName = cleanDisplayName(entry.filename, kind, metadata.takenAt);
+    items.push({
+      kind,
+      source: 'local',
+      filename: finalName,
+      mimeType: entry.mimeType.length > 0 ? entry.mimeType : isVideo ? 'video/mp4' : 'image/jpeg',
+      width: null,
+      height: null,
       fileUri,
       takenAt: metadata.takenAt,
     });
