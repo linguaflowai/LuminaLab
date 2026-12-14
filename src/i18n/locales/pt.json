@@ -273,7 +273,9 @@
     "deleteTitle": "Eliminar este item?",
     "deleteMessage": "O item e o respetivo ficheiro local serão removidos do LuminaLab. O original na galeria do dispositivo ou no Google Fotos permanecerá inalterado.",
     "saveFailed": "Não foi possível guardar a alteração.",
-    "info": "Detalhes"
+    "info": "Detalhes",
+    "edit": "Editar",
+    "editedNotice": "Visualização editada. O ficheiro original permanece inalterado."
   },
   "share": {
     "title": "Partilha e colaboração",
@@ -306,5 +308,34 @@
     "exposure": "Tempo de exposição",
     "iso": "ISO",
     "focal": "Distância focal"
+  },
+  "editor": {
+    "title": "Editar imagem",
+    "unavailable": "Esta imagem não pode ser editada.",
+    "loadFailed": "Não foi possível carregar a imagem.",
+    "previewLabel": "Pré-visualização de {{name}}",
+    "brightness": "Brilho",
+    "contrast": "Contraste",
+    "saturation": "Saturação",
+    "rotation": "Rotação",
+    "rotateLeft": "Rodar para a esquerda",
+    "rotateRight": "Rodar para a direita",
+    "aspect": "Recorte",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Guardar edição",
+    "saved": "Edição guardada. O ficheiro original permanece inalterado.",
+    "saveFailed": "Não foi possível guardar a edição.",
+    "exportCopy": "Exportar como nova imagem",
+    "exporting": "A exportar...",
+    "exportHint": "Cria um novo JPEG na sua biblioteca com a edição aplicada.",
+    "exported": "Uma nova imagem com a edição foi adicionada à sua biblioteca.",
+    "exportFailed": "Não foi possível exportar a imagem."
   }
 }

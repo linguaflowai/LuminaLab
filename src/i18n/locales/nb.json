@@ -273,7 +273,9 @@
     "deleteTitle": "Vil du slette dette mediet?",
     "deleteMessage": "Mediet og den lokale filen fjernes fra LuminaLab. Originalen i enhetsgalleriet eller Google Foto forblir uendret.",
     "saveFailed": "Kunne ikke lagre endringen.",
-    "info": "Detaljer"
+    "info": "Detaljer",
+    "edit": "Rediger",
+    "editedNotice": "Redigert visning. Originalfilen forblir uendret."
   },
   "share": {
     "title": "Deling og samarbeid",
@@ -306,5 +308,34 @@
     "exposure": "Lukkertid",
     "iso": "ISO",
     "focal": "Brennvidde"
+  },
+  "editor": {
+    "title": "Rediger bilde",
+    "unavailable": "Dette bildet kan ikke redigeres.",
+    "loadFailed": "Kunne ikke laste inn bildet.",
+    "previewLabel": "Forhåndsvisning av {{name}}",
+    "brightness": "Lysstyrke",
+    "contrast": "Kontrast",
+    "saturation": "Metning",
+    "rotation": "Rotasjon",
+    "rotateLeft": "Roter til venstre",
+    "rotateRight": "Roter til høyre",
+    "aspect": "Beskjæring",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Lagre endringer",
+    "saved": "Endringer lagret. Originalfilen forblir uendret.",
+    "saveFailed": "Kunne ikke lagre endringene.",
+    "exportCopy": "Eksporter som nytt bilde",
+    "exporting": "Eksporterer...",
+    "exportHint": "Oppretter et nytt JPEG-bilde i bildebiblioteket ditt med endringene brukt.",
+    "exported": "Et nytt bilde med endringene ble lagt til i bildebiblioteket ditt.",
+    "exportFailed": "Kunne ikke eksportere bildet."
   }
 }

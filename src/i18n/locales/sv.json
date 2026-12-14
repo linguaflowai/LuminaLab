@@ -273,7 +273,9 @@
     "deleteTitle": "Vill du radera det här mediet?",
     "deleteMessage": "Mediet och dess lokala fil tas bort från LuminaLab. Ditt original i enhetsgalleriet eller Google Foton förblir oförändrat.",
     "saveFailed": "Ändringen kunde inte sparas.",
-    "info": "Detaljer"
+    "info": "Detaljer",
+    "edit": "Redigera",
+    "editedNotice": "Redigerad vy. Originalfilen förblir oförändrad."
   },
   "share": {
     "title": "Dela och samarbeta",
@@ -306,5 +308,34 @@
     "exposure": "Slutartid",
     "iso": "ISO",
     "focal": "Brännvidd"
+  },
+  "editor": {
+    "title": "Redigera bild",
+    "unavailable": "Den här bilden kan inte redigeras.",
+    "loadFailed": "Det gick inte att läsa in bilden.",
+    "previewLabel": "Förhandsvisning av {{name}}",
+    "brightness": "Ljusstyrka",
+    "contrast": "Kontrast",
+    "saturation": "Mättnad",
+    "rotation": "Rotation",
+    "rotateLeft": "Rotera åt vänster",
+    "rotateRight": "Rotera åt höger",
+    "aspect": "Beskärning",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Spara ändringar",
+    "saved": "Ändringarna har sparats. Originalfilen förblir oförändrad.",
+    "saveFailed": "Det gick inte att spara ändringarna.",
+    "exportCopy": "Exportera som ny bild",
+    "exporting": "Exporterar...",
+    "exportHint": "Skapar en ny JPEG-fil i ditt bildbibliotek med ändringarna tillämpade.",
+    "exported": "En ny bild med ändringarna har lagts till i ditt bildbibliotek.",
+    "exportFailed": "Det gick inte att exportera bilden."
   }
 }

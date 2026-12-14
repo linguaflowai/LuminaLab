@@ -273,7 +273,9 @@
     "deleteTitle": "Poistetaanko tämä media?",
     "deleteMessage": "Media ja sen paikallinen tiedosto poistetaan LuminaLabista. Alkuperäinen tiedosto laitteesi galleriassa tai Google Kuvissa säilyy muuttumattomana.",
     "saveFailed": "Muutoksen tallennus epäonnistui.",
-    "info": "Tiedot"
+    "info": "Tiedot",
+    "edit": "Muokkaa",
+    "editedNotice": "Muokattu näkymä. Alkuperäinen tiedosto pysyy ennallaan."
   },
   "share": {
     "title": "Jakaminen ja yhteistyö",
@@ -306,5 +308,34 @@
     "exposure": "Valotusaika",
     "iso": "ISO",
     "focal": "Polttoväli"
+  },
+  "editor": {
+    "title": "Muokkaa kuvaa",
+    "unavailable": "Tätä kuvaa ei voi muokata.",
+    "loadFailed": "Kuvan lataaminen epäonnistui.",
+    "previewLabel": "Kohteen {{name}} esikatselu",
+    "brightness": "Kirkkaus",
+    "contrast": "Kontrasti",
+    "saturation": "Kylläisyys",
+    "rotation": "Kierto",
+    "rotateLeft": "Kierrä vasemmalle",
+    "rotateRight": "Kierrä oikealle",
+    "aspect": "Rajaus",
+    "aspects": {
+      "original": "Alkuperäinen",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Tallenna muokkaukset",
+    "saved": "Muokkaukset tallennettu. Alkuperäinen tiedosto pysyy ennallaan.",
+    "saveFailed": "Muokkausten tallentaminen epäonnistui.",
+    "exportCopy": "Vie uutena kuvana",
+    "exporting": "Viedään...",
+    "exportHint": "Luo mediakirjastoosi uuden JPEG-tiedoston tehdyillä muokkauksilla.",
+    "exported": "Uusi muokattu kuva on lisätty mediakirjastoosi.",
+    "exportFailed": "Kuvan vieminen epäonnistui."
   }
 }

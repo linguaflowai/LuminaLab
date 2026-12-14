@@ -273,7 +273,9 @@
     "deleteTitle": "Dit medium verwijderen?",
     "deleteMessage": "Het medium en het bijbehorende lokale bestand worden uit LuminaLab verwijderd. Het origineel in de galerij van je apparaat of in Google Foto's blijft ongewijzigd.",
     "saveFailed": "De wijziging kon niet worden opgeslagen.",
-    "info": "Details"
+    "info": "Details",
+    "edit": "Bewerken",
+    "editedNotice": "Bewerkt. Het originele bestand blijft ongewijzigd."
   },
   "share": {
     "title": "Delen en samenwerken",
@@ -306,5 +308,34 @@
     "exposure": "Belichtingstijd",
     "iso": "ISO",
     "focal": "Brandpuntsafstand"
+  },
+  "editor": {
+    "title": "Afbeelding bewerken",
+    "unavailable": "Deze afbeelding kan niet worden bewerkt.",
+    "loadFailed": "De afbeelding kon niet worden geladen.",
+    "previewLabel": "Voorbeeld van {{name}}",
+    "brightness": "Helderheid",
+    "contrast": "Contrast",
+    "saturation": "Verzadiging",
+    "rotation": "Rotatie",
+    "rotateLeft": "Naar links draaien",
+    "rotateRight": "Naar rechts draaien",
+    "aspect": "Uitsnede",
+    "aspects": {
+      "original": "Origineel",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Bewerking opslaan",
+    "saved": "Bewerking opgeslagen. Het originele bestand blijft ongewijzigd.",
+    "saveFailed": "De bewerking kon niet worden opgeslagen.",
+    "exportCopy": "Exporteren als nieuwe afbeelding",
+    "exporting": "Exporteren...",
+    "exportHint": "Maakt een nieuwe JPEG aan in je fotobibliotheek met de toegepaste bewerkingen.",
+    "exported": "Er is een nieuwe afbeelding met de bewerking toegevoegd aan je fotobibliotheek.",
+    "exportFailed": "De afbeelding kon niet worden geëxporteerd."
   }
 }
