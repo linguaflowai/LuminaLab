@@ -273,7 +273,9 @@
     "deleteTitle": "Delete this item?",
     "deleteMessage": "The item and its local file are removed from LuminaLab. Your original in the device gallery or in Google Photos is not changed.",
     "saveFailed": "The change could not be saved.",
-    "info": "Details"
+    "info": "Details",
+    "edit": "Edit",
+    "editedNotice": "Edited view. The original file is unchanged."
   },
   "share": {
     "title": "Share and collaborate",
@@ -306,5 +308,34 @@
     "exposure": "Exposure time",
     "iso": "ISO",
     "focal": "Focal length"
+  },
+  "editor": {
+    "title": "Edit image",
+    "unavailable": "This image cannot be edited.",
+    "loadFailed": "The image could not be loaded.",
+    "previewLabel": "Preview of {{name}}",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Saturation",
+    "rotation": "Rotation",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "aspect": "Crop",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Save edit",
+    "saved": "Edit saved. The original file is unchanged.",
+    "saveFailed": "The edit could not be saved.",
+    "exportCopy": "Export as new image",
+    "exporting": "Exporting...",
+    "exportHint": "Creates a new JPEG in your library with the edit applied.",
+    "exported": "A new image with the edit was added to your library.",
+    "exportFailed": "The image could not be exported."
   }
 }

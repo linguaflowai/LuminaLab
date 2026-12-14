@@ -273,7 +273,9 @@
     "deleteTitle": "Dieses Medium löschen?",
     "deleteMessage": "Das Medium und seine lokale Datei werden aus LuminaLab entfernt. Dein Original in der Geräte-Galerie oder bei Google Fotos bleibt unverändert.",
     "saveFailed": "Die Änderung konnte nicht gespeichert werden.",
-    "info": "Details"
+    "info": "Details",
+    "edit": "Bearbeiten",
+    "editedNotice": "Bearbeitete Ansicht. Die Originaldatei bleibt unverändert."
   },
   "share": {
     "title": "Teilen und Zusammenarbeit",
@@ -306,5 +308,34 @@
     "exposure": "Belichtungszeit",
     "iso": "ISO",
     "focal": "Brennweite"
+  },
+  "editor": {
+    "title": "Bild bearbeiten",
+    "unavailable": "Dieses Bild kann nicht bearbeitet werden.",
+    "loadFailed": "Das Bild konnte nicht geladen werden.",
+    "previewLabel": "Vorschau von {{name}}",
+    "brightness": "Helligkeit",
+    "contrast": "Kontrast",
+    "saturation": "Sättigung",
+    "rotation": "Drehung",
+    "rotateLeft": "Nach links drehen",
+    "rotateRight": "Nach rechts drehen",
+    "aspect": "Zuschnitt",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Bearbeitung speichern",
+    "saved": "Bearbeitung gespeichert. Die Originaldatei bleibt unverändert.",
+    "saveFailed": "Die Bearbeitung konnte nicht gespeichert werden.",
+    "exportCopy": "Als neues Bild exportieren",
+    "exporting": "Exportiere...",
+    "exportHint": "Erzeugt ein neues JPEG in deiner Mediathek mit angewendeter Bearbeitung.",
+    "exported": "Ein neues Bild mit der Bearbeitung wurde deiner Mediathek hinzugefügt.",
+    "exportFailed": "Das Bild konnte nicht exportiert werden."
   }
 }
