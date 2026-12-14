@@ -276,7 +276,8 @@
     "info": "Details",
     "edit": "Bearbeiten",
     "editedNotice": "Bearbeitete Ansicht. Die Originaldatei bleibt unverändert.",
-    "videoFailed": "Das Video konnte nicht abgespielt werden."
+    "videoFailed": "Das Video konnte nicht abgespielt werden.",
+    "trim": "Video schneiden"
   },
   "share": {
     "title": "Teilen und Zusammenarbeit",
@@ -340,5 +341,17 @@
     "exportFailed": "Das Bild konnte nicht exportiert werden.",
     "skiaUnavailable": "Der Bildeditor konnte auf diesem Gerät nicht gestartet werden. Details:",
     "zoomPreview": "Vorschau vergrößern"
+  },
+  "videoTrim": {
+    "title": "Video schneiden",
+    "unavailable": "Dieses Video kann auf diesem Gerät nicht geschnitten werden.",
+    "start": "Start",
+    "end": "Ende",
+    "length": "Länge: {{time}}",
+    "removeAudio": "Ton entfernen",
+    "save": "Als neues Video speichern",
+    "saving": "Speichere...",
+    "saved": "Das geschnittene Video wurde deiner Mediathek hinzugefügt. Das Original bleibt unverändert.",
+    "exportFailed": "Das Video konnte nicht geschnitten werden."
   }
 }
