@@ -180,7 +180,7 @@ export function ViewerScreen(): ReactElement {
       },
     ]);
   };
-    const imageHeight = Math.round(height * 0.42);
+  const imageHeight = Math.round(height * 0.42);
   const imageWidth = Math.max(1, Math.round(width) - 32);
   const isEditedImage =
     item.kind === 'image' && item.editState !== null && !isDefaultImageEdit(parseImageEdit(item.editState));
@@ -213,7 +213,8 @@ export function ViewerScreen(): ReactElement {
           </Pressable>
           <ZoomImageModal
             visible={zoomVisible}
-            imageUri={item.fileUri}
+            uri={item.fileUri}
+            editState={item.editState}
             accessibilityLabel={item.filename}
             onClose={() => setZoomVisible(false)}
           />
