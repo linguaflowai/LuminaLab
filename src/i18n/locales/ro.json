@@ -273,7 +273,9 @@
     "deleteTitle": "Ștergi acest element media?",
     "deleteMessage": "Elementul media și fișierul său local vor fi eliminate din LuminaLab. Originalul din galeria dispozitivului sau din Google Foto va rămâne neschimbat.",
     "saveFailed": "Modificarea nu a putut fi salvată.",
-    "info": "Detalii"
+    "info": "Detalii",
+    "edit": "Editează",
+    "editedNotice": "Vizualizare editată. Fișierul original rămâne neschimbat."
   },
   "share": {
     "title": "Partajare și colaborare",
@@ -306,5 +308,34 @@
     "exposure": "Timp de expunere",
     "iso": "ISO",
     "focal": "Distanță focală"
+  },
+  "editor": {
+    "title": "Editează imaginea",
+    "unavailable": "Această imagine nu poate fi editată.",
+    "loadFailed": "Imaginea nu a putut fi încărcată.",
+    "previewLabel": "Previzualizare {{name}}",
+    "brightness": "Luminozitate",
+    "contrast": "Contrast",
+    "saturation": "Saturație",
+    "rotation": "Rotire",
+    "rotateLeft": "Rotește la stânga",
+    "rotateRight": "Rotește la dreapta",
+    "aspect": "Decupare",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Salvează modificările",
+    "saved": "Modificări salvate. Fișierul original rămâne neschimbat.",
+    "saveFailed": "Modificările nu au putut fi salvate.",
+    "exportCopy": "Exportă ca imagine nouă",
+    "exporting": "Se exportă...",
+    "exportHint": "Creează un nou fișier JPEG în biblioteca ta foto cu modificările aplicate.",
+    "exported": "O imagine nouă cu modificările aplicate a fost adăugată în biblioteca ta.",
+    "exportFailed": "Imaginea nu a putut fi exportată."
   }
 }

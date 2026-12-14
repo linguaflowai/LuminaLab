@@ -273,7 +273,9 @@
     "deleteTitle": "Bu medya silinsin mi?",
     "deleteMessage": "Medya ve yerel dosyası LuminaLab'den kaldırılacak. Cihaz galerinizdeki veya Google Fotoğraflar'daki orijinaliniz değişmeden kalacaktır.",
     "saveFailed": "Değişiklik kaydedilemedi.",
-    "info": "Ayrıntılar"
+    "info": "Ayrıntılar",
+    "edit": "Düzenle",
+    "editedNotice": "Düzenlenmiş görünüm. Orijinal dosya değiştirilmez."
   },
   "share": {
     "title": "Paylaşım ve İş Birliği",
@@ -306,5 +308,34 @@
     "exposure": "Pozlama süresi",
     "iso": "ISO",
     "focal": "Odak uzaklığı"
+  },
+  "editor": {
+    "title": "Resmi düzenle",
+    "unavailable": "Bu resim düzenlenemez.",
+    "loadFailed": "Resim yüklenemedi.",
+    "previewLabel": "{{name}} önizlemesi",
+    "brightness": "Parlaklık",
+    "contrast": "Kontrast",
+    "saturation": "Doygunluk",
+    "rotation": "Döndürme",
+    "rotateLeft": "Sola döndür",
+    "rotateRight": "Sağa döndür",
+    "aspect": "Kırpma",
+    "aspects": {
+      "original": "Orijinal",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Düzenlemeyi kaydet",
+    "saved": "Düzenleme kaydedildi. Orijinal dosya değiştirilmez.",
+    "saveFailed": "Düzenleme kaydedilemedi.",
+    "exportCopy": "Yeni resim olarak dışa aktar",
+    "exporting": "Dışa aktarılıyor...",
+    "exportHint": "Düzenlemeler uygulanmış şekilde medya kitaplığınızda yeni bir JPEG oluşturur.",
+    "exported": "Düzenlenmiş yeni resim medya kitaplığınıza eklendi.",
+    "exportFailed": "Resim dışa aktarılamadı."
   }
 }

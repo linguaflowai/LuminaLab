@@ -273,7 +273,9 @@
     "deleteTitle": "Odstrániť tento súbor?",
     "deleteMessage": "Súbor a jeho lokálna kópia budú odstránené z aplikácie LuminaLab. Pôvodný súbor v galérii zariadenia alebo vo Fotkách Google zostane nezmenený.",
     "saveFailed": "Zmenu sa nepodarilo uložiť.",
-    "info": "Podrobnosti"
+    "info": "Podrobnosti",
+    "edit": "Upraviť",
+    "editedNotice": "Upravený náhľad. Pôvodný súbor zostáva nezmenený."
   },
   "share": {
     "title": "Zdieľanie a spolupráca",
@@ -306,5 +308,34 @@
     "exposure": "Čas uzávierky",
     "iso": "ISO",
     "focal": "Ohnisková vzdialenosť"
+  },
+  "editor": {
+    "title": "Upraviť obrázok",
+    "unavailable": "Tento obrázok nie je možné upraviť.",
+    "loadFailed": "Obrázok sa nepodarilo načítať.",
+    "previewLabel": "Náhľad {{name}}",
+    "brightness": "Jas",
+    "contrast": "Kontrast",
+    "saturation": "Sýtosť",
+    "rotation": "Otočenie",
+    "rotateLeft": "Otočiť doľava",
+    "rotateRight": "Otočiť doprava",
+    "aspect": "Orezanie",
+    "aspects": {
+      "original": "Pôvodný",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Uložiť úpravy",
+    "saved": "Úpravy boli uložené. Pôvodný súbor zostáva nezmenený.",
+    "saveFailed": "Úpravy sa nepodarilo uložiť.",
+    "exportCopy": "Exportovať ako nový obrázok",
+    "exporting": "Exportujem...",
+    "exportHint": "Vytvorí nový súbor JPEG vo vašej knižnici s aplikovanými úpravami.",
+    "exported": "Nový obrázok s úpravami bol pridaný do vašej knižnice.",
+    "exportFailed": "Obrázok sa nepodarilo exportovať."
   }
 }

@@ -273,7 +273,9 @@
     "deleteTitle": "Törlöd ezt a médiát?",
     "deleteMessage": "A média és a helyi fájlja eltávolításra kerül a LuminaLab alkalmazásból. Az eredeti fájl az eszköz galériájában vagy a Google Fotókban változatlan marad.",
     "saveFailed": "A módosítást nem sikerült menteni.",
-    "info": "Részletek"
+    "info": "Részletek",
+    "edit": "Szerkesztés",
+    "editedNotice": "Szerkesztett nézet. Az eredeti fájl változatlan marad."
   },
   "share": {
     "title": "Megosztás és együttműködés",
@@ -306,5 +308,34 @@
     "exposure": "Expozíciós idő",
     "iso": "ISO",
     "focal": "Gyújtótávolság"
+  },
+  "editor": {
+    "title": "Kép szerkesztése",
+    "unavailable": "Ez a kép nem szerkeszthető.",
+    "loadFailed": "A kép betöltése sikertelen.",
+    "previewLabel": "{{name}} előnézete",
+    "brightness": "Fényerő",
+    "contrast": "Kontraszt",
+    "saturation": "Telítettség",
+    "rotation": "Forgatás",
+    "rotateLeft": "Forgatás balra",
+    "rotateRight": "Forgatás jobbra",
+    "aspect": "Körülvágás",
+    "aspects": {
+      "original": "Eredeti",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Szerkesztés mentése",
+    "saved": "A szerkesztés elmentve. Az eredeti fájl változatlan marad.",
+    "saveFailed": "A szerkesztést nem sikerült menteni.",
+    "exportCopy": "Exportálás új képként",
+    "exporting": "Exportálás...",
+    "exportHint": "Új JPEG-et hoz létre a médiatáradban az alkalmazott módosításokkal.",
+    "exported": "A szerkesztett új képet hozzáadtuk a médiatáradhoz.",
+    "exportFailed": "A kép exportálása sikertelen."
   }
 }
