@@ -275,7 +275,8 @@
     "saveFailed": "The change could not be saved.",
     "info": "Details",
     "edit": "Edit",
-    "editedNotice": "Edited view. The original file is unchanged."
+    "editedNotice": "Edited view. The original file is unchanged.",
+    "videoFailed": "The video could not be played."
   },
   "share": {
     "title": "Share and collaborate",

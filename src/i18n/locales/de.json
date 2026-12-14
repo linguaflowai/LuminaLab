@@ -275,7 +275,8 @@
     "saveFailed": "Die Änderung konnte nicht gespeichert werden.",
     "info": "Details",
     "edit": "Bearbeiten",
-    "editedNotice": "Bearbeitete Ansicht. Die Originaldatei bleibt unverändert."
+    "editedNotice": "Bearbeitete Ansicht. Die Originaldatei bleibt unverändert.",
+    "videoFailed": "Das Video konnte nicht abgespielt werden."
   },
   "share": {
     "title": "Teilen und Zusammenarbeit",
