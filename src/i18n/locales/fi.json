@@ -336,6 +336,8 @@
     "exporting": "Viedään...",
     "exportHint": "Luo mediakirjastoosi uuden JPEG-tiedoston tehdyillä muokkauksilla.",
     "exported": "Uusi muokattu kuva on lisätty mediakirjastoosi.",
-    "exportFailed": "Kuvan vieminen epäonnistui."
+    "exportFailed": "Kuvan vieminen epäonnistui.",
+    "skiaUnavailable": "Kuvanmuokkainta ei voitu käynnistää tällä laitteella. Tiedot:",
+    "zoomPreview": "Suurenna esikatselu"
   }
 }

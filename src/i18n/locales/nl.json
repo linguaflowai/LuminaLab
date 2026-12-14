@@ -336,6 +336,8 @@
     "exporting": "Exporteren...",
     "exportHint": "Maakt een nieuwe JPEG aan in je fotobibliotheek met de toegepaste bewerkingen.",
     "exported": "Er is een nieuwe afbeelding met de bewerking toegevoegd aan je fotobibliotheek.",
-    "exportFailed": "De afbeelding kon niet worden geëxporteerd."
+    "exportFailed": "De afbeelding kon niet worden geëxporteerd.",
+    "skiaUnavailable": "De beeldeditor kon op dit apparaat niet worden gestart. Details:",
+    "zoomPreview": "Voorvertoning vergroten"
   }
 }

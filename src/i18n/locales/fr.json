@@ -336,6 +336,8 @@
     "exporting": "Exportation en cours...",
     "exportHint": "Crée une nouvelle image JPEG dans votre photothèque avec les modifications appliquées.",
     "exported": "Une nouvelle image avec les modifications a été ajoutée à votre photothèque.",
-    "exportFailed": "Impossible d'exporter l'image."
+    "exportFailed": "Impossible d'exporter l'image.",
+    "skiaUnavailable": "Impossible de lancer l'éditeur d'images sur cet appareil. Détails :",
+    "zoomPreview": "Agrandir l'aperçu"
   }
 }

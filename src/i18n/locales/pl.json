@@ -336,6 +336,8 @@
     "exporting": "Eksportowanie...",
     "exportHint": "Tworzy nowy plik JPEG w Twojej bibliotece z zastosowanymi zmianami.",
     "exported": "Nowe zdjęcie z wprowadzonymi zmianami zostało dodane do Twojej biblioteki.",
-    "exportFailed": "Nie udało się wyeksportować zdjęcia."
+    "exportFailed": "Nie udało się wyeksportować zdjęcia.",
+    "skiaUnavailable": "Nie udało się uruchomić edytora zdjęć na tym urządzeniu. Szczegóły:",
+    "zoomPreview": "Powiększ podgląd"
   }
 }

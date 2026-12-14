@@ -336,6 +336,8 @@
     "exporting": "Eksporterer...",
     "exportHint": "Oppretter et nytt JPEG-bilde i bildebiblioteket ditt med endringene brukt.",
     "exported": "Et nytt bilde med endringene ble lagt til i bildebiblioteket ditt.",
-    "exportFailed": "Kunne ikke eksportere bildet."
+    "exportFailed": "Kunne ikke eksportere bildet.",
+    "skiaUnavailable": "Bildeeditoren kunne ikke startes på denne enheten. Detaljer:",
+    "zoomPreview": "Forstørr forhåndsvisning"
   }
 }
