@@ -1,4 +1,5 @@
 import { Directory, File, Paths } from 'expo-file-system';
+import { copyAsync } from 'expo-file-system/legacy';
 
 function projectDirectory(projectId: string): Directory {
   return new Directory(Paths.document, 'media', projectId);
@@ -49,8 +50,8 @@ export async function readTextFile(uri: string): Promise<string> {
   return new File(uri).text();
 }
 
-/** Kopiert eine Datei (z. B. aus der Galerie-Auswahl) dauerhaft in den Medienordner des Projekts. */
-export function copyIntoProject(sourceUri: string, projectId: string, filename: string): string {
+/** Kopiert eine Datei asynchron und vollstaendig (auch grosse Cloud-Videos) in den Medienordner des Projekts. */
+export async function copyIntoProject(sourceUri: string, projectId: string, filename: string): Promise<string> {
   const directory = projectDirectory(projectId);
   if (!directory.exists) {
     directory.create({ intermediates: true });
@@ -59,7 +60,13 @@ export function copyIntoProject(sourceUri: string, projectId: string, filename: 
   if (destination.exists) {
     destination.delete();
   }
-  new File(sourceUri).copy(destination);
+  await copyAsync({
+    from: sourceUri,
+    to: destination.uri,
+  });
+  if (!destination.exists || destination.size === 0) {
+    throw new Error('Die Datei konnte nicht vollstaendig kopiert werden.');
+  }
   return destination.uri;
 }
 
