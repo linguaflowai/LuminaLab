@@ -1,5 +1,6 @@
 name: APK bauen
 
+# Ausschliesslich manueller Start per Knopfdruck (Actions -> Run workflow).
 on:
   workflow_dispatch:
     inputs:
@@ -50,7 +51,7 @@ jobs:
         run: node scripts/check-i18n.mjs
       - name: Android-Projekt erzeugen
         run: npx expo prebuild --platform android --no-install
-      - name: Foojay-Plugin entfernen
+      - name: Foojay-Plugin aus dem React-Native-Gradle-Plugin entfernen
         run: |
           FILE=node_modules/@react-native/gradle-plugin/settings.gradle.kts
           if [ ! -f "$FILE" ]; then
@@ -61,36 +62,37 @@ jobs:
       - name: APK bauen
         working-directory: android
         run: |
-          MIRROR_HOST="https://googleapis.com"
-          cat << EOF > init.gradle
-          allprojects {
-            buildscript {
-              repositories.all { repo ->
-                if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
-                  repo.setUrl("https://${MIRROR_HOST}/maven2")
-                }
-              }
-            }
-            repositories.all { repo ->
-              if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
-                repo.setUrl("https://${MIRROR_HOST}/maven2")
-              }
-            }
-          }
-          EOF
           chmod +x ./gradlew
           if [ "${{ inputs.build_type }}" = "release" ]; then
             TASK=assembleRelease
           else
             TASK=assembleDebug
           fi
-          ./gradlew "$TASK" \
-            --init-script init.gradle \
-            --max-workers=2 \
-            -PreactNativeArchitectures="${{ inputs.architectures }}" \
-            -Dorg.gradle.internal.http.connectionTimeout=120000 \
-            -Dorg.gradle.internal.http.socketTimeout=120000 \
-            --no-daemon --stacktrace
+          TIMEOUTS="-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
+          MAX_ATTEMPTS=5
+          for attempt in $(seq 1 $MAX_ATTEMPTS); do
+            set +e
+            ./gradlew "$TASK" \
+              --max-workers=2 \
+              -PreactNativeArchitectures="${{ inputs.architectures }}" \
+              $TIMEOUTS 2>&1 | tee ../gradle.log
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            if ! grep -qE "was not found in any of the following sources|Could not resolve|Could not GET|Could not HEAD|Read timed out|Connection reset|Could not download" ../gradle.log; then
+              exit "$status"
+            fi
+            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
+              break
+            fi
+            WAIT=$((attempt * 60))
+            echo "Abruf der Gradle-Abhängigkeiten gescheitert, neuer Versuch ($attempt von $MAX_ATTEMPTS) nach $WAIT Sekunden"
+            ./gradlew --stop || true
+            sleep "$WAIT"
+          done
+          exit 1
       - name: APK bereitstellen
         uses: actions/upload-artifact@v7
         with:
@@ -98,3 +100,4 @@ jobs:
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 3
+          
