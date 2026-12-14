@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
+import { MediaImagePreview } from '../components/EditedImage';
 import { MediaInfo } from '../components/MediaInfo';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { COLOR_TAG_HEX } from '../config/colorTags';
@@ -17,6 +18,7 @@ import {
   setHidden,
   setRating,
 } from '../db/projectsRepository';
+import { isDefaultImageEdit, parseImageEdit } from '../editor/editState';
 import { useNavigation } from '../navigation/NavigationContext';
 import { useTheme } from '../theme/ThemeContext';
 import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
@@ -29,8 +31,8 @@ const CHECK_COLOR = '#FFFFFF';
 export function ViewerScreen(): ReactElement {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const { params, pop } = useNavigation();
-  const { height } = useWindowDimensions();
+  const { params, pop, push } = useNavigation();
+  const { height, width } = useWindowDimensions();
   const mediaId = params['id'];
 
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
@@ -178,14 +180,18 @@ export function ViewerScreen(): ReactElement {
   };
 
   const imageHeight = Math.round(height * 0.42);
+  const imageWidth = Math.max(1, Math.round(width) - 32);
+  const isEditedImage =
+    item.kind === 'image' && item.editState !== null && !isDefaultImageEdit(parseImageEdit(item.editState));
 
   return (
     <ScreenContainer title={item.filename}>
       {item.kind === 'image' && item.fileUri !== null ? (
-        <Image
-          source={{ uri: item.fileUri }}
-          style={[styles.image, { height: imageHeight, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
-          resizeMode="contain"
+        <MediaImagePreview
+          uri={item.fileUri}
+          editState={item.editState}
+          width={imageWidth}
+          height={imageHeight}
           accessibilityLabel={item.filename}
         />
       ) : (
@@ -202,6 +208,7 @@ export function ViewerScreen(): ReactElement {
         </AppText>
       ) : null}
       {item.hidden ? <AppText tone="warning">{t('viewer.hiddenNotice')}</AppText> : null}
+      {isEditedImage ? <AppText variant="caption">{t('viewer.editedNotice')}</AppText> : null}
 
       <View style={styles.section}>
         <AppText variant="heading">{t('viewer.rating')}</AppText>
@@ -302,6 +309,9 @@ export function ViewerScreen(): ReactElement {
       <MediaInfo item={item} />
 
       <View style={styles.section}>
+        {item.kind === 'image' && item.fileUri !== null ? (
+          <AppButton label={t('viewer.edit')} onPress={() => push('editor', { id: item.id })} />
+        ) : null}
         <AppButton label={item.hidden ? t('viewer.unhide') : t('viewer.hide')} variant="secondary" onPress={handleToggleHidden} />
         <AppButton label={t('viewer.delete')} variant="danger" onPress={handleDelete} />
       </View>
@@ -312,7 +322,6 @@ export function ViewerScreen(): ReactElement {
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   centerText: { textAlign: 'center' },
-  image: { width: '100%' },
   mediaPlaceholder: { width: '100%', alignItems: 'center', justifyContent: 'center', padding: 24 },
   section: { gap: 10 },
   row: { flexDirection: 'row', gap: 4, alignItems: 'center' },
