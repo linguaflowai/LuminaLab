@@ -53,24 +53,27 @@ jobs:
       - name: Foojay-Plugin entfernen
         run: |
           FILE=node_modules/@react-native/gradle-plugin/settings.gradle.kts
-          if [ -f "$FILE" ]; then
-            sed -i '/foojay/d' "$FILE"
+          if [ ! -f "$FILE" ]; then
+            echo "Datei fehlt: $FILE"
+            exit 1
           fi
+          sed -i '/foojay/d' "$FILE"
       - name: APK bauen
         working-directory: android
         run: |
-          cat << 'EOF' > init.gradle
+          MIRROR_HOST="https://googleapis.com"
+          cat << EOF > init.gradle
           allprojects {
             buildscript {
               repositories.all { repo ->
                 if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
-                  repo.setUrl("https://googleapis.com")
+                  repo.setUrl("https://${MIRROR_HOST}/maven2")
                 }
               }
             }
             repositories.all { repo ->
               if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
-                repo.setUrl("https://googleapis.com")
+                repo.setUrl("https://${MIRROR_HOST}/maven2")
               }
             }
           }
@@ -95,4 +98,3 @@ jobs:
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 3
-          
