@@ -273,7 +273,9 @@
     "deleteTitle": "Xóa phương tiện này?",
     "deleteMessage": "Phương tiện và tệp cục bộ của nó sẽ bị xóa khỏi LuminaLab. Bản gốc trong thư viện thiết bị hoặc Google Photos của bạn vẫn được giữ nguyên.",
     "saveFailed": "Không thể lưu thay đổi.",
-    "info": "Chi tiết"
+    "info": "Chi tiết",
+    "edit": "Chỉnh sửa",
+    "editedNotice": "Chế độ xem đã chỉnh sửa. Tệp gốc vẫn được giữ nguyên."
   },
   "share": {
     "title": "Chia sẻ và cộng tác",
@@ -306,5 +308,34 @@
     "exposure": "Thời gian phơi sáng",
     "iso": "ISO",
     "focal": "Tiêu cự"
+  },
+  "editor": {
+    "title": "Chỉnh sửa ảnh",
+    "unavailable": "Không thể chỉnh sửa ảnh này.",
+    "loadFailed": "Không thể tải ảnh.",
+    "previewLabel": "Xem trước {{name}}",
+    "brightness": "Độ sáng",
+    "contrast": "Độ tương phản",
+    "saturation": "Độ bão hòa",
+    "rotation": "Xoay",
+    "rotateLeft": "Xoay trái",
+    "rotateRight": "Xoay phải",
+    "aspect": "Cắt ảnh",
+    "aspects": {
+      "original": "Gốc",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Lưu chỉnh sửa",
+    "saved": "Đã lưu chỉnh sửa. Tệp gốc vẫn được giữ nguyên.",
+    "saveFailed": "Không thể lưu chỉnh sửa.",
+    "exportCopy": "Xuất thành ảnh mới",
+    "exporting": "Đang xuất...",
+    "exportHint": "Tạo một tệp JPEG mới trong thư viện ảnh của bạn với các chỉnh sửa đã áp dụng.",
+    "exported": "Một ảnh mới đã được thêm vào thư viện của bạn.",
+    "exportFailed": "Không thể xuất ảnh."
   }
 }

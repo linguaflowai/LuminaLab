@@ -273,7 +273,9 @@
     "deleteTitle": "Hapus media ini?",
     "deleteMessage": "Media dan file lokalnya akan dihapus dari LuminaLab. File asli di galeri perangkat atau Google Foto Anda tidak akan berubah.",
     "saveFailed": "Perubahan tidak dapat disimpan.",
-    "info": "Detail"
+    "info": "Detail",
+    "edit": "Sunting",
+    "editedNotice": "Tampilan telah disunting. File asli tidak berubah."
   },
   "share": {
     "title": "Berbagi dan Kolaborasi",
@@ -306,5 +308,34 @@
     "exposure": "Waktu pajanan",
     "iso": "ISO",
     "focal": "Panjang fokus"
+  },
+  "editor": {
+    "title": "Sunting gambar",
+    "unavailable": "Gambar ini tidak dapat disunting.",
+    "loadFailed": "Gagal memuat gambar.",
+    "previewLabel": "Pratinjau {{name}}",
+    "brightness": "Kecerahan",
+    "contrast": "Kontras",
+    "saturation": "Saturasi",
+    "rotation": "Rotasi",
+    "rotateLeft": "Putar ke kiri",
+    "rotateRight": "Putar ke kanan",
+    "aspect": "Rasio aspek",
+    "aspects": {
+      "original": "Asli",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Simpan suntingan",
+    "saved": "Suntingan disimpan. File asli tidak berubah.",
+    "saveFailed": "Gagal menyimpan suntingan.",
+    "exportCopy": "Ekspor sebagai gambar baru",
+    "exporting": "Mengekspor...",
+    "exportHint": "Membuat JPEG baru di pustaka Anda dengan suntingan yang diterapkan.",
+    "exported": "Gambar baru dengan suntingan telah ditambahkan ke pustaka Anda.",
+    "exportFailed": "Gagal mengekspor gambar."
   }
 }
