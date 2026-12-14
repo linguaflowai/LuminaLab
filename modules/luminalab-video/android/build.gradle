@@ -1,1 +1,27 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
 
+group = 'expo.modules.luminalabvideo'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.luminalabvideo"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+  lint {
+    abortOnError = false
+  }
+}
+
+// Muss zur Media3-Version von expo-video passen (SDK 57: 1.9.1), sonst kann die Wiedergabe abstuerzen.
+// Bei Bedarf in android/gradle.properties mit luminalabMedia3Version=... ueberschreiben.
+def media3Version = project.findProperty("luminalabMedia3Version") ?: "1.9.1"
+
+dependencies {
+  implementation "androidx.media3:media3-transformer:${media3Version}"
+  implementation "androidx.media3:media3-common:${media3Version}"
+}
