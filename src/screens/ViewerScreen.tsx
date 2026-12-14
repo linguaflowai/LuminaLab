@@ -9,6 +9,7 @@ import { AppTextInput } from '../components/AppTextInput';
 import { MediaImagePreview } from '../components/MediaImagePreview';
 import { MediaInfo } from '../components/MediaInfo';
 import { ScreenContainer } from '../components/ScreenContainer';
+import { VideoPlayerView } from '../components/VideoPlayerView';
 import { ZoomImageModal } from '../components/ZoomImageModal';
 import { COLOR_TAG_HEX } from '../config/colorTags';
 import {
@@ -219,11 +220,13 @@ export function ViewerScreen(): ReactElement {
             onClose={() => setZoomVisible(false)}
           />
         </View>
+      ) : item.kind === 'video' && item.fileUri !== null ? (
+        <VideoPlayerView uri={item.fileUri} width={imageWidth} height={imageHeight} accessibilityLabel={item.filename} />
       ) : (
         <View
           style={[styles.mediaPlaceholder, { height: imageHeight, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
         >
-          <AppText style={styles.centerText}>{item.fileUri === null ? t('gallery.missingFile') : t('viewer.videoSoon')}</AppText>
+          <AppText style={styles.centerText}>{t('gallery.missingFile')}</AppText>
         </View>
       )}
 

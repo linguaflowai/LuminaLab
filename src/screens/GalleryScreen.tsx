@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '../components/AppText';
 import { IconButton, type IconName } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
+import { VideoThumbnail } from '../components/VideoThumbnail';
 import { APP_INFO } from '../config/appInfo';
 import { COLOR_TAG_HEX } from '../config/colorTags';
 import { addMediaItems, listTags, queryMedia } from '../db/projectsRepository';
@@ -137,6 +138,9 @@ const MediaTile = memo(function MediaTile({
           </AppText>
         </View>
       )}
+      {item.kind === 'video' && item.fileUri !== null ? (
+        <VideoThumbnail uri={item.fileUri} style={StyleSheet.absoluteFill} />
+      ) : null}
       {item.kind === 'video' ? (
         <View style={[styles.badge, styles.badgeTopRight]}>
           <AppText variant="caption" style={styles.badgeText}>
