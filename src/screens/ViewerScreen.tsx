@@ -22,6 +22,7 @@ import {
   setRating,
 } from '../db/projectsRepository';
 import { isDefaultImageEdit, parseImageEdit } from '../editor/editState';
+import { isVideoTrimAvailable } from '../../modules/luminalab-video';
 import { useNavigation } from '../navigation/NavigationContext';
 import { useTheme } from '../theme/ThemeContext';
 import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
@@ -339,6 +340,9 @@ export function ViewerScreen(): ReactElement {
       <View style={styles.section}>
         {item.kind === 'image' && item.fileUri !== null ? (
           <AppButton label={t('viewer.edit')} onPress={() => push('editor', { id: item.id })} />
+        ) : null}
+        {item.kind === 'video' && item.fileUri !== null && isVideoTrimAvailable ? (
+          <AppButton label={t('viewer.trim')} onPress={() => push('videoTrim', { id: item.id })} />
         ) : null}
         <AppButton label={item.hidden ? t('viewer.unhide') : t('viewer.hide')} variant="secondary" onPress={handleToggleHidden} />
         <AppButton label={t('viewer.delete')} variant="danger" onPress={handleDelete} />
