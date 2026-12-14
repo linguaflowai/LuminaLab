@@ -78,6 +78,19 @@ export async function writeBytesToProject(projectId: string, filename: string, b
   return file.uri;
 }
 
+/** Liefert den Zielpfad fuer eine neue Datei im Medienordner des Projekts; eine vorhandene Datei gleichen Namens wird entfernt. */
+export function newProjectFileUri(projectId: string, filename: string): string {
+  const directory = projectDirectory(projectId);
+  if (!directory.exists) {
+    directory.create({ intermediates: true });
+  }
+  const file = new File(directory, filename);
+  if (file.exists) {
+    file.delete();
+  }
+  return file.uri;
+}
+
 /** Liest eine Datei als Base64-Text (fuer die KI-Analyse). */
 export async function readFileBase64(uri: string): Promise<{ base64: string; size: number }> {
   const file = new File(uri);
