@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import { AppButton } from '../components/AppButton';
@@ -8,6 +9,7 @@ import { AppTextInput } from '../components/AppTextInput';
 import { MediaImagePreview } from '../components/MediaImagePreview';
 import { MediaInfo } from '../components/MediaInfo';
 import { ScreenContainer } from '../components/ScreenContainer';
+import { ZoomImageModal } from '../components/ZoomImageModal';
 import { COLOR_TAG_HEX } from '../config/colorTags';
 import {
   addTag,
@@ -38,6 +40,7 @@ export function ViewerScreen(): ReactElement {
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
   const [keywordInput, setKeywordInput] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
+  const [zoomVisible, setZoomVisible] = useState(false);
   const busyRef = useRef(false);
 
   useEffect(() => {
@@ -66,7 +69,6 @@ export function ViewerScreen(): ReactElement {
     setState((prev) => (prev.status === 'ready' ? { status: 'ready', item: { ...prev.item, ...patch } } : prev));
   }, []);
 
-  /** Fuehrt eine Datenbankaenderung genau einmal gleichzeitig aus und meldet Fehler. */
   const runChange = useCallback(
     async (action: () => Promise<void>, onSuccess: () => void): Promise<void> => {
       if (busyRef.current) {
@@ -178,8 +180,7 @@ export function ViewerScreen(): ReactElement {
       },
     ]);
   };
-
-  const imageHeight = Math.round(height * 0.42);
+    const imageHeight = Math.round(height * 0.42);
   const imageWidth = Math.max(1, Math.round(width) - 32);
   const isEditedImage =
     item.kind === 'image' && item.editState !== null && !isDefaultImageEdit(parseImageEdit(item.editState));
@@ -187,13 +188,36 @@ export function ViewerScreen(): ReactElement {
   return (
     <ScreenContainer title={item.filename}>
       {item.kind === 'image' && item.fileUri !== null ? (
-        <MediaImagePreview
-          uri={item.fileUri}
-          editState={item.editState}
-          width={imageWidth}
-          height={imageHeight}
-          accessibilityLabel={item.filename}
-        />
+        <View style={{ width: imageWidth, height: imageHeight, alignSelf: 'center' }}>
+          <MediaImagePreview
+            uri={item.fileUri}
+            editState={item.editState}
+            width={imageWidth}
+            height={imageHeight}
+            accessibilityLabel={item.filename}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={item.filename}
+            onPress={() => setZoomVisible(true)}
+            style={StyleSheet.absoluteFill}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={item.filename}
+            onPress={() => setZoomVisible(true)}
+            style={styles.zoomBadge}
+            hitSlop={12}
+          >
+            <Ionicons name="expand-outline" size={22} color="#FFFFFF" />
+          </Pressable>
+          <ZoomImageModal
+            visible={zoomVisible}
+            imageUri={item.fileUri}
+            accessibilityLabel={item.filename}
+            onClose={() => setZoomVisible(false)}
+          />
+        </View>
       ) : (
         <View
           style={[styles.mediaPlaceholder, { height: imageHeight, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
@@ -323,6 +347,14 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   centerText: { textAlign: 'center' },
   mediaPlaceholder: { width: '100%', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  zoomBadge: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    backgroundColor: 'rgba(15, 15, 25, 0.72)',
+    borderRadius: 20,
+    padding: 8,
+  },
   section: { gap: 10 },
   row: { flexDirection: 'row', gap: 4, alignItems: 'center' },
   wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
