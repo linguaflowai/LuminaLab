@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import {
   ActivityIndicator,
+  AppState,
   FlatList,
   Image,
   Pressable,
@@ -23,7 +24,7 @@ import { COLOR_TAG_HEX } from '../config/colorTags';
 import { addMediaItems, listTags, queryMedia } from '../db/projectsRepository';
 import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
-import { pickFromGallery } from '../services/devicePicker';
+import { importSharedMedia, pickFromGallery } from '../services/devicePicker';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import { getGalleryQuery, setGalleryQuery } from '../state/galleryState';
 import { useTheme } from '../theme/ThemeContext';
@@ -62,7 +63,6 @@ interface ChipProps {
   selected: boolean;
   onPress: () => void;
   dotColor?: string;
-  /** Mit Symbol zeigt nur die gewaehlte Schaltflaeche zusaetzlich ihren Text. */
   icon?: IconName;
 }
 
@@ -165,7 +165,6 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
-
 export function GalleryScreen(): ReactElement {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -182,6 +181,7 @@ export function GalleryScreen(): ReactElement {
 
   const queryRef = useRef(query);
   const requestRef = useRef(0);
+  const shareLockRef = useRef(false);
 
   const load = useCallback(async (next: GalleryQuery): Promise<void> => {
     const requestId = requestRef.current + 1;
@@ -212,13 +212,41 @@ export function GalleryScreen(): ReactElement {
     void load(queryRef.current);
   }, [load]);
 
+  const checkSharedIncoming = useCallback(async (): Promise<void> => {
+    if (shareLockRef.current) {
+      return;
+    }
+    shareLockRef.current = true;
+    try {
+      const shared = await importSharedMedia(LIBRARY_ID);
+      if (shared.length > 0) {
+        await addMediaItems(LIBRARY_ID, shared);
+        setNotice(t('gallery.deviceAdded', { count: shared.length }));
+        refresh();
+      }
+    } catch {
+      setNotice(t('gallery.deviceFailed'));
+    } finally {
+      shareLockRef.current = false;
+    }
+  }, [refresh, t]);
+
   useEffect(() => {
     queryRef.current = query;
     setGalleryQuery(query);
     void load(query);
   }, [query, load]);
 
-  // Traegt das Aufnahmedatum fuer aeltere Medien einmalig nach und laedt die Liste danach neu.
+  useEffect(() => {
+    void checkSharedIncoming();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void checkSharedIncoming();
+      }
+    });
+    return () => sub.remove();
+  }, [checkSharedIncoming]);
+
   useEffect(() => {
     let active = true;
     backfillTakenAt()
@@ -259,8 +287,7 @@ export function GalleryScreen(): ReactElement {
       setDeviceBusy(false);
     }
   };
-
-  const selectFilter = (filter: GalleryFilter): void => {
+    const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
   };
@@ -418,9 +445,7 @@ export function GalleryScreen(): ReactElement {
       />
     </ScreenContainer>
   );
-}
-
-const styles = StyleSheet.create({
+}const styles = StyleSheet.create({
   flex: { flex: 1 },
   brandRow: {
     flexDirection: 'row',
@@ -483,3 +508,4 @@ const styles = StyleSheet.create({
   loader: { marginTop: 32 },
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
+
