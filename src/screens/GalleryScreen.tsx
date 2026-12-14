@@ -237,15 +237,21 @@ export function GalleryScreen(): ReactElement {
     void load(query);
   }, [query, load]);
 
-  useEffect(() => {
-    void checkSharedIncoming();
+    useEffect(() => {
+    const triggerCheck = (): void => {
+      setTimeout(() => {
+        void checkSharedIncoming();
+      }, 450);
+    };
+    triggerCheck();
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
-        void checkSharedIncoming();
+        triggerCheck();
       }
     });
     return () => sub.remove();
   }, [checkSharedIncoming]);
+
 
   useEffect(() => {
     let active = true;
