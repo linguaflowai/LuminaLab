@@ -273,7 +273,9 @@
     "deleteTitle": "Izbrisati ovaj medijski sadržaj?",
     "deleteMessage": "Medijski sadržaj i njegova lokalna datoteka bit će uklonjeni iz aplikacije LuminaLab. Tvoj izvornik u galeriji uređaja ili na Google fotografijama ostat će nepromijenjen.",
     "saveFailed": "Promjena nije spremljena.",
-    "info": "Detalji"
+    "info": "Detalji",
+    "edit": "Uredi",
+    "editedNotice": "Uređeni prikaz. Izvorna datoteka ostaje nepromijenjena."
   },
   "share": {
     "title": "Dijeljenje i suradnja",
@@ -306,5 +308,34 @@
     "exposure": "Vrijeme ekspozicije",
     "iso": "ISO",
     "focal": "Žarišna duljina"
+  },
+  "editor": {
+    "title": "Uredi sliku",
+    "unavailable": "Ovu sliku nije moguće urediti.",
+    "loadFailed": "Sliku nije bilo moguće učitati.",
+    "previewLabel": "Pregled: {{name}}",
+    "brightness": "Svjetlina",
+    "contrast": "Kontrast",
+    "saturation": "Zasićenost",
+    "rotation": "Rotacija",
+    "rotateLeft": "Rotiraj ulijevo",
+    "rotateRight": "Rotiraj udesno",
+    "aspect": "Izrezivanje",
+    "aspects": {
+      "original": "Izvorno",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Spremi promjene",
+    "saved": "Promjene su spremljene. Izvorna datoteka ostaje nepromijenjena.",
+    "saveFailed": "Promjene nije bilo moguće spremiti.",
+    "exportCopy": "Izvezi kao novu sliku",
+    "exporting": "Izvoz u tijeku...",
+    "exportHint": "Stvara novu JPEG datoteku u vašoj galeriji s primijenjenim izmjenama.",
+    "exported": "Nova slika s primijenjenim izmjenama dodana je u vašu galeriju.",
+    "exportFailed": "Sliku nije bilo moguće izvesti."
   }
 }

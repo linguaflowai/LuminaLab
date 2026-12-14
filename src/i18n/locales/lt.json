@@ -273,7 +273,9 @@
     "deleteTitle": "Ištrinti šį failą?",
     "deleteMessage": "Failas ir jo vietinė kopija bus pašalinti iš „LuminaLab“. Jūsų originalas įrenginio galerijoje arba „Google“ nuotraukose liks nepakeistas.",
     "saveFailed": "Nepavyko išsaugoti pakeitimų.",
-    "info": "Išsami informacija"
+    "info": "Išsami informacija",
+    "edit": "Redaguoti",
+    "editedNotice": "Redaguotas vaizdas. Originalus failas lieka nepakeistas."
   },
   "share": {
     "title": "Bendrinimas ir bendradarbiavimas",
@@ -306,5 +308,34 @@
     "exposure": "Išlaikymas",
     "iso": "ISO",
     "focal": "Židinio nuotolis"
+  },
+  "editor": {
+    "title": "Redaguoti nuotrauką",
+    "unavailable": "Šio vaizdo redaguoti negalima.",
+    "loadFailed": "Nepavyko įkelti vaizdo.",
+    "previewLabel": "{{name}} peržiūra",
+    "brightness": "Šviesumas",
+    "contrast": "Kontrastas",
+    "saturation": "Sodrumas",
+    "rotation": "Pasukimas",
+    "rotateLeft": "Pasukti kairėn",
+    "rotateRight": "Pasukti dešinėn",
+    "aspect": "Apkirpimas",
+    "aspects": {
+      "original": "Originalus",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Išsaugoti pakeitimus",
+    "saved": "Pakeitimai išsaugoti. Originalus failas lieka nepakeistas.",
+    "saveFailed": "Nepavyko išsaugoti pakeitimų.",
+    "exportCopy": "Eksportuoti kaip naują vaizdą",
+    "exporting": "Eksportuojama...",
+    "exportHint": "Sukuriamas naujas JPEG failas jūsų galerijoje su pritaikytais pakeitimais.",
+    "exported": "Naujas redaguotas vaizdas pridėtas prie jūsų galerijos.",
+    "exportFailed": "Nepavyko eksportuoti vaizdo."
   }
 }

@@ -273,7 +273,9 @@
     "deleteTitle": "Eyða þessum miðli?",
     "deleteMessage": "Miðlinum og staðbundinni skrá hans verður eytt úr LuminaLab. Upprunalega skráin þín í myndasafni tækisins eða í Google Myndum verður óbreytt.",
     "saveFailed": "Ekki tókst að vista breytinguna.",
-    "info": "Upplýsingar"
+    "info": "Upplýsingar",
+    "edit": "Breyta",
+    "editedNotice": "Breytt mynd. Upprunalega skráin helst óbreytt."
   },
   "share": {
     "title": "Deiling og samvinna",
@@ -306,5 +308,34 @@
     "exposure": "Lýsingartími",
     "iso": "ISO",
     "focal": "Brennivídd"
+  },
+  "editor": {
+    "title": "Breyta mynd",
+    "unavailable": "Ekki er hægt að breyta þessari mynd.",
+    "loadFailed": "Ekki tókst að hlaða myndinni.",
+    "previewLabel": "Forskoðun á {{name}}",
+    "brightness": "Birtustig",
+    "contrast": "Birtuskil",
+    "saturation": "Litmettun",
+    "rotation": "Snúningur",
+    "rotateLeft": "Snúa til vinstri",
+    "rotateRight": "Snúa til hægri",
+    "aspect": "Hlutfall",
+    "aspects": {
+      "original": "Upprunalegt",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Vista breytingar",
+    "saved": "Breytingar vistaðar. Upprunalega skráin helst óbreytt.",
+    "saveFailed": "Ekki tókst að vista breytingarnar.",
+    "exportCopy": "Flytja út sem nýja mynd",
+    "exporting": "Flytur út...",
+    "exportHint": "Býr til nýja JPEG-mynd í myndasafninu þínu með breytingunum.",
+    "exported": "Ný mynd með breytingunum hefur verið vistuð í myndasafnið.",
+    "exportFailed": "Ekki tókst að flytja út myndina."
   }
 }

@@ -273,7 +273,9 @@
     "deleteTitle": "Vols eliminar aquest element multimèdia?",
     "deleteMessage": "L'element multimèdia i el seu fitxer local s'eliminaran de LuminaLab. L'original a la galeria del dispositiu o a Google Fotos romandrà inalterat.",
     "saveFailed": "No s'ha pogut desar el canvi.",
-    "info": "Detalls"
+    "info": "Detalls",
+    "edit": "Edita",
+    "editedNotice": "Vista editada. El fitxer original no es modifica."
   },
   "share": {
     "title": "Compartir i col·laboració",
@@ -306,5 +308,34 @@
     "exposure": "Temps d'exposició",
     "iso": "ISO",
     "focal": "Distància focal"
+  },
+  "editor": {
+    "title": "Edita la imatge",
+    "unavailable": "Aquesta imatge no es pot editar.",
+    "loadFailed": "No s'ha pogut carregar la imatge.",
+    "previewLabel": "Previsualització de {{name}}",
+    "brightness": "Brillantor",
+    "contrast": "Contrast",
+    "saturation": "Saturació",
+    "rotation": "Rotació",
+    "rotateLeft": "Gira a l'esquerra",
+    "rotateRight": "Gira a la dreta",
+    "aspect": "Retall",
+    "aspects": {
+      "original": "Original",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Desa els canvis",
+    "saved": "Canvis desats. El fitxer original no es modifica.",
+    "saveFailed": "No s'han pogut desar els canvis.",
+    "exportCopy": "Exporta com a imatge nova",
+    "exporting": "S'està exportant...",
+    "exportHint": "Crea un fitxer JPEG nou a la teva biblioteca amb els canvis aplicats.",
+    "exported": "S'ha afegit una imatge nova amb els canvis a la teva biblioteca.",
+    "exportFailed": "No s'ha pogut exportar la imatge."
   }
 }

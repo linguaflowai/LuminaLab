@@ -273,7 +273,9 @@
     "deleteTitle": "Kas kustutada see meedium?",
     "deleteMessage": "Meedium ja selle kohalik fail eemaldatakse rakendusest LuminaLab. Sinu originaal seadme galeriis või Google Photos jääb muutmata.",
     "saveFailed": "Muudatuse salvestamine ebaõnnestus.",
-    "info": "Üksikasjad"
+    "info": "Üksikasjad",
+    "edit": "Muuda",
+    "editedNotice": "Muudetud vaade. Algne fail jääb muutmata."
   },
   "share": {
     "title": "Jagamine ja koostöö",
@@ -306,5 +308,34 @@
     "exposure": "Säriaeg",
     "iso": "ISO",
     "focal": "Fookuskaugus"
+  },
+  "editor": {
+    "title": "Muuda pilti",
+    "unavailable": "Seda pilti ei saa muuta.",
+    "loadFailed": "Pildi laadimine ebaõnnestus.",
+    "previewLabel": "{{name}} eelvaade",
+    "brightness": "Heledus",
+    "contrast": "Kontrast",
+    "saturation": "Küllastus",
+    "rotation": "Pööramine",
+    "rotateLeft": "Pööra vasakule",
+    "rotateRight": "Pööra paremale",
+    "aspect": "Kärpimine",
+    "aspects": {
+      "original": "Originaal",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Salvesta muudatused",
+    "saved": "Muudatused on salvestatud. Algne fail jääb muutmata.",
+    "saveFailed": "Muudatuste salvestamine ebaõnnestus.",
+    "exportCopy": "Ekspordi uue pildina",
+    "exporting": "Eksportimine...",
+    "exportHint": "Loob sinu meediateeki uue JPEG-faili koos tehtud muudatustega.",
+    "exported": "Muudatustega uus pilt on sinu meediateeki lisatud.",
+    "exportFailed": "Pildi eksportimine ebaõnnestus."
   }
 }

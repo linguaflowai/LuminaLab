@@ -273,7 +273,9 @@
     "deleteTitle": "Të fshihet kjo media?",
     "deleteMessage": "Media dhe skedari i saj lokal do të hiqen nga LuminaLab. Origjinali yt në galerinë e pajisjes ose në Google Photos do të mbetet i pandryshuar.",
     "saveFailed": "Ndryshimi nuk mund të ruhej.",
-    "info": "Detajet"
+    "info": "Detajet",
+    "edit": "Edito",
+    "editedNotice": "Pamje e modifikuar. Skedari origjinal mbetet i pandryshuar."
   },
   "share": {
     "title": "Ndaj dhe bashkëpuno",
@@ -306,5 +308,34 @@
     "exposure": "Koha e ekspozimit",
     "iso": "ISO",
     "focal": "Gjatësia fokale"
+  },
+  "editor": {
+    "title": "Edito imazhin",
+    "unavailable": "Ky imazh nuk mund të editohet.",
+    "loadFailed": "Imazhi nuk mund të ngarkohej.",
+    "previewLabel": "Parapamja e {{name}}",
+    "brightness": "Ndriçimi",
+    "contrast": "Kontrasti",
+    "saturation": "Ngopja",
+    "rotation": "Rrotullimi",
+    "rotateLeft": "Rrotullo majtas",
+    "rotateRight": "Rrotullo djathtas",
+    "aspect": "Pritja",
+    "aspects": {
+      "original": "Origjinale",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Ruaj editimin",
+    "saved": "Editimi u ruajt. Skedari origjinal mbetet i pandryshuar.",
+    "saveFailed": "Editimi nuk mund të ruhej.",
+    "exportCopy": "Eksporto si imazh të ri",
+    "exporting": "Po eksportohet...",
+    "exportHint": "Krijon një JPEG të ri në bibliotekën tuaj me editimet e aplikuara.",
+    "exported": "Një imazh i ri me editimet u shtua në bibliotekën tuaj.",
+    "exportFailed": "Imazhi nuk mund të eksportohej."
   }
 }

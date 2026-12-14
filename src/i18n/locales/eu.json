@@ -273,7 +273,9 @@
     "deleteTitle": "Eduki hau ezabatu?",
     "deleteMessage": "Edukia eta bere tokiko fitxategia LuminaLab-etik kenduko dira. Zure jatorrizko fitxategia gailuaren galerian edo Google Argazkietan aldatu gabe geratuko da.",
     "saveFailed": "Ezin izan da aldaketa gorde.",
-    "info": "Xehetasunak"
+    "info": "Xehetasunak",
+    "edit": "Editatu",
+    "editedNotice": "Ikuspegi editatua. Jatorrizko fitxategia ez da aldatuko."
   },
   "share": {
     "title": "Partekatu eta lankidetzan aritu",
@@ -306,5 +308,34 @@
     "exposure": "Esposizio-denbora",
     "iso": "ISO",
     "focal": "Foku-distantzia"
+  },
+  "editor": {
+    "title": "Editatu irudia",
+    "unavailable": "Ezin da irudi hau editatu.",
+    "loadFailed": "Ezin izan da irudia kargatu.",
+    "previewLabel": "{{name}}-ren aurrebista",
+    "brightness": "Distira",
+    "contrast": "Kontrastea",
+    "saturation": "Saturazioa",
+    "rotation": "Biraketa",
+    "rotateLeft": "Biratu ezkerrera",
+    "rotateRight": "Biratu eskuinera",
+    "aspect": "Mozketa",
+    "aspects": {
+      "original": "Jatorrizkoa",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Gorde aldaketak",
+    "saved": "Aldaketak gordeta. Jatorrizko fitxategia ez da aldatuko.",
+    "saveFailed": "Ezin izan dira aldaketak gorde.",
+    "exportCopy": "Esportatu irudi berri gisa",
+    "exporting": "Esportatzen...",
+    "exportHint": "JPEG berri bat sortuko du zure galerian, egindako aldaketekin.",
+    "exported": "Aldaketak dituen irudi berri bat gehitu da zure galerian.",
+    "exportFailed": "Ezin izan da irudia esportatu."
   }
 }

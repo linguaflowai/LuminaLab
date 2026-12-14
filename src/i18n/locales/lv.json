@@ -273,7 +273,9 @@
     "deleteTitle": "Dzēst šo failu?",
     "deleteMessage": "Fails un tā lokālā datne tiks noņemta no LuminaLab. Oriģināls ierīces galerijā vai Google Fotos paliks nemainīgs.",
     "saveFailed": "Izmaiņas neizdevās saglabāt.",
-    "info": "Informācija"
+    "info": "Informācija",
+    "edit": "Rediģēt",
+    "editedNotice": "Rediģēts skats. Oriģinālais fails paliek nemainīts."
   },
   "share": {
     "title": "Kopīgošana un sadarbība",
@@ -306,5 +308,34 @@
     "exposure": "Ekspozīcijas laiks",
     "iso": "ISO",
     "focal": "Fokusa attālums"
+  },
+  "editor": {
+    "title": "Rediģēt attēlu",
+    "unavailable": "Šo attēlu nevar rediģēt.",
+    "loadFailed": "Attēlu neizdevās ielādēt.",
+    "previewLabel": "{{name}} priekšskatījums",
+    "brightness": "Spilgtums",
+    "contrast": "Kontrasts",
+    "saturation": "Piesātinājums",
+    "rotation": "Pagriešana",
+    "rotateLeft": "Pagriezt pa kreisi",
+    "rotateRight": "Pagriezt pa labi",
+    "aspect": "Apgriešana",
+    "aspects": {
+      "original": "Oriģināls",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Saglabāt izmaiņas",
+    "saved": "Izmaiņas saglabātas. Oriģinālais fails paliek nemainīts.",
+    "saveFailed": "Izmaiņas neizdevās saglabāt.",
+    "exportCopy": "Eksportēt kā jaunu attēlu",
+    "exporting": "Eksportē...",
+    "exportHint": "Izveido jaunu JPEG failu tavā galerijā ar veiktajām izmaiņām.",
+    "exported": "Jauns attēls ar veiktajām izmaiņām ir pievienots tavai galerijai.",
+    "exportFailed": "Attēlu neizdevās eksportēt."
   }
 }
