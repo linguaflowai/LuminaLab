@@ -14,6 +14,7 @@ export type ScreenName =
   | 'gallery'
   | 'viewer'
   | 'editor'
+  | 'videoTrim'
   | 'settings'
   | 'themeEditor'
   | 'language'

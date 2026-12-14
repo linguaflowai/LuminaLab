@@ -6,6 +6,7 @@ import { LanguageScreen } from '../screens/LanguageScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { ShareScreen } from '../screens/ShareScreen';
 import { ThemeEditorScreen } from '../screens/ThemeEditorScreen';
+import { VideoTrimScreen } from '../screens/VideoTrimScreen';
 import { ViewerScreen } from '../screens/ViewerScreen';
 import { useNavigation, type ScreenName } from './NavigationContext';
 
@@ -13,6 +14,7 @@ const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
   gallery: GalleryScreen,
   viewer: ViewerScreen,
   editor: EditorScreen,
+  videoTrim: VideoTrimScreen,
   settings: SettingsScreen,
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,
