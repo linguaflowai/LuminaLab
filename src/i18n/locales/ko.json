@@ -273,7 +273,9 @@
     "deleteTitle": "이 미디어를 삭제하시겠습니까?",
     "deleteMessage": "미디어와 로컬 파일이 LuminaLab에서 제거됩니다. 기기 갤러리 또는 Google 포토의 원본은 변경되지 않습니다.",
     "saveFailed": "변경 사항을 저장하지 못했습니다.",
-    "info": "세부 정보"
+    "info": "세부 정보",
+    "edit": "편집",
+    "editedNotice": "편집된 보기입니다. 원본 파일은 변경되지 않습니다."
   },
   "share": {
     "title": "공유 및 공동 작업",
@@ -306,5 +308,34 @@
     "exposure": "노출 시간",
     "iso": "ISO",
     "focal": "초점 거리"
+  },
+  "editor": {
+    "title": "이미지 편집",
+    "unavailable": "이 이미지는 편집할 수 없습니다.",
+    "loadFailed": "이미지를 불러올 수 없습니다.",
+    "previewLabel": "{{name}} 미리보기",
+    "brightness": "밝기",
+    "contrast": "대비",
+    "saturation": "채도",
+    "rotation": "회전",
+    "rotateLeft": "왼쪽으로 회전",
+    "rotateRight": "오른쪽으로 회전",
+    "aspect": "자르기",
+    "aspects": {
+      "original": "원본",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "편집 내용 저장",
+    "saved": "편집 내용이 저장되었습니다. 원본 파일은 변경되지 않습니다.",
+    "saveFailed": "편집 내용을 저장할 수 없습니다.",
+    "exportCopy": "새 이미지로 내보내기",
+    "exporting": "내보내는 중...",
+    "exportHint": "편집 내용이 적용된 새 JPEG 파일을 보관함에 생성합니다.",
+    "exported": "편집된 새 이미지가 보관함에 추가되었습니다.",
+    "exportFailed": "이미지를 내보낼 수 없습니다."
   }
 }

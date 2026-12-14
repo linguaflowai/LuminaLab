@@ -273,7 +273,9 @@
     "deleteTitle": "删除此媒体？",
     "deleteMessage": "该媒体及其本地文件将从 LuminaLab 中移除。你在设备相册或 Google 相册中的原件将保持不变。",
     "saveFailed": "无法保存更改。",
-    "info": "详细信息"
+    "info": "详细信息",
+    "edit": "编辑",
+    "editedNotice": "已编辑视图。原始文件保持不变。"
   },
   "share": {
     "title": "分享与协作",
@@ -306,5 +308,34 @@
     "exposure": "曝光时间",
     "iso": "ISO",
     "focal": "焦距"
+  },
+  "editor": {
+    "title": "编辑图片",
+    "unavailable": "无法编辑此图片。",
+    "loadFailed": "无法加载图片。",
+    "previewLabel": "{{name}} 的预览",
+    "brightness": "亮度",
+    "contrast": "对比度",
+    "saturation": "饱和度",
+    "rotation": "旋转",
+    "rotateLeft": "向左旋转",
+    "rotateRight": "向右旋转",
+    "aspect": "裁剪",
+    "aspects": {
+      "original": "原始比例",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "保存编辑",
+    "saved": "编辑已保存。原始文件保持不变。",
+    "saveFailed": "无法保存编辑。",
+    "exportCopy": "导出为新图片",
+    "exporting": "正在导出...",
+    "exportHint": "将在你的媒体库中创建一个应用了编辑效果的新 JPEG 图片。",
+    "exported": "已将编辑后的新图片添加至你的媒体库。",
+    "exportFailed": "无法导出图片。"
   }
 }

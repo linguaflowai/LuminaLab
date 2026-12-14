@@ -273,7 +273,9 @@
     "deleteTitle": "Padam media ini?",
     "deleteMessage": "Media dan fail tempatannya akan dialih keluar daripada LuminaLab. Fail asal anda dalam galeri peranti atau Google Foto akan kekal tidak berubah.",
     "saveFailed": "Perubahan gagal disimpan.",
-    "info": "Butiran"
+    "info": "Butiran",
+    "edit": "Sunting",
+    "editedNotice": "Paparan disunting. Fail asal kekal tidak berubah."
   },
   "share": {
     "title": "Perkongsian dan Kerjasama",
@@ -306,5 +308,34 @@
     "exposure": "Masa pendedahan",
     "iso": "ISO",
     "focal": "Panjang fokus"
+  },
+  "editor": {
+    "title": "Sunting imej",
+    "unavailable": "Imej ini tidak boleh disunting.",
+    "loadFailed": "Imej gagal dimuatkan.",
+    "previewLabel": "Pratonton {{name}}",
+    "brightness": "Kecerahan",
+    "contrast": "Kontras",
+    "saturation": "Ketepuan",
+    "rotation": "Putaran",
+    "rotateLeft": "Putar ke kiri",
+    "rotateRight": "Putar ke kanan",
+    "aspect": "Nisbah aspek",
+    "aspects": {
+      "original": "Asal",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Simpan suntingan",
+    "saved": "Suntingan disimpan. Fail asal kekal tidak berubah.",
+    "saveFailed": "Suntingan gagal disimpan.",
+    "exportCopy": "Eksport sebagai imej baharu",
+    "exporting": "Mengeksport...",
+    "exportHint": "Mencipta JPEG baharu dalam pustaka anda dengan suntingan yang telah digunakan.",
+    "exported": "Imej baharu dengan suntingan telah ditambah ke dalam pustaka anda.",
+    "exportFailed": "Imej gagal dieksport."
   }
 }

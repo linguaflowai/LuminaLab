@@ -273,7 +273,9 @@
     "deleteTitle": "Burahin ang media na ito?",
     "deleteMessage": "Ang media at ang lokal na file nito ay aalisin sa LuminaLab. Ang iyong orihinal sa gallery ng device o sa Google Photos ay mananatiling hindi magbabago.",
     "saveFailed": "Hindi na-save ang pagbabago.",
-    "info": "Mga Detalye"
+    "info": "Mga Detalye",
+    "edit": "I-edit",
+    "editedNotice": "Na-edit na view. Ang orihinal na file ay mananatiling hindi nagbabago."
   },
   "share": {
     "title": "Pagbabahagi at Pakikipagtulungan",
@@ -306,5 +308,34 @@
     "exposure": "Exposure",
     "iso": "ISO",
     "focal": "Focal length"
+  },
+  "editor": {
+    "title": "I-edit ang larawan",
+    "unavailable": "Hindi maaaring i-edit ang larawang ito.",
+    "loadFailed": "Hindi ma-load ang larawan.",
+    "previewLabel": "Preview ng {{name}}",
+    "brightness": "Liwanag",
+    "contrast": "Kontrast",
+    "saturation": "Saturation",
+    "rotation": "Pag-ikot",
+    "rotateLeft": "Ikot sa kaliwa",
+    "rotateRight": "Ikot sa kanan",
+    "aspect": "Aspect ratio",
+    "aspects": {
+      "original": "Orihinal",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "I-save ang mga pagbabago",
+    "saved": "Nai-save na ang mga pagbabago. Ang orihinal na file ay mananatiling hindi nagbabago.",
+    "saveFailed": "Hindi na-save ang mga pagbabago.",
+    "exportCopy": "I-export bilang bagong larawan",
+    "exporting": "Nag-e-export...",
+    "exportHint": "Lilikha ng bagong JPEG sa iyong media library na may mga inilapat na pagbabago.",
+    "exported": "Isang bagong larawan na may mga pagbabago ang idinagdag sa iyong media library.",
+    "exportFailed": "Hindi ma-export ang larawan."
   }
 }

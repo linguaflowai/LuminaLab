@@ -273,7 +273,9 @@
     "deleteTitle": "このメディアを削除しますか？",
     "deleteMessage": "メディアとローカルファイルがLuminaLabから削除されます。デバイスのギャラリーやGoogleフォトにある元のファイルは変更されません。",
     "saveFailed": "変更を保存できませんでした。",
-    "info": "詳細"
+    "info": "詳細",
+    "edit": "編集",
+    "editedNotice": "編集済みの表示です。元のファイルは変更されません。"
   },
   "share": {
     "title": "共有と共同作業",
@@ -306,5 +308,34 @@
     "exposure": "露出時間",
     "iso": "ISO感度",
     "focal": "焦点距離"
+  },
+  "editor": {
+    "title": "画像を編集",
+    "unavailable": "この画像は編集できません。",
+    "loadFailed": "画像を読み込めませんでした。",
+    "previewLabel": "{{name}}のプレビュー",
+    "brightness": "明るさ",
+    "contrast": "コントラスト",
+    "saturation": "彩度",
+    "rotation": "回転",
+    "rotateLeft": "左に回転",
+    "rotateRight": "右に回転",
+    "aspect": "トリミング",
+    "aspects": {
+      "original": "オリジナル",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "編集を保存",
+    "saved": "編集を保存しました。元のファイルは変更されません。",
+    "saveFailed": "編集を保存できませんでした。",
+    "exportCopy": "新しい画像として書き出す",
+    "exporting": "書き出し中...",
+    "exportHint": "編集内容を適用した新しいJPEGをライブラリに保存します。",
+    "exported": "編集済みの新しい画像がライブラリに追加されました。",
+    "exportFailed": "画像を書き出せませんでした。"
   }
 }
