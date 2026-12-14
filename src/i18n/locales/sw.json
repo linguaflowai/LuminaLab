@@ -273,7 +273,9 @@
     "deleteTitle": "Kufuta faili hili?",
     "deleteMessage": "Faili hili na nakala yake ya ndani zitaondolewa kwenye LuminaLab. Faili lako halisi katika ghala ya kifaa chako au kwenye Google Picha litabaki bila kubadilika.",
     "saveFailed": "Imeshindwa kuhifadhi mabadiliko.",
-    "info": "Maelezo"
+    "info": "Maelezo",
+    "edit": "Hariri",
+    "editedNotice": "Mwonekano ulihaririwa. Faili asili itabaki vilevile."
   },
   "share": {
     "title": "Kushiriki na ushirikiano",
@@ -306,5 +308,34 @@
     "exposure": "Muda wa kufichua",
     "iso": "ISO",
     "focal": "Urefu wa odakali"
+  },
+  "editor": {
+    "title": "Hariri picha",
+    "unavailable": "Picha hii haiwezi kuhaririwa.",
+    "loadFailed": "Imeshindikana kupakia picha.",
+    "previewLabel": "Onyesho la kukagua la {{name}}",
+    "brightness": "Mwangaza",
+    "contrast": "Utofautishaji",
+    "saturation": "Uenezi",
+    "rotation": "Mzunguko",
+    "rotateLeft": "Zungusha kushoto",
+    "rotateRight": "Zungusha kulia",
+    "aspect": "Uwiano",
+    "aspects": {
+      "original": "Asili",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Hifadhi mabadiliko",
+    "saved": "Mabadiliko yamehifadhiwa. Faili asili itabaki vilevile.",
+    "saveFailed": "Imeshindikana kuhifadhi mabadiliko.",
+    "exportCopy": "Hamisha kama picha mpya",
+    "exporting": "Inahamisha...",
+    "exportHint": "Inatengeneza JPEG mpya kwenye maktaba yako ya media ikiwa na mabadiliko uliyofanya.",
+    "exported": "Picha mpya yenye mabadiliko imeongezwa kwenye maktaba yako ya media.",
+    "exportFailed": "Imeshindikana kuhamisha picha."
   }
 }

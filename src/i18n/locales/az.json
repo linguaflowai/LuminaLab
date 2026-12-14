@@ -273,7 +273,9 @@
     "deleteTitle": "Bu medianı silmək istəyirsiniz?",
     "deleteMessage": "Media və onun yerli faylı LuminaLab-dan silinəcək. Cihaz qalereyasındakı və ya Google Foto-dakı orijinal faylınız dəyişməz qalacaq.",
     "saveFailed": "Dəyişiklik yadda saxlanılmadı.",
-    "info": "Məlumat"
+    "info": "Məlumat",
+    "edit": "Redaktə et",
+    "editedNotice": "Redaktə edilmiş görünüş. Orijinal fayl dəyişməz qalır."
   },
   "share": {
     "title": "Paylaşım və əməkdaşlıq",
@@ -306,5 +308,34 @@
     "exposure": "Ekspozisiya",
     "iso": "İSO",
     "focal": "Fokus məsafəsi"
+  },
+  "editor": {
+    "title": "Şəkli redaktə et",
+    "unavailable": "Bu şəkli redaktə etmək mümkün deyil.",
+    "loadFailed": "Şəkil yüklənmədi.",
+    "previewLabel": "{{name}} önizləməsi",
+    "brightness": "Parlaqlıq",
+    "contrast": "Kontrast",
+    "saturation": "Doyğunluq",
+    "rotation": "Fırlatma",
+    "rotateLeft": "Sola fırlat",
+    "rotateRight": "Sağa fırlat",
+    "aspect": "Kəsim",
+    "aspects": {
+      "original": "Orijinal",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Dəyişiklikləri yadda saxla",
+    "saved": "Dəyişikliklər yadda saxlanıldı. Orijinal fayl dəyişməz qalır.",
+    "saveFailed": "Dəyişiklikləri yadda saxlamaq mümkün olmadı.",
+    "exportCopy": "Yeni şəkil kimi ixrac et",
+    "exporting": "İxrac edilir...",
+    "exportHint": "Redaktə edilmiş yeni JPEG faylı media kitabxananızda yaradılır.",
+    "exported": "Redaktə edilmiş yeni şəkil media kitabxananıza əlavə edildi.",
+    "exportFailed": "Şəkli ixrac etmək mümkün olmadı."
   }
 }

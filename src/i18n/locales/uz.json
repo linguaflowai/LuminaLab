@@ -273,7 +273,9 @@
     "deleteTitle": "Bu mediani o‘chirishni xohlaysizmi?",
     "deleteMessage": "Media va uning lokal fayli LuminaLab'dan o‘chiriladi. Qurilmangiz galereyasidagi yoki Google Photos'dagi asl nusxangiz o‘zgarmaydi.",
     "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi.",
-    "info": "Tafsilotlar"
+    "info": "Tafsilotlar",
+    "edit": "Tahrirlash",
+    "editedNotice": "Tahrirlangan ko'rinish. Asl fayl o'zgarishsiz qoladi."
   },
   "share": {
     "title": "Ulashish va hamkorlik",
@@ -306,5 +308,34 @@
     "exposure": "Ekspozitsiya vaqti",
     "iso": "ISO",
     "focal": "Fokus masofasi"
+  },
+  "editor": {
+    "title": "Rasmni tahrirlash",
+    "unavailable": "Bu rasmni tahrirlab bo'lmaydi.",
+    "loadFailed": "Rasmni yuklab bo'lmadi.",
+    "previewLabel": "{{name}} oldindan ko'rinishi",
+    "brightness": "Yorqinlik",
+    "contrast": "Kontrast",
+    "saturation": "To'yinganlik",
+    "rotation": "Burish",
+    "rotateLeft": "Chapga burish",
+    "rotateRight": "O'ngga burish",
+    "aspect": "Qirqish",
+    "aspects": {
+      "original": "Asl",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Tahrirni saqlash",
+    "saved": "Tahrir saqlandi. Asl fayl o'zgarishsiz qoladi.",
+    "saveFailed": "Tahrirni saqlab bo'lmadi.",
+    "exportCopy": "Yangi rasm sifatida eksport qilish",
+    "exporting": "Eksport qilinmoqda...",
+    "exportHint": "Mediangizda tahrirlar qo'llanilgan yangi JPEG faylini yaratadi.",
+    "exported": "Tahrirlangan yangi rasm mediangizga qo'shildi.",
+    "exportFailed": "Rasmni eksport qilib bo'lmadi."
   }
 }

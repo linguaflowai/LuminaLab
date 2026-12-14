@@ -273,7 +273,9 @@
     "deleteTitle": "Vee hierdie media uit?",
     "deleteMessage": "Die media en sy plaaslike lêer sal uit LuminaLab verwyder word. Jou oorspronklike in die toestelgalery of by Google Foto's bly onveranderd.",
     "saveFailed": "Die verandering kon nie gestoor word nie.",
-    "info": "Besonderhede"
+    "info": "Besonderhede",
+    "edit": "Wysig",
+    "editedNotice": "Gewysigde aansig. Die oorspronklike lêer bly onveranderd."
   },
   "share": {
     "title": "Deel en samewerking",
@@ -306,5 +308,34 @@
     "exposure": "Sluitertyd",
     "iso": "ISO",
     "focal": "Brandpuntsafstand"
+  },
+  "editor": {
+    "title": "Wysig prent",
+    "unavailable": "Hierdie prent kan nie gewysig word nie.",
+    "loadFailed": "Kon nie die prent laai nie.",
+    "previewLabel": "Voorskou van {{name}}",
+    "brightness": "Helderheid",
+    "contrast": "Kontras",
+    "saturation": "Versadiging",
+    "rotation": "Rotasie",
+    "rotateLeft": "Draai links",
+    "rotateRight": "Draai regs",
+    "aspect": "Sny",
+    "aspects": {
+      "original": "Oorspronklik",
+      "1_1": "1:1",
+      "4_3": "4:3",
+      "3_4": "3:4",
+      "16_9": "16:9",
+      "9_16": "9:16"
+    },
+    "save": "Stoor wysiging",
+    "saved": "Wysiging gestoor. Die oorspronklike lêer bly onveranderd.",
+    "saveFailed": "Kon nie die wysiging stoor nie.",
+    "exportCopy": "Voer uit as nuwe prent",
+    "exporting": "Besig om uit te voer...",
+    "exportHint": "Skep 'n nuwe JPEG in jou mediabiblioteek met die wysigings toegepas.",
+    "exported": "'n Nuwe prent met die wysigings is by jou mediabiblioteek gevoeg.",
+    "exportFailed": "Kon nie die prent uitvoer nie."
   }
 }
