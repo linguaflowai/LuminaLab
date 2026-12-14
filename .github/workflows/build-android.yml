@@ -1,6 +1,5 @@
 name: APK bauen
 
-# Ausschliesslich manueller Start per Knopfdruck (Actions -> Run workflow).
 on:
   workflow_dispatch:
     inputs:
@@ -43,41 +42,36 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
       - name: Abhängigkeiten installieren
         run: npm ci
       - name: Übersetzungsdateien prüfen
         run: node scripts/check-i18n.mjs
       - name: Android-Projekt erzeugen
         run: npx expo prebuild --platform android --no-install
-      - name: Gradle-Zwischenspeicher wiederherstellen
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            gradle-${{ runner.os }}-
-      - name: Foojay-Plugin aus dem React-Native-Gradle-Plugin entfernen
+      - name: Foojay-Plugin entfernen
         run: |
           FILE=node_modules/@react-native/gradle-plugin/settings.gradle.kts
-          if [ ! -f "$FILE" ]; then
-            echo "Datei fehlt: $FILE"
-            exit 1
+          if [ -f "$FILE" ]; then
+            sed -i '/foojay/d' "$FILE"
           fi
-          sed -i '/foojay/d' "$FILE"
       - name: APK bauen
         working-directory: android
         run: |
           cat << 'EOF' > init.gradle
           allprojects {
             buildscript {
-              repositories {
-                maven { url "https://googleapis.com" }
+              repositories.all { repo ->
+                if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
+                  repo.setUrl("https://googleapis.com")
+                }
               }
             }
-            repositories {
-              maven { url "https://googleapis.com" }
+            repositories.all { repo ->
+              if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
+                repo.setUrl("https://googleapis.com")
+              }
             }
           }
           EOF
@@ -87,32 +81,13 @@ jobs:
           else
             TASK=assembleDebug
           fi
-          TIMEOUTS="-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
-          MAX_ATTEMPTS=5
-          for attempt in $(seq 1 $MAX_ATTEMPTS); do
-            set +e
-            ./gradlew "$TASK" \
-              --init-script init.gradle \
-              --max-workers=2 \
-              -PreactNativeArchitectures="${{ inputs.architectures }}" \
-              $TIMEOUTS 2>&1 | tee ../gradle.log
-            status=${PIPESTATUS[0]}
-            set -e
-            if [ "$status" -eq 0 ]; then
-              exit 0
-            fi
-            if ! grep -qE "was not found in any of the following sources|Could not resolve|Could not GET|Could not HEAD|Read timed out|Connection reset|Could not download" ../gradle.log; then
-              exit "$status"
-            fi
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              break
-            fi
-            WAIT=$((attempt * 60))
-            echo "Abruf der Gradle-Abhängigkeiten gescheitert, neuer Versuch ($attempt von $MAX_ATTEMPTS) nach $WAIT Sekunden"
-            ./gradlew --stop || true
-            sleep "$WAIT"
-          done
-          exit 1
+          ./gradlew "$TASK" \
+            --init-script init.gradle \
+            --max-workers=2 \
+            -PreactNativeArchitectures="${{ inputs.architectures }}" \
+            -Dorg.gradle.internal.http.connectionTimeout=120000 \
+            -Dorg.gradle.internal.http.socketTimeout=120000 \
+            --no-daemon --stacktrace
       - name: APK bereitstellen
         uses: actions/upload-artifact@v7
         with:
