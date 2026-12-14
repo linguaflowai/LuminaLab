@@ -6,11 +6,24 @@ import { safeFilename } from './filenames';
 import { copyIntoProject } from './mediaStorage';
 import { readMediaMetadata } from './mediaMetadata';
 
+function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video'): string {
+  const fallbackExt = kind === 'video' ? '.mp4' : '.jpg';
+  const fallback = `${kind}-${new Date().toISOString().slice(0, 10)}${fallbackExt}`;
+  if (!rawName || rawName.trim().length === 0) {
+    return fallback;
+  }
+  // Erkennt reine UUID-Dateinamen von Android Cloud-Pickern und macht sie lesbar
+  const isUuidName = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.[a-z0-9]+)?$/i.test(rawName.trim());
+  if (isUuidName) {
+    const extMatch = rawName.match(/\.[a-z0-9]+$/i);
+    return `${kind}-${new Date().toISOString().slice(0, 10)}${extMatch ? extMatch[0] : fallbackExt}`;
+  }
+  return rawName;
+}
+
 /**
  * Oeffnet die System-Mediengalerie (ohne Konto und ohne Einrichtung) und kopiert die
- * gewaehlten Bilder und Videos in den Medienordner des Projekts. Die Auswahl ist nur durch
- * das Geraet begrenzt (selectionLimit 0 = Systemmaximum). Das Aufnahmedatum wird aus der
- * kopierten Datei gelesen.
+ * gewaehlten Bilder und Videos vollstaendig und asynchron in den Medienordner des Projekts.
  */
 export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]> {
   const result = await ImagePicker.launchImageLibraryAsync({
@@ -18,6 +31,8 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
     allowsMultipleSelection: true,
     selectionLimit: 0,
     exif: false,
+    quality: 1,
+    videoExportPreset: ImagePicker.VideoExportPreset.Passthrough,
   });
   if (result.canceled) {
     return [];
@@ -26,8 +41,8 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
   for (const asset of result.assets) {
     const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
     const kind = isVideo ? 'video' : 'image';
-    const filename = asset.fileName ?? `${kind}-${Date.now()}`;
-    const fileUri = copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), filename));
+    const filename = cleanDisplayName(asset.fileName, kind);
+    const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), filename));
     const metadata = await readMediaMetadata(fileUri, kind);
     items.push({
       kind,
