@@ -7,7 +7,7 @@ import { safeFilename } from './filenames';
 import { copyIntoProject } from './mediaStorage';
 import { readMediaMetadata } from './mediaMetadata';
 
-function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): string | null {
+function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): number | null {
   if (!exif) {
     return null;
   }
@@ -21,13 +21,14 @@ function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): 
   }
   const iso = `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}`;
   const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+  return Number.isNaN(parsed.getTime()) ? null : parsed.getTime();
 }
 
-function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video', takenAt: string | null): string {
+function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video', takenAt: number | null): string {
   const fallbackExt = kind === 'video' ? '.mp4' : '.jpg';
   const prefix = kind === 'video' ? 'Video' : 'Foto';
-  const datePart = (takenAt ?? new Date().toISOString()).slice(0, 10);
+  const dateObj = takenAt !== null ? new Date(takenAt) : new Date();
+  const datePart = dateObj.toISOString().slice(0, 10);
   const fallback = `${prefix}_${datePart}${fallbackExt}`;
 
   if (!rawName || rawName.trim().length === 0) {
