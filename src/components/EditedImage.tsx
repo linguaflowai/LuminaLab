@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Image as NativeImage, StyleSheet, View } from 'react-native';
+import { useMemo, type ReactElement } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
   Canvas,
   ColorMatrix,
@@ -10,8 +10,13 @@ import {
   type SkImage,
 } from '@shopify/react-native-skia';
 
-import { buildColorMatrix, isDefaultImageEdit, layoutFor, parseImageEdit, type ImageEditState } from '../editor/editState';
+import { buildColorMatrix, layoutFor, type ImageEditState } from '../editor/editState';
 import { useTheme } from '../theme/ThemeContext';
+
+/**
+ * Diese Datei importiert Skia direkt. Sie wird deshalb nur ueber editor/lazyModules.ts geladen,
+ * damit ein Skia-Problem nicht schon beim Start der App auftritt.
+ */
 
 interface EditedImageProps {
   image: SkImage;
@@ -56,46 +61,28 @@ export function EditedImage({ image, edit, width, height }: EditedImageProps): R
   );
 }
 
-interface MediaImagePreviewProps {
+interface SkiaMediaPreviewProps {
   uri: string;
-  /** Gespeicherter Bearbeitungszustand (JSON-Text) oder null */
-  editState: string | null;
+  edit: ImageEditState;
   width: number;
   height: number;
   accessibilityLabel: string;
+  /** Muss stabil sein (useCallback), weil der Ladehaken sonst neu startet. */
+  onFailed: () => void;
 }
 
-/**
- * Zeigt ein Bild im Betrachter: unbearbeitete Bilder mit dem normalen Bildelement,
- * bearbeitete Bilder ueber Skia. Schlaegt das Laden mit Skia fehl, wird das Original gezeigt.
- */
-export function MediaImagePreview({
+/** Laedt das Bild mit Skia und zeigt es mit dem Bearbeitungszustand (fuer den Betrachter). */
+export function SkiaMediaPreview({
   uri,
-  editState,
+  edit,
   width,
   height,
   accessibilityLabel,
-}: MediaImagePreviewProps): ReactElement {
+  onFailed,
+}: SkiaMediaPreviewProps): ReactElement {
   const { theme } = useTheme();
-  const edit = useMemo(() => parseImageEdit(editState), [editState]);
-  const edited = !isDefaultImageEdit(edit);
-  const [failed, setFailed] = useState(false);
-  const handleFailed = useCallback((): void => setFailed(true), []);
-  // Das Skia-Bild wird nur geladen, wenn eine Bearbeitung vorliegt
-  const image = useImage(edited && !failed ? uri : null, handleFailed);
-
+  const image = useImage(uri, onFailed);
   const boxStyle = { width, height, backgroundColor: theme.colors.surface, borderRadius: theme.radius };
-
-  if (!edited || failed) {
-    return (
-      <NativeImage
-        source={{ uri }}
-        style={[styles.native, boxStyle]}
-        resizeMode="contain"
-        accessibilityLabel={accessibilityLabel}
-      />
-    );
-  }
 
   if (image === null) {
     return (
@@ -106,19 +93,13 @@ export function MediaImagePreview({
   }
 
   return (
-    <View
-      style={[styles.clip, boxStyle]}
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={accessibilityLabel}
-    >
+    <View style={[styles.clip, boxStyle]} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
       <EditedImage image={image} edit={edit} width={width} height={height} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  native: { alignSelf: 'center' },
   clip: { overflow: 'hidden', alignSelf: 'center' },
   center: { alignItems: 'center', justifyContent: 'center' },
 });
