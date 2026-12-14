@@ -275,7 +275,9 @@
     "saveFailed": "Izmjena nije mogla biti spremljena.",
     "info": "Detalji",
     "edit": "Uredi",
-    "editedNotice": "Uređeni prikaz. Originalna datoteka ostaje nepromijenjena."
+    "editedNotice": "Uređeni prikaz. Originalna datoteka ostaje nepromijenjena.",
+    "videoFailed": "Videozapis nije bilo moguće reproducirati.",
+    "trim": "Izreži videozapis"
   },
   "share": {
     "title": "Dijeljenje i saradnja",
@@ -339,5 +341,17 @@
     "exportFailed": "Slika se nije mogla izvesti.",
     "skiaUnavailable": "Uređivač slika nije mogao biti pokrenut na ovom uređaju. Detalji:",
     "zoomPreview": "Uvećaj pregled"
+  },
+  "videoTrim": {
+    "title": "Izreži videozapis",
+    "unavailable": "Ovaj videozapis nije moguće izrezati na ovom uređaju.",
+    "start": "Početak",
+    "end": "Kraj",
+    "length": "Trajanje: {{time}}",
+    "removeAudio": "Ukloni zvuk",
+    "save": "Spremi kao novi videozapis",
+    "saving": "Spremanje...",
+    "saved": "Izrezani videozapis je dodan u vašu biblioteku. Original ostaje nepromijenjen.",
+    "exportFailed": "Videozapis nije bilo moguće izrezati."
   }
 }

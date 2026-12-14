@@ -275,7 +275,9 @@
     "saveFailed": "Không thể lưu thay đổi.",
     "info": "Chi tiết",
     "edit": "Chỉnh sửa",
-    "editedNotice": "Chế độ xem đã chỉnh sửa. Tệp gốc vẫn được giữ nguyên."
+    "editedNotice": "Chế độ xem đã chỉnh sửa. Tệp gốc vẫn được giữ nguyên.",
+    "videoFailed": "Không thể phát video.",
+    "trim": "Cắt video"
   },
   "share": {
     "title": "Chia sẻ và cộng tác",
@@ -339,5 +341,17 @@
     "exportFailed": "Không thể xuất ảnh.",
     "skiaUnavailable": "Không thể khởi chạy trình chỉnh sửa ảnh trên thiết bị này. Chi tiết:",
     "zoomPreview": "Phóng to bản xem trước"
+  },
+  "videoTrim": {
+    "title": "Cắt video",
+    "unavailable": "Không thể cắt video này trên thiết bị này.",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "length": "Thời lượng: {{time}}",
+    "removeAudio": "Xóa âm thanh",
+    "save": "Lưu thành video mới",
+    "saving": "Đang lưu...",
+    "saved": "Video đã cắt đã được thêm vào thư viện của bạn. Bản gốc vẫn được giữ nguyên.",
+    "exportFailed": "Không thể cắt video."
   }
 }

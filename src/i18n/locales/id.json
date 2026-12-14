@@ -275,7 +275,9 @@
     "saveFailed": "Perubahan tidak dapat disimpan.",
     "info": "Detail",
     "edit": "Sunting",
-    "editedNotice": "Tampilan telah disunting. File asli tidak berubah."
+    "editedNotice": "Tampilan telah disunting. File asli tidak berubah.",
+    "videoFailed": "Video tidak dapat diputar.",
+    "trim": "Potong video"
   },
   "share": {
     "title": "Berbagi dan Kolaborasi",
@@ -339,5 +341,17 @@
     "exportFailed": "Gagal mengekspor gambar.",
     "skiaUnavailable": "Editor gambar tidak dapat dijalankan pada perangkat ini. Detail:",
     "zoomPreview": "Perbesar pratinjau"
+  },
+  "videoTrim": {
+    "title": "Potong video",
+    "unavailable": "Video ini tidak dapat dipotong di perangkat ini.",
+    "start": "Mulai",
+    "end": "Akhir",
+    "length": "Durasi: {{time}}",
+    "removeAudio": "Hapus audio",
+    "save": "Simpan sebagai video baru",
+    "saving": "Menyimpan...",
+    "saved": "Video yang telah dipotong berhasil ditambahkan ke galeri Anda. Video asli tidak diubah.",
+    "exportFailed": "Video tidak dapat dipotong."
   }
 }
