@@ -1,22 +1,30 @@
 import type { ReactElement } from 'react';
-import { Image, Modal, Pressable, StyleSheet } from 'react-native';
+import { Modal, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
+import { MediaImagePreview } from './MediaImagePreview';
+
 interface ZoomImageModalProps {
   visible: boolean;
-  imageUri: string;
+  uri: string;
+  /** Gespeicherter Bearbeitungszustand (JSON-Text) oder null; bearbeitete Bilder werden bearbeitet gezoomt. */
+  editState: string | null;
   accessibilityLabel: string;
   onClose: () => void;
 }
 
 export function ZoomImageModal({
   visible,
-  imageUri,
+  uri,
+  editState,
   accessibilityLabel,
   onClose,
 }: ZoomImageModalProps): ReactElement {
+  const { t } = useTranslation();
+  const { width, height } = useWindowDimensions();
   const scale = useSharedValue(1);
   const savedScale = useSharedValue(1);
   const translateX = useSharedValue(0);
@@ -95,7 +103,7 @@ export function ZoomImageModal({
       <GestureHandlerRootView style={styles.container}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Schließen"
+          accessibilityLabel={t('common.close')}
           style={styles.closeButton}
           onPress={handleClose}
           hitSlop={16}
@@ -105,11 +113,13 @@ export function ZoomImageModal({
 
         <GestureDetector gesture={composedGesture}>
           <Animated.View style={[styles.imageWrapper, animatedStyle]}>
-            <Image
-              source={{ uri: imageUri }}
-              style={styles.fullImage}
-              resizeMode="contain"
+            <MediaImagePreview
+              uri={uri}
+              editState={editState}
+              width={width}
+              height={height}
               accessibilityLabel={accessibilityLabel}
+              plain
             />
           </Animated.View>
         </GestureDetector>
@@ -139,9 +149,5 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  fullImage: {
-    width: '100%',
-    height: '100%',
   },
 });

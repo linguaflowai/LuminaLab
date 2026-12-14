@@ -67,6 +67,8 @@ interface SkiaMediaPreviewProps {
   width: number;
   height: number;
   accessibilityLabel: string;
+  /** Ohne Hintergrundfarbe und Rundung, z. B. fuer die Vollbild-Ansicht. */
+  plain?: boolean;
   /** Muss stabil sein (useCallback), weil der Ladehaken sonst neu startet. */
   onFailed: () => void;
 }
@@ -78,11 +80,14 @@ export function SkiaMediaPreview({
   width,
   height,
   accessibilityLabel,
+  plain = false,
   onFailed,
 }: SkiaMediaPreviewProps): ReactElement {
   const { theme } = useTheme();
   const image = useImage(uri, onFailed);
-  const boxStyle = { width, height, backgroundColor: theme.colors.surface, borderRadius: theme.radius };
+  const boxStyle = plain
+    ? { width, height }
+    : { width, height, backgroundColor: theme.colors.surface, borderRadius: theme.radius };
 
   if (image === null) {
     return (

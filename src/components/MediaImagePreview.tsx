@@ -13,6 +13,8 @@ interface MediaImagePreviewProps {
   width: number;
   height: number;
   accessibilityLabel: string;
+  /** Ohne Hintergrundfarbe und Rundung, z. B. fuer die Vollbild-Ansicht. */
+  plain?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export function MediaImagePreview({
   width,
   height,
   accessibilityLabel,
+  plain = false,
 }: MediaImagePreviewProps): ReactElement {
   const { theme } = useTheme();
   const edit = useMemo(() => parseImageEdit(editState), [editState]);
@@ -36,7 +39,10 @@ export function MediaImagePreview({
   const original = (
     <NativeImage
       source={{ uri }}
-      style={[styles.native, { width, height, backgroundColor: theme.colors.surface, borderRadius: theme.radius }]}
+      style={[
+        styles.native,
+        plain ? { width, height } : { width, height, backgroundColor: theme.colors.surface, borderRadius: theme.radius },
+      ]}
       resizeMode="contain"
       accessibilityLabel={accessibilityLabel}
     />
@@ -55,6 +61,7 @@ export function MediaImagePreview({
         width={width}
         height={height}
         accessibilityLabel={accessibilityLabel}
+        plain={plain}
         onFailed={handleFailed}
       />
     </ErrorGuard>
