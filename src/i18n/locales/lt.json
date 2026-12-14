@@ -275,7 +275,9 @@
     "saveFailed": "Nepavyko išsaugoti pakeitimų.",
     "info": "Išsami informacija",
     "edit": "Redaguoti",
-    "editedNotice": "Redaguotas vaizdas. Originalus failas lieka nepakeistas."
+    "editedNotice": "Redaguotas vaizdas. Originalus failas lieka nepakeistas.",
+    "videoFailed": "Nepavyko paleisti vaizdo įrašo.",
+    "trim": "Apkirpti vaizdo įrašą"
   },
   "share": {
     "title": "Bendrinimas ir bendradarbiavimas",
@@ -339,5 +341,17 @@
     "exportFailed": "Nepavyko eksportuoti vaizdo.",
     "skiaUnavailable": "Nepavyko paleisti vaizdų redaktoriaus šiame įrenginyje. Išsami informacija:",
     "zoomPreview": "Padidinti peržiūrą"
+  },
+  "videoTrim": {
+    "title": "Apkirpti vaizdo įrašą",
+    "unavailable": "Šio vaizdo įrašo šiame įrenginyje apkirpti negalima.",
+    "start": "Pradžia",
+    "end": "Pabaiga",
+    "length": "Trukmė: {{time}}",
+    "removeAudio": "Pašalinti garsą",
+    "save": "Išsaugoti kaip naują vaizdo įrašą",
+    "saving": "Įrašoma...",
+    "saved": "Apkirptas vaizdo įrašas išsaugotas jūsų galerijoje. Originalas liko nepakeistas.",
+    "exportFailed": "Nepavyko apkirpti vaizdo įrašo."
   }
 }

@@ -275,7 +275,9 @@
     "saveFailed": "Změnu se nepodařilo uložit.",
     "info": "Podrobnosti",
     "edit": "Upravit",
-    "editedNotice": "Upravený náhled. Původní soubor zůstává beze změny."
+    "editedNotice": "Upravený náhled. Původní soubor zůstává beze změny.",
+    "videoFailed": "Video se nepodařilo přehrát.",
+    "trim": "Upravit video"
   },
   "share": {
     "title": "Sdílení a spolupráce",
@@ -339,5 +341,17 @@
     "exportFailed": "Obrázek se nepodařilo exportovat.",
     "skiaUnavailable": "Editor obrázků se na tomto zařízení nepodařilo spustit. Podrobnosti:",
     "zoomPreview": "Zvětšit náhled"
+  },
+  "videoTrim": {
+    "title": "Upravit video",
+    "unavailable": "Toto video nelze na tomto zařízení upravit.",
+    "start": "Začátek",
+    "end": "Konec",
+    "length": "Délka: {{time}}",
+    "removeAudio": "Odstranit zvuk",
+    "save": "Uložit jako nové video",
+    "saving": "Ukládám...",
+    "saved": "Upravené video bylo přidáno do vaší knihovny. Původní zůstane beze změny.",
+    "exportFailed": "Video se nepodařilo upravit."
   }
 }

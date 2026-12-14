@@ -275,7 +275,9 @@
     "saveFailed": "Izmaiņas neizdevās saglabāt.",
     "info": "Informācija",
     "edit": "Rediģēt",
-    "editedNotice": "Rediģēts skats. Oriģinālais fails paliek nemainīts."
+    "editedNotice": "Rediģēts skats. Oriģinālais fails paliek nemainīts.",
+    "videoFailed": "Video atskaņošana neizdevās.",
+    "trim": "Apgriezt video"
   },
   "share": {
     "title": "Kopīgošana un sadarbība",
@@ -339,5 +341,17 @@
     "exportFailed": "Attēlu neizdevās eksportēt.",
     "skiaUnavailable": "Attēlu redaktoru šajā ierīcē neizdevās palaist. Sīkāka informācija:",
     "zoomPreview": "Palielināt priekšskatījumu"
+  },
+  "videoTrim": {
+    "title": "Apgriezt video",
+    "unavailable": "Šo video šajā ierīcē nevar apgriezt.",
+    "start": "Sākums",
+    "end": "Beigas",
+    "length": "Garums: {{time}}",
+    "removeAudio": "Noņemt skaņu",
+    "save": "Saglabāt kā jaunu video",
+    "saving": "Saglabā...",
+    "saved": "Apgrieztais video ir pievienots jūsu mediatēkai. Oriģināls paliek nemainīgs.",
+    "exportFailed": "Video apgriešana neizdevās."
   }
 }

@@ -275,7 +275,9 @@
     "saveFailed": "A módosítást nem sikerült menteni.",
     "info": "Részletek",
     "edit": "Szerkesztés",
-    "editedNotice": "Szerkesztett nézet. Az eredeti fájl változatlan marad."
+    "editedNotice": "Szerkesztett nézet. Az eredeti fájl változatlan marad.",
+    "videoFailed": "A videót nem sikerült lejátszani.",
+    "trim": "Videó vágása"
   },
   "share": {
     "title": "Megosztás és együttműködés",
@@ -339,5 +341,17 @@
     "exportFailed": "A kép exportálása sikertelen.",
     "skiaUnavailable": "A képszerkesztőt nem sikerült elindítani ezen az eszközön. Részletek:",
     "zoomPreview": "Előnézet nagyítása"
+  },
+  "videoTrim": {
+    "title": "Videó vágása",
+    "unavailable": "Ezt a videót nem lehet ezen az eszközön vágni.",
+    "start": "Kezdet",
+    "end": "Vége",
+    "length": "Hossz: {{time}}",
+    "removeAudio": "Hang eltávolítása",
+    "save": "Mentés új videóként",
+    "saving": "Mentés...",
+    "saved": "A megvágott videó hozzáadva a médiatáradhoz. Az eredeti változatlan marad.",
+    "exportFailed": "A videót nem sikerült megvágni."
   }
 }

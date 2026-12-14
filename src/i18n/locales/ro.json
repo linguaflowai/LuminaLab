@@ -275,7 +275,9 @@
     "saveFailed": "Modificarea nu a putut fi salvată.",
     "info": "Detalii",
     "edit": "Editează",
-    "editedNotice": "Vizualizare editată. Fișierul original rămâne neschimbat."
+    "editedNotice": "Vizualizare editată. Fișierul original rămâne neschimbat.",
+    "videoFailed": "Videoclipul nu a putut fi redat.",
+    "trim": "Taie videoclipul"
   },
   "share": {
     "title": "Partajare și colaborare",
@@ -339,5 +341,17 @@
     "exportFailed": "Imaginea nu a putut fi exportată.",
     "skiaUnavailable": "Editorul de imagini nu a putut fi pornit pe acest dispozitiv. Detalii:",
     "zoomPreview": "Mărire previzualizare"
+  },
+  "videoTrim": {
+    "title": "Taie videoclipul",
+    "unavailable": "Acest videoclip nu poate fi tăiat pe acest dispozitiv.",
+    "start": "Început",
+    "end": "Sfârșit",
+    "length": "Durată: {{time}}",
+    "removeAudio": "Elimină sunetul",
+    "save": "Salvează ca videoclip nou",
+    "saving": "Se salvează...",
+    "saved": "Videoclipul tăiat a fost adăugat în biblioteca ta. Originalul rămâne neschimbat.",
+    "exportFailed": "Videoclipul nu a putut fi tăiat."
   }
 }

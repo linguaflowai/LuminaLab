@@ -275,7 +275,9 @@
     "saveFailed": "Muudatuse salvestamine ebaõnnestus.",
     "info": "Üksikasjad",
     "edit": "Muuda",
-    "editedNotice": "Muudetud vaade. Algne fail jääb muutmata."
+    "editedNotice": "Muudetud vaade. Algne fail jääb muutmata.",
+    "videoFailed": "Videot ei õnnestunud esitada.",
+    "trim": "Lõika videot"
   },
   "share": {
     "title": "Jagamine ja koostöö",
@@ -339,5 +341,17 @@
     "exportFailed": "Pildi eksportimine ebaõnnestus.",
     "skiaUnavailable": "Pildiredaktorit ei õnnestunud selles seadmes käivitada. Üksikasjad:",
     "zoomPreview": "Suurenda eelvaadet"
+  },
+  "videoTrim": {
+    "title": "Video lõikamine",
+    "unavailable": "Seda videot ei saa selles seadmes lõigata.",
+    "start": "Algus",
+    "end": "Lõpp",
+    "length": "Pikkus: {{time}}",
+    "removeAudio": "Eemalda heli",
+    "save": "Salvesta uue videona",
+    "saving": "Salvestamine...",
+    "saved": "Lõigatud video lisati sinu meediakogusse. Originaal jäi muutmata.",
+    "exportFailed": "Videot ei õnnestunud lõigata."
   }
 }

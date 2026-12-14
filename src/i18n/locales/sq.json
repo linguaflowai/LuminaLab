@@ -275,7 +275,9 @@
     "saveFailed": "Ndryshimi nuk mund të ruhej.",
     "info": "Detajet",
     "edit": "Edito",
-    "editedNotice": "Pamje e modifikuar. Skedari origjinal mbetet i pandryshuar."
+    "editedNotice": "Pamje e modifikuar. Skedari origjinal mbetet i pandryshuar.",
+    "videoFailed": "Videoja nuk mund të luhej.",
+    "trim": "Prit videon"
   },
   "share": {
     "title": "Ndaj dhe bashkëpuno",
@@ -339,5 +341,17 @@
     "exportFailed": "Imazhi nuk mund të eksportohej.",
     "skiaUnavailable": "Redaktori i imazheve nuk mund të hapet në këtë pajisje. Detajet:",
     "zoomPreview": "Zmadho pamjen paraprake"
+  },
+  "videoTrim": {
+    "title": "Prit videon",
+    "unavailable": "Kjo video nuk mund të pritet në këtë pajisje.",
+    "start": "Fillimi",
+    "end": "Fundi",
+    "length": "Gjatësia: {{time}}",
+    "removeAudio": "Hiq audion",
+    "save": "Ruaj si video të re",
+    "saving": "Duke ruajtur...",
+    "saved": "Videoja e prerë u shtua në bibliotekën tuaj. Origjinali mbetet i pandryshuar.",
+    "exportFailed": "Videoja nuk mund të pritej."
   }
 }

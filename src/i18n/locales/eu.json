@@ -275,7 +275,9 @@
     "saveFailed": "Ezin izan da aldaketa gorde.",
     "info": "Xehetasunak",
     "edit": "Editatu",
-    "editedNotice": "Ikuspegi editatua. Jatorrizko fitxategia ez da aldatuko."
+    "editedNotice": "Ikuspegi editatua. Jatorrizko fitxategia ez da aldatuko.",
+    "videoFailed": "Ezin izan da bideoa erreproduzitu.",
+    "trim": "Moztu bideoa"
   },
   "share": {
     "title": "Partekatu eta lankidetzan aritu",
@@ -339,5 +341,17 @@
     "exportFailed": "Ezin izan da irudia esportatu.",
     "skiaUnavailable": "Irudi-editorea ezin izan da gailu honetan abiarazi. Xehetasunak:",
     "zoomPreview": "Handitu aurrebista"
+  },
+  "videoTrim": {
+    "title": "Moztu bideoa",
+    "unavailable": "Bideo hau ezin da moztu gailu honetan.",
+    "start": "Hasiera",
+    "end": "Amaiera",
+    "length": "Iraupena: {{time}}",
+    "removeAudio": "Kendu audioa",
+    "save": "Gorde bideo berri gisa",
+    "saving": "Gordetzen...",
+    "saved": "Moztutako bideoa zure mediatekan gehitu da. Jatorrizkoa bere horretan geratuko da.",
+    "exportFailed": "Ezin izan da bideoa moztu."
   }
 }

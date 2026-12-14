@@ -275,7 +275,9 @@
     "saveFailed": "No s'ha pogut desar el canvi.",
     "info": "Detalls",
     "edit": "Edita",
-    "editedNotice": "Vista editada. El fitxer original no es modifica."
+    "editedNotice": "Vista editada. El fitxer original no es modifica.",
+    "videoFailed": "No s'ha pogut reproduir el vídeo.",
+    "trim": "Retalla el vídeo"
   },
   "share": {
     "title": "Compartir i col·laboració",
@@ -339,5 +341,17 @@
     "exportFailed": "No s'ha pogut exportar la imatge.",
     "skiaUnavailable": "No s'ha pogut iniciar l'editor d'imatges en aquest dispositiu. Detalls:",
     "zoomPreview": "Amplia la vista prèvia"
+  },
+  "videoTrim": {
+    "title": "Retalla el vídeo",
+    "unavailable": "Aquest vídeo no es pot retallar en aquest dispositiu.",
+    "start": "Inici",
+    "end": "Final",
+    "length": "Durada: {{time}}",
+    "removeAudio": "Elimina l'àudio",
+    "save": "Desa com a vídeo nou",
+    "saving": "S'està desant...",
+    "saved": "El vídeo retallat s'ha afegit a la teva biblioteca. L'original no ha canviat.",
+    "exportFailed": "No s'ha pogut retallar el vídeo."
   }
 }

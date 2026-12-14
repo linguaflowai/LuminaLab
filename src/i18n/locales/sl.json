@@ -275,7 +275,9 @@
     "saveFailed": "Spremembe ni bilo mogoče shraniti.",
     "info": "Podrobnosti",
     "edit": "Uredi",
-    "editedNotice": "Urejen prikaz. Izvirna datoteka ostane nespremenjena."
+    "editedNotice": "Urejen prikaz. Izvirna datoteka ostane nespremenjena.",
+    "videoFailed": "Videoposnetka ni bilo mogoče predvajati.",
+    "trim": "Obreži videoposnetek"
   },
   "share": {
     "title": "Skupna raba in sodelovanje",
@@ -339,5 +341,17 @@
     "exportFailed": "Slike ni bilo mogoče izvoziti.",
     "skiaUnavailable": "Urejevalnika slik na tej napravi ni bilo mogoče zagnati. Podrobnosti:",
     "zoomPreview": "Povečaj predogled"
+  },
+  "videoTrim": {
+    "title": "Obreži videoposnetek",
+    "unavailable": "Tega videoposnetka na tej napravi ni mogoče obrezati.",
+    "start": "Začetek",
+    "end": "Konec",
+    "length": "Dolžina: {{time}}",
+    "removeAudio": "Odstrani zvok",
+    "save": "Shrani kot nov videoposnetek",
+    "saving": "Shranjevanje...",
+    "saved": "Obrezani videoposnetek je bil dodan v vašo knjižnico. Izvirnik ostane nespremenjen.",
+    "exportFailed": "Videoposnetka ni bilo mogoče obrezati."
   }
 }

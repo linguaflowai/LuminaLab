@@ -275,7 +275,9 @@
     "saveFailed": "Ekki tókst að vista breytinguna.",
     "info": "Upplýsingar",
     "edit": "Breyta",
-    "editedNotice": "Breytt mynd. Upprunalega skráin helst óbreytt."
+    "editedNotice": "Breytt mynd. Upprunalega skráin helst óbreytt.",
+    "videoFailed": "Ekki tókst að spila myndbandið.",
+    "trim": "Klippa myndband"
   },
   "share": {
     "title": "Deiling og samvinna",
@@ -339,5 +341,17 @@
     "exportFailed": "Ekki tókst að flytja út myndina.",
     "skiaUnavailable": "Ekki tókst að ræsa myndritilinn á þessu tæki. Nánari upplýsingar:",
     "zoomPreview": "Stækka forskoðun"
+  },
+  "videoTrim": {
+    "title": "Klippa myndband",
+    "unavailable": "Ekki er hægt að klippa þetta myndband í þessu tæki.",
+    "start": "Upphaf",
+    "end": "Endir",
+    "length": "Lengd: {{time}}",
+    "removeAudio": "Fjarlægja hljóð",
+    "save": "Vista sem nýtt myndband",
+    "saving": "Vistar...",
+    "saved": "Klippta myndbandið hefur verið vistað í myndasafnið. Upprunalega myndbandið breytist ekki.",
+    "exportFailed": "Ekki tókst að klippa myndbandið."
   }
 }

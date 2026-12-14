@@ -275,7 +275,9 @@
     "saveFailed": "Değişiklik kaydedilemedi.",
     "info": "Ayrıntılar",
     "edit": "Düzenle",
-    "editedNotice": "Düzenlenmiş görünüm. Orijinal dosya değiştirilmez."
+    "editedNotice": "Düzenlenmiş görünüm. Orijinal dosya değiştirilmez.",
+    "videoFailed": "Video oynatılamadı.",
+    "trim": "Videoyu kırp"
   },
   "share": {
     "title": "Paylaşım ve İş Birliği",
@@ -339,5 +341,17 @@
     "exportFailed": "Resim dışa aktarılamadı.",
     "skiaUnavailable": "Görüntü düzenleyici bu cihazda başlatılamadı. Ayrıntılar:",
     "zoomPreview": "Önizlemeyi yakınlaştır"
+  },
+  "videoTrim": {
+    "title": "Videoyu kırp",
+    "unavailable": "Bu video bu cihazda kırpılamaz.",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "length": "Süre: {{time}}",
+    "removeAudio": "Sesi kaldır",
+    "save": "Yeni video olarak kaydet",
+    "saving": "Kaydediliyor...",
+    "saved": "Kırpılan video kitaplığınıza eklendi. Orijinal video değiştirilmedi.",
+    "exportFailed": "Video kırpılamadı."
   }
 }
