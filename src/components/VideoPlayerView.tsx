@@ -52,7 +52,6 @@ export function VideoPlayerView({ uri, width, height, accessibilityLabel }: Vide
         style={{ width, height }}
         nativeControls
         contentFit="contain"
-        allowsFullscreen
         allowsPictureInPicture={false}
         accessibilityLabel={accessibilityLabel}
       />
