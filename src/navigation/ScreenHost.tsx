@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { EditorScreen } from '../screens/EditorScreen';
 import { GalleryScreen } from '../screens/GalleryScreen';
 import { LanguageScreen } from '../screens/LanguageScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -11,6 +12,7 @@ import { useNavigation, type ScreenName } from './NavigationContext';
 const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
   gallery: GalleryScreen,
   viewer: ViewerScreen,
+  editor: EditorScreen,
   settings: SettingsScreen,
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,

@@ -13,6 +13,7 @@ import { BackHandler } from 'react-native';
 export type ScreenName =
   | 'gallery'
   | 'viewer'
+  | 'editor'
   | 'settings'
   | 'themeEditor'
   | 'language'
