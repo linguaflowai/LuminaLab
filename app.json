@@ -25,7 +25,25 @@
         "foregroundImage": "./assets/adaptive-foreground.png",
         "backgroundColor": "#0A0A0F"
       },
-      "allowBackup": false
+      "allowBackup": false,
+      "intentFilters": [
+        {
+          "action": "SEND",
+          "category": ["DEFAULT"],
+          "data": [
+            { "mimeType": "image/*" },
+            { "mimeType": "video/*" }
+          ]
+        },
+        {
+          "action": "SEND_MULTIPLE",
+          "category": ["DEFAULT"],
+          "data": [
+            { "mimeType": "image/*" },
+            { "mimeType": "video/*" }
+          ]
+        }
+      ]
     },
     "plugins": [
       "expo-secure-store",
