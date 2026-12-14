@@ -1,1 +1,146 @@
+package expo.modules.luminalabvideo
 
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
+import androidx.media3.transformer.Composition
+import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.ExportException
+import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.Transformer
+import expo.modules.kotlin.Promise
+import expo.modules.kotlin.exception.CodedException
+import expo.modules.kotlin.modules.Module
+import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.File
+
+/**
+ * Schneidet Videos mit AndroidX Media3 Transformer und liest Dauer und Abmessungen aus.
+ * Media3 Transformer muss auf dem Hauptthread gestartet werden, deshalb laufen die Auftraege ueber den Main-Handler.
+ */
+class LuminaLabVideoModule : Module() {
+  private val mainHandler = Handler(Looper.getMainLooper())
+  private var activeTransformer: Transformer? = null
+
+  override fun definition() = ModuleDefinition {
+    Name("LuminaLabVideo")
+
+    AsyncFunction("probeVideo") { uri: String ->
+      probe(uri)
+    }
+
+    AsyncFunction("trimVideo") { inputUri: String, startMs: Double, endMs: Double, outputUri: String, removeAudio: Boolean, promise: Promise ->
+      trim(inputUri, startMs.toLong(), endMs.toLong(), outputUri, removeAudio, promise)
+    }
+
+    OnDestroy {
+      mainHandler.post {
+        activeTransformer?.cancel()
+        activeTransformer = null
+      }
+    }
+  }
+
+  private fun toPath(value: String): String {
+    val uri = Uri.parse(value)
+    return if (uri.scheme == "file") (uri.path ?: value) else value
+  }
+
+  private fun probe(uriString: String): Map<String, Double> {
+    val context = appContext.reactContext
+      ?: throw CodedException("ERR_CONTEXT", "Kein Android-Kontext verfuegbar.", null)
+    val retriever = MediaMetadataRetriever()
+    try {
+      retriever.setDataSource(context, Uri.parse(uriString))
+      val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toDoubleOrNull() ?: 0.0
+      var width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toDoubleOrNull() ?: 0.0
+      var height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toDoubleOrNull() ?: 0.0
+      val rotation = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+      if (rotation == 90 || rotation == 270) {
+        val swapped = width
+        width = height
+        height = swapped
+      }
+      return mapOf("durationMs" to durationMs, "width" to width, "height" to height)
+    } catch (error: Exception) {
+      throw CodedException("ERR_PROBE", error.message ?: "Das Video konnte nicht gelesen werden.", error)
+    } finally {
+      retriever.release()
+    }
+  }
+
+  private fun trim(
+    inputUri: String,
+    startMs: Long,
+    endMs: Long,
+    outputUri: String,
+    removeAudio: Boolean,
+    promise: Promise,
+  ) {
+    val context = appContext.reactContext?.applicationContext
+    if (context == null) {
+      promise.reject("ERR_CONTEXT", "Kein Android-Kontext verfuegbar.", null)
+      return
+    }
+    if (startMs < 0 || endMs <= startMs) {
+      promise.reject("ERR_RANGE", "Ungueltiger Zeitbereich.", null)
+      return
+    }
+
+    mainHandler.post {
+      if (activeTransformer != null) {
+        promise.reject("ERR_BUSY", "Es laeuft bereits ein Schnitt.", null)
+        return@post
+      }
+      try {
+        val outputFile = File(toPath(outputUri))
+        outputFile.parentFile?.mkdirs()
+        if (outputFile.exists()) {
+          outputFile.delete()
+        }
+
+        val mediaItem = MediaItem.Builder()
+          .setUri(Uri.parse(inputUri))
+          .setClippingConfiguration(
+            MediaItem.ClippingConfiguration.Builder()
+              .setStartPositionMs(startMs)
+              .setEndPositionMs(endMs)
+              .build(),
+          )
+          .build()
+        val editedMediaItem = EditedMediaItem.Builder(mediaItem)
+          .setRemoveAudio(removeAudio)
+          .build()
+
+        val transformer = Transformer.Builder(context)
+          .setVideoMimeType(MimeTypes.VIDEO_H264)
+          .setAudioMimeType(MimeTypes.AUDIO_AAC)
+          .addListener(object : Transformer.Listener {
+            override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+              activeTransformer = null
+              promise.resolve(null)
+            }
+
+            override fun onError(
+              composition: Composition,
+              exportResult: ExportResult,
+              exportException: ExportException,
+            ) {
+              activeTransformer = null
+              promise.reject("ERR_TRIM", exportException.message ?: "Der Schnitt ist fehlgeschlagen.", exportException)
+            }
+          })
+          .build()
+
+        activeTransformer = transformer
+        transformer.start(editedMediaItem, outputFile.absolutePath)
+      } catch (error: Exception) {
+        activeTransformer = null
+        promise.reject("ERR_TRIM", error.message ?: "Der Schnitt ist fehlgeschlagen.", error)
+      }
+    }
+  }
+}
