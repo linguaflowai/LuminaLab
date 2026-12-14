@@ -336,6 +336,8 @@
     "exporting": "Mengeksport...",
     "exportHint": "Mencipta JPEG baharu dalam pustaka anda dengan suntingan yang telah digunakan.",
     "exported": "Imej baharu dengan suntingan telah ditambah ke dalam pustaka anda.",
-    "exportFailed": "Imej gagal dieksport."
+    "exportFailed": "Imej gagal dieksport.",
+    "skiaUnavailable": "Editor imej tidak dapat dimulakan pada peranti ini. Butiran:",
+    "zoomPreview": "Zum pratonton"
   }
 }

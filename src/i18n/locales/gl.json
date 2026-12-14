@@ -336,6 +336,8 @@
     "exporting": "Exportando...",
     "exportHint": "Crea un novo ficheiro JPEG na túa biblioteca coa edición aplicada.",
     "exported": "Engadiuse unha nova imaxe coa edición á túa biblioteca.",
-    "exportFailed": "Non se puido exportar a imaxe."
+    "exportFailed": "Non se puido exportar a imaxe.",
+    "skiaUnavailable": "Non foi posible iniciar o editor de imaxes neste dispositivo. Detalles:",
+    "zoomPreview": "Ampliar a vista previa"
   }
 }

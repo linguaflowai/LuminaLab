@@ -336,6 +336,8 @@
     "exporting": "Eksportuojama...",
     "exportHint": "Sukuriamas naujas JPEG failas jūsų galerijoje su pritaikytais pakeitimais.",
     "exported": "Naujas redaguotas vaizdas pridėtas prie jūsų galerijos.",
-    "exportFailed": "Nepavyko eksportuoti vaizdo."
+    "exportFailed": "Nepavyko eksportuoti vaizdo.",
+    "skiaUnavailable": "Nepavyko paleisti vaizdų redaktoriaus šiame įrenginyje. Išsami informacija:",
+    "zoomPreview": "Padidinti peržiūrą"
   }
 }

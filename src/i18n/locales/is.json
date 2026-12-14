@@ -336,6 +336,8 @@
     "exporting": "Flytur út...",
     "exportHint": "Býr til nýja JPEG-mynd í myndasafninu þínu með breytingunum.",
     "exported": "Ný mynd með breytingunum hefur verið vistuð í myndasafnið.",
-    "exportFailed": "Ekki tókst að flytja út myndina."
+    "exportFailed": "Ekki tókst að flytja út myndina.",
+    "skiaUnavailable": "Ekki tókst að ræsa myndritilinn á þessu tæki. Nánari upplýsingar:",
+    "zoomPreview": "Stækka forskoðun"
   }
 }

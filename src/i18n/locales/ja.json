@@ -336,6 +336,8 @@
     "exporting": "書き出し中...",
     "exportHint": "編集内容を適用した新しいJPEGをライブラリに保存します。",
     "exported": "編集済みの新しい画像がライブラリに追加されました。",
-    "exportFailed": "画像を書き出せませんでした。"
+    "exportFailed": "画像を書き出せませんでした。",
+    "skiaUnavailable": "このデバイスでは画像エディターを起動できませんでした。詳細：",
+    "zoomPreview": "プレビューを拡大"
   }
 }

@@ -336,6 +336,8 @@
     "exporting": "Đang xuất...",
     "exportHint": "Tạo một tệp JPEG mới trong thư viện ảnh của bạn với các chỉnh sửa đã áp dụng.",
     "exported": "Một ảnh mới đã được thêm vào thư viện của bạn.",
-    "exportFailed": "Không thể xuất ảnh."
+    "exportFailed": "Không thể xuất ảnh.",
+    "skiaUnavailable": "Không thể khởi chạy trình chỉnh sửa ảnh trên thiết bị này. Chi tiết:",
+    "zoomPreview": "Phóng to bản xem trước"
   }
 }

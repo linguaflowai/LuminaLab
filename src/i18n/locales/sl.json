@@ -336,6 +336,8 @@
     "exporting": "Izvažanje...",
     "exportHint": "Ustvari novo datoteko JPEG v vaši zbirki slik z uveljavljenimi spremembami.",
     "exported": "Nova slika s spremembami je bila dodana v vašo zbirko slik.",
-    "exportFailed": "Slike ni bilo mogoče izvoziti."
+    "exportFailed": "Slike ni bilo mogoče izvoziti.",
+    "skiaUnavailable": "Urejevalnika slik na tej napravi ni bilo mogoče zagnati. Podrobnosti:",
+    "zoomPreview": "Povečaj predogled"
   }
 }

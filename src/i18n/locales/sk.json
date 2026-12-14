@@ -336,6 +336,8 @@
     "exporting": "Exportujem...",
     "exportHint": "Vytvorí nový súbor JPEG vo vašej knižnici s aplikovanými úpravami.",
     "exported": "Nový obrázok s úpravami bol pridaný do vašej knižnice.",
-    "exportFailed": "Obrázok sa nepodarilo exportovať."
+    "exportFailed": "Obrázok sa nepodarilo exportovať.",
+    "skiaUnavailable": "Editor obrázkov sa na tomto zariadení nepodarilo spustiť. Podrobnosti:",
+    "zoomPreview": "Zväčšiť náhľad"
   }
 }

@@ -336,6 +336,8 @@
     "exporting": "S'està exportant...",
     "exportHint": "Crea un fitxer JPEG nou a la teva biblioteca amb els canvis aplicats.",
     "exported": "S'ha afegit una imatge nova amb els canvis a la teva biblioteca.",
-    "exportFailed": "No s'ha pogut exportar la imatge."
+    "exportFailed": "No s'ha pogut exportar la imatge.",
+    "skiaUnavailable": "No s'ha pogut iniciar l'editor d'imatges en aquest dispositiu. Detalls:",
+    "zoomPreview": "Amplia la vista prèvia"
   }
 }

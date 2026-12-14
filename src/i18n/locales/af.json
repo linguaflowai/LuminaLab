@@ -336,6 +336,8 @@
     "exporting": "Besig om uit te voer...",
     "exportHint": "Skep 'n nuwe JPEG in jou mediabiblioteek met die wysigings toegepas.",
     "exported": "'n Nuwe prent met die wysigings is by jou mediabiblioteek gevoeg.",
-    "exportFailed": "Kon nie die prent uitvoer nie."
+    "exportFailed": "Kon nie die prent uitvoer nie.",
+    "skiaUnavailable": "Die beeldredigeerder kon nie op hierdie toestel begin word nie. Besonderhede:",
+    "zoomPreview": "Vergroot voorskou"
   }
 }

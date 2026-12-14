@@ -336,6 +336,8 @@
     "exporting": "Mengekspor...",
     "exportHint": "Membuat JPEG baru di pustaka Anda dengan suntingan yang diterapkan.",
     "exported": "Gambar baru dengan suntingan telah ditambahkan ke pustaka Anda.",
-    "exportFailed": "Gagal mengekspor gambar."
+    "exportFailed": "Gagal mengekspor gambar.",
+    "skiaUnavailable": "Editor gambar tidak dapat dijalankan pada perangkat ini. Detail:",
+    "zoomPreview": "Perbesar pratinjau"
   }
 }

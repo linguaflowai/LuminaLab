@@ -336,6 +336,8 @@
     "exporting": "Esportatzen...",
     "exportHint": "JPEG berri bat sortuko du zure galerian, egindako aldaketekin.",
     "exported": "Aldaketak dituen irudi berri bat gehitu da zure galerian.",
-    "exportFailed": "Ezin izan da irudia esportatu."
+    "exportFailed": "Ezin izan da irudia esportatu.",
+    "skiaUnavailable": "Irudi-editorea ezin izan da gailu honetan abiarazi. Xehetasunak:",
+    "zoomPreview": "Handitu aurrebista"
   }
 }

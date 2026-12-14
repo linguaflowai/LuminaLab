@@ -336,6 +336,8 @@
     "exporting": "正在导出...",
     "exportHint": "将在你的媒体库中创建一个应用了编辑效果的新 JPEG 图片。",
     "exported": "已将编辑后的新图片添加至你的媒体库。",
-    "exportFailed": "无法导出图片。"
+    "exportFailed": "无法导出图片。",
+    "skiaUnavailable": "无法在此设备上启动图像编辑器。详情：",
+    "zoomPreview": "放大预览"
   }
 }

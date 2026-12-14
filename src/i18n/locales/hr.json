@@ -336,6 +336,8 @@
     "exporting": "Izvoz u tijeku...",
     "exportHint": "Stvara novu JPEG datoteku u vašoj galeriji s primijenjenim izmjenama.",
     "exported": "Nova slika s primijenjenim izmjenama dodana je u vašu galeriju.",
-    "exportFailed": "Sliku nije bilo moguće izvesti."
+    "exportFailed": "Sliku nije bilo moguće izvesti.",
+    "skiaUnavailable": "Uređivač slika nije se mogao pokrenuti na ovom uređaju. Detalji:",
+    "zoomPreview": "Povećaj pretpregled"
   }
 }

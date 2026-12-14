@@ -336,6 +336,8 @@
     "exporting": "Eksportē...",
     "exportHint": "Izveido jaunu JPEG failu tavā galerijā ar veiktajām izmaiņām.",
     "exported": "Jauns attēls ar veiktajām izmaiņām ir pievienots tavai galerijai.",
-    "exportFailed": "Attēlu neizdevās eksportēt."
+    "exportFailed": "Attēlu neizdevās eksportēt.",
+    "skiaUnavailable": "Attēlu redaktoru šajā ierīcē neizdevās palaist. Sīkāka informācija:",
+    "zoomPreview": "Palielināt priekšskatījumu"
   }
 }

@@ -336,6 +336,8 @@
     "exporting": "İxrac edilir...",
     "exportHint": "Redaktə edilmiş yeni JPEG faylı media kitabxananızda yaradılır.",
     "exported": "Redaktə edilmiş yeni şəkil media kitabxananıza əlavə edildi.",
-    "exportFailed": "Şəkli ixrac etmək mümkün olmadı."
+    "exportFailed": "Şəkli ixrac etmək mümkün olmadı.",
+    "skiaUnavailable": "Şəkil redaktoru bu cihazda işə salına bilmədi. Təfərrüatlar:",
+    "zoomPreview": "Önizləməni böyüt"
   }
 }

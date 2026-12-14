@@ -336,6 +336,8 @@
     "exporting": "Inahamisha...",
     "exportHint": "Inatengeneza JPEG mpya kwenye maktaba yako ya media ikiwa na mabadiliko uliyofanya.",
     "exported": "Picha mpya yenye mabadiliko imeongezwa kwenye maktaba yako ya media.",
-    "exportFailed": "Imeshindikana kuhamisha picha."
+    "exportFailed": "Imeshindikana kuhamisha picha.",
+    "skiaUnavailable": "Kihariri cha picha hakikuweza kuanzishwa kwenye kifaa hiki. Maelezo:",
+    "zoomPreview": "Kuza onyesho la kukagua"
   }
 }

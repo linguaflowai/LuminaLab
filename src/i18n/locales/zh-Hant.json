@@ -336,6 +336,8 @@
     "exporting": "正在匯出...",
     "exportHint": "將已編輯的圖片以新 JPEG 格式儲存至您的媒體庫。",
     "exported": "已將編輯後的圖片新增至您的媒體庫。",
-    "exportFailed": "無法匯出圖片。"
+    "exportFailed": "無法匯出圖片。",
+    "skiaUnavailable": "無法在此裝置上啟動圖片編輯器。詳細資料：",
+    "zoomPreview": "放大預覽"
   }
 }

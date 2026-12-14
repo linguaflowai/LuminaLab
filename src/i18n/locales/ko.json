@@ -336,6 +336,8 @@
     "exporting": "내보내는 중...",
     "exportHint": "편집 내용이 적용된 새 JPEG 파일을 보관함에 생성합니다.",
     "exported": "편집된 새 이미지가 보관함에 추가되었습니다.",
-    "exportFailed": "이미지를 내보낼 수 없습니다."
+    "exportFailed": "이미지를 내보낼 수 없습니다.",
+    "skiaUnavailable": "이 기기에서 이미지 편집기를 시작할 수 없습니다. 상세 정보:",
+    "zoomPreview": "미리보기 확대"
   }
 }

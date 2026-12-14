@@ -336,6 +336,8 @@
     "exporting": "Eksportimine...",
     "exportHint": "Loob sinu meediateeki uue JPEG-faili koos tehtud muudatustega.",
     "exported": "Muudatustega uus pilt on sinu meediateeki lisatud.",
-    "exportFailed": "Pildi eksportimine ebaõnnestus."
+    "exportFailed": "Pildi eksportimine ebaõnnestus.",
+    "skiaUnavailable": "Pildiredaktorit ei õnnestunud selles seadmes käivitada. Üksikasjad:",
+    "zoomPreview": "Suurenda eelvaadet"
   }
 }

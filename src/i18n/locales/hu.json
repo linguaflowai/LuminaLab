@@ -336,6 +336,8 @@
     "exporting": "Exportálás...",
     "exportHint": "Új JPEG-et hoz létre a médiatáradban az alkalmazott módosításokkal.",
     "exported": "A szerkesztett új képet hozzáadtuk a médiatáradhoz.",
-    "exportFailed": "A kép exportálása sikertelen."
+    "exportFailed": "A kép exportálása sikertelen.",
+    "skiaUnavailable": "A képszerkesztőt nem sikerült elindítani ezen az eszközön. Részletek:",
+    "zoomPreview": "Előnézet nagyítása"
   }
 }

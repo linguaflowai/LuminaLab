@@ -336,6 +336,8 @@
     "exporting": "Eksport qilinmoqda...",
     "exportHint": "Mediangizda tahrirlar qo'llanilgan yangi JPEG faylini yaratadi.",
     "exported": "Tahrirlangan yangi rasm mediangizga qo'shildi.",
-    "exportFailed": "Rasmni eksport qilib bo'lmadi."
+    "exportFailed": "Rasmni eksport qilib bo'lmadi.",
+    "skiaUnavailable": "Rasm muharririni ushbu qurilmada ishga tushirib bo'lmadi. Tafsilotlar:",
+    "zoomPreview": "Oldindan ko'rishni kattalashtirish"
   }
 }

@@ -336,6 +336,8 @@
     "exporting": "Se exportă...",
     "exportHint": "Creează un nou fișier JPEG în biblioteca ta foto cu modificările aplicate.",
     "exported": "O imagine nouă cu modificările aplicate a fost adăugată în biblioteca ta.",
-    "exportFailed": "Imaginea nu a putut fi exportată."
+    "exportFailed": "Imaginea nu a putut fi exportată.",
+    "skiaUnavailable": "Editorul de imagini nu a putut fi pornit pe acest dispozitiv. Detalii:",
+    "zoomPreview": "Mărire previzualizare"
   }
 }

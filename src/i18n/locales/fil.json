@@ -336,6 +336,8 @@
     "exporting": "Nag-e-export...",
     "exportHint": "Lilikha ng bagong JPEG sa iyong media library na may mga inilapat na pagbabago.",
     "exported": "Isang bagong larawan na may mga pagbabago ang idinagdag sa iyong media library.",
-    "exportFailed": "Hindi ma-export ang larawan."
+    "exportFailed": "Hindi ma-export ang larawan.",
+    "skiaUnavailable": "Hindi ma-initialize ang image editor sa device na ito. Mga detalye:",
+    "zoomPreview": "I-zoom ang preview"
   }
 }

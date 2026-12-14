@@ -336,6 +336,8 @@
     "exporting": "Dışa aktarılıyor...",
     "exportHint": "Düzenlemeler uygulanmış şekilde medya kitaplığınızda yeni bir JPEG oluşturur.",
     "exported": "Düzenlenmiş yeni resim medya kitaplığınıza eklendi.",
-    "exportFailed": "Resim dışa aktarılamadı."
+    "exportFailed": "Resim dışa aktarılamadı.",
+    "skiaUnavailable": "Görüntü düzenleyici bu cihazda başlatılamadı. Ayrıntılar:",
+    "zoomPreview": "Önizlemeyi yakınlaştır"
   }
 }

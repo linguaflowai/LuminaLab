@@ -336,6 +336,8 @@
     "exporting": "Po eksportohet...",
     "exportHint": "Krijon një JPEG të ri në bibliotekën tuaj me editimet e aplikuara.",
     "exported": "Një imazh i ri me editimet u shtua në bibliotekën tuaj.",
-    "exportFailed": "Imazhi nuk mund të eksportohej."
+    "exportFailed": "Imazhi nuk mund të eksportohej.",
+    "skiaUnavailable": "Redaktori i imazheve nuk mund të hapet në këtë pajisje. Detajet:",
+    "zoomPreview": "Zmadho pamjen paraprake"
   }
 }
