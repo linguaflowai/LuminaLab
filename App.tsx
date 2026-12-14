@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactElement } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { initI18n } from './src/i18n';
@@ -56,12 +57,14 @@ export default function App(): ReactElement | null {
   }
 
   return (
-    <SafeAreaProvider>
-      <ThemeProvider initialTheme={initialTheme}>
-        <NavigationProvider>
-          <ThemedRoot />
-        </NavigationProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider initialTheme={initialTheme}>
+          <NavigationProvider>
+            <ThemedRoot />
+          </NavigationProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
