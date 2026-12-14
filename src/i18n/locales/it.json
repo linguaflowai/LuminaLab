@@ -275,7 +275,9 @@
     "saveFailed": "Impossibile salvare la modifica.",
     "info": "Dettagli",
     "edit": "Modifica",
-    "editedNotice": "Vista modificata. Il file originale rimane invariato."
+    "editedNotice": "Vista modificata. Il file originale rimane invariato.",
+    "videoFailed": "Impossibile riprodurre il video.",
+    "trim": "Taglia video"
   },
   "share": {
     "title": "Condivisione e collaborazione",
@@ -339,5 +341,17 @@
     "exportFailed": "Impossibile esportare l'immagine.",
     "skiaUnavailable": "Impossibile avviare l'editor di immagini su questo dispositivo. Dettagli:",
     "zoomPreview": "Ingrandisci anteprima"
+  },
+  "videoTrim": {
+    "title": "Taglia video",
+    "unavailable": "Non è possibile tagliare questo video su questo dispositivo.",
+    "start": "Inizio",
+    "end": "Fine",
+    "length": "Durata: {{time}}",
+    "removeAudio": "Rimuovi audio",
+    "save": "Salva come nuovo video",
+    "saving": "Salvataggio in corso...",
+    "saved": "Il video tagliato è stato aggiunto alla tua libreria. L'originale rimane invariato.",
+    "exportFailed": "Impossibile tagliare il video."
   }
 }

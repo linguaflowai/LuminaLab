@@ -275,7 +275,9 @@
     "saveFailed": "Kunne ikke lagre endringen.",
     "info": "Detaljer",
     "edit": "Rediger",
-    "editedNotice": "Redigert visning. Originalfilen forblir uendret."
+    "editedNotice": "Redigert visning. Originalfilen forblir uendret.",
+    "videoFailed": "Videoen kunne ikke spilles av.",
+    "trim": "Beskjær video"
   },
   "share": {
     "title": "Deling og samarbeid",
@@ -339,5 +341,17 @@
     "exportFailed": "Kunne ikke eksportere bildet.",
     "skiaUnavailable": "Bildeeditoren kunne ikke startes på denne enheten. Detaljer:",
     "zoomPreview": "Forstørr forhåndsvisning"
+  },
+  "videoTrim": {
+    "title": "Beskjær video",
+    "unavailable": "Denne videoen kan ikke beskjæres på denne enheten.",
+    "start": "Start",
+    "end": "Slutt",
+    "length": "Lengde: {{time}}",
+    "removeAudio": "Fjern lyd",
+    "save": "Lagre som ny video",
+    "saving": "Lagrer...",
+    "saved": "Den beskjærte videoen ble lagt til i biblioteket ditt. Originalen forblir uendret.",
+    "exportFailed": "Videoen kunne ikke beskjæres."
   }
 }

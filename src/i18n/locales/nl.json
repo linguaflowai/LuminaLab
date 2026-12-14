@@ -275,7 +275,9 @@
     "saveFailed": "De wijziging kon niet worden opgeslagen.",
     "info": "Details",
     "edit": "Bewerken",
-    "editedNotice": "Bewerkt. Het originele bestand blijft ongewijzigd."
+    "editedNotice": "Bewerkt. Het originele bestand blijft ongewijzigd.",
+    "videoFailed": "Het videofragment kon niet worden afgespeeld.",
+    "trim": "Video inkorten"
   },
   "share": {
     "title": "Delen en samenwerken",
@@ -339,5 +341,17 @@
     "exportFailed": "De afbeelding kon niet worden geëxporteerd.",
     "skiaUnavailable": "De beeldeditor kon op dit apparaat niet worden gestart. Details:",
     "zoomPreview": "Voorvertoning vergroten"
+  },
+  "videoTrim": {
+    "title": "Video inkorten",
+    "unavailable": "Deze video kan op dit apparaat niet worden ingekort.",
+    "start": "Begin",
+    "end": "Einde",
+    "length": "Lengte: {{time}}",
+    "removeAudio": "Audio verwijderen",
+    "save": "Opslaan als nieuwe video",
+    "saving": "Bezig met opslaan...",
+    "saved": "De ingekorte video is toegevoegd aan je mediabibliotheek. Het origineel blijft ongewijzigd.",
+    "exportFailed": "De video kon niet worden ingekort."
   }
 }

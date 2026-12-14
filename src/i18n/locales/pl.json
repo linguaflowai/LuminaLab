@@ -275,7 +275,9 @@
     "saveFailed": "Nie udało się zapisać zmian.",
     "info": "Szczegóły",
     "edit": "Edytuj",
-    "editedNotice": "Widok edytowany. Oryginalny plik pozostaje bez zmian."
+    "editedNotice": "Widok edytowany. Oryginalny plik pozostaje bez zmian.",
+    "videoFailed": "Nie udało się odtworzyć wideo.",
+    "trim": "Przytnij wideo"
   },
   "share": {
     "title": "Udostępnianie i współpraca",
@@ -339,5 +341,17 @@
     "exportFailed": "Nie udało się wyeksportować zdjęcia.",
     "skiaUnavailable": "Nie udało się uruchomić edytora zdjęć na tym urządzeniu. Szczegóły:",
     "zoomPreview": "Powiększ podgląd"
+  },
+  "videoTrim": {
+    "title": "Przytnij wideo",
+    "unavailable": "Tego wideo nie można przyciąć na tym urządzeniu.",
+    "start": "Początek",
+    "end": "Koniec",
+    "length": "Długość: {{time}}",
+    "removeAudio": "Usuń dźwięk",
+    "save": "Zapisz jako nowe wideo",
+    "saving": "Zapisywanie...",
+    "saved": "Przycięte wideo zostało dodane do Twojej biblioteki. Oryginał pozostaje bez zmian.",
+    "exportFailed": "Nie udało się przyciąć wideo."
   }
 }

@@ -275,7 +275,9 @@
     "saveFailed": "La modification n'a pas pu être enregistrée.",
     "info": "Détails",
     "edit": "Modifier",
-    "editedNotice": "Vue modifiée. Le fichier d'origine reste inchangé."
+    "editedNotice": "Vue modifiée. Le fichier d'origine reste inchangé.",
+    "videoFailed": "Impossible de lire la vidéo.",
+    "trim": "Couper la vidéo"
   },
   "share": {
     "title": "Partage et collaboration",
@@ -339,5 +341,17 @@
     "exportFailed": "Impossible d'exporter l'image.",
     "skiaUnavailable": "Impossible de lancer l'éditeur d'images sur cet appareil. Détails :",
     "zoomPreview": "Agrandir l'aperçu"
+  },
+  "videoTrim": {
+    "title": "Couper la vidéo",
+    "unavailable": "Cette vidéo ne peut pas être coupée sur cet appareil.",
+    "start": "Début",
+    "end": "Fin",
+    "length": "Durée : {{time}}",
+    "removeAudio": "Supprimer le son",
+    "save": "Enregistrer comme nouvelle vidéo",
+    "saving": "Enregistrement en cours...",
+    "saved": "La vidéo coupée a été ajoutée à votre médiathèque. L'original reste inchangé.",
+    "exportFailed": "Impossible de couper la vidéo."
   }
 }

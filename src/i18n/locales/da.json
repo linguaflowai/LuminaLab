@@ -275,7 +275,9 @@
     "saveFailed": "Ændringen kunne ikke gemmes.",
     "info": "Detaljer",
     "edit": "Rediger",
-    "editedNotice": "Redigeret visning. Originalfilen forbliver uændret."
+    "editedNotice": "Redigeret visning. Originalfilen forbliver uændret.",
+    "videoFailed": "Videoen kunne ikke afspilles.",
+    "trim": "Trim video"
   },
   "share": {
     "title": "Deling og samarbejde",
@@ -339,5 +341,17 @@
     "exportFailed": "Billedet kunne ikke eksporteres.",
     "skiaUnavailable": "Billededitoren kunne ikke startes på denne enhed. Detaljer:",
     "zoomPreview": "Forstør forhåndsvisning"
+  },
+  "videoTrim": {
+    "title": "Trim video",
+    "unavailable": "Denne video kan ikke trimmes på denne enhed.",
+    "start": "Start",
+    "end": "Slut",
+    "length": "Længde: {{time}}",
+    "removeAudio": "Fjern lyd",
+    "save": "Gem som ny video",
+    "saving": "Gemmer...",
+    "saved": "Den trimmede video er blevet tilføjet til dit bibliotek. Originalen forbliver uændret.",
+    "exportFailed": "Videoen kunne ikke trimmes."
   }
 }

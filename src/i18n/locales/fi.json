@@ -275,7 +275,9 @@
     "saveFailed": "Muutoksen tallennus epäonnistui.",
     "info": "Tiedot",
     "edit": "Muokkaa",
-    "editedNotice": "Muokattu näkymä. Alkuperäinen tiedosto pysyy ennallaan."
+    "editedNotice": "Muokattu näkymä. Alkuperäinen tiedosto pysyy ennallaan.",
+    "videoFailed": "Videota ei voitu toistaa.",
+    "trim": "Leikkaa video"
   },
   "share": {
     "title": "Jakaminen ja yhteistyö",
@@ -339,5 +341,17 @@
     "exportFailed": "Kuvan vieminen epäonnistui.",
     "skiaUnavailable": "Kuvanmuokkainta ei voitu käynnistää tällä laitteella. Tiedot:",
     "zoomPreview": "Suurenna esikatselu"
+  },
+  "videoTrim": {
+    "title": "Leikkaa video",
+    "unavailable": "Tätä videota ei voi leikata tällä laitteella.",
+    "start": "Alku",
+    "end": "Loppu",
+    "length": "Pituus: {{time}}",
+    "removeAudio": "Poista ääni",
+    "save": "Tallenna uutena videona",
+    "saving": "Tallennetaan...",
+    "saved": "Leikattu video lisättiin kirjastoosi. Alkuperäinen säilyy ennallaan.",
+    "exportFailed": "Videon leikkaaminen epäonnistui."
   }
 }

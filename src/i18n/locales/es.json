@@ -275,7 +275,9 @@
     "saveFailed": "No se pudo guardar el cambio.",
     "info": "Detalles",
     "edit": "Editar",
-    "editedNotice": "Vista editada. El archivo original permanece sin cambios."
+    "editedNotice": "Vista editada. El archivo original permanece sin cambios.",
+    "videoFailed": "No se pudo reproducir el video.",
+    "trim": "Recortar video"
   },
   "share": {
     "title": "Compartir y colaborar",
@@ -339,5 +341,17 @@
     "exportFailed": "No se pudo exportar la imagen.",
     "skiaUnavailable": "No se pudo iniciar el editor de imágenes en este dispositivo. Detalles:",
     "zoomPreview": "Ampliar vista previa"
+  },
+  "videoTrim": {
+    "title": "Recortar video",
+    "unavailable": "Este video no se puede recortar en este dispositivo.",
+    "start": "Inicio",
+    "end": "Fin",
+    "length": "Duración: {{time}}",
+    "removeAudio": "Quitar audio",
+    "save": "Guardar como video nuevo",
+    "saving": "Guardando...",
+    "saved": "El video recortado se ha añadido a tu biblioteca. El original permanece sin cambios.",
+    "exportFailed": "No se pudo recortar el video."
   }
 }

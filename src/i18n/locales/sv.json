@@ -275,7 +275,9 @@
     "saveFailed": "Ändringen kunde inte sparas.",
     "info": "Detaljer",
     "edit": "Redigera",
-    "editedNotice": "Redigerad vy. Originalfilen förblir oförändrad."
+    "editedNotice": "Redigerad vy. Originalfilen förblir oförändrad.",
+    "videoFailed": "Det gick inte att spela upp videon.",
+    "trim": "Klipp video"
   },
   "share": {
     "title": "Dela och samarbeta",
@@ -339,5 +341,17 @@
     "exportFailed": "Det gick inte att exportera bilden.",
     "skiaUnavailable": "Bildredigeraren kunde inte startas på den här enheten. Detaljer:",
     "zoomPreview": "Zooma in förhandsgranskningen"
+  },
+  "videoTrim": {
+    "title": "Klipp video",
+    "unavailable": "Den här videon kan inte klippas på den här enheten.",
+    "start": "Start",
+    "end": "Slut",
+    "length": "Längd: {{time}}",
+    "removeAudio": "Ta bort ljud",
+    "save": "Spara som ny video",
+    "saving": "Sparar...",
+    "saved": "Den klippta videon har lagts till i ditt bibliotek. Originalet förblir oförändrat.",
+    "exportFailed": "Det gick inte att klippa videon."
   }
 }
