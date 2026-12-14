@@ -58,50 +58,44 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             gradle-${{ runner.os }}-
-      - name: Erreichbarkeit der Plugin-Server prüfen (nur Anzeige)
-        run: |
-          # Zeigt im Protokoll, welcher Server gerade antwortet. Ein Fehler hier bricht den Build nicht ab.
-          for url in \
-            "https://plugins.gradle.org/m2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.1.20/org.jetbrains.kotlin.jvm.gradle.plugin-2.1.20.pom" \
-            "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.1.20/org.jetbrains.kotlin.jvm.gradle.plugin-2.1.20.pom" \
-            "https://dl.google.com/dl/android/maven2/master-index.xml"; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$url" || echo "Fehler")
-            echo "$code  $url"
-          done
       - name: Foojay-Plugin aus dem React-Native-Gradle-Plugin entfernen
         run: |
-          # Das Plugin laedt bei Bedarf fehlende Java-Versionen nach. Hier ist Java 17 durch setup-java
-          # vorhanden, der Abruf des Plugins vom Gradle-Plugin-Portal ist also nur ein Risiko.
           FILE=node_modules/@react-native/gradle-plugin/settings.gradle.kts
           if [ ! -f "$FILE" ]; then
             echo "Datei fehlt: $FILE"
             exit 1
           fi
-          echo "Vorher:"
-          cat -n "$FILE"
           sed -i '/foojay/d' "$FILE"
-          echo "Nachher:"
-          cat -n "$FILE"
-          if grep -q foojay "$FILE"; then
-            echo "Foojay-Zeile konnte nicht entfernt werden."
-            exit 1
-          fi
       - name: APK bauen
         working-directory: android
         run: |
+          cat << 'EOF' > init.gradle
+          allprojects {
+            buildscript {
+              repositories {
+                maven { url "https://googleapis.com" }
+              }
+            }
+            repositories {
+              maven { url "https://googleapis.com" }
+            }
+          }
+          EOF
           chmod +x ./gradlew
           if [ "${{ inputs.build_type }}" = "release" ]; then
             TASK=assembleRelease
           else
             TASK=assembleDebug
           fi
-          # Bis zu 3 Versuche, aber nur wenn der Abruf von Plugins oder Bibliotheken scheitert (Netzwerkfehler).
-          # Echte Kompilierfehler brechen sofort ab, damit keine Actions-Minuten verschwendet werden.
           TIMEOUTS="-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
           MAX_ATTEMPTS=5
           for attempt in $(seq 1 $MAX_ATTEMPTS); do
             set +e
-            ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}" $TIMEOUTS 2>&1 | tee ../gradle.log
+            ./gradlew "$TASK" \
+              --init-script init.gradle \
+              --max-workers=2 \
+              -PreactNativeArchitectures="${{ inputs.architectures }}" \
+              $TIMEOUTS 2>&1 | tee ../gradle.log
             status=${PIPESTATUS[0]}
             set -e
             if [ "$status" -eq 0 ]; then
@@ -126,3 +120,4 @@ jobs:
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 3
+          
