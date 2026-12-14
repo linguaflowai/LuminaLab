@@ -49,6 +49,24 @@ jobs:
         run: node scripts/check-i18n.mjs
       - name: Android-Projekt erzeugen
         run: npx expo prebuild --platform android --no-install
+      - name: Foojay-Plugin aus dem React-Native-Gradle-Plugin entfernen
+        run: |
+          # Das Plugin laedt bei Bedarf fehlende Java-Versionen nach. Hier ist Java 17 durch setup-java
+          # vorhanden, der Abruf des Plugins vom Gradle-Plugin-Portal ist also nur ein Risiko.
+          FILE=node_modules/@react-native/gradle-plugin/settings.gradle.kts
+          if [ ! -f "$FILE" ]; then
+            echo "Datei fehlt: $FILE"
+            exit 1
+          fi
+          echo "Vorher:"
+          cat -n "$FILE"
+          sed -i '/foojay/d' "$FILE"
+          echo "Nachher:"
+          cat -n "$FILE"
+          if grep -q foojay "$FILE"; then
+            echo "Foojay-Zeile konnte nicht entfernt werden."
+            exit 1
+          fi
       - name: APK bauen
         working-directory: android
         run: |
@@ -60,9 +78,15 @@ jobs:
           fi
           # Bis zu 3 Versuche, aber nur wenn der Abruf von Plugins oder Bibliotheken scheitert (Netzwerkfehler).
           # Echte Kompilierfehler brechen sofort ab, damit keine Actions-Minuten verschwendet werden.
+          TIMEOUTS="-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
           for attempt in 1 2 3; do
+            # Ab dem zweiten Versuch werden zwischengespeicherte Fehlschlaege ignoriert.
+            EXTRA=""
+            if [ "$attempt" -gt 1 ]; then
+              EXTRA="--refresh-dependencies"
+            fi
             set +e
-            ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}" 2>&1 | tee ../gradle.log
+            ./gradlew "$TASK" -PreactNativeArchitectures="${{ inputs.architectures }}" $TIMEOUTS $EXTRA 2>&1 | tee ../gradle.log
             status=${PIPESTATUS[0]}
             set -e
             if [ "$status" -eq 0 ]; then
@@ -72,6 +96,7 @@ jobs:
               exit "$status"
             fi
             echo "Abruf der Gradle-Abhängigkeiten gescheitert, neuer Versuch ($attempt von 3)"
+            ./gradlew --stop || true
             sleep 30
           done
           exit 1
