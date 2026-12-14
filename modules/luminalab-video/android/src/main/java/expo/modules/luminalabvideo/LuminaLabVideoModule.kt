@@ -1,9 +1,12 @@
 package expo.modules.luminalabvideo
 
+import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.OpenableColumns
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.transformer.Composition
@@ -17,13 +20,10 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.io.File
 
-/**
- * Schneidet Videos mit AndroidX Media3 Transformer und liest Dauer und Abmessungen aus.
- * Media3 Transformer muss auf dem Hauptthread gestartet werden, deshalb laufen die Auftraege ueber den Main-Handler.
- */
 class LuminaLabVideoModule : Module() {
   private val mainHandler = Handler(Looper.getMainLooper())
   private var activeTransformer: Transformer? = null
+  private var lastHandledIntentHash: Int = 0
 
   override fun definition() = ModuleDefinition {
     Name("LuminaLabVideo")
@@ -36,6 +36,10 @@ class LuminaLabVideoModule : Module() {
       trim(inputUri, startMs.toLong(), endMs.toLong(), outputUri, removeAudio, promise)
     }
 
+    Function("consumeSharedMedia") {
+      extractSharedMedia()
+    }
+
     OnDestroy {
       mainHandler.post {
         activeTransformer?.cancel()
@@ -44,7 +48,72 @@ class LuminaLabVideoModule : Module() {
     }
   }
 
-  private fun toPath(value: String): String {
+  private fun extractSharedMedia(): List<Map<String, String>> {
+    val activity = appContext.currentActivity ?: return emptyList()
+    val intent = activity.intent ?: return emptyList()
+    val action = intent.action ?: return emptyList()
+    if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) {
+      return emptyList()
+    }
+
+    val intentHash = System.identityHashCode(intent)
+    if (intentHash == lastHandledIntentHash) {
+      return emptyList()
+    }
+    lastHandledIntentHash = intentHash
+
+    val uris = mutableListOf<Uri>()
+    if (action == Intent.ACTION_SEND) {
+      val singleUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+      } else {
+        @Suppress("DEPRECATION")
+        intent.getParcelableExtra(Intent.EXTRA_STREAM)
+      }
+      if (singleUri != null) {
+        uris.add(singleUri)
+      }
+    } else if (action == Intent.ACTION_SEND_MULTIPLE) {
+      val list = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+      } else {
+        @Suppress("DEPRECATION")
+        intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+      }
+      if (list != null) {
+        uris.addAll(list)
+      }
+    }
+
+    val resolver = activity.contentResolver
+    val results = mutableListOf<Map<String, String>>()
+    for (uri in uris) {
+      var displayName = ""
+      try {
+        resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+          if (cursor.moveToFirst()) {
+            val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (idx >= 0) {
+              displayName = cursor.getString(idx) ?: ""
+            }
+          }
+        }
+      } catch (_: Exception) {
+      }
+      val mimeType = resolver.getType(uri) ?: intent.type ?: ""
+      results.add(
+        mapOf(
+          "uri" to uri.toString(),
+          "filename" to displayName,
+          "mimeType" to mimeType,
+        )
+      )
+    }
+
+    intent.action = ""
+    return results
+  }
+    private fun toPath(value: String): String {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
   }
