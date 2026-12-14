@@ -336,6 +336,7 @@
     "exporting": "Exportiere...",
     "exportHint": "Erzeugt ein neues JPEG in deiner Mediathek mit angewendeter Bearbeitung.",
     "exported": "Ein neues Bild mit der Bearbeitung wurde deiner Mediathek hinzugefügt.",
-    "exportFailed": "Das Bild konnte nicht exportiert werden."
+    "exportFailed": "Das Bild konnte nicht exportiert werden.",
+    "skiaUnavailable": "Der Bildeditor konnte auf diesem Gerät nicht gestartet werden. Details:"
   }
 }
