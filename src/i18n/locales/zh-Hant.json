@@ -275,7 +275,9 @@
     "saveFailed": "無法儲存變更。",
     "info": "詳細資訊",
     "edit": "編輯",
-    "editedNotice": "已編輯檢視。原始檔案保持不變。"
+    "editedNotice": "已編輯檢視。原始檔案保持不變。",
+    "videoFailed": "無法播放影片。",
+    "trim": "剪輯影片"
   },
   "share": {
     "title": "分享與協作",
@@ -339,5 +341,17 @@
     "exportFailed": "無法匯出圖片。",
     "skiaUnavailable": "無法在此裝置上啟動圖片編輯器。詳細資料：",
     "zoomPreview": "放大預覽"
+  },
+  "videoTrim": {
+    "title": "剪輯影片",
+    "unavailable": "此裝置無法剪輯此影片。",
+    "start": "開始",
+    "end": "結束",
+    "length": "長度：{{time}}",
+    "removeAudio": "移除音訊",
+    "save": "儲存為新影片",
+    "saving": "正在儲存...",
+    "saved": "已將剪輯後的影片加入您的媒體庫。原始影片保持不變。",
+    "exportFailed": "無法剪輯影片。"
   }
 }

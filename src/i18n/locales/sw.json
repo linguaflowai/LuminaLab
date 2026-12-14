@@ -275,7 +275,9 @@
     "saveFailed": "Imeshindwa kuhifadhi mabadiliko.",
     "info": "Maelezo",
     "edit": "Hariri",
-    "editedNotice": "Mwonekano ulihaririwa. Faili asili itabaki vilevile."
+    "editedNotice": "Mwonekano ulihaririwa. Faili asili itabaki vilevile.",
+    "videoFailed": "Imeshindikana kucheza video hii.",
+    "trim": "Kata video"
   },
   "share": {
     "title": "Kushiriki na ushirikiano",
@@ -339,5 +341,17 @@
     "exportFailed": "Imeshindikana kuhamisha picha.",
     "skiaUnavailable": "Kihariri cha picha hakikuweza kuanzishwa kwenye kifaa hiki. Maelezo:",
     "zoomPreview": "Kuza onyesho la kukagua"
+  },
+  "videoTrim": {
+    "title": "Kata video",
+    "unavailable": "Video hii haiwezi kukatwa kwenye kifaa hiki.",
+    "start": "Mwanzo",
+    "end": "Mwisho",
+    "length": "Urefu: {{time}}",
+    "removeAudio": "Ondoa sauti",
+    "save": "Hifadhi kama video mpya",
+    "saving": "Inahifadhi...",
+    "saved": "Video iliyokatwa imeongezwa kwenye maktaba yako. Video ya asili haijabadilishwa.",
+    "exportFailed": "Imeshindikana kukata video hii."
   }
 }

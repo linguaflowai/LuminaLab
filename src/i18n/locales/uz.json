@@ -275,7 +275,9 @@
     "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi.",
     "info": "Tafsilotlar",
     "edit": "Tahrirlash",
-    "editedNotice": "Tahrirlangan ko'rinish. Asl fayl o'zgarishsiz qoladi."
+    "editedNotice": "Tahrirlangan ko'rinish. Asl fayl o'zgarishsiz qoladi.",
+    "videoFailed": "Videoni ijro etib bo‘lmadi.",
+    "trim": "Videoni tahrirlash"
   },
   "share": {
     "title": "Ulashish va hamkorlik",
@@ -339,5 +341,17 @@
     "exportFailed": "Rasmni eksport qilib bo'lmadi.",
     "skiaUnavailable": "Rasm muharririni ushbu qurilmada ishga tushirib bo'lmadi. Tafsilotlar:",
     "zoomPreview": "Oldindan ko'rishni kattalashtirish"
+  },
+  "videoTrim": {
+    "title": "Videoni tahrirlash",
+    "unavailable": "Bu videoni ushbu qurilmada tahrirlab bo‘lmaydi.",
+    "start": "Boshlanishi",
+    "end": "Tugashi",
+    "length": "Davomiyligi: {{time}}",
+    "removeAudio": "Ovozni olib tashlash",
+    "save": "Yangi video sifatida saqlash",
+    "saving": "Saqlanmoqda...",
+    "saved": "Tahrirlangan video kutubxonangizga qo‘shildi. Asl nusxasi o‘zgarishsiz qoldi.",
+    "exportFailed": "Videoni tahrirlab bo‘lmadi."
   }
 }

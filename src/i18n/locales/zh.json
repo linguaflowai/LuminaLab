@@ -275,7 +275,9 @@
     "saveFailed": "无法保存更改。",
     "info": "详细信息",
     "edit": "编辑",
-    "editedNotice": "已编辑视图。原始文件保持不变。"
+    "editedNotice": "已编辑视图。原始文件保持不变。",
+    "videoFailed": "无法播放视频。",
+    "trim": "裁剪视频"
   },
   "share": {
     "title": "分享与协作",
@@ -339,5 +341,17 @@
     "exportFailed": "无法导出图片。",
     "skiaUnavailable": "无法在此设备上启动图像编辑器。详情：",
     "zoomPreview": "放大预览"
+  },
+  "videoTrim": {
+    "title": "裁剪视频",
+    "unavailable": "此设备不支持裁剪该视频。",
+    "start": "开始",
+    "end": "结束",
+    "length": "时长：{{time}}",
+    "removeAudio": "移除音频",
+    "save": "另存为新视频",
+    "saving": "正在保存...",
+    "saved": "裁剪后的视频已保存至你的媒体库。原视频保持不变。",
+    "exportFailed": "视频裁剪失败。"
   }
 }

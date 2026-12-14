@@ -275,7 +275,9 @@
     "saveFailed": "Hindi na-save ang pagbabago.",
     "info": "Mga Detalye",
     "edit": "I-edit",
-    "editedNotice": "Na-edit na view. Ang orihinal na file ay mananatiling hindi nagbabago."
+    "editedNotice": "Na-edit na view. Ang orihinal na file ay mananatiling hindi nagbabago.",
+    "videoFailed": "Hindi ma-play ang video.",
+    "trim": "I-trim ang video"
   },
   "share": {
     "title": "Pagbabahagi at Pakikipagtulungan",
@@ -339,5 +341,17 @@
     "exportFailed": "Hindi ma-export ang larawan.",
     "skiaUnavailable": "Hindi ma-initialize ang image editor sa device na ito. Mga detalye:",
     "zoomPreview": "I-zoom ang preview"
+  },
+  "videoTrim": {
+    "title": "I-trim ang video",
+    "unavailable": "Hindi maaaring i-trim ang video na ito sa device na ito.",
+    "start": "Simula",
+    "end": "Dulo",
+    "length": "Haba: {{time}}",
+    "removeAudio": "Alisin ang audio",
+    "save": "I-save bilang bagong video",
+    "saving": "Sine-save...",
+    "saved": "Naidagdag ang na-trim na video sa iyong media library. Hindi nabago ang orihinal.",
+    "exportFailed": "Hindi na-trim ang video."
   }
 }

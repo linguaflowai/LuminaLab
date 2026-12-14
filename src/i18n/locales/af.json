@@ -275,7 +275,9 @@
     "saveFailed": "Die verandering kon nie gestoor word nie.",
     "info": "Besonderhede",
     "edit": "Wysig",
-    "editedNotice": "Gewysigde aansig. Die oorspronklike lêer bly onveranderd."
+    "editedNotice": "Gewysigde aansig. Die oorspronklike lêer bly onveranderd.",
+    "videoFailed": "Die video kon nie gespeel word nie.",
+    "trim": "Sny video"
   },
   "share": {
     "title": "Deel en samewerking",
@@ -339,5 +341,17 @@
     "exportFailed": "Kon nie die prent uitvoer nie.",
     "skiaUnavailable": "Die beeldredigeerder kon nie op hierdie toestel begin word nie. Besonderhede:",
     "zoomPreview": "Vergroot voorskou"
+  },
+  "videoTrim": {
+    "title": "Sny video",
+    "unavailable": "Hierdie video kan nie op hierdie toestel gesny word nie.",
+    "start": "Begin",
+    "end": "Einde",
+    "length": "Lengte: {{time}}",
+    "removeAudio": "Verwyder klank",
+    "save": "Stoor as nuwe video",
+    "saving": "Besig om te stoor...",
+    "saved": "Die gesnyde video is by jou mediabiblioteek gevoeg. Die oorspronklike bly onveranderd.",
+    "exportFailed": "Die video kon nie gesny word nie."
   }
 }

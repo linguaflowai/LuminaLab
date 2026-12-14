@@ -275,7 +275,9 @@
     "saveFailed": "Dəyişiklik yadda saxlanılmadı.",
     "info": "Məlumat",
     "edit": "Redaktə et",
-    "editedNotice": "Redaktə edilmiş görünüş. Orijinal fayl dəyişməz qalır."
+    "editedNotice": "Redaktə edilmiş görünüş. Orijinal fayl dəyişməz qalır.",
+    "videoFailed": "Video oynadıla bilmədi.",
+    "trim": "Videonu kəs"
   },
   "share": {
     "title": "Paylaşım və əməkdaşlıq",
@@ -339,5 +341,17 @@
     "exportFailed": "Şəkli ixrac etmək mümkün olmadı.",
     "skiaUnavailable": "Şəkil redaktoru bu cihazda işə salına bilmədi. Təfərrüatlar:",
     "zoomPreview": "Önizləməni böyüt"
+  },
+  "videoTrim": {
+    "title": "Videonu kəs",
+    "unavailable": "Bu video bu cihazda kəsilə bilməz.",
+    "start": "Başlanğıc",
+    "end": "Son",
+    "length": "Müddət: {{time}}",
+    "removeAudio": "Səsi sil",
+    "save": "Yeni video kimi yadda saxla",
+    "saving": "Yadda saxlanılır...",
+    "saved": "Kəsilmiş video media kitabxananıza əlavə edildi. Orijinal video dəyişməz qaldı.",
+    "exportFailed": "Video kəsilə bilmədi."
   }
 }
