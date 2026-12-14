@@ -9,6 +9,7 @@ import {
   type LayoutChangeEvent,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { Ionicons } from '@expo/vector-icons';
 import * as Crypto from 'expo-crypto';
 import { useImage } from '@shopify/react-native-skia';
 
@@ -18,6 +19,7 @@ import { EditedImage } from '../components/EditedImage';
 import { IconButton } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { Slider } from '../components/Slider';
+import { ZoomImageModal } from '../components/ZoomImageModal';
 import { addMediaItems, getMedia, saveEditState } from '../db/projectsRepository';
 import {
   ASPECT_IDS,
@@ -80,6 +82,7 @@ export function EditorScreenContent(): ReactElement {
   const [busy, setBusy] = useState<'save' | 'export' | null>(null);
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
+  const [zoomVisible, setZoomVisible] = useState(false);
   const busyRef = useRef(false);
 
   useEffect(() => {
@@ -220,16 +223,40 @@ export function EditorScreenContent(): ReactElement {
         ) : image === null || box.width <= 0 || box.height <= 0 ? (
           <ActivityIndicator color={theme.colors.accent} />
         ) : (
-          <View
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={t('editor.previewLabel', { name: item.filename })}
-            style={{ width: box.width, height: box.height, overflow: 'hidden', borderRadius: theme.radius }}
-          >
-            <EditedImage image={image} edit={edit} width={box.width} height={box.height} />
+          <View style={{ width: box.width, height: box.height }}>
+            <View
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={t('editor.previewLabel', { name: item.filename })}
+              style={{ width: box.width, height: box.height, overflow: 'hidden', borderRadius: theme.radius }}
+            >
+              <EditedImage image={image} edit={edit} width={box.width} height={box.height} />
+            </View>
+            <Pressable
+              accessible={false}
+              importantForAccessibility="no"
+              onPress={() => setZoomVisible(true)}
+              style={StyleSheet.absoluteFill}
+            />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('editor.zoomPreview')}
+              onPress={() => setZoomVisible(true)}
+              style={styles.zoomBadge}
+              hitSlop={12}
+            >
+              <Ionicons name="expand-outline" size={22} color="#FFFFFF" />
+            </Pressable>
           </View>
         )}
       </View>
+      <ZoomImageModal
+        visible={zoomVisible}
+        uri={load.uri}
+        editState={JSON.stringify(edit)}
+        accessibilityLabel={item.filename}
+        onClose={() => setZoomVisible(false)}
+      />
 
       <ScrollView contentContainerStyle={styles.controls} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {SLIDERS.map((key) => (
@@ -321,6 +348,14 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   centerText: { textAlign: 'center' },
   preview: { width: '100%', alignItems: 'center', justifyContent: 'center', padding: PREVIEW_PADDING },
+  zoomBadge: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    backgroundColor: 'rgba(15, 15, 25, 0.72)',
+    borderRadius: 20,
+    padding: 8,
+  },
   controls: { padding: 16, gap: 16 },
   group: { gap: 6 },
   labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
