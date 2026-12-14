@@ -9,16 +9,22 @@ export interface VideoProbe {
   height: number;
 }
 
+export interface SharedMediaEntry {
+  uri: string;
+  filename: string;
+  mimeType: string;
+}
+
 declare class LuminaLabVideoNative extends NativeModule {
   probeVideo(uri: string): Promise<VideoProbe>;
   trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
+  consumeSharedMedia(): SharedMediaEntry[];
 }
 
 function loadNativeModule(): LuminaLabVideoNative | null {
   try {
     return requireNativeModule<LuminaLabVideoNative>('LuminaLabVideo');
   } catch {
-    // Das Modul gibt es nur in Android-Builds mit diesem Code
     return null;
   }
 }
@@ -52,4 +58,16 @@ export function trimVideo(
   removeAudio: boolean,
 ): Promise<void> {
   return requireModule().trimVideo(inputUri, startMs, endMs, outputUri, removeAudio);
+}
+
+/** Holt Bilder und Videos ab, die ueber das Android-Teilen-Menue an LuminaLab gesendet wurden. */
+export function consumeSharedMedia(): SharedMediaEntry[] {
+  if (nativeModule === null) {
+    return [];
+  }
+  try {
+    return nativeModule.consumeSharedMedia();
+  } catch {
+    return [];
+  }
 }
