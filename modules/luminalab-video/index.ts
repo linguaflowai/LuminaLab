@@ -1,0 +1,55 @@
+import { NativeModule, requireNativeModule } from 'expo';
+
+export interface VideoProbe {
+  /** Dauer in Millisekunden */
+  durationMs: number;
+  /** Breite in Pixeln (nach Beruecksichtigung der Drehung), 0 = unbekannt */
+  width: number;
+  /** Hoehe in Pixeln (nach Beruecksichtigung der Drehung), 0 = unbekannt */
+  height: number;
+}
+
+declare class LuminaLabVideoNative extends NativeModule {
+  probeVideo(uri: string): Promise<VideoProbe>;
+  trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
+}
+
+function loadNativeModule(): LuminaLabVideoNative | null {
+  try {
+    return requireNativeModule<LuminaLabVideoNative>('LuminaLabVideo');
+  } catch {
+    // Das Modul gibt es nur in Android-Builds mit diesem Code
+    return null;
+  }
+}
+
+const nativeModule = loadNativeModule();
+
+/** true, wenn das native Schnitt-Modul in dieser App vorhanden ist. */
+export const isVideoTrimAvailable: boolean = nativeModule !== null;
+
+function requireModule(): LuminaLabVideoNative {
+  if (nativeModule === null) {
+    throw new Error('Das Schnitt-Modul ist auf diesem Geraet nicht verfuegbar.');
+  }
+  return nativeModule;
+}
+
+/** Liest Dauer und Abmessungen eines Videos aus. */
+export function probeVideo(uri: string): Promise<VideoProbe> {
+  return requireModule().probeVideo(uri);
+}
+
+/**
+ * Schneidet den Bereich startMs bis endMs aus dem Video und schreibt ihn als MP4 (H.264, AAC) nach outputUri.
+ * Das Original bleibt unveraendert. Mit removeAudio wird der Ton weggelassen.
+ */
+export function trimVideo(
+  inputUri: string,
+  startMs: number,
+  endMs: number,
+  outputUri: string,
+  removeAudio: boolean,
+): Promise<void> {
+  return requireModule().trimVideo(inputUri, startMs, endMs, outputUri, removeAudio);
+}
