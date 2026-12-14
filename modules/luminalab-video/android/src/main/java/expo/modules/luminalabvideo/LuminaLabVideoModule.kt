@@ -23,10 +23,15 @@ import java.io.File
 class LuminaLabVideoModule : Module() {
   private val mainHandler = Handler(Looper.getMainLooper())
   private var activeTransformer: Transformer? = null
+  private var pendingIntent: Intent? = null
   private var lastHandledIntentHash: Int = 0
 
   override fun definition() = ModuleDefinition {
     Name("LuminaLabVideo")
+
+    OnNewIntent { intent ->
+      pendingIntent = intent
+    }
 
     AsyncFunction("probeVideo") { uri: String ->
       probe(uri)
@@ -50,7 +55,7 @@ class LuminaLabVideoModule : Module() {
 
   private fun extractSharedMedia(): List<Map<String, String>> {
     val activity = appContext.currentActivity ?: return emptyList()
-    val intent = activity.intent ?: return emptyList()
+    val intent = pendingIntent ?: activity.intent ?: return emptyList()
     val action = intent.action ?: return emptyList()
     if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) {
       return emptyList()
@@ -61,6 +66,7 @@ class LuminaLabVideoModule : Module() {
       return emptyList()
     }
     lastHandledIntentHash = intentHash
+    pendingIntent = null
 
     val uris = mutableListOf<Uri>()
     if (action == Intent.ACTION_SEND) {
@@ -113,6 +119,7 @@ class LuminaLabVideoModule : Module() {
     intent.action = ""
     return results
   }
+
     private fun toPath(value: String): String {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
@@ -213,3 +220,4 @@ class LuminaLabVideoModule : Module() {
     }
   }
 }
+
