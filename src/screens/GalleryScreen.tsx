@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   AppState,
   FlatList,
   Image,
@@ -23,7 +24,7 @@ import { ScreenContainer } from '../components/ScreenContainer';
 import { VideoThumbnail } from '../components/VideoThumbnail';
 import { APP_INFO } from '../config/appInfo';
 import { COLOR_TAG_HEX } from '../config/colorTags';
-import { addMediaItems, listTags, queryMedia } from '../db/projectsRepository';
+import { addMediaItems, deleteMediaItem, listTags, queryMedia } from '../db/projectsRepository';
 import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
 import { consumeSharedMedia, importSharedMedia, pickFromGallery } from '../services/devicePicker';
@@ -102,7 +103,10 @@ interface MediaTileProps {
   accessibilityLabel: string;
   videoLabel: string;
   missingLabel: string;
+  selectionMode: boolean;
+  selected: boolean;
   onPress: (id: string) => void;
+  onLongPress: (id: string) => void;
 }
 
 const MediaTile = memo(function MediaTile({
@@ -111,7 +115,10 @@ const MediaTile = memo(function MediaTile({
   accessibilityLabel,
   videoLabel,
   missingLabel,
+  selectionMode,
+  selected,
   onPress,
+  onLongPress,
 }: MediaTileProps): ReactElement {
   const { theme } = useTheme();
   const showImage = item.kind === 'image' && item.fileUri !== null;
@@ -119,7 +126,10 @@ const MediaTile = memo(function MediaTile({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityState={selectionMode ? { selected } : undefined}
       onPress={() => onPress(item.id)}
+      onLongPress={() => onLongPress(item.id)}
+      delayLongPress={280}
       style={({ pressed }) => [
         styles.tile,
         {
@@ -127,6 +137,8 @@ const MediaTile = memo(function MediaTile({
           height: size,
           backgroundColor: theme.colors.surfaceAlt,
           borderRadius: Math.min(theme.radius, 12),
+          borderWidth: selected ? 3 : 0,
+          borderColor: selected ? theme.colors.accent : 'transparent',
           opacity: pressed ? 0.8 : 1,
         },
       ]}
@@ -142,6 +154,19 @@ const MediaTile = memo(function MediaTile({
       )}
       {item.kind === 'video' && item.fileUri !== null ? (
         <VideoThumbnail uri={item.fileUri} style={StyleSheet.absoluteFill} />
+      ) : null}
+      {selectionMode ? (
+        <View
+          style={[
+            styles.selectBadge,
+            {
+              backgroundColor: selected ? theme.colors.accent : OVERLAY_BACKGROUND,
+              borderColor: OVERLAY_TEXT,
+            },
+          ]}
+        >
+          {selected ? <Ionicons name="checkmark" size={16} color={theme.colors.accentText} /> : null}
+        </View>
       ) : null}
       {item.kind === 'video' ? (
         <View style={[styles.badge, styles.badgeTopRight]}>
@@ -187,10 +212,15 @@ export function GalleryScreen(): ReactElement {
   const [deviceBusy, setDeviceBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<ShareModalState>(null);
+  const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
+  const [deleteBusy, setDeleteBusy] = useState(false);
 
   const queryRef = useRef(query);
   const requestRef = useRef(0);
   const shareLockRef = useRef(false);
+
+  const selectionMode = selectedIds.length > 0;
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
   const load = useCallback(async (next: GalleryQuery): Promise<void> => {
     const requestId = requestRef.current + 1;
@@ -250,6 +280,7 @@ export function GalleryScreen(): ReactElement {
   useEffect(() => {
     queryRef.current = query;
     setGalleryQuery(query);
+    setSelectedIds([]);
     void load(query);
   }, [query, load]);
 
@@ -282,12 +313,53 @@ export function GalleryScreen(): ReactElement {
     };
   }, [refresh]);
 
-  const handleOpen = useCallback(
+  const toggleSelect = useCallback((id: string): void => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
+  }, []);
+
+  const handleTilePress = useCallback(
     (id: string): void => {
+      if (selectedIds.length > 0) {
+        toggleSelect(id);
+        return;
+      }
       push('viewer', { id });
     },
-    [push],
+    [selectedIds.length, toggleSelect, push],
   );
+
+  const handleTileLongPress = useCallback((id: string): void => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
+  const handleBatchDelete = (): void => {
+    if (selectedIds.length === 0 || deleteBusy) {
+      return;
+    }
+    Alert.alert(t('viewer.deleteTitle'), t('viewer.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('viewer.delete'),
+        style: 'destructive',
+        onPress: () => {
+          void (async () => {
+            setDeleteBusy(true);
+            try {
+              for (const id of selectedIds) {
+                await deleteMediaItem(id);
+              }
+              setSelectedIds([]);
+              refresh();
+            } catch {
+              setNotice(t('viewer.saveFailed'));
+            } finally {
+              setDeleteBusy(false);
+            }
+          })();
+        },
+      },
+    ]);
+  };
 
   const handleDevicePick = async (): Promise<void> => {
     if (deviceBusy) {
@@ -351,13 +423,16 @@ export function GalleryScreen(): ReactElement {
               }
               videoLabel={t('gallery.video')}
               missingLabel={t('gallery.missingFile')}
-              onPress={handleOpen}
+              selectionMode={selectionMode}
+              selected={selectedSet.has(media.id)}
+              onPress={handleTilePress}
+              onLongPress={handleTileLongPress}
             />
           ))}
         </View>
       );
     },
-    [tileSize, t, handleOpen],
+    [tileSize, t, selectionMode, selectedSet, handleTilePress, handleTileLongPress],
   );
 
   const tagLabel = (entry: TagCount): string =>
@@ -437,18 +512,41 @@ export function GalleryScreen(): ReactElement {
           {APP_INFO.name}
         </AppText>
       </View>
-      <View style={styles.actionRow}>
-        <IconButton
-          icon="phone-portrait-outline"
-          label={t('gallery.loadFromDevice')}
-          variant="primary"
-          onPress={() => void handleDevicePick()}
-          disabled={deviceBusy}
-        />
-        <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
-      </View>
 
-      {deviceBusy ? (
+      {selectionMode ? (
+        <View style={styles.actionRow}>
+          <View style={styles.selectionLeft}>
+            <IconButton
+              icon="close-outline"
+              label={t('common.cancel')}
+              variant="plain"
+              onPress={() => setSelectedIds([])}
+              disabled={deleteBusy}
+            />
+            <AppText variant="heading">{String(selectedIds.length)}</AppText>
+          </View>
+          <IconButton
+            icon="trash-outline"
+            label={t('viewer.delete')}
+            variant="primary"
+            onPress={handleBatchDelete}
+            disabled={deleteBusy}
+          />
+        </View>
+      ) : (
+        <View style={styles.actionRow}>
+          <IconButton
+            icon="phone-portrait-outline"
+            label={t('gallery.loadFromDevice')}
+            variant="primary"
+            onPress={() => void handleDevicePick()}
+            disabled={deviceBusy}
+          />
+          <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
+        </View>
+      )}
+
+      {deviceBusy || deleteBusy ? (
         <View style={styles.busyRow}>
           <ActivityIndicator color={theme.colors.accent} />
           <AppText variant="caption">{t('gallery.importing')}</AppText>
@@ -520,7 +618,6 @@ export function GalleryScreen(): ReactElement {
     </ScreenContainer>
   );
 }
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   modalBackdrop: {
@@ -553,6 +650,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: PADDING,
     paddingVertical: 8,
   },
+  selectionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
   busyRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: PADDING, paddingBottom: 8 },
   notice: { paddingHorizontal: PADDING, paddingBottom: 8 },
   chipScroll: { flexGrow: 0 },
@@ -575,6 +677,17 @@ const styles = StyleSheet.create({
   tileImage: { width: '100%', height: '100%' },
   tilePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 6 },
   centerText: { textAlign: 'center' },
+  selectBadge: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   badge: {
     position: 'absolute',
     backgroundColor: OVERLAY_BACKGROUND,
