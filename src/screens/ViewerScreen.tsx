@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +32,42 @@ type ViewerState = { status: 'loading' } | { status: 'missing' } | { status: 're
 const STARS = [1, 2, 3, 4, 5] as const;
 const CHECK_COLOR = '#FFFFFF';
 
+interface CollapsibleSectionProps {
+  title: string;
+  expanded: boolean;
+  onToggle: () => void;
+  summary?: ReactNode;
+  children: ReactNode;
+}
+
+function CollapsibleSection({ title, expanded, onToggle, summary, children }: CollapsibleSectionProps): ReactElement {
+  const { theme } = useTheme();
+  return (
+    <View
+      style={[
+        styles.accordionCard,
+        { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius },
+      ]}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        accessibilityState={{ expanded }}
+        onPress={onToggle}
+        style={styles.accordionHeader}
+      >
+        <View style={styles.accordionTitleRow}>
+          <AppText variant="heading" accessibilityRole="header">
+            {title}
+          </AppText>
+          {!expanded && summary !== undefined ? summary : null}
+        </View>
+        <Ionicons name={expanded ? 'remove-circle-outline' : 'add-circle-outline'} size={24} color={theme.colors.accent} />
+      </Pressable>
+      {expanded ? <View style={styles.accordionBody}>{children}</View> : null}
+    </View>
+  );
+}
 export function ViewerScreen(): ReactElement {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -43,7 +79,12 @@ export function ViewerScreen(): ReactElement {
   const [keywordInput, setKeywordInput] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
   const [zoomVisible, setZoomVisible] = useState(false);
+  const [openSection, setOpenSection] = useState<'rating' | 'colors' | 'keywords' | 'description' | null>(null);
   const busyRef = useRef(false);
+
+  const toggleSection = (key: 'rating' | 'colors' | 'keywords' | 'description'): void => {
+    setOpenSection((prev) => (prev === key ? null : key));
+  };
 
   useEffect(() => {
     let active = true;
@@ -89,7 +130,8 @@ export function ViewerScreen(): ReactElement {
     },
     [t],
   );
-    if (state.status === 'loading') {
+
+  if (state.status === 'loading') {
     return (
       <ScreenContainer scroll={false}>
         <View style={styles.center}>
@@ -247,8 +289,16 @@ export function ViewerScreen(): ReactElement {
       {item.hidden ? <AppText tone="warning">{t('viewer.hiddenNotice')}</AppText> : null}
       {isEditedImage ? <AppText variant="caption">{t('viewer.editedNotice')}</AppText> : null}
 
-      <View style={styles.section}>
-        <AppText variant="heading">{t('viewer.rating')}</AppText>
+      <CollapsibleSection
+        title={t('viewer.rating')}
+        expanded={openSection === 'rating'}
+        onToggle={() => toggleSection('rating')}
+        summary={
+          item.rating > 0 ? (
+            <AppText style={{ color: theme.colors.accent, fontWeight: '600' }}>{`\u2605 ${item.rating}`}</AppText>
+          ) : undefined
+        }
+      >
         <View style={styles.row}>
           {STARS.map((value) => {
             const filled = value <= item.rating;
@@ -268,10 +318,22 @@ export function ViewerScreen(): ReactElement {
             );
           })}
         </View>
-      </View>
+      </CollapsibleSection>
 
-      <View style={styles.section}>
-        <AppText variant="heading">{t('viewer.colorTags')}</AppText>
+      <CollapsibleSection
+        title={t('viewer.colorTags')}
+        expanded={openSection === 'colors'}
+        onToggle={() => toggleSection('colors')}
+        summary={
+          item.colorTags.length > 0 ? (
+            <View style={styles.summaryDots}>
+              {item.colorTags.map((color) => (
+                <View key={color} style={[styles.miniDot, { backgroundColor: COLOR_TAG_HEX[color] }]} />
+              ))}
+            </View>
+          ) : undefined
+        }
+      >
         <View style={styles.row}>
           {COLOR_TAGS.map((color) => {
             const selected = item.colorTags.includes(color);
@@ -299,10 +361,15 @@ export function ViewerScreen(): ReactElement {
             );
           })}
         </View>
-      </View>
-
-      <View style={styles.section}>
-        <AppText variant="heading">{t('viewer.keywords')}</AppText>
+      </CollapsibleSection>
+            <CollapsibleSection
+        title={t('viewer.keywords')}
+        expanded={openSection === 'keywords'}
+        onToggle={() => toggleSection('keywords')}
+        summary={
+          item.keywords.length > 0 ? <AppText variant="caption">{`(${item.keywords.length})`}</AppText> : undefined
+        }
+      >
         {item.keywords.length > 0 ? (
           <View style={styles.wrapRow}>
             {item.keywords.map((keyword) => (
@@ -313,7 +380,7 @@ export function ViewerScreen(): ReactElement {
                 onPress={() => handleRemoveKeyword(keyword)}
                 style={[
                   styles.keywordChip,
-                  { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius },
+                  { backgroundColor: theme.colors.surfaceAlt, borderColor: theme.colors.border, borderRadius: theme.radius },
                 ]}
               >
                 <AppText>{`${keyword}  \u00D7`}</AppText>
@@ -334,13 +401,16 @@ export function ViewerScreen(): ReactElement {
           accessibilityLabel={t('viewer.keywordPlaceholder')}
         />
         <AppButton label={t('viewer.addKeyword')} variant="secondary" onPress={handleAddKeyword} />
-      </View>
+      </CollapsibleSection>
 
       {item.description !== null && item.description.length > 0 ? (
-        <View style={styles.section}>
-          <AppText variant="heading">{t('viewer.description')}</AppText>
+        <CollapsibleSection
+          title={t('viewer.description')}
+          expanded={openSection === 'description'}
+          onToggle={() => toggleSection('description')}
+        >
           <AppText>{item.description}</AppText>
-        </View>
+        </CollapsibleSection>
       ) : null}
 
       <MediaInfo item={item} />
@@ -370,6 +440,36 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(15, 15, 25, 0.72)',
     borderRadius: 20,
     padding: 8,
+  },
+  accordionCard: {
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  accordionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 36,
+  },
+  accordionTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  accordionBody: {
+    gap: 10,
+    paddingTop: 10,
+  },
+  summaryDots: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  miniDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
   },
   section: { gap: 10 },
   row: { flexDirection: 'row', gap: 4, alignItems: 'center' },
