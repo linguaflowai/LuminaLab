@@ -308,7 +308,8 @@ export function GalleryScreen(): ReactElement {
       setDeviceBusy(false);
     }
   };
-    const selectFilter = (filter: GalleryFilter): void => {
+
+  const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
   };
@@ -317,8 +318,7 @@ export function GalleryScreen(): ReactElement {
     setLoading(true);
     setQuery({ filter: 'tag', tag: { kind: entry.kind, value: entry.tag } });
   };
-
-  const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
+    const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
   const language = i18n.language;
   const todayLabel = t('gallery.today');
   const yesterdayLabel = t('gallery.yesterday');
@@ -408,7 +408,7 @@ export function GalleryScreen(): ReactElement {
                 <AppText variant="heading" style={styles.centerText}>
                   {t('gallery.deviceAdded', { count: shareModal.count })}
                 </AppText>
-                <AppButton label="OK" onPress={() => setShareModal(null)} />
+                <AppButton label={t('common.close')} onPress={() => setShareModal(null)} />
               </>
             ) : null}
 
@@ -418,7 +418,7 @@ export function GalleryScreen(): ReactElement {
                 <AppText variant="heading" tone="danger" style={styles.centerText}>
                   {t('gallery.deviceFailed')}
                 </AppText>
-                <AppButton label="OK" variant="secondary" onPress={() => setShareModal(null)} />
+                <AppButton label={t('common.close')} variant="secondary" onPress={() => setShareModal(null)} />
               </>
             ) : null}
           </View>
