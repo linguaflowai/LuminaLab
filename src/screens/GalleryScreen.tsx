@@ -26,7 +26,7 @@ import { COLOR_TAG_HEX } from '../config/colorTags';
 import { addMediaItems, listTags, queryMedia } from '../db/projectsRepository';
 import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
-import { importSharedMedia, pickFromGallery } from '../services/devicePicker';
+import { consumeSharedMedia, importSharedMedia, pickFromGallery } from '../services/devicePicker';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import { getGalleryQuery, setGalleryQuery } from '../state/galleryState';
 import { useTheme } from '../theme/ThemeContext';
@@ -225,14 +225,20 @@ export function GalleryScreen(): ReactElement {
     if (shareLockRef.current) {
       return;
     }
+    const entries = consumeSharedMedia();
+    if (entries.length === 0) {
+      return;
+    }
     shareLockRef.current = true;
+    setShareModal({ status: 'importing' });
     try {
-      const shared = await importSharedMedia(LIBRARY_ID);
+      const shared = await importSharedMedia(LIBRARY_ID, entries);
       if (shared.length > 0) {
-        setShareModal({ status: 'importing' });
         await addMediaItems(LIBRARY_ID, shared);
         refresh();
         setShareModal({ status: 'done', count: shared.length });
+      } else {
+        setShareModal(null);
       }
     } catch {
       setShareModal({ status: 'error' });
@@ -301,7 +307,8 @@ export function GalleryScreen(): ReactElement {
     } finally {
       setDeviceBusy(false);
     }
-  };  const selectFilter = (filter: GalleryFilter): void => {
+  };
+    const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
   };
@@ -592,5 +599,3 @@ const styles = StyleSheet.create({
   loader: { marginTop: 32 },
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
-
-  
