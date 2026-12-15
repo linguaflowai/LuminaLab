@@ -831,6 +831,17 @@ const styles = StyleSheet.create({
   tileImage: { width: '100%', height: '100%' },
   tilePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 6 },
   centerText: { textAlign: 'center' },
+  selectBadge: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   listGroup: { gap: 8 },
   listItem: {
     flexDirection: 'row',
