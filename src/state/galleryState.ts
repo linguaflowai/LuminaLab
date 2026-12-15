@@ -1,15 +1,22 @@
 import type { GalleryQuery } from '../types/project';
 
-/**
- * Merkt sich den zuletzt gewaehlten Galerie-Filter, solange die App laeuft.
- * Der Hauptbildschirm wird beim Zurueckkehren neu aufgebaut und stellt den Filter daraus wieder her.
- */
-let current: GalleryQuery = { filter: 'all', tag: null };
+export type GalleryViewMode = 'grid' | 'list' | 'cards';
+
+let currentQuery: GalleryQuery = { filter: 'all', tag: null };
+let currentViewMode: GalleryViewMode = 'grid';
 
 export function getGalleryQuery(): GalleryQuery {
-  return current;
+  return currentQuery;
 }
 
-export function setGalleryQuery(query: GalleryQuery): void {
-  current = query;
+export function setGalleryQuery(next: GalleryQuery): void {
+  currentQuery = next;
+}
+
+export function getGalleryViewMode(): GalleryViewMode {
+  return currentViewMode;
+}
+
+export function setGalleryViewMode(next: GalleryViewMode): void {
+  currentViewMode = next;
 }
