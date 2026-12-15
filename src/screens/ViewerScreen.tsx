@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, Pressable, StyleSheet, useWindowDimensions, V
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
+import { authenticateDevice, isVideoTrimAvailable } from '../../modules/luminalab-video';
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
@@ -22,7 +23,6 @@ import {
   setRating,
 } from '../db/projectsRepository';
 import { isDefaultImageEdit, parseImageEdit } from '../editor/editState';
-import { isVideoTrimAvailable } from '../../modules/luminalab-video';
 import { useNavigation } from '../navigation/NavigationContext';
 import { useTheme } from '../theme/ThemeContext';
 import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
@@ -89,8 +89,7 @@ export function ViewerScreen(): ReactElement {
     },
     [t],
   );
-
-  if (state.status === 'loading') {
+    if (state.status === 'loading') {
     return (
       <ScreenContainer scroll={false}>
         <View style={styles.center}>
@@ -162,8 +161,17 @@ export function ViewerScreen(): ReactElement {
   const handleToggleHidden = (): void => {
     const next = !item.hidden;
     void runChange(
-      () => setHidden(item.id, next),
-      () => patchItem({ hidden: next }),
+      async () => {
+        if (!next) {
+          const ok = await authenticateDevice(t('viewer.unhide'), t('viewer.hiddenNotice'));
+          if (!ok) {
+            return;
+          }
+        }
+        await setHidden(item.id, next);
+        patchItem({ hidden: next });
+      },
+      () => undefined,
     );
   };
 
@@ -182,7 +190,7 @@ export function ViewerScreen(): ReactElement {
       },
     ]);
   };
-  const imageHeight = Math.round(height * 0.42);
+    const imageHeight = Math.round(height * 0.42);
   const imageWidth = Math.max(1, Math.round(width) - 32);
   const isEditedImage =
     item.kind === 'image' && item.editState !== null && !isDefaultImageEdit(parseImageEdit(item.editState));
