@@ -54,8 +54,11 @@ const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
 const COLUMNS = 3;
 const GAP = 4;
 const PADDING = 12;
+const LIST_THUMB_SIZE = 68;
 const OVERLAY_BACKGROUND = 'rgba(0, 0, 0, 0.6)';
 const OVERLAY_TEXT = '#FFFFFF';
+
+type ViewMode = 'grid' | 'list';
 
 function isColorTag(value: string): value is ColorTag {
   return (COLOR_TAGS as readonly string[]).includes(value);
@@ -192,12 +195,124 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
+interface MediaListItemProps {
+  item: MediaItem;
+  language: string;
+  accessibilityLabel: string;
+  videoLabel: string;
+  missingLabel: string;
+  selectionMode: boolean;
+  selected: boolean;
+  onPress: (id: string) => void;
+  onLongPress: (id: string) => void;
+}
+
+const MediaListItem = memo(function MediaListItem({
+  item,
+  language,
+  accessibilityLabel,
+  videoLabel,
+  missingLabel,
+  selectionMode,
+  selected,
+  onPress,
+  onLongPress,
+}: MediaListItemProps): ReactElement {
+  const { theme } = useTheme();
+  const showImage = item.kind === 'image' && item.fileUri !== null;
+  const timestamp = item.takenAt ?? item.createdAt;
+  const timeText = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(new Date(timestamp));
+    } catch {
+      return '';
+    }
+  }, [timestamp, language]);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={selectionMode ? { selected } : undefined}
+      onPress={() => onPress(item.id)}
+      onLongPress={() => onLongPress(item.id)}
+      delayLongPress={280}
+      style={({ pressed }) => [
+        styles.listItem,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: selected ? theme.colors.accent : theme.colors.border,
+          borderWidth: selected ? 2 : 1,
+          borderRadius: Math.min(theme.radius, 12),
+          opacity: pressed ? 0.8 : 1,
+        },
+      ]}
+    >
+      <View style={[styles.listThumb, { backgroundColor: theme.colors.surfaceAlt, borderRadius: Math.min(theme.radius, 8) }]}>
+        {showImage && item.fileUri !== null ? (
+          <Image source={{ uri: item.fileUri }} style={styles.tileImage} resizeMode="cover" resizeMethod="resize" />
+        ) : (
+          <View style={styles.tilePlaceholder}>
+            <AppText variant="caption" style={styles.centerText}>
+              {item.fileUri === null ? missingLabel : videoLabel}
+            </AppText>
+          </View>
+        )}
+        {item.kind === 'video' && item.fileUri !== null ? (
+          <VideoThumbnail uri={item.fileUri} style={StyleSheet.absoluteFill} />
+        ) : null}
+        {item.kind === 'video' ? (
+          <View style={[styles.badge, styles.badgeTopRight]}>
+            <AppText variant="caption" style={styles.badgeText}>
+              {'\u25B6'}
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.listBody}>
+        <AppText numberOfLines={1} style={styles.listTitle}>
+          {item.filename}
+        </AppText>
+        <View style={styles.listMetaRow}>
+          {timeText.length > 0 ? <AppText variant="caption">{timeText}</AppText> : null}
+          {item.rating > 0 ? (
+            <AppText variant="caption" style={{ color: theme.colors.accent, fontWeight: '600' }}>
+              {`\u2605 ${item.rating}`}
+            </AppText>
+          ) : null}
+          {item.colorTags.length > 0 ? (
+            <View style={styles.listDotRow}>
+              {item.colorTags.map((tag) => (
+                <View key={tag} style={[styles.dot, { backgroundColor: COLOR_TAG_HEX[tag] }]} />
+              ))}
+            </View>
+          ) : null}
+        </View>
+      </View>
+
+      {selectionMode ? (
+        <View
+          style={[
+            styles.listSelectBadge,
+            {
+              backgroundColor: selected ? theme.colors.accent : 'transparent',
+              borderColor: selected ? theme.colors.accent : theme.colors.border,
+            },
+          ]}
+        >
+          {selected ? <Ionicons name="checkmark" size={16} color={theme.colors.accentText} /> : null}
+        </View>
+      ) : null}
+    </Pressable>
+  );
+});
+
 type ShareModalState =
   | { status: 'importing' }
   | { status: 'done'; count: number }
   | { status: 'error' }
   | null;
-
 export function GalleryScreen(): ReactElement {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -205,6 +320,7 @@ export function GalleryScreen(): ReactElement {
   const { width } = useWindowDimensions();
 
   const [query, setQuery] = useState<GalleryQuery>(getGalleryQuery);
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -390,14 +506,15 @@ export function GalleryScreen(): ReactElement {
     setLoading(true);
     setQuery({ filter: 'tag', tag: { kind: entry.kind, value: entry.tag } });
   };
-    const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
+    const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
+  const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
   const language = i18n.language;
   const todayLabel = t('gallery.today');
   const yesterdayLabel = t('gallery.yesterday');
 
   const rows = useMemo(
-    () => buildRows(items, COLUMNS, { today: todayLabel, yesterday: yesterdayLabel }, language),
-    [items, todayLabel, yesterdayLabel, language],
+    () => buildRows(items, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
+    [items, activeColumns, todayLabel, yesterdayLabel, language],
   );
 
   const renderRow = useCallback(
@@ -407,6 +524,30 @@ export function GalleryScreen(): ReactElement {
           <AppText variant="heading" accessibilityRole="header" style={styles.sectionHeader}>
             {row.title}
           </AppText>
+        );
+      }
+      if (viewMode === 'list') {
+        return (
+          <View style={styles.listGroup}>
+            {row.items.map((media) => (
+              <MediaListItem
+                key={media.id}
+                item={media}
+                language={language}
+                accessibilityLabel={
+                  media.rating > 0
+                    ? `${media.filename}, ${t('gallery.ratingLabel', { count: media.rating })}`
+                    : media.filename
+                }
+                videoLabel={t('gallery.video')}
+                missingLabel={t('gallery.missingFile')}
+                selectionMode={selectionMode}
+                selected={selectedSet.has(media.id)}
+                onPress={handleTilePress}
+                onLongPress={handleTileLongPress}
+              />
+            ))}
+          </View>
         );
       }
       return (
@@ -432,7 +573,7 @@ export function GalleryScreen(): ReactElement {
         </View>
       );
     },
-    [tileSize, t, selectionMode, selectedSet, handleTilePress, handleTileLongPress],
+    [viewMode, language, tileSize, t, selectionMode, selectedSet, handleTilePress, handleTileLongPress],
   );
 
   const tagLabel = (entry: TagCount): string =>
@@ -542,7 +683,15 @@ export function GalleryScreen(): ReactElement {
             onPress={() => void handleDevicePick()}
             disabled={deviceBusy}
           />
-          <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
+          <View style={styles.rightActions}>
+            <IconButton
+              icon={viewMode === 'grid' ? 'list-outline' : 'grid-outline'}
+              label={t('gallery.filterLabel')}
+              variant="plain"
+              onPress={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
+            />
+            <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
+          </View>
         </View>
       )}
 
@@ -599,7 +748,7 @@ export function GalleryScreen(): ReactElement {
       <FlatList
         style={styles.flex}
         data={rows}
-        keyExtractor={(row) => row.key}
+        keyExtractor={(row) => `${viewMode}-${row.key}`}
         renderItem={renderRow}
         contentContainerStyle={styles.listContent}
         initialNumToRender={10}
@@ -650,6 +799,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: PADDING,
     paddingVertical: 8,
   },
+  rightActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
   selectionLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -677,10 +831,36 @@ const styles = StyleSheet.create({
   tileImage: { width: '100%', height: '100%' },
   tilePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 6 },
   centerText: { textAlign: 'center' },
-  selectBadge: {
-    position: 'absolute',
-    top: 6,
-    left: 6,
+  listGroup: { gap: 8 },
+  listItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 8,
+    gap: 12,
+  },
+  listThumb: {
+    width: LIST_THUMB_SIZE,
+    height: LIST_THUMB_SIZE,
+    overflow: 'hidden',
+  },
+  listBody: {
+    flex: 1,
+    gap: 4,
+  },
+  listTitle: {
+    fontWeight: '600',
+  },
+  listMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  listDotRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  listSelectBadge: {
     width: 24,
     height: 24,
     borderRadius: 12,
