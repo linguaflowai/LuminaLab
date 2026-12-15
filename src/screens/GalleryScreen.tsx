@@ -5,6 +5,7 @@ import {
   AppState,
   FlatList,
   Image,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -15,6 +16,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { IconButton, type IconName } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
@@ -165,6 +167,12 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
+type ShareModalState =
+  | { status: 'importing' }
+  | { status: 'done'; count: number }
+  | { status: 'error' }
+  | null;
+
 export function GalleryScreen(): ReactElement {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -178,6 +186,7 @@ export function GalleryScreen(): ReactElement {
   const [loadFailed, setLoadFailed] = useState(false);
   const [deviceBusy, setDeviceBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [shareModal, setShareModal] = useState<ShareModalState>(null);
 
   const queryRef = useRef(query);
   const requestRef = useRef(0);
@@ -220,16 +229,17 @@ export function GalleryScreen(): ReactElement {
     try {
       const shared = await importSharedMedia(LIBRARY_ID);
       if (shared.length > 0) {
+        setShareModal({ status: 'importing' });
         await addMediaItems(LIBRARY_ID, shared);
-        setNotice(t('gallery.deviceAdded', { count: shared.length }));
         refresh();
+        setShareModal({ status: 'done', count: shared.length });
       }
     } catch {
-      setNotice(t('gallery.deviceFailed'));
+      setShareModal({ status: 'error' });
     } finally {
       shareLockRef.current = false;
     }
-  }, [refresh, t]);
+  }, [refresh]);
 
   useEffect(() => {
     queryRef.current = query;
@@ -237,7 +247,7 @@ export function GalleryScreen(): ReactElement {
     void load(query);
   }, [query, load]);
 
-    useEffect(() => {
+  useEffect(() => {
     const triggerCheck = (): void => {
       setTimeout(() => {
         void checkSharedIncoming();
@@ -251,7 +261,6 @@ export function GalleryScreen(): ReactElement {
     });
     return () => sub.remove();
   }, [checkSharedIncoming]);
-
 
   useEffect(() => {
     let active = true;
@@ -292,8 +301,7 @@ export function GalleryScreen(): ReactElement {
     } finally {
       setDeviceBusy(false);
     }
-  };
-    const selectFilter = (filter: GalleryFilter): void => {
+  };  const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
   };
@@ -357,6 +365,59 @@ export function GalleryScreen(): ReactElement {
 
   return (
     <ScreenContainer scroll={false}>
+      <Modal
+        visible={shareModal !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          if (shareModal?.status !== 'importing') {
+            setShareModal(null);
+          }
+        }}
+      >
+        <View style={styles.modalBackdrop}>
+          <View
+            style={[
+              styles.modalCard,
+              {
+                backgroundColor: theme.colors.surface,
+                borderColor: theme.colors.border,
+                borderRadius: theme.radius,
+              },
+            ]}
+          >
+            {shareModal?.status === 'importing' ? (
+              <>
+                <ActivityIndicator size="large" color={theme.colors.accent} />
+                <AppText variant="heading" style={styles.centerText}>
+                  {t('gallery.importing')}
+                </AppText>
+              </>
+            ) : null}
+
+            {shareModal?.status === 'done' ? (
+              <>
+                <Ionicons name="checkmark-circle" size={48} color={theme.colors.accent} />
+                <AppText variant="heading" style={styles.centerText}>
+                  {t('gallery.deviceAdded', { count: shareModal.count })}
+                </AppText>
+                <AppButton label="OK" onPress={() => setShareModal(null)} />
+              </>
+            ) : null}
+
+            {shareModal?.status === 'error' ? (
+              <>
+                <Ionicons name="alert-circle" size={48} color="#EF4444" />
+                <AppText variant="heading" tone="danger" style={styles.centerText}>
+                  {t('gallery.deviceFailed')}
+                </AppText>
+                <AppButton label="OK" variant="secondary" onPress={() => setShareModal(null)} />
+              </>
+            ) : null}
+          </View>
+        </View>
+      </Modal>
+
       <View style={styles.brandRow}>
         <Image
           source={LOGO}
@@ -451,8 +512,25 @@ export function GalleryScreen(): ReactElement {
       />
     </ScreenContainer>
   );
-}const styles = StyleSheet.create({
+}
+
+const styles = StyleSheet.create({
   flex: { flex: 1 },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  modalCard: {
+    width: '100%',
+    maxWidth: 340,
+    padding: 24,
+    borderWidth: 1,
+    alignItems: 'center',
+    gap: 16,
+  },
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -515,3 +593,4 @@ export function GalleryScreen(): ReactElement {
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
 
+  
