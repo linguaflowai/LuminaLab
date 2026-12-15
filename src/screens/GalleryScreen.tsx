@@ -32,8 +32,10 @@ import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
   getGalleryQuery,
   getGalleryViewMode,
+  getGalleryYear,
   setGalleryQuery,
   setGalleryViewMode,
+  setGalleryYear,
   type GalleryViewMode as ViewMode,
 } from '../state/galleryState';
 import { useTheme } from '../theme/ThemeContext';
@@ -48,7 +50,7 @@ import {
 } from '../types/project';
 
 const LOGO: ImageSourcePropType = require('../../assets/logo.png') as ImageSourcePropType;
-const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag', 'hidden'];
+const FILTERS: readonly GalleryFilter[] = ['all', 'photos', 'videos', 'favorites', 'tag'];
 const FILTER_ICONS: Readonly<Record<GalleryFilter, IconName>> = {
   all: 'grid-outline',
   photos: 'image-outline',
@@ -84,6 +86,10 @@ function nextViewMode(current: ViewMode): ViewMode {
 
 function isColorTag(value: string): value is ColorTag {
   return (COLOR_TAGS as readonly string[]).includes(value);
+}
+
+function itemYear(item: MediaItem): number {
+  return new Date(item.takenAt ?? item.createdAt).getFullYear();
 }
 
 interface ChipProps {
@@ -477,6 +483,8 @@ export function GalleryScreen(): ReactElement {
 
   const [query, setQuery] = useState<GalleryQuery>(getGalleryQuery);
   const [viewMode, setViewModeState] = useState<ViewMode>(getGalleryViewMode);
+  const [selectedYear, setSelectedYearState] = useState<number | null>(getGalleryYear);
+  const [yearBarOpen, setYearBarOpen] = useState<boolean>(() => getGalleryYear() !== null);
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -497,6 +505,11 @@ export function GalleryScreen(): ReactElement {
       setGalleryViewMode(resolved);
       return resolved;
     });
+  }, []);
+
+  const setSelectedYear = useCallback((next: number | null): void => {
+    setSelectedYearState(next);
+    setGalleryYear(next);
   }, []);
 
   const selectionMode = selectedIds.length > 0;
@@ -670,15 +683,33 @@ export function GalleryScreen(): ReactElement {
     setLoading(true);
     setQuery({ filter: 'tag', tag: { kind: entry.kind, value: entry.tag } });
   };
-    const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
+    const availableYears = useMemo(() => {
+    const years = new Set<number>();
+    for (const item of items) {
+      const y = itemYear(item);
+      if (!Number.isNaN(y)) {
+        years.add(y);
+      }
+    }
+    return Array.from(years).sort((a, b) => b - a);
+  }, [items]);
+
+  const visibleItems = useMemo(() => {
+    if (selectedYear === null) {
+      return items;
+    }
+    return items.filter((item) => itemYear(item) === selectedYear);
+  }, [items, selectedYear]);
+
+  const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
   const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
   const language = i18n.language;
   const todayLabel = t('gallery.today');
   const yesterdayLabel = t('gallery.yesterday');
 
   const rows = useMemo(
-    () => buildRows(items, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
-    [items, activeColumns, todayLabel, yesterdayLabel, language],
+    () => buildRows(visibleItems, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
+    [visibleItems, activeColumns, todayLabel, yesterdayLabel, language],
   );
 
   const renderRow = useCallback(
@@ -771,10 +802,23 @@ export function GalleryScreen(): ReactElement {
     if (query.filter === 'tag' && query.tag === null) {
       return tags.length > 0 ? t('gallery.pickTag') : t('gallery.noTags');
     }
-    return query.filter === 'all' ? t('gallery.emptyDevice') : t('gallery.emptyFiltered');
+    return query.filter === 'all' && selectedYear === null ? t('gallery.emptyDevice') : t('gallery.emptyFiltered');
   };
 
-  return (
+  const handleToggleYearBar = (): void => {
+    setYearBarOpen((prev) => {
+      const next = !prev;
+      if (!next) {
+        setSelectedYear(null);
+      }
+      return next;
+    });
+  };
+
+  const handleToggleHiddenFilter = (): void => {
+    selectFilter(query.filter === 'hidden' ? 'all' : 'hidden');
+  };
+    return (
     <ScreenContainer scroll={false}>
       <Modal
         visible={shareModal !== null}
@@ -864,13 +908,21 @@ export function GalleryScreen(): ReactElement {
         </View>
       ) : (
         <View style={styles.actionRow}>
-          <IconButton
-            icon="phone-portrait-outline"
-            label={t('gallery.loadFromDevice')}
-            variant="primary"
-            onPress={() => void handleDevicePick()}
-            disabled={deviceBusy}
-          />
+          <View style={styles.leftActions}>
+            <IconButton
+              icon="phone-portrait-outline"
+              label={t('gallery.loadFromDevice')}
+              variant="primary"
+              onPress={() => void handleDevicePick()}
+              disabled={deviceBusy}
+            />
+            <IconButton
+              icon={query.filter === 'hidden' ? 'eye-outline' : 'eye-off-outline'}
+              label={t('gallery.filters.hidden')}
+              variant={query.filter === 'hidden' ? 'primary' : 'plain'}
+              onPress={handleToggleHiddenFilter}
+            />
+          </View>
           <View style={styles.rightActions}>
             <IconButton
               icon={VIEW_MODE_ICONS[viewMode]}
@@ -911,7 +963,33 @@ export function GalleryScreen(): ReactElement {
             onPress={() => selectFilter(filter)}
           />
         ))}
+        {availableYears.length > 0 ? (
+          <Chip
+            label={selectedYear !== null ? String(selectedYear) : t('viewer.takenAt')}
+            icon="calendar-outline"
+            selected={yearBarOpen || selectedYear !== null}
+            onPress={handleToggleYearBar}
+          />
+        ) : null}
       </ScrollView>
+
+      {yearBarOpen && availableYears.length > 0 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chipRow}>
+          <Chip
+            label={t('gallery.filters.all')}
+            selected={selectedYear === null}
+            onPress={() => setSelectedYear(null)}
+          />
+          {availableYears.map((year) => (
+            <Chip
+              key={String(year)}
+              label={String(year)}
+              selected={selectedYear === year}
+              onPress={() => setSelectedYear(selectedYear === year ? null : year)}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
 
       {query.filter === 'tag' && tags.length > 0 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chipRow}>
@@ -936,7 +1014,7 @@ export function GalleryScreen(): ReactElement {
       <FlatList
         style={styles.flex}
         data={rows}
-        keyExtractor={(row) => `${viewMode}-${row.key}`}
+        keyExtractor={(row) => `${viewMode}-${selectedYear ?? 'all'}-${row.key}`}
         renderItem={renderRow}
         contentContainerStyle={styles.listContent}
         initialNumToRender={10}
@@ -986,6 +1064,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: PADDING,
     paddingVertical: 8,
+  },
+  leftActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   rightActions: {
     flexDirection: 'row',
