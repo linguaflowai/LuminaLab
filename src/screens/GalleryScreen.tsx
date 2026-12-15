@@ -29,7 +29,13 @@ import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
 import { consumeSharedMedia, importSharedMedia, pickFromGallery } from '../services/devicePicker';
 import { backfillTakenAt } from '../services/takenAtBackfill';
-import { getGalleryQuery, setGalleryQuery } from '../state/galleryState';
+import {
+  getGalleryQuery,
+  getGalleryViewMode,
+  setGalleryQuery,
+  setGalleryViewMode,
+  type GalleryViewMode as ViewMode,
+} from '../state/galleryState';
 import { useTheme } from '../theme/ThemeContext';
 import {
   COLOR_TAGS,
@@ -59,8 +65,6 @@ const CARD_PREVIEW_HEIGHT = 210;
 const STARS = [1, 2, 3, 4, 5] as const;
 const OVERLAY_BACKGROUND = 'rgba(0, 0, 0, 0.6)';
 const OVERLAY_TEXT = '#FFFFFF';
-
-type ViewMode = 'grid' | 'list' | 'cards';
 
 const VIEW_MODE_ICONS: Readonly<Record<ViewMode, IconName>> = {
   grid: 'list-outline',
@@ -472,7 +476,7 @@ export function GalleryScreen(): ReactElement {
   const { width } = useWindowDimensions();
 
   const [query, setQuery] = useState<GalleryQuery>(getGalleryQuery);
-  const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [viewMode, setViewModeState] = useState<ViewMode>(getGalleryViewMode);
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -486,6 +490,14 @@ export function GalleryScreen(): ReactElement {
   const queryRef = useRef(query);
   const requestRef = useRef(0);
   const shareLockRef = useRef(false);
+
+  const setViewMode = useCallback((next: ViewMode | ((prev: ViewMode) => ViewMode)): void => {
+    setViewModeState((prev) => {
+      const resolved = typeof next === 'function' ? next(prev) : next;
+      setGalleryViewMode(resolved);
+      return resolved;
+    });
+  }, []);
 
   const selectionMode = selectedIds.length > 0;
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
