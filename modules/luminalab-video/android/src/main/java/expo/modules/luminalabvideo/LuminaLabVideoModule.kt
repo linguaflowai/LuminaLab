@@ -1,5 +1,8 @@
 package expo.modules.luminalabvideo
 
+import android.app.Activity
+import android.app.KeyguardManager
+import android.content.Context
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -25,12 +28,29 @@ class LuminaLabVideoModule : Module() {
   private var activeTransformer: Transformer? = null
   private var pendingIntent: Intent? = null
   private var lastHandledIntentHash: Int = 0
+  private var authPromise: Promise? = null
+
+  companion object {
+    private const val AUTH_REQUEST_CODE = 47119
+  }
 
   override fun definition() = ModuleDefinition {
     Name("LuminaLabVideo")
 
     OnNewIntent { intent ->
       pendingIntent = intent
+    }
+
+    OnActivityResult { _, payload ->
+      if (payload.requestCode == AUTH_REQUEST_CODE) {
+        val pending = authPromise
+        authPromise = null
+        pending?.resolve(payload.resultCode == Activity.RESULT_OK)
+      }
+    }
+
+    AsyncFunction("authenticateDevice") { title: String, subtitle: String, promise: Promise ->
+      authenticate(title, subtitle, promise)
     }
 
     AsyncFunction("probeVideo") { uri: String ->
@@ -50,6 +70,37 @@ class LuminaLabVideoModule : Module() {
         activeTransformer?.cancel()
         activeTransformer = null
       }
+    }
+  }
+
+  private fun authenticate(title: String, subtitle: String, promise: Promise) {
+    val activity = appContext.currentActivity
+    if (activity == null) {
+      promise.resolve(false)
+      return
+    }
+    val keyguard = activity.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+    if (keyguard == null || !keyguard.isDeviceSecure) {
+      // Falls auf dem Geraet gar keine Sperre (PIN/Muster/Biometrie) eingerichtet ist, direkt freigeben
+      promise.resolve(true)
+      return
+    }
+    if (authPromise != null) {
+      promise.resolve(false)
+      return
+    }
+    @Suppress("DEPRECATION")
+    val confirmIntent = keyguard.createConfirmDeviceCredentialIntent(title, subtitle)
+    if (confirmIntent == null) {
+      promise.resolve(true)
+      return
+    }
+    authPromise = promise
+    try {
+      activity.startActivityForResult(confirmIntent, AUTH_REQUEST_CODE)
+    } catch (_: Exception) {
+      authPromise = null
+      promise.resolve(false)
     }
   }
 
@@ -119,7 +170,6 @@ class LuminaLabVideoModule : Module() {
     intent.action = ""
     return results
   }
-
     private fun toPath(value: String): String {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
@@ -220,4 +270,3 @@ class LuminaLabVideoModule : Module() {
     }
   }
 }
-
