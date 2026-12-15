@@ -1,11 +1,13 @@
 import * as Crypto from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
 
-import { consumeSharedMedia } from '../../modules/luminalab-video';
+import { consumeSharedMedia, type SharedMediaEntry } from '../../modules/luminalab-video';
 import type { NewMediaItem } from '../types/project';
 import { safeFilename } from './filenames';
 import { copyIntoProject } from './mediaStorage';
 import { readMediaMetadata } from './mediaMetadata';
+
+export { consumeSharedMedia };
 
 function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): number | null {
   if (!exif) {
@@ -89,8 +91,7 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
 }
 
 /** Verarbeitet Bilder und Videos, die ueber "Teilen -> LuminaLab" gesendet wurden. */
-export async function importSharedMedia(projectId: string): Promise<NewMediaItem[]> {
-  const entries = consumeSharedMedia();
+export async function importSharedMedia(projectId: string, entries: SharedMediaEntry[]): Promise<NewMediaItem[]> {
   if (entries.length === 0) {
     return [];
   }
