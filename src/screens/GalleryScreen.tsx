@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { authenticateDevice } from '../../modules/luminalab-video';
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { IconButton, type IconName } from '../components/IconButton';
@@ -127,7 +128,6 @@ function Chip({ label, selected, onPress, dotColor, icon }: ChipProps): ReactEle
     </Pressable>
   );
 }
-
 interface MediaTileProps {
   item: MediaItem;
   size: number;
@@ -223,6 +223,7 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
+
 interface MediaDetailItemProps {
   item: MediaItem;
   language: string;
@@ -335,7 +336,6 @@ const MediaListItem = memo(function MediaListItem({
     </Pressable>
   );
 });
-
 const MediaCardItem = memo(function MediaCardItem({
   item,
   language,
@@ -498,6 +498,7 @@ export function GalleryScreen(): ReactElement {
   const queryRef = useRef(query);
   const requestRef = useRef(0);
   const shareLockRef = useRef(false);
+  const authBusyRef = useRef(false);
 
   const setViewMode = useCallback((next: ViewMode | ((prev: ViewMode) => ViewMode)): void => {
     setViewModeState((prev) => {
@@ -587,6 +588,9 @@ export function GalleryScreen(): ReactElement {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         triggerCheck();
+      } else if (state === 'background' && queryRef.current.filter === 'hidden') {
+        setLoading(true);
+        setQuery({ filter: 'all', tag: null });
       }
     });
     return () => sub.remove();
@@ -605,8 +609,7 @@ export function GalleryScreen(): ReactElement {
       active = false;
     };
   }, [refresh]);
-
-  const toggleSelect = useCallback((id: string): void => {
+    const toggleSelect = useCallback((id: string): void => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
   }, []);
 
@@ -683,7 +686,27 @@ export function GalleryScreen(): ReactElement {
     setLoading(true);
     setQuery({ filter: 'tag', tag: { kind: entry.kind, value: entry.tag } });
   };
-    const availableYears = useMemo(() => {
+
+  const handleToggleHiddenFilter = async (): Promise<void> => {
+    if (query.filter === 'hidden') {
+      selectFilter('all');
+      return;
+    }
+    if (authBusyRef.current) {
+      return;
+    }
+    authBusyRef.current = true;
+    try {
+      const ok = await authenticateDevice(t('gallery.filters.hidden'), t('viewer.hiddenNotice'));
+      if (ok) {
+        selectFilter('hidden');
+      }
+    } finally {
+      authBusyRef.current = false;
+    }
+  };
+
+  const availableYears = useMemo(() => {
     const years = new Set<number>();
     for (const item of items) {
       const y = itemYear(item);
@@ -814,10 +837,6 @@ export function GalleryScreen(): ReactElement {
       return next;
     });
   };
-
-  const handleToggleHiddenFilter = (): void => {
-    selectFilter(query.filter === 'hidden' ? 'all' : 'hidden');
-  };
     return (
     <ScreenContainer scroll={false}>
       <Modal
@@ -920,7 +939,7 @@ export function GalleryScreen(): ReactElement {
               icon={query.filter === 'hidden' ? 'eye-outline' : 'eye-off-outline'}
               label={t('gallery.filters.hidden')}
               variant={query.filter === 'hidden' ? 'primary' : 'plain'}
-              onPress={handleToggleHiddenFilter}
+              onPress={() => void handleToggleHiddenFilter()}
             />
           </View>
           <View style={styles.rightActions}>
