@@ -7,6 +7,10 @@ export interface VideoProbe {
   width: number;
   /** Hoehe in Pixeln (nach Beruecksichtigung der Drehung), 0 = unbekannt */
   height: number;
+  /** GPS-Breitengrad aus dem Video-Header (falls vorhanden) */
+  latitude: number | null;
+  /** GPS-Laengengrad aus dem Video-Header (falls vorhanden) */
+  longitude: number | null;
 }
 
 export interface SharedMediaEntry {
@@ -42,7 +46,7 @@ function requireModule(): LuminaLabVideoNative {
   return nativeModule;
 }
 
-/** Liest Dauer und Abmessungen eines Videos aus. */
+/** Liest Dauer, Abmessungen und GPS-Standort eines Videos aus. */
 export function probeVideo(uri: string): Promise<VideoProbe> {
   return requireModule().probeVideo(uri);
 }
