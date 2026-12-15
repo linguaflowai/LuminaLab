@@ -32,6 +32,7 @@ class LuminaLabVideoModule : Module() {
 
   companion object {
     private const val AUTH_REQUEST_CODE = 47119
+    private val ISO_6709_REGEX = Regex("""([+-]\d{1,2}\.\d+)([+-]\d{1,3}\.\d+)""")
   }
 
   override fun definition() = ModuleDefinition {
@@ -81,7 +82,6 @@ class LuminaLabVideoModule : Module() {
     }
     val keyguard = activity.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
     if (keyguard == null || !keyguard.isDeviceSecure) {
-      // Falls auf dem Geraet gar keine Sperre (PIN/Muster/Biometrie) eingerichtet ist, direkt freigeben
       promise.resolve(true)
       return
     }
@@ -175,7 +175,7 @@ class LuminaLabVideoModule : Module() {
     return if (uri.scheme == "file") (uri.path ?: value) else value
   }
 
-  private fun probe(uriString: String): Map<String, Double> {
+  private fun probe(uriString: String): Map<String, Double?> {
     val context = appContext.reactContext
       ?: throw CodedException("ERR_CONTEXT", "Kein Android-Kontext verfuegbar.", null)
     val retriever = MediaMetadataRetriever()
@@ -190,7 +190,23 @@ class LuminaLabVideoModule : Module() {
         width = height
         height = swapped
       }
-      return mapOf("durationMs" to durationMs, "width" to width, "height" to height)
+      var latitude: Double? = null
+      var longitude: Double? = null
+      val locationRaw = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION)
+      if (locationRaw != null) {
+        val match = ISO_6709_REGEX.find(locationRaw)
+        if (match != null) {
+          latitude = match.groupValues[1].toDoubleOrNull()
+          longitude = match.groupValues[2].toDoubleOrNull()
+        }
+      }
+      return mapOf(
+        "durationMs" to durationMs,
+        "width" to width,
+        "height" to height,
+        "latitude" to latitude,
+        "longitude" to longitude,
+      )
     } catch (error: Exception) {
       throw CodedException("ERR_PROBE", error.message ?: "Das Video konnte nicht gelesen werden.", error)
     } finally {
