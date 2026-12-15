@@ -55,10 +55,28 @@ const COLUMNS = 3;
 const GAP = 4;
 const PADDING = 12;
 const LIST_THUMB_SIZE = 68;
+const CARD_PREVIEW_HEIGHT = 210;
+const STARS = [1, 2, 3, 4, 5] as const;
 const OVERLAY_BACKGROUND = 'rgba(0, 0, 0, 0.6)';
 const OVERLAY_TEXT = '#FFFFFF';
 
-type ViewMode = 'grid' | 'list';
+type ViewMode = 'grid' | 'list' | 'cards';
+
+const VIEW_MODE_ICONS: Readonly<Record<ViewMode, IconName>> = {
+  grid: 'list-outline',
+  list: 'albums-outline',
+  cards: 'grid-outline',
+};
+
+function nextViewMode(current: ViewMode): ViewMode {
+  if (current === 'grid') {
+    return 'list';
+  }
+  if (current === 'list') {
+    return 'cards';
+  }
+  return 'grid';
+}
 
 function isColorTag(value: string): value is ColorTag {
   return (COLOR_TAGS as readonly string[]).includes(value);
@@ -195,7 +213,7 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
-interface MediaListItemProps {
+interface MediaDetailItemProps {
   item: MediaItem;
   language: string;
   accessibilityLabel: string;
@@ -217,7 +235,7 @@ const MediaListItem = memo(function MediaListItem({
   selected,
   onPress,
   onLongPress,
-}: MediaListItemProps): ReactElement {
+}: MediaDetailItemProps): ReactElement {
   const { theme } = useTheme();
   const showImage = item.kind === 'image' && item.fileUri !== null;
   const timestamp = item.takenAt ?? item.createdAt;
@@ -304,6 +322,140 @@ const MediaListItem = memo(function MediaListItem({
           {selected ? <Ionicons name="checkmark" size={16} color={theme.colors.accentText} /> : null}
         </View>
       ) : null}
+    </Pressable>
+  );
+});
+
+const MediaCardItem = memo(function MediaCardItem({
+  item,
+  language,
+  accessibilityLabel,
+  videoLabel,
+  missingLabel,
+  selectionMode,
+  selected,
+  onPress,
+  onLongPress,
+}: MediaDetailItemProps): ReactElement {
+  const { theme } = useTheme();
+  const showImage = item.kind === 'image' && item.fileUri !== null;
+  const timestamp = item.takenAt ?? item.createdAt;
+  const timeText = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(new Date(timestamp));
+    } catch {
+      return '';
+    }
+  }, [timestamp, language]);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={selectionMode ? { selected } : undefined}
+      onPress={() => onPress(item.id)}
+      onLongPress={() => onLongPress(item.id)}
+      delayLongPress={280}
+      style={({ pressed }) => [
+        styles.cardItem,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: selected ? theme.colors.accent : theme.colors.border,
+          borderWidth: selected ? 2 : 1,
+          borderRadius: Math.min(theme.radius, 14),
+          opacity: pressed ? 0.85 : 1,
+        },
+      ]}
+    >
+      <View style={[styles.cardMediaBox, { backgroundColor: theme.colors.surfaceAlt }]}>
+        {showImage && item.fileUri !== null ? (
+          <Image source={{ uri: item.fileUri }} style={styles.tileImage} resizeMode="cover" resizeMethod="resize" />
+        ) : (
+          <View style={styles.tilePlaceholder}>
+            <AppText variant="caption" style={styles.centerText}>
+              {item.fileUri === null ? missingLabel : videoLabel}
+            </AppText>
+          </View>
+        )}
+        {item.kind === 'video' && item.fileUri !== null ? (
+          <VideoThumbnail uri={item.fileUri} style={StyleSheet.absoluteFill} />
+        ) : null}
+        {selectionMode ? (
+          <View
+            style={[
+              styles.selectBadge,
+              {
+                backgroundColor: selected ? theme.colors.accent : OVERLAY_BACKGROUND,
+                borderColor: OVERLAY_TEXT,
+              },
+            ]}
+          >
+            {selected ? <Ionicons name="checkmark" size={16} color={theme.colors.accentText} /> : null}
+          </View>
+        ) : null}
+        {item.kind === 'video' ? (
+          <View style={[styles.badge, styles.badgeTopRight]}>
+            <AppText variant="caption" style={styles.badgeText}>
+              {'\u25B6'}
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.cardBody}>
+        <View style={styles.cardHeaderRow}>
+          <AppText numberOfLines={1} style={[styles.listTitle, styles.flex]}>
+            {item.filename}
+          </AppText>
+          {timeText.length > 0 ? <AppText variant="caption">{timeText}</AppText> : null}
+        </View>
+
+        <View style={styles.cardMetaRow}>
+          <View style={styles.cardStarsRow}>
+            {STARS.map((value) => {
+              const filled = value <= item.rating;
+              return (
+                <AppText
+                  key={value}
+                  style={{ color: filled ? theme.colors.accent : theme.colors.textSecondary, fontSize: 16 }}
+                >
+                  {filled ? '\u2605' : '\u2606'}
+                </AppText>
+              );
+            })}
+          </View>
+
+          {item.colorTags.length > 0 ? (
+            <View style={styles.listDotRow}>
+              {item.colorTags.map((tag) => (
+                <View key={tag} style={[styles.cardColorDot, { backgroundColor: COLOR_TAG_HEX[tag] }]} />
+              ))}
+            </View>
+          ) : null}
+        </View>
+
+        {item.keywords.length > 0 ? (
+          <View style={styles.cardTagWrap}>
+            {item.keywords.map((keyword) => (
+              <View
+                key={keyword}
+                style={[
+                  styles.cardKeywordPill,
+                  { backgroundColor: theme.colors.surfaceAlt, borderColor: theme.colors.border },
+                ]}
+              >
+                <AppText variant="caption">{keyword}</AppText>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
+        {item.description !== null && item.description.trim().length > 0 ? (
+          <AppText variant="caption" numberOfLines={3}>
+            {item.description}
+          </AppText>
+        ) : null}
+      </View>
     </Pressable>
   );
 });
@@ -550,6 +702,30 @@ export function GalleryScreen(): ReactElement {
           </View>
         );
       }
+      if (viewMode === 'cards') {
+        return (
+          <View style={styles.cardGroup}>
+            {row.items.map((media) => (
+              <MediaCardItem
+                key={media.id}
+                item={media}
+                language={language}
+                accessibilityLabel={
+                  media.rating > 0
+                    ? `${media.filename}, ${t('gallery.ratingLabel', { count: media.rating })}`
+                    : media.filename
+                }
+                videoLabel={t('gallery.video')}
+                missingLabel={t('gallery.missingFile')}
+                selectionMode={selectionMode}
+                selected={selectedSet.has(media.id)}
+                onPress={handleTilePress}
+                onLongPress={handleTileLongPress}
+              />
+            ))}
+          </View>
+        );
+      }
       return (
         <View style={styles.tileRow}>
           {row.items.map((media) => (
@@ -685,10 +861,10 @@ export function GalleryScreen(): ReactElement {
           />
           <View style={styles.rightActions}>
             <IconButton
-              icon={viewMode === 'grid' ? 'list-outline' : 'grid-outline'}
+              icon={VIEW_MODE_ICONS[viewMode]}
               label={t('gallery.filterLabel')}
               variant="plain"
-              onPress={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
+              onPress={() => setViewMode(nextViewMode)}
             />
             <IconButton icon="settings-outline" label={t('gallery.settings')} variant="plain" onPress={() => push('settings')} />
           </View>
@@ -878,6 +1054,51 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  cardGroup: { gap: 12 },
+  cardItem: {
+    overflow: 'hidden',
+  },
+  cardMediaBox: {
+    width: '100%',
+    height: CARD_PREVIEW_HEIGHT,
+    overflow: 'hidden',
+  },
+  cardBody: {
+    padding: 12,
+    gap: 8,
+  },
+  cardHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  cardMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  cardStarsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+  },
+  cardColorDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+  },
+  cardTagWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  cardKeywordPill: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+    borderWidth: 1,
   },
   badge: {
     position: 'absolute',
