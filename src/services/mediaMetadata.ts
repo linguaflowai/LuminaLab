@@ -8,11 +8,21 @@ export interface MediaMetadata {
   takenAt: number | null;
   sizeBytes: number | null;
   camera: string | null;
+  lens: string | null;
   fNumber: number | null;
   /** Belichtungszeit in Sekunden */
   exposureSeconds: number | null;
   iso: number | null;
   focalLengthMm: number | null;
+  focalLength35Mm: number | null;
+  flashFired: boolean | null;
+  digitalZoom: number | null;
+  software: string | null;
+  colorSpace: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  altitudeMeters: number | null;
+  directionDegrees: number | null;
   durationMs: number | null;
 }
 
@@ -20,10 +30,20 @@ export const EMPTY_METADATA: Readonly<MediaMetadata> = {
   takenAt: null,
   sizeBytes: null,
   camera: null,
+  lens: null,
   fNumber: null,
   exposureSeconds: null,
   iso: null,
   focalLengthMm: null,
+  focalLength35Mm: null,
+  flashFired: null,
+  digitalZoom: null,
+  software: null,
+  colorSpace: null,
+  latitude: null,
+  longitude: null,
+  altitudeMeters: null,
+  directionDegrees: null,
   durationMs: null,
 };
 
@@ -47,7 +67,6 @@ function isPlausibleTime(ms: number): boolean {
 }
 
 function openHandle(file: FileSystem.File): ReadHandle {
-  // Neuere Versionen verlangen einen Modus, aeltere kennen FileMode nicht: beides wird abgedeckt.
   const mode = (FileSystem as unknown as { FileMode?: { ReadOnly?: unknown } }).FileMode?.ReadOnly;
   const opener = file as unknown as { open: (openMode?: unknown) => ReadHandle };
   return opener.open(mode);
@@ -73,9 +92,6 @@ function fourCC(dv: DataView, position: number): string {
     dv.getUint8(position + 3),
   );
 }
-
-/* ----------------------------- JPEG / Exif ----------------------------- */
-
 interface IfdEntry {
   type: number;
   count: number;
@@ -85,9 +101,15 @@ interface IfdEntry {
 function readIfd(dv: DataView, tiffStart: number, ifdOffset: number, little: boolean): Map<number, IfdEntry> {
   const entries = new Map<number, IfdEntry>();
   const base = tiffStart + ifdOffset;
+  if (base + 2 > dv.byteLength) {
+    return entries;
+  }
   const count = dv.getUint16(base, little);
   for (let index = 0; index < count && index < 512; index += 1) {
     const position = base + 2 + index * 12;
+    if (position + 12 > dv.byteLength) {
+      break;
+    }
     const tag = dv.getUint16(position, little);
     const type = dv.getUint16(position + 2, little);
     const valueCount = dv.getUint32(position + 4, little);
@@ -97,7 +119,9 @@ function readIfd(dv: DataView, tiffStart: number, ifdOffset: number, little: boo
     }
     const total = unit * valueCount;
     const dataOffset = total <= 4 ? position + 8 : tiffStart + dv.getUint32(position + 8, little);
-    entries.set(tag, { type, count: valueCount, dataOffset });
+    if (dataOffset >= 0 && dataOffset + total <= dv.byteLength) {
+      entries.set(tag, { type, count: valueCount, dataOffset });
+    }
   }
   return entries;
 }
@@ -106,7 +130,7 @@ function readAscii(dv: DataView, entry: IfdEntry | undefined): string | null {
   if (entry === undefined || entry.type !== 2) {
     return null;
   }
-  const length = Math.min(entry.count, 64);
+  const length = Math.min(entry.count, 80);
   let text = '';
   for (let index = 0; index < length; index += 1) {
     const code = dv.getUint8(entry.dataOffset + index);
@@ -119,9 +143,21 @@ function readAscii(dv: DataView, entry: IfdEntry | undefined): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function readRationalAt(dv: DataView, offset: number, little: boolean, signed: boolean): number | null {
+  if (offset < 0 || offset + 8 > dv.byteLength) {
+    return null;
+  }
+  const num = signed ? dv.getInt32(offset, little) : dv.getUint32(offset, little);
+  const den = signed ? dv.getInt32(offset + 4, little) : dv.getUint32(offset + 4, little);
+  return den === 0 ? null : num / den;
+}
+
 function readNumber(dv: DataView, entry: IfdEntry | undefined, little: boolean): number | null {
   if (entry === undefined || entry.count < 1) {
     return null;
+  }
+  if (entry.type === 1) {
+    return dv.getUint8(entry.dataOffset);
   }
   if (entry.type === 3) {
     return dv.getUint16(entry.dataOffset, little);
@@ -130,12 +166,39 @@ function readNumber(dv: DataView, entry: IfdEntry | undefined, little: boolean):
     return dv.getUint32(entry.dataOffset, little);
   }
   if (entry.type === 5) {
-    const denominator = dv.getUint32(entry.dataOffset + 4, little);
-    return denominator === 0 ? null : dv.getUint32(entry.dataOffset, little) / denominator;
+    return readRationalAt(dv, entry.dataOffset, little, false);
+  }
+  if (entry.type === 9) {
+    return dv.getInt32(entry.dataOffset, little);
+  }
+  if (entry.type === 10) {
+    return readRationalAt(dv, entry.dataOffset, little, true);
   }
   return null;
 }
 
+function readGpsCoord(
+  dv: DataView,
+  coordEntry: IfdEntry | undefined,
+  refEntry: IfdEntry | undefined,
+  little: boolean,
+): number | null {
+  if (coordEntry === undefined || coordEntry.type !== 5 || coordEntry.count < 3) {
+    return null;
+  }
+  const deg = readRationalAt(dv, coordEntry.dataOffset, little, false);
+  const min = readRationalAt(dv, coordEntry.dataOffset + 8, little, false);
+  const sec = readRationalAt(dv, coordEntry.dataOffset + 16, little, false);
+  if (deg === null || min === null || sec === null) {
+    return null;
+  }
+  let decimal = deg + min / 60 + sec / 3600;
+  const ref = readAscii(dv, refEntry)?.toUpperCase();
+  if (ref === 'S' || ref === 'W') {
+    decimal = -decimal;
+  }
+  return Number.isFinite(decimal) && Math.abs(decimal) <= 180 ? decimal : null;
+}
 function parseExifDate(text: string | null, offsetText: string | null): number | null {
   if (text === null) {
     return null;
@@ -170,6 +233,16 @@ function joinCamera(make: string | null, model: string | null): string | null {
     return model;
   }
   return `${make} ${model}`;
+}
+
+function parseColorSpace(code: number | null): string | null {
+  if (code === 1) {
+    return 'sRGB';
+  }
+  if (code === 2) {
+    return 'Adobe RGB';
+  }
+  return null;
 }
 
 function parseJpegExif(bytes: Uint8Array): Partial<MediaMetadata> {
@@ -216,24 +289,47 @@ function readTiff(dv: DataView, tiffStart: number, result: Partial<MediaMetadata
   }
   const ifd0 = readIfd(dv, tiffStart, dv.getUint32(tiffStart + 4, little), little);
   result.camera = joinCamera(readAscii(dv, ifd0.get(0x010f)), readAscii(dv, ifd0.get(0x0110)));
-  const pointer = readNumber(dv, ifd0.get(0x8769), little);
-  let exif = new Map<number, IfdEntry>();
-  if (pointer !== null) {
-    exif = readIfd(dv, tiffStart, pointer, little);
+  result.software = readAscii(dv, ifd0.get(0x0131));
+
+  const exifPointer = readNumber(dv, ifd0.get(0x8769), little);
+  if (exifPointer !== null) {
+    const exif = readIfd(dv, tiffStart, exifPointer, little);
+    const offsetText = readAscii(dv, exif.get(0x9011)) ?? readAscii(dv, exif.get(0x9010));
+    result.takenAt =
+      parseExifDate(readAscii(dv, exif.get(0x9003)), offsetText) ??
+      parseExifDate(readAscii(dv, exif.get(0x9004)), offsetText) ??
+      parseExifDate(readAscii(dv, ifd0.get(0x0132)), null);
+    result.exposureSeconds = readNumber(dv, exif.get(0x829a), little);
+    result.fNumber = readNumber(dv, exif.get(0x829d), little);
+    result.iso = readNumber(dv, exif.get(0x8827), little);
+    result.focalLengthMm = readNumber(dv, exif.get(0x920a), little);
+    result.focalLength35Mm = readNumber(dv, exif.get(0xa405), little);
+    result.lens = readAscii(dv, exif.get(0xa434));
+    result.colorSpace = parseColorSpace(readNumber(dv, exif.get(0xa001), little));
+    const zoom = readNumber(dv, exif.get(0xa404), little);
+    result.digitalZoom = zoom !== null && zoom > 1 ? zoom : null;
+    const flashRaw = readNumber(dv, exif.get(0x9209), little);
+    result.flashFired = flashRaw !== null ? (flashRaw & 1) === 1 : null;
+  } else {
+    result.takenAt = parseExifDate(readAscii(dv, ifd0.get(0x0132)), null);
   }
-  const offsetText = readAscii(dv, exif.get(0x9011)) ?? readAscii(dv, exif.get(0x9010));
-  result.takenAt =
-    parseExifDate(readAscii(dv, exif.get(0x9003)), offsetText) ??
-    parseExifDate(readAscii(dv, exif.get(0x9004)), offsetText) ??
-    parseExifDate(readAscii(dv, ifd0.get(0x0132)), null);
-  result.exposureSeconds = readNumber(dv, exif.get(0x829a), little);
-  result.fNumber = readNumber(dv, exif.get(0x829d), little);
-  result.iso = readNumber(dv, exif.get(0x8827), little);
-  result.focalLengthMm = readNumber(dv, exif.get(0x920a), little);
+
+  const gpsPointer = readNumber(dv, ifd0.get(0x8825), little);
+  if (gpsPointer !== null) {
+    const gps = readIfd(dv, tiffStart, gpsPointer, little);
+    result.latitude = readGpsCoord(dv, gps.get(0x0002), gps.get(0x0001), little);
+    result.longitude = readGpsCoord(dv, gps.get(0x0004), gps.get(0x0003), little);
+    const alt = readNumber(dv, gps.get(0x0006), little);
+    const altRef = readNumber(dv, gps.get(0x0005), little);
+    if (alt !== null) {
+      result.altitudeMeters = altRef === 1 ? -alt : alt;
+    }
+    const dir = readNumber(dv, gps.get(0x0011), little);
+    if (dir !== null && dir >= 0 && dir <= 360) {
+      result.directionDegrees = dir;
+    }
+  }
 }
-
-/* ------------------------------- MP4 / MOV ------------------------------ */
-
 function parseMoov(body: Uint8Array): Partial<MediaMetadata> {
   const result: Partial<MediaMetadata> = {};
   try {
@@ -303,13 +399,6 @@ async function readMp4(handle: ReadHandle, size: number): Promise<Partial<MediaM
   return {};
 }
 
-/* -------------------------------- Zugriff ------------------------------- */
-
-/**
- * Liest Aufnahmedatum und technische Angaben direkt aus der lokalen Mediendatei.
- * Unterstuetzt JPEG (Exif) und MP4/MOV. Bei allen anderen Formaten oder Fehlern
- * bleiben die Werte null; es wird nie eine Ausnahme geworfen.
- */
 export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<MediaMetadata> {
   const result: MediaMetadata = { ...EMPTY_METADATA };
   try {
@@ -339,12 +428,10 @@ export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<M
 
 function stripNulls(value: Partial<MediaMetadata>): Partial<MediaMetadata> {
   const cleaned: Partial<MediaMetadata> = {};
-  if (value.takenAt !== undefined && value.takenAt !== null) cleaned.takenAt = value.takenAt;
-  if (value.camera !== undefined && value.camera !== null) cleaned.camera = value.camera;
-  if (value.fNumber !== undefined && value.fNumber !== null) cleaned.fNumber = value.fNumber;
-  if (value.exposureSeconds !== undefined && value.exposureSeconds !== null) cleaned.exposureSeconds = value.exposureSeconds;
-  if (value.iso !== undefined && value.iso !== null) cleaned.iso = value.iso;
-  if (value.focalLengthMm !== undefined && value.focalLengthMm !== null) cleaned.focalLengthMm = value.focalLengthMm;
-  if (value.durationMs !== undefined && value.durationMs !== null) cleaned.durationMs = value.durationMs;
+  for (const [key, entry] of Object.entries(value)) {
+    if (entry !== undefined && entry !== null) {
+      (cleaned as Record<string, unknown>)[key] = entry;
+    }
+  }
   return cleaned;
 }
