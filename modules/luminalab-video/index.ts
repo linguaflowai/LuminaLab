@@ -19,6 +19,7 @@ declare class LuminaLabVideoNative extends NativeModule {
   probeVideo(uri: string): Promise<VideoProbe>;
   trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
   consumeSharedMedia(): SharedMediaEntry[];
+  authenticateDevice(title: string, subtitle: string): Promise<boolean>;
 }
 
 function loadNativeModule(): LuminaLabVideoNative | null {
@@ -69,5 +70,17 @@ export function consumeSharedMedia(): SharedMediaEntry[] {
     return nativeModule.consumeSharedMedia();
   } catch {
     return [];
+  }
+}
+
+/** Fragt Fingerabdruck, Gesichtserkennung, Muster oder Geraete-PIN ab, um den privaten Bereich zu oeffnen. */
+export async function authenticateDevice(title: string, subtitle: string): Promise<boolean> {
+  if (nativeModule === null) {
+    return true;
+  }
+  try {
+    return await nativeModule.authenticateDevice(title, subtitle);
+  } catch {
+    return false;
   }
 }
