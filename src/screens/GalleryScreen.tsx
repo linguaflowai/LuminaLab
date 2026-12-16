@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { authenticateDevice } from '../../modules/luminalab-video';
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
+import { AppTextInput } from '../components/AppTextInput';
 import { IconButton, type IconName } from '../components/IconButton';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { VideoThumbnail } from '../components/VideoThumbnail';
@@ -496,6 +497,8 @@ export function GalleryScreen(): ReactElement {
   const [yearBarOpen, setYearBarOpen] = useState<boolean>(() => getGalleryYear() !== null);
   const [selectedPlace, setSelectedPlaceState] = useState<string | null>(getGalleryPlace);
   const [placeBarOpen, setPlaceBarOpen] = useState<boolean>(() => getGalleryPlace() !== null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchText, setSearchText] = useState('');
   const [placeById, setPlaceById] = useState<Readonly<Record<string, string>>>({});
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
@@ -644,7 +647,7 @@ export function GalleryScreen(): ReactElement {
       active = false;
     };
   }, [refresh]);
-  const toggleSelect = useCallback((id: string): void => {
+    const toggleSelect = useCallback((id: string): void => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
   }, []);
 
@@ -747,6 +750,16 @@ export function GalleryScreen(): ReactElement {
     ]);
   };
 
+  const handleToggleSearch = (): void => {
+    setSearchOpen((prev) => {
+      const next = !prev;
+      if (!next) {
+        setSearchText('');
+      }
+      return next;
+    });
+  };
+
   const selectFilter = (filter: GalleryFilter): void => {
     setLoading(true);
     setQuery((prev) => ({ filter, tag: filter === 'tag' ? prev.tag : null }));
@@ -799,6 +812,7 @@ export function GalleryScreen(): ReactElement {
   }, [items, placeById]);
 
   const visibleItems = useMemo(() => {
+    const needle = searchText.trim().toLocaleLowerCase();
     return items.filter((item) => {
       if (selectedYear !== null && itemYear(item) !== selectedYear) {
         return false;
@@ -806,9 +820,25 @@ export function GalleryScreen(): ReactElement {
       if (selectedPlace !== null && placeById[item.id] !== selectedPlace) {
         return false;
       }
+      if (needle.length > 0) {
+        const place = placeById[item.id] ?? '';
+        const colorLabels = item.colorTags.map((tag) => t(`tags.colors.${tag}`)).join(' ');
+        const haystack = [
+          item.filename,
+          item.description ?? '',
+          item.keywords.join(' '),
+          colorLabels,
+          place,
+        ]
+          .join('\n')
+          .toLocaleLowerCase();
+        if (!haystack.includes(needle)) {
+          return false;
+        }
+      }
       return true;
     });
-  }, [items, selectedYear, selectedPlace, placeById]);
+  }, [items, selectedYear, selectedPlace, placeById, searchText, t]);
 
   const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
   const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
@@ -820,7 +850,7 @@ export function GalleryScreen(): ReactElement {
     () => buildRows(visibleItems, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
     [visibleItems, activeColumns, todayLabel, yesterdayLabel, language],
   );
-  const renderRow = useCallback(
+    const renderRow = useCallback(
     ({ item: row }: ListRenderItemInfo<GalleryRow>): ReactElement => {
       if (row.kind === 'header') {
         return (
@@ -910,7 +940,7 @@ export function GalleryScreen(): ReactElement {
     if (query.filter === 'tag' && query.tag === null) {
       return tags.length > 0 ? t('gallery.pickTag') : t('gallery.noTags');
     }
-    return query.filter === 'all' && selectedYear === null && selectedPlace === null
+    return query.filter === 'all' && selectedYear === null && selectedPlace === null && searchText.trim().length === 0
       ? t('gallery.emptyDevice')
       : t('gallery.emptyFiltered');
   };
@@ -1046,6 +1076,12 @@ export function GalleryScreen(): ReactElement {
               variant={query.filter === 'hidden' ? 'primary' : 'plain'}
               onPress={() => void handleToggleHiddenFilter()}
             />
+            <IconButton
+              icon="search-outline"
+              label={t('gallery.search')}
+              variant={searchOpen || searchText.length > 0 ? 'primary' : 'plain'}
+              onPress={handleToggleSearch}
+            />
           </View>
           <View style={styles.rightActions}>
             <IconButton
@@ -1058,6 +1094,32 @@ export function GalleryScreen(): ReactElement {
           </View>
         </View>
       )}
+            {searchOpen && !selectionMode ? (
+        <View style={styles.searchRow}>
+          <AppTextInput
+            value={searchText}
+            onChangeText={setSearchText}
+            placeholder={t('gallery.searchPlaceholder')}
+            accessibilityLabel={t('gallery.search')}
+            returnKeyType="search"
+            autoFocus
+            style={styles.searchInput}
+          />
+          <IconButton
+            icon="close-outline"
+            label={t('common.close')}
+            variant="plain"
+            onPress={() => {
+              if (searchText.length > 0) {
+                setSearchText('');
+              } else {
+                setSearchOpen(false);
+              }
+            }}
+          />
+        </View>
+      ) : null}
+
       {deviceBusy || deleteBusy ? (
         <View style={styles.busyRow}>
           <ActivityIndicator color={theme.colors.accent} />
@@ -1225,6 +1287,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: PADDING,
+    paddingBottom: 6,
+  },
+  searchInput: {
+    flex: 1,
+    minHeight: 44,
+  },
   selectionLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1369,11 +1442,3 @@ const styles = StyleSheet.create({
   loader: { marginTop: 32 },
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
-
-
-      
-  
-  
-
-
-
