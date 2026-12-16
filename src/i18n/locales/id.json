@@ -28,7 +28,10 @@
     "google": "Koneksi Google",
     "googleDescription": "ID klien dan akun untuk Google Foto",
     "share": "Bagikan",
-    "shareDescription": "Ekspor atau impor data pustaka media"
+    "shareDescription": "Ekspor atau impor data pustaka media",
+    "privacy": "Privasi",
+    "imprint": "Impresum",
+    "licenses": "Lisensi Open-Source"
   },
   "ai": {
     "title": "Analisis Gambar AI",

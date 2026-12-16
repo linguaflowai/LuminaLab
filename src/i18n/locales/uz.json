@@ -28,7 +28,10 @@
     "google": "Google integratsiyasi",
     "googleDescription": "Google Photos uchun mijoz ID'lari va hisob",
     "share": "Ulashish",
-    "shareDescription": "Media kutubxonasi maʼlumotlarini eksport yoki import qilish"
+    "shareDescription": "Media kutubxonasi maʼlumotlarini eksport yoki import qilish",
+    "privacy": "Maxfiylik",
+    "imprint": "Huquqiy ma'lumotlar",
+    "licenses": "Ochiq kodli litsenziyalar"
   },
   "ai": {
     "title": "Sun'iy intellekt (AI) yordamida tahlil",

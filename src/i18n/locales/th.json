@@ -28,7 +28,10 @@
     "google": "การเชื่อมต่อกับ Google",
     "googleDescription": "Client ID และบัญชีสำหรับ Google Photos",
     "share": "แชร์",
-    "shareDescription": "ส่งออกหรือนำเข้าข้อมูลคลังสื่อ"
+    "shareDescription": "ส่งออกหรือนำเข้าข้อมูลคลังสื่อ",
+    "privacy": "ความเป็นส่วนตัว",
+    "imprint": "ข้อมูลบริษัท",
+    "licenses": "สัญญาอนุญาตโอเพนซอร์ส"
   },
   "ai": {
     "title": "การวิเคราะห์ภาพด้วย AI",

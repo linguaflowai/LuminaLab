@@ -28,7 +28,10 @@
     "google": "Koneksyon sa Google",
     "googleDescription": "Mga client ID at account para sa Google Photos",
     "share": "Ibahagi",
-    "shareDescription": "Mag-export o mag-import ng data ng media library"
+    "shareDescription": "Mag-export o mag-import ng data ng media library",
+    "privacy": "Privacy",
+    "imprint": "Impormasyon ng Kompanya",
+    "licenses": "Mga Lisensyang Open-Source"
   },
   "ai": {
     "title": "Pagsusuri ng Larawan gamit ang AI",

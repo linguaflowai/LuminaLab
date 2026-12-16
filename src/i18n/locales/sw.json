@@ -28,7 +28,10 @@
     "google": "Muunganisho wa Google",
     "googleDescription": "Vitambulisho vya mteja na akaunti ya Google Photos",
     "share": "Shiriki",
-    "shareDescription": "Hamisha au ingiza data ya maktaba ya midia"
+    "shareDescription": "Hamisha au ingiza data ya maktaba ya midia",
+    "privacy": "Faragha",
+    "imprint": "Taarifa za kisheria",
+    "licenses": "Leseni za Open-Source"
   },
   "ai": {
     "title": "Uchambuzi wa picha kwa AI",

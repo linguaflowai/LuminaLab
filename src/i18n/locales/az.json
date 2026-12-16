@@ -28,7 +28,10 @@
     "google": "Google inteqrasiyası",
     "googleDescription": "Google Fotos üçün müştəri ID-ləri və hesab",
     "share": "Paylaş",
-    "shareDescription": "Media kitabxanası məlumatlarını ixrac və ya idxal edin"
+    "shareDescription": "Media kitabxanası məlumatlarını ixrac və ya idxal edin",
+    "privacy": "Məxfilik",
+    "imprint": "İmprint",
+    "licenses": "Açıq mənbəli lisenziyalar"
   },
   "ai": {
     "title": "Süni intellektlə şəkil təhlili",

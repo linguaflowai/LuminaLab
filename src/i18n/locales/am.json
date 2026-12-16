@@ -28,7 +28,10 @@
     "google": "የጉግል ግንኙነት",
     "googleDescription": "ለጉግል ፎቶዎች የደንበኛ መታወቂያዎች እና መለያ",
     "share": "አጋራ",
-    "shareDescription": "የሚዲያ ላይብረሪ ውሂብ ላክ ወይም አስገባ"
+    "shareDescription": "የሚዲያ ላይብረሪ ውሂብ ላክ ወይም አስገባ",
+    "privacy": "የግላዊነት መመሪያ",
+    "imprint": "የህትመት መረጃ",
+    "licenses": "ክፍት ምንጭ ፈቃዶች"
   },
   "ai": {
     "title": "የኤአይ (AI) የምስል ትንተና",

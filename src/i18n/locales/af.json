@@ -28,7 +28,10 @@
     "google": "Google-integrasie",
     "googleDescription": "Kliënt-ID's en rekening vir Google Foto's",
     "share": "Deel",
-    "shareDescription": "Voer mediabiblioteek-data uit of in"
+    "shareDescription": "Voer mediabiblioteek-data uit of in",
+    "privacy": "Privaatheid",
+    "imprint": "Regsinligting",
+    "licenses": "Oopbronlisensies"
   },
   "ai": {
     "title": "KI-beeldanalise",

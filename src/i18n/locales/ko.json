@@ -28,7 +28,10 @@
     "google": "Google 연동",
     "googleDescription": "Google 포토용 클라이언트 ID 및 계정 설정",
     "share": "공유",
-    "shareDescription": "미디어 라이브러리 데이터 내보내기 또는 가져오기"
+    "shareDescription": "미디어 라이브러리 데이터 내보내기 또는 가져오기",
+    "privacy": "개인정보 보호",
+    "imprint": "임프린트",
+    "licenses": "오픈소스 라이선스"
   },
   "ai": {
     "title": "AI 이미지 분석",

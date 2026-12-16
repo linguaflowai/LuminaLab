@@ -28,7 +28,10 @@
     "google": "Google 连接",
     "googleDescription": "配置 Google 相册的客户端 ID 和账号",
     "share": "分享",
-    "shareDescription": "导出或导入媒体库数据"
+    "shareDescription": "导出或导入媒体库数据",
+    "privacy": "隐私",
+    "imprint": "法律声明",
+    "licenses": "开源许可"
   },
   "ai": {
     "title": "AI 图像分析",

@@ -28,7 +28,10 @@
     "google": "Kết nối Google",
     "googleDescription": "ID khách hàng và tài khoản cho Google Photos",
     "share": "Chia sẻ",
-    "shareDescription": "Xuất hoặc nhập dữ liệu thư viện"
+    "shareDescription": "Xuất hoặc nhập dữ liệu thư viện",
+    "privacy": "Quyền riêng tư",
+    "imprint": "Thông tin pháp lý",
+    "licenses": "Giấy phép mã nguồn mở"
   },
   "ai": {
     "title": "Phân tích ảnh bằng AI",

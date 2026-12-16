@@ -28,7 +28,10 @@
     "google": "ការតភ្ជាប់ Google",
     "googleDescription": "លេខសម្គាល់អតិថិជន និងគណនីសម្រាប់ Google Photos",
     "share": "ចែករំលែក",
-    "shareDescription": "នាំចេញ ឬនាំចូលទិន្នន័យបណ្ណាល័យ"
+    "shareDescription": "នាំចេញ ឬនាំចូលទិន្នន័យបណ្ណាល័យ",
+    "privacy": "ភាពឯកជន",
+    "imprint": "ព័ត៌មានក្រុមហ៊ុន",
+    "licenses": "អាជ្ញាប័ណ្ណប្រភពបើកចំហ"
   },
   "ai": {
     "title": "ការវិភាគរូបភាពដោយ AI",

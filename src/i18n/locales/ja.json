@@ -28,7 +28,10 @@
     "google": "Google連携",
     "googleDescription": "GoogleフォトのクライアントIDとアカウント設定",
     "share": "共有",
-    "shareDescription": "メディアライブラリのデータをエクスポートまたはインポート"
+    "shareDescription": "メディアライブラリのデータをエクスポートまたはインポート",
+    "privacy": "プライバシー",
+    "imprint": "インプリント",
+    "licenses": "オープンソースライセンス"
   },
   "ai": {
     "title": "AI画像解析",

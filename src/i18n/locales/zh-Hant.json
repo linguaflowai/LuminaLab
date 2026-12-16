@@ -28,7 +28,10 @@
     "google": "Google 連線",
     "googleDescription": "Google 相簿的用戶端 ID 與帳號",
     "share": "分享",
-    "shareDescription": "匯出或匯入媒體庫資料"
+    "shareDescription": "匯出或匯入媒體庫資料",
+    "privacy": "隱私權",
+    "imprint": "法律聲明",
+    "licenses": "開源授權"
   },
   "ai": {
     "title": "AI 影像分析",
