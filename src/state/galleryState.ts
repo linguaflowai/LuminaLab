@@ -5,6 +5,7 @@ export type GalleryViewMode = 'grid' | 'list' | 'cards';
 let currentQuery: GalleryQuery = { filter: 'all', tag: null };
 let currentViewMode: GalleryViewMode = 'grid';
 let currentYear: number | null = null;
+let currentPlace: string | null = null;
 
 export function getGalleryQuery(): GalleryQuery {
   return currentQuery;
@@ -28,4 +29,12 @@ export function getGalleryYear(): number | null {
 
 export function setGalleryYear(next: number | null): void {
   currentYear = next;
+}
+
+export function getGalleryPlace(): string | null {
+  return currentPlace;
+}
+
+export function setGalleryPlace(next: string | null): void {
+  currentPlace = next;
 }
