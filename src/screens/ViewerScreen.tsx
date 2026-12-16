@@ -231,7 +231,7 @@ export function ViewerScreen(): ReactElement {
     setNotice(null);
     try {
       const langEntry = findLanguage(i18n.language);
-      const languageName = langEntry?.english ?? i18n.language;
+      const languageName = langEntry?.native ?? i18n.language;
       const result = await analyzeImageWithAi(item.fileUri, item.mimeType, languageName);
 
       const nextDescription = result.description.trim().length > 0 ? result.description.trim() : item.description;
