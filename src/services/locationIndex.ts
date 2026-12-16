@@ -4,13 +4,20 @@ import { reverseGeocode } from '../../modules/luminalab-video';
 import type { MediaItem } from '../types/project';
 import { readMediaMetadata } from './mediaMetadata';
 
-const STORAGE_KEY = 'luminalab:media-places:v2';
+const STORAGE_KEY = 'luminalab:media-locations:v1';
 
-type PlaceCache = Record<string, string>;
+export interface ResolvedLocation {
+  place: string;
+  latitude: number;
+  longitude: number;
+}
 
-let memoryCache: PlaceCache | null = null;
+type LocationCacheEntry = ResolvedLocation | null;
+type LocationCache = Record<string, LocationCacheEntry>;
 
-async function loadCache(): Promise<PlaceCache> {
+let memoryCache: LocationCache | null = null;
+
+async function loadCache(): Promise<LocationCache> {
   if (memoryCache !== null) {
     return memoryCache;
   }
@@ -19,7 +26,7 @@ async function loadCache(): Promise<PlaceCache> {
     if (raw !== null) {
       const parsed: unknown = JSON.parse(raw);
       if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
-        memoryCache = parsed as PlaceCache;
+        memoryCache = parsed as LocationCache;
         return memoryCache;
       }
     }
@@ -30,7 +37,7 @@ async function loadCache(): Promise<PlaceCache> {
   return memoryCache;
 }
 
-async function saveCache(cache: PlaceCache): Promise<void> {
+async function saveCache(cache: LocationCache): Promise<void> {
   memoryCache = cache;
   try {
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(cache));
@@ -44,10 +51,12 @@ function formatFallbackCoords(lat: number, lon: number): string {
 }
 
 /**
- * Ermittelt fuer alle Medien mit GPS-Daten den Ortsnamen (z. B. Stadt) und speichert
- * das Ergebnis dauerhaft im lokalen Cache. Gibt eine Map von mediaId -> Ortsname zurueck.
+ * Ermittelt fuer alle Medien mit GPS-Daten Ortsname und Koordinaten und speichert
+ * das Ergebnis dauerhaft im lokalen Cache.
  */
-export async function resolvePlacesForItems(items: readonly MediaItem[]): Promise<Readonly<Record<string, string>>> {
+export async function resolveLocationsForItems(
+  items: readonly MediaItem[],
+): Promise<Readonly<Record<string, ResolvedLocation>>> {
   const cache = await loadCache();
   let dirty = false;
 
@@ -56,7 +65,7 @@ export async function resolvePlacesForItems(items: readonly MediaItem[]): Promis
       continue;
     }
     if (item.fileUri === null) {
-      cache[item.id] = '';
+      cache[item.id] = null;
       dirty = true;
       continue;
     }
@@ -64,11 +73,16 @@ export async function resolvePlacesForItems(items: readonly MediaItem[]): Promis
       const meta = await readMediaMetadata(item.fileUri, item.kind);
       if (meta.latitude !== null && meta.longitude !== null) {
         const name = await reverseGeocode(meta.latitude, meta.longitude);
-        const resolved = name !== null && name.trim().length > 0 ? name.trim() : formatFallbackCoords(meta.latitude, meta.longitude);
-        cache[item.id] = resolved;
+        const place =
+          name !== null && name.trim().length > 0 ? name.trim() : formatFallbackCoords(meta.latitude, meta.longitude);
+        cache[item.id] = {
+          place,
+          latitude: meta.latitude,
+          longitude: meta.longitude,
+        };
         dirty = true;
       } else {
-        cache[item.id] = '';
+        cache[item.id] = null;
         dirty = true;
       }
     } catch {
@@ -80,13 +94,27 @@ export async function resolvePlacesForItems(items: readonly MediaItem[]): Promis
     await saveCache(cache);
   }
 
-  const activePlaces: Record<string, string> = {};
+  const active: Record<string, ResolvedLocation> = {};
   for (const item of items) {
-    const place = cache[item.id];
-    if (place !== undefined && place.length > 0) {
-      activePlaces[item.id] = place;
+    const entry = cache[item.id];
+    if (entry !== undefined && entry !== null) {
+      active[item.id] = entry;
+    }
+  }
+  return active;
+}
+
+/**
+ * Ermittelt fuer alle Medien mit GPS-Daten den Ortsnamen (z. B. Stadt) und speichert
+ * das Ergebnis dauerhaft im lokalen Cache. Gibt eine Map von mediaId -> Ortsname zurueck.
+ */
+export async function resolvePlacesForItems(items: readonly MediaItem[]): Promise<Readonly<Record<string, string>>> {
+  const locations = await resolveLocationsForItems(items);
+  const activePlaces: Record<string, string> = {};
+  for (const [id, entry] of Object.entries(locations)) {
+    if (entry.place.length > 0) {
+      activePlaces[id] = entry.place;
     }
   }
   return activePlaces;
 }
-
