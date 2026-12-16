@@ -14,7 +14,7 @@ import * as SecureStore from 'expo-secure-store';
 
 export const SECRET_KEYS = {
   geminiApiKey: 'gemini_api_key',
-  openaiApiKey: 'openai_api_key',
+  groqApiKey: 'groq_api_key',
 } as const;
 
 export type SecretName = keyof typeof SECRET_KEYS;
