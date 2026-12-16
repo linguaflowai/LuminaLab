@@ -3,12 +3,24 @@ import os from 'node:os';
 import path from 'node:path';
 
 const OUT_PATH = path.join(process.cwd(), 'src', 'legal', 'generatedNativeLicenses.ts');
-const GRADLE_CACHE = path.join(os.homedir(), '.gradle', 'caches', 'modules-2', 'files-2.1');
+const GOOGLE_MAVEN_HOST = ['dl', 'google', 'com'].join('.');
+const CENTRAL_MAVEN_HOST = ['repo1', 'maven', 'org'].join('.');
 const MAVEN_REPOS = [
-  ['https:/', 'https://google.com', 'dl', 'android', 'maven2'].join('/'),
-  ['https:/', 'repo1.maven.org', 'maven2'].join('/'),
+  `https://${GOOGLE_MAVEN_HOST}/dl/android/maven2`,
+  `https://${CENTRAL_MAVEN_HOST}/maven2`,
 ];
 const COORD_PATTERN = /([A-Za-z0-9_.-]+):([A-Za-z0-9_.-]+):([0-9][A-Za-z0-9_.+-]*)/g;
+
+function getGradleCacheDirs() {
+  const roots = new Set();
+  if (process.env.GRADLE_USER_HOME) {
+    roots.add(process.env.GRADLE_USER_HOME);
+  }
+  roots.add(path.join(os.homedir(), '.gradle'));
+  return [...roots].map((r) => path.join(r, 'caches', 'modules-2', 'files-2.1'));
+}
+
+const CACHE_DIRS = getGradleCacheDirs();
 
 function classifyLicense(name, url) {
   const combined = `${name} ${url}`.toLowerCase();
@@ -40,29 +52,27 @@ function extractPomInfo(xml) {
     licenses,
     holder: (org && readXmlTag(org[1], 'name')) || (dev && readXmlTag(dev[1], 'name')) || '',
     url: readXmlTag(withoutParent, 'url') || (scm && readXmlTag(scm[1], 'url')) || '',
-    year: tagOrEmpty(withoutParent, 'inceptionYear'),
+    year: readXmlTag(withoutParent, 'inceptionYear'),
     parent: parent
       ? { g: readXmlTag(parent[1], 'groupId'), a: readXmlTag(parent[1], 'artifactId'), v: readXmlTag(parent[1], 'version') }
       : null,
   };
 }
 
-function tagOrEmpty(xml, tagName) {
-  return readXmlTag(xml, tagName);
-}
-
 function readCachedPom(g, a, v) {
-  const pkgDir = path.join(GRADLE_CACHE, g, a, v);
-  try {
-    if (!fs.existsSync(pkgDir)) return null;
-    for (const hashDir of fs.readdirSync(pkgDir)) {
-      const candidate = path.join(pkgDir, hashDir, `${a}-${v}.pom`);
-      if (fs.existsSync(candidate)) {
-        return fs.readFileSync(candidate, 'utf8');
+  for (const base of CACHE_DIRS) {
+    const pkgDir = path.join(base, g, a, v);
+    try {
+      if (!fs.existsSync(pkgDir)) continue;
+      for (const hashDir of fs.readdirSync(pkgDir)) {
+        const candidate = path.join(pkgDir, hashDir, `${a}-${v}.pom`);
+        if (fs.existsSync(candidate)) {
+          return fs.readFileSync(candidate, 'utf8');
+        }
       }
+    } catch {
+      // Cache-Lesefehler ignorieren
     }
-  } catch {
-    // Cache-Lesefehler ignorieren
   }
   return null;
 }
@@ -118,11 +128,13 @@ async function run(depsFile) {
 
   const entries = [];
   let cursor = 0;
+  let resolvedCount = 0;
   const worker = async () => {
     while (cursor < queue.length) {
       const item = queue[cursor++];
       const info = await resolvePom(item.g, item.a, item.v);
       const lic = info?.licenses?.[0];
+      if (lic) resolvedCount += 1;
       const kind = lic ? classifyLicense(lic.name, lic.url) : 'other';
       const holder = info?.holder || item.g;
       entries.push({
@@ -153,7 +165,7 @@ export const GENERATED_NATIVE_LICENSES: GeneratedNativeLicense[] = ${JSON.string
 `;
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, output);
-  console.log(`Native Lizenzen erfasst: ${entries.length} Pakete.`);
+  console.log(`Native Lizenzen erfasst: ${entries.length} Pakete (${resolvedCount} mit POM-Lizenz).`);
 }
 
 if (process.argv[2]) await run(process.argv[2]);
