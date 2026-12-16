@@ -29,11 +29,14 @@ import { addMediaItems, deleteMediaItem, listTags, queryMedia } from '../db/proj
 import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
 import { consumeSharedMedia, importSharedMedia, pickFromGallery } from '../services/devicePicker';
+import { resolvePlacesForItems } from '../services/locationIndex';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
+  getGalleryPlace,
   getGalleryQuery,
   getGalleryViewMode,
   getGalleryYear,
+  setGalleryPlace,
   setGalleryQuery,
   setGalleryViewMode,
   setGalleryYear,
@@ -485,6 +488,9 @@ export function GalleryScreen(): ReactElement {
   const [viewMode, setViewModeState] = useState<ViewMode>(getGalleryViewMode);
   const [selectedYear, setSelectedYearState] = useState<number | null>(getGalleryYear);
   const [yearBarOpen, setYearBarOpen] = useState<boolean>(() => getGalleryYear() !== null);
+  const [selectedPlace, setSelectedPlaceState] = useState<string | null>(getGalleryPlace);
+  const [placeBarOpen, setPlaceBarOpen] = useState<boolean>(() => getGalleryPlace() !== null);
+  const [placeById, setPlaceById] = useState<Readonly<Record<string, string>>>({});
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -511,6 +517,11 @@ export function GalleryScreen(): ReactElement {
   const setSelectedYear = useCallback((next: number | null): void => {
     setSelectedYearState(next);
     setGalleryYear(next);
+  }, []);
+
+  const setSelectedPlace = useCallback((next: string | null): void => {
+    setSelectedPlaceState(next);
+    setGalleryPlace(next);
   }, []);
 
   const selectionMode = selectedIds.length > 0;
@@ -577,6 +588,24 @@ export function GalleryScreen(): ReactElement {
     setSelectedIds([]);
     void load(query);
   }, [query, load]);
+
+  useEffect(() => {
+    let active = true;
+    if (items.length === 0) {
+      setPlaceById({});
+      return undefined;
+    }
+    resolvePlacesForItems(items)
+      .then((map) => {
+        if (active) {
+          setPlaceById(map);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [items]);
 
   useEffect(() => {
     const triggerCheck = (): void => {
@@ -717,12 +746,28 @@ export function GalleryScreen(): ReactElement {
     return Array.from(years).sort((a, b) => b - a);
   }, [items]);
 
-  const visibleItems = useMemo(() => {
-    if (selectedYear === null) {
-      return items;
+  const availablePlaces = useMemo(() => {
+    const places = new Set<string>();
+    for (const item of items) {
+      const place = placeById[item.id];
+      if (place !== undefined && place.length > 0) {
+        places.add(place);
+      }
     }
-    return items.filter((item) => itemYear(item) === selectedYear);
-  }, [items, selectedYear]);
+    return Array.from(places).sort((a, b) => a.localeCompare(b));
+  }, [items, placeById]);
+
+  const visibleItems = useMemo(() => {
+    return items.filter((item) => {
+      if (selectedYear !== null && itemYear(item) !== selectedYear) {
+        return false;
+      }
+      if (selectedPlace !== null && placeById[item.id] !== selectedPlace) {
+        return false;
+      }
+      return true;
+    });
+  }, [items, selectedYear, selectedPlace, placeById]);
 
   const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
   const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
@@ -825,7 +870,9 @@ export function GalleryScreen(): ReactElement {
     if (query.filter === 'tag' && query.tag === null) {
       return tags.length > 0 ? t('gallery.pickTag') : t('gallery.noTags');
     }
-    return query.filter === 'all' && selectedYear === null ? t('gallery.emptyDevice') : t('gallery.emptyFiltered');
+    return query.filter === 'all' && selectedYear === null && selectedPlace === null
+      ? t('gallery.emptyDevice')
+      : t('gallery.emptyFiltered');
   };
 
   const handleToggleYearBar = (): void => {
@@ -833,6 +880,16 @@ export function GalleryScreen(): ReactElement {
       const next = !prev;
       if (!next) {
         setSelectedYear(null);
+      }
+      return next;
+    });
+  };
+
+  const handleTogglePlaceBar = (): void => {
+    setPlaceBarOpen((prev) => {
+      const next = !prev;
+      if (!next) {
+        setSelectedPlace(null);
       }
       return next;
     });
@@ -990,6 +1047,14 @@ export function GalleryScreen(): ReactElement {
             onPress={handleToggleYearBar}
           />
         ) : null}
+        {availablePlaces.length > 0 ? (
+          <Chip
+            label={selectedPlace !== null ? selectedPlace : 'GPS'}
+            icon="location-outline"
+            selected={placeBarOpen || selectedPlace !== null}
+            onPress={handleTogglePlaceBar}
+          />
+        ) : null}
       </ScrollView>
 
       {yearBarOpen && availableYears.length > 0 ? (
@@ -1005,6 +1070,24 @@ export function GalleryScreen(): ReactElement {
               label={String(year)}
               selected={selectedYear === year}
               onPress={() => setSelectedYear(selectedYear === year ? null : year)}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
+
+      {placeBarOpen && availablePlaces.length > 0 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chipRow}>
+          <Chip
+            label={t('gallery.filters.all')}
+            selected={selectedPlace === null}
+            onPress={() => setSelectedPlace(null)}
+          />
+          {availablePlaces.map((place) => (
+            <Chip
+              key={place}
+              label={place}
+              selected={selectedPlace === place}
+              onPress={() => setSelectedPlace(selectedPlace === place ? null : place)}
             />
           ))}
         </ScrollView>
@@ -1033,7 +1116,7 @@ export function GalleryScreen(): ReactElement {
       <FlatList
         style={styles.flex}
         data={rows}
-        keyExtractor={(row) => `${viewMode}-${selectedYear ?? 'all'}-${row.key}`}
+        keyExtractor={(row) => `${viewMode}-${selectedYear ?? 'all'}-${selectedPlace ?? 'all'}-${row.key}`}
         renderItem={renderRow}
         contentContainerStyle={styles.listContent}
         initialNumToRender={10}
