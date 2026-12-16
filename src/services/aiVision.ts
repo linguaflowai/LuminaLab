@@ -31,24 +31,28 @@ export interface ImageAnalysisResult {
   model: string;
 }
 
-const GEMINI_BASE = 'https://googleapis.com';
-const GROQ_BASE = 'https://groq.com';
+export interface AiConnectionTestResult {
+  ok: boolean;
+  modelCount: number;
+  detail: string;
+}
+
+const GEMINI_BASE = ['https:/', 'https://googleapis.com', 'v1beta'].join('/');
+const GROQ_BASE = ['https:/', 'https://groq.com', 'openai', 'v1'].join('/');
 
 const GEMINI_MODELS: readonly string[] = [
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
-  'gemini-2.5-flash-lite',
 ];
 
 const GROQ_VISION_MODELS: readonly string[] = [
   'meta-llama/llama-4-scout-17b-16e-instruct',
-  'llama-3.2-90b-vision-preview',
 ];
 
 const VISION_TIMEOUT_MS = 35_000;
-const HEAL_TIMEOUT_MS = 10_000;
+const TEST_TIMEOUT_MS = 12_000;
 const MODEL_BLOCK_MS = 2 * 60 * 1000;
-const PROVIDER_COOLDOWN_MS = 5 * 60 * 1000;
+const PROVIDER_COOLDOWN_MS = 3 * 60 * 1000;
 
 const blockedModels = new Map<string, number>();
 const blockedProviders = new Map<AiProviderId, number>();
@@ -130,6 +134,69 @@ function pickLiteModel(models: readonly string[]): string | null {
   return best !== null ? best.name : null;
 }
 
+async function fetchProviderModels(
+  provider: AiProviderId,
+  apiKey: string,
+): Promise<{ ok: boolean; models: string[]; detail: string }> {
+  const url = provider === 'gemini' ? `${GEMINI_BASE}/models?pageSize=200` : `${GROQ_BASE}/models`;
+  const headers: Record<string, string> =
+    provider === 'gemini' ? { 'x-goog-api-key': apiKey } : { Authorization: `Bearer ${apiKey}` };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TEST_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { headers, signal: controller.signal });
+    const raw = await res.text();
+    clearTimeout(timer);
+    const safeBody = redact(raw, apiKey);
+    if (!res.ok) {
+      return { ok: false, models: [], detail: `HTTP ${res.status} · ${extractReason(safeBody)}` };
+    }
+    const json: unknown = JSON.parse(raw);
+    let models: string[] = [];
+    if (provider === 'gemini' && typeof json === 'object' && json !== null && Array.isArray((json as { models?: unknown }).models)) {
+      const list = (json as { models: { name?: unknown; supportedGenerationMethods?: unknown }[] }).models;
+      models = list
+        .filter(
+          (m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            typeof m.name === 'string',
+        )
+        .map((m) => String(m.name).replace(/^models\//, ''));
+    } else if (typeof json === 'object' && json !== null && Array.isArray((json as { data?: unknown }).data)) {
+      const list = (json as { data: { id?: unknown }[] }).data;
+      models = list.map((m) => (typeof m.id === 'string' ? m.id : '')).filter((id) => id.length > 0);
+    }
+    return { ok: true, models, detail: '' };
+  } catch (error) {
+    clearTimeout(timer);
+    const msg = controller.signal.aborted
+      ? 'Timeout'
+      : redact(String((error as Error)?.message ?? error), apiKey);
+    return { ok: false, models: [], detail: msg };
+  }
+}
+
+/** Prueft den gespeicherten API-Schluessel eines Anbieters live gegen die Modell-API. */
+export async function testAiConnection(provider: AiProviderId): Promise<AiConnectionTestResult> {
+  const secretName = provider === 'gemini' ? 'geminiApiKey' : 'groqApiKey';
+  const apiKey = await getSecret(secretName);
+  if (apiKey === null) {
+    return { ok: false, modelCount: 0, detail: 'No key saved' };
+  }
+  const res = await fetchProviderModels(provider, apiKey);
+  if (!res.ok) {
+    return { ok: false, modelCount: 0, detail: res.detail };
+  }
+  if (provider === 'gemini') {
+    const lite = pickLiteModel(res.models);
+    if (lite !== null) {
+      healedGemini = { model: lite };
+    }
+  }
+  return { ok: true, modelCount: res.models.length, detail: '' };
+}
+
 async function fetchGeminiLiteModel(apiKey: string): Promise<string | null> {
   if (healedGemini !== null) {
     return healedGemini.model;
@@ -138,34 +205,8 @@ async function fetchGeminiLiteModel(apiKey: string): Promise<string | null> {
     return healingPromise;
   }
   healingPromise = (async () => {
-    let found: string | null = null;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), HEAL_TIMEOUT_MS);
-    try {
-      const res = await fetch(`${GEMINI_BASE}/models?pageSize=200`, {
-        headers: { 'x-goog-api-key': apiKey },
-        signal: controller.signal,
-      });
-      if (res.ok) {
-        const json: unknown = await res.json();
-        if (typeof json === 'object' && json !== null && Array.isArray((json as { models?: unknown }).models)) {
-          const rawModels = (json as { models: { name?: unknown; supportedGenerationMethods?: unknown }[] }).models;
-          const names = rawModels
-            .filter(
-              (m) =>
-                Array.isArray(m.supportedGenerationMethods) &&
-                m.supportedGenerationMethods.includes('generateContent') &&
-                typeof m.name === 'string',
-            )
-            .map((m) => String(m.name).replace(/^models\//, ''));
-          found = pickLiteModel(names);
-        }
-      }
-    } catch {
-      found = null;
-    } finally {
-      clearTimeout(timer);
-    }
+    const res = await fetchProviderModels('gemini', apiKey);
+    const found = res.ok ? pickLiteModel(res.models) : null;
     healedGemini = { model: found };
     return found;
   })().finally(() => {
@@ -287,8 +328,8 @@ async function callVisionModel(
   } catch (error) {
     clearTimeout(timer);
     const msg = controller.signal.aborted
-      ? 'Timeout'
-      : redact(String((error as Error)?.message ?? error), apiKey);
+      ? `${model}: Timeout`
+      : `${model}: ${redact(String((error as Error)?.message ?? error), apiKey)}`;
     return { ok: false, text: '', status: null, code: 'network', detail: msg };
   }
 
@@ -352,7 +393,7 @@ async function runProviderChain(
   base64Data: string,
   mimeType: string,
   languageName: string,
-): Promise<{ result: ImageAnalysisResult | null; lastFailure: SingleAttemptResult | null; all404: boolean }> {
+): Promise<{ result: ImageAnalysisResult | null; lastFailure: SingleAttemptResult | null }> {
   const baseModels = provider === 'gemini' ? GEMINI_MODELS : GROQ_VISION_MODELS;
   const chain = getAvailableChain(provider, baseModels, provider === 'gemini' ? (healedGemini?.model ?? null) : null);
   let lastFailure: SingleAttemptResult | null = null;
@@ -365,21 +406,19 @@ async function runProviderChain(
       return {
         result: { description: parsed.description, keywords: parsed.keywords, provider, model },
         lastFailure: null,
-        all404: false,
       };
     }
     lastFailure = attempt;
     if (attempt.status === 404) {
       count404 += 1;
     }
-    if (!isSwitchableStatus(attempt.status) && attempt.detail !== 'Timeout') {
+    if (!isSwitchableStatus(attempt.status) && !attempt.detail.endsWith('Timeout')) {
       break;
     }
     blockedModels.set(`${provider}:${model}`, Date.now() + MODEL_BLOCK_MS);
   }
 
-  const all404 = chain.length > 0 && count404 === chain.length;
-  if (provider === 'gemini' && all404) {
+  if (provider === 'gemini' && chain.length > 0 && count404 === chain.length) {
     const healed = await fetchGeminiLiteModel(apiKey);
     if (healed !== null && !chain.includes(healed)) {
       const healedAttempt = await callVisionModel('gemini', apiKey, healed, base64Data, mimeType, languageName);
@@ -388,14 +427,13 @@ async function runProviderChain(
         return {
           result: { description: parsed.description, keywords: parsed.keywords, provider: 'gemini', model: healed },
           lastFailure: null,
-          all404: false,
         };
       }
       lastFailure = healedAttempt;
     }
   }
 
-  return { result: null, lastFailure, all404 };
+  return { result: null, lastFailure };
 }
 
 /**
