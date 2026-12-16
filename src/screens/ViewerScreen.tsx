@@ -20,11 +20,14 @@ import {
   getMedia,
   normalizeKeyword,
   removeTag,
+  setDescription,
   setHidden,
   setRating,
 } from '../db/projectsRepository';
 import { isDefaultImageEdit, parseImageEdit } from '../editor/editState';
+import { findLanguage } from '../i18n/languages';
 import { useNavigation } from '../navigation/NavigationContext';
+import { AiVisionError, analyzeImageWithAi } from '../services/aiVision';
 import { useTheme } from '../theme/ThemeContext';
 import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
 
@@ -70,7 +73,7 @@ function CollapsibleSection({ title, expanded, onToggle, summary, children }: Co
   );
 }
 export function ViewerScreen(): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const { params, pop, push } = useNavigation();
   const { height, width } = useWindowDimensions();
@@ -78,7 +81,9 @@ export function ViewerScreen(): ReactElement {
 
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
   const [keywordInput, setKeywordInput] = useState('');
-  const [notice, setNotice] = useState<string | null>(null);
+  const [descriptionInput, setDescriptionInput] = useState('');
+  const [notice, setNotice] = useState<{ text: string; tone: 'danger' | 'success' } | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
   const [zoomVisible, setZoomVisible] = useState(false);
   const [openSection, setOpenSection] = useState<'rating' | 'colors' | 'keywords' | 'description' | null>(null);
   const busyRef = useRef(false);
@@ -96,7 +101,12 @@ export function ViewerScreen(): ReactElement {
     getMedia(mediaId)
       .then((item) => {
         if (active) {
-          setState(item === null ? { status: 'missing' } : { status: 'ready', item });
+          if (item === null) {
+            setState({ status: 'missing' });
+          } else {
+            setDescriptionInput(item.description ?? '');
+            setState({ status: 'ready', item });
+          }
         }
       })
       .catch(() => {
@@ -124,7 +134,7 @@ export function ViewerScreen(): ReactElement {
         await action();
         onSuccess();
       } catch {
-        setNotice(t('viewer.saveFailed'));
+        setNotice({ text: t('viewer.saveFailed'), tone: 'danger' });
       } finally {
         busyRef.current = false;
       }
@@ -153,7 +163,7 @@ export function ViewerScreen(): ReactElement {
   }
 
   const { item } = state;
-  const handleStar = (value: number): void => {
+    const handleStar = (value: number): void => {
     const next = item.rating === value ? 0 : value;
     void runChange(
       () => setRating(item.id, next),
@@ -200,7 +210,75 @@ export function ViewerScreen(): ReactElement {
     );
   };
 
-  const handleShareMedia = async (): Promise<void> => {
+  const handleSaveDescription = (): void => {
+    const trimmed = descriptionInput.trim();
+    const next = trimmed.length > 0 ? trimmed : null;
+    void runChange(
+      () => setDescription(item.id, next),
+      () => {
+        patchItem({ description: next });
+        setNotice({ text: t('viewer.descriptionSaved'), tone: 'success' });
+      },
+    );
+  };
+
+  const handleAnalyzeAi = async (): Promise<void> => {
+    if (item.kind !== 'image' || item.fileUri === null || aiBusy || busyRef.current) {
+      return;
+    }
+    busyRef.current = true;
+    setAiBusy(true);
+    setNotice(null);
+    try {
+      const langEntry = findLanguage(i18n.language);
+      const languageName = langEntry?.english ?? i18n.language;
+      const result = await analyzeImageWithAi(item.fileUri, item.mimeType, languageName);
+
+      const nextDescription = result.description.trim().length > 0 ? result.description.trim() : item.description;
+      if (nextDescription !== item.description) {
+        await setDescription(item.id, nextDescription);
+        setDescriptionInput(nextDescription ?? '');
+      }
+
+      const mergedKeywords = [...item.keywords];
+      for (const rawKw of result.keywords) {
+        const kw = normalizeKeyword(rawKw);
+        if (kw.length > 0 && !mergedKeywords.includes(kw)) {
+          await addTag(item.id, 'keyword', kw);
+          mergedKeywords.push(kw);
+        }
+      }
+
+      patchItem({ description: nextDescription, keywords: mergedKeywords });
+      setOpenSection('description');
+      setNotice({ text: t('viewer.aiDone', { model: result.model }), tone: 'success' });
+    } catch (error) {
+      if (error instanceof AiVisionError) {
+        if (error.code === 'missing_key') {
+          Alert.alert(t('ai.title'), t('viewer.aiMissingKey'), [
+            { text: t('common.cancel'), style: 'cancel' },
+            { text: t('settings.title'), onPress: () => push('aiSettings') },
+          ]);
+        } else if (error.code === 'invalid_key') {
+          setNotice({ text: t('viewer.aiInvalidKey'), tone: 'danger' });
+        } else if (error.code === 'rate_limit') {
+          setNotice({ text: t('viewer.aiRateLimit'), tone: 'danger' });
+        } else if (error.code === 'region') {
+          setNotice({ text: t('viewer.aiRegion'), tone: 'danger' });
+        } else if (error.code === 'network') {
+          setNotice({ text: t('viewer.aiNetwork'), tone: 'danger' });
+        } else {
+          setNotice({ text: t('viewer.aiFailed'), tone: 'danger' });
+        }
+      } else {
+        setNotice({ text: t('viewer.aiFailed'), tone: 'danger' });
+      }
+    } finally {
+      busyRef.current = false;
+      setAiBusy(false);
+    }
+  };
+    const handleShareMedia = async (): Promise<void> => {
     if (item.fileUri === null || busyRef.current) {
       return;
     }
@@ -209,7 +287,7 @@ export function ViewerScreen(): ReactElement {
     try {
       const available = await Sharing.isAvailableAsync();
       if (!available) {
-        setNotice(t('share.shareUnavailable'));
+        setNotice({ text: t('share.shareUnavailable'), tone: 'danger' });
         return;
       }
       await Sharing.shareAsync(item.fileUri, {
@@ -217,7 +295,7 @@ export function ViewerScreen(): ReactElement {
         dialogTitle: item.filename,
       });
     } catch {
-      setNotice(t('share.failed'));
+      setNotice({ text: t('share.failed'), tone: 'danger' });
     } finally {
       busyRef.current = false;
     }
@@ -255,6 +333,7 @@ export function ViewerScreen(): ReactElement {
       },
     ]);
   };
+
   const imageHeight = Math.round(height * 0.42);
   const imageWidth = Math.max(1, Math.round(width) - 32);
   const isEditedImage =
@@ -303,10 +382,9 @@ export function ViewerScreen(): ReactElement {
           <AppText style={styles.centerText}>{t('gallery.missingFile')}</AppText>
         </View>
       )}
-
-      {notice !== null ? (
-        <AppText tone="danger" accessibilityLiveRegion="polite">
-          {notice}
+            {notice !== null ? (
+        <AppText tone={notice.tone} accessibilityLiveRegion="polite">
+          {notice.text}
         </AppText>
       ) : null}
       {item.hidden ? <AppText tone="warning">{t('viewer.hiddenNotice')}</AppText> : null}
@@ -385,6 +463,7 @@ export function ViewerScreen(): ReactElement {
           })}
         </View>
       </CollapsibleSection>
+
       <CollapsibleSection
         title={t('viewer.keywords')}
         expanded={openSection === 'keywords'}
@@ -425,22 +504,39 @@ export function ViewerScreen(): ReactElement {
         />
         <AppButton label={t('viewer.addKeyword')} variant="secondary" onPress={handleAddKeyword} />
       </CollapsibleSection>
-
-      {item.description !== null && item.description.length > 0 ? (
-        <CollapsibleSection
-          title={t('viewer.description')}
-          expanded={openSection === 'description'}
-          onToggle={() => toggleSection('description')}
-        >
-          <AppText>{item.description}</AppText>
-        </CollapsibleSection>
-      ) : null}
+            <CollapsibleSection
+        title={t('viewer.description')}
+        expanded={openSection === 'description'}
+        onToggle={() => toggleSection('description')}
+        summary={
+          item.description !== null && item.description.trim().length > 0 ? (
+            <Ionicons name="document-text-outline" size={18} color={theme.colors.accent} />
+          ) : undefined
+        }
+      >
+        <AppTextInput
+          value={descriptionInput}
+          onChangeText={setDescriptionInput}
+          placeholder={t('viewer.descriptionPlaceholder')}
+          multiline
+          maxLength={500}
+          accessibilityLabel={t('viewer.description')}
+        />
+        <AppButton label={t('viewer.saveDescription')} variant="secondary" onPress={handleSaveDescription} />
+      </CollapsibleSection>
 
       <MediaInfo item={item} />
 
       <View style={styles.section}>
         {item.kind === 'image' && item.fileUri !== null ? (
-          <AppButton label={t('viewer.edit')} onPress={() => push('editor', { id: item.id })} />
+          <AppButton
+            label={aiBusy ? t('viewer.analyzingAi') : t('viewer.analyzeAi')}
+            onPress={() => void handleAnalyzeAi()}
+            disabled={aiBusy}
+          />
+        ) : null}
+        {item.kind === 'image' && item.fileUri !== null ? (
+          <AppButton label={t('viewer.edit')} variant="secondary" onPress={() => push('editor', { id: item.id })} />
         ) : null}
         {item.kind === 'video' && item.fileUri !== null && isVideoTrimAvailable ? (
           <AppButton label={t('viewer.trim')} onPress={() => push('videoTrim', { id: item.id })} />
@@ -513,8 +609,3 @@ const styles = StyleSheet.create({
   check: { color: CHECK_COLOR, fontWeight: '700', fontSize: 15 },
   keywordChip: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center', borderWidth: 1 },
 });
-
-
-      
-  
-  
