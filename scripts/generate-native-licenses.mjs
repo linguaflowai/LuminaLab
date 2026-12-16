@@ -1,7 +1,9 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const OUT_PATH = path.join(process.cwd(), 'src', 'legal', 'generatedNativeLicenses.ts');
+const GRADLE_CACHE = path.join(os.homedir(), '.gradle', 'caches', 'modules-2', 'files-2.1');
 const MAVEN_REPOS = [
   ['https:/', 'https://google.com', 'dl', 'android', 'maven2'].join('/'),
   ['https:/', 'repo1.maven.org', 'maven2'].join('/'),
@@ -38,18 +40,43 @@ function extractPomInfo(xml) {
     licenses,
     holder: (org && readXmlTag(org[1], 'name')) || (dev && readXmlTag(dev[1], 'name')) || '',
     url: readXmlTag(withoutParent, 'url') || (scm && readXmlTag(scm[1], 'url')) || '',
-    year: readXmlTag(withoutParent, 'inceptionYear'),
+    year: tagOrEmpty(withoutParent, 'inceptionYear'),
     parent: parent
       ? { g: readXmlTag(parent[1], 'groupId'), a: readXmlTag(parent[1], 'artifactId'), v: readXmlTag(parent[1], 'version') }
       : null,
   };
 }
 
+function tagOrEmpty(xml, tagName) {
+  return readXmlTag(xml, tagName);
+}
+
+function readCachedPom(g, a, v) {
+  const pkgDir = path.join(GRADLE_CACHE, g, a, v);
+  try {
+    if (!fs.existsSync(pkgDir)) return null;
+    for (const hashDir of fs.readdirSync(pkgDir)) {
+      const candidate = path.join(pkgDir, hashDir, `${a}-${v}.pom`);
+      if (fs.existsSync(candidate)) {
+        return fs.readFileSync(candidate, 'utf8');
+      }
+    }
+  } catch {
+    // Cache-Lesefehler ignorieren
+  }
+  return null;
+}
+
 async function downloadPom(g, a, v) {
+  const cached = readCachedPom(g, a, v);
+  if (cached) return cached;
   const relPath = `${g.replace(/\./g, '/')}/${a}/${v}/${a}-${v}.pom`;
   for (const repo of MAVEN_REPOS) {
     try {
-      const res = await fetch(`${repo}/${relPath}`, { signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`${repo}/${relPath}`, {
+        headers: { 'User-Agent': 'LuminaLab-License-Scanner/1.0' },
+        signal: AbortSignal.timeout(20000),
+      });
       if (res.ok) return await res.text();
     } catch {
       // Naechstes Repository pruefen
