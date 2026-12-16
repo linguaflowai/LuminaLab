@@ -93,7 +93,7 @@
       "too_large": "Die Themendaten sind zu groß."
     }
   },
-  "projects": {
+    "projects": {
     "title": "Projekte",
     "newName": "Projektname",
     "create": "Projekt erstellen",
@@ -214,7 +214,7 @@
       "storage_failed": "Die Medien konnten nicht im Projekt gespeichert werden."
     }
   },
-  "gallery": {
+    "gallery": {
     "settings": "Einstellungen",
     "filterLabel": "Filter",
     "filters": {
@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Aufgenommen",
+    "year": "Jahr",
+    "location": "Ort",
     "imported": "Zu LuminaLab hinzugefügt",
     "file": "Datei",
     "type": "Typ",
