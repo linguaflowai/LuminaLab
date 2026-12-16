@@ -34,6 +34,7 @@ import {
   consumeSharedMedia,
   importSharedMedia,
   pickFromGallery,
+  type CameraCaptureMode,
 } from '../services/devicePicker';
 import { resolvePlacesForItems } from '../services/locationIndex';
 import { backfillTakenAt } from '../services/takenAtBackfill';
@@ -93,7 +94,6 @@ function nextViewMode(current: ViewMode): ViewMode {
   }
   return 'grid';
 }
-
 function isColorTag(value: string): value is ColorTag {
   return (COLOR_TAGS as readonly string[]).includes(value);
 }
@@ -484,7 +484,6 @@ type ShareModalState =
   | { status: 'done'; count: number }
   | { status: 'error' }
   | null;
-
 export function GalleryScreen(): ReactElement {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -713,14 +712,14 @@ export function GalleryScreen(): ReactElement {
     }
   };
 
-  const handleCameraCapture = async (): Promise<void> => {
+  const runCameraCapture = async (mode: CameraCaptureMode): Promise<void> => {
     if (deviceBusy) {
       return;
     }
     setDeviceBusy(true);
     setNotice(null);
     try {
-      const captured = await captureWithCamera(LIBRARY_ID);
+      const captured = await captureWithCamera(LIBRARY_ID, mode);
       if (captured.length > 0) {
         await addMediaItems(LIBRARY_ID, captured);
         setNotice(t('gallery.deviceAdded', { count: captured.length }));
@@ -735,6 +734,17 @@ export function GalleryScreen(): ReactElement {
     } finally {
       setDeviceBusy(false);
     }
+  };
+
+  const handleCameraPress = (): void => {
+    if (deviceBusy) {
+      return;
+    }
+    Alert.alert(t('gallery.captureWithCamera'), undefined, [
+      { text: t('gallery.capturePhoto'), onPress: () => void runCameraCapture('image') },
+      { text: t('gallery.captureVideo'), onPress: () => void runCameraCapture('video') },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
   };
 
   const selectFilter = (filter: GalleryFilter): void => {
@@ -1027,7 +1037,7 @@ export function GalleryScreen(): ReactElement {
               icon="camera-outline"
               label={t('gallery.captureWithCamera')}
               variant="primary"
-              onPress={() => void handleCameraCapture()}
+              onPress={handleCameraPress}
               disabled={deviceBusy}
             />
             <IconButton
@@ -1048,7 +1058,7 @@ export function GalleryScreen(): ReactElement {
           </View>
         </View>
       )}
-            {deviceBusy || deleteBusy ? (
+      {deviceBusy || deleteBusy ? (
         <View style={styles.busyRow}>
           <ActivityIndicator color={theme.colors.accent} />
           <AppText variant="caption">{t('gallery.importing')}</AppText>
@@ -1361,6 +1371,9 @@ const styles = StyleSheet.create({
 });
 
 
+      
   
   
+
+
 
