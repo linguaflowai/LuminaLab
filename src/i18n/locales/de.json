@@ -28,7 +28,10 @@
     "google": "Google-Anbindung",
     "googleDescription": "Optional: Google Fotos mit eigener Client-ID",
     "share": "Teilen",
-    "shareDescription": "Mediathek-Daten exportieren oder importieren"
+    "shareDescription": "Mediathek-Daten exportieren oder importieren",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "licenses": "Open-Source-Lizenzen"
   },
   "ai": {
     "title": "KI-Bildanalyse",
