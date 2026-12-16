@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import * as Sharing from 'expo-sharing';
 import { useTranslation } from 'react-i18next';
 
 import { authenticateDevice, isVideoTrimAvailable } from '../../modules/luminalab-video';
@@ -152,7 +153,6 @@ export function ViewerScreen(): ReactElement {
   }
 
   const { item } = state;
-
   const handleStar = (value: number): void => {
     const next = item.rating === value ? 0 : value;
     void runChange(
@@ -200,6 +200,29 @@ export function ViewerScreen(): ReactElement {
     );
   };
 
+  const handleShareMedia = async (): Promise<void> => {
+    if (item.fileUri === null || busyRef.current) {
+      return;
+    }
+    busyRef.current = true;
+    setNotice(null);
+    try {
+      const available = await Sharing.isAvailableAsync();
+      if (!available) {
+        setNotice(t('share.shareUnavailable'));
+        return;
+      }
+      await Sharing.shareAsync(item.fileUri, {
+        mimeType: item.mimeType ?? undefined,
+        dialogTitle: item.filename,
+      });
+    } catch {
+      setNotice(t('share.failed'));
+    } finally {
+      busyRef.current = false;
+    }
+  };
+
   const handleToggleHidden = (): void => {
     const next = !item.hidden;
     void runChange(
@@ -232,7 +255,7 @@ export function ViewerScreen(): ReactElement {
       },
     ]);
   };
-    const imageHeight = Math.round(height * 0.42);
+  const imageHeight = Math.round(height * 0.42);
   const imageWidth = Math.max(1, Math.round(width) - 32);
   const isEditedImage =
     item.kind === 'image' && item.editState !== null && !isDefaultImageEdit(parseImageEdit(item.editState));
@@ -362,7 +385,7 @@ export function ViewerScreen(): ReactElement {
           })}
         </View>
       </CollapsibleSection>
-                  <CollapsibleSection
+      <CollapsibleSection
         title={t('viewer.keywords')}
         expanded={openSection === 'keywords'}
         onToggle={() => toggleSection('keywords')}
@@ -421,6 +444,9 @@ export function ViewerScreen(): ReactElement {
         ) : null}
         {item.kind === 'video' && item.fileUri !== null && isVideoTrimAvailable ? (
           <AppButton label={t('viewer.trim')} onPress={() => push('videoTrim', { id: item.id })} />
+        ) : null}
+        {item.fileUri !== null ? (
+          <AppButton label={t('common.share')} variant="secondary" onPress={() => void handleShareMedia()} />
         ) : null}
         <AppButton label={item.hidden ? t('viewer.unhide') : t('viewer.hide')} variant="secondary" onPress={handleToggleHidden} />
         <AppButton label={t('viewer.delete')} variant="danger" onPress={handleDelete} />
@@ -487,3 +513,8 @@ const styles = StyleSheet.create({
   check: { color: CHECK_COLOR, fontWeight: '700', fontSize: 15 },
   keywordChip: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center', borderWidth: 1 },
 });
+
+
+      
+  
+  
