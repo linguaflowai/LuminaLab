@@ -3,14 +3,24 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
   Canvas,
   ColorMatrix,
+  FilterMode,
   Group,
   Image as SkiaImage,
+  MipmapMode,
+  Path,
+  Rect as SkiaRect,
   Skia,
   useImage,
   type SkImage,
 } from '@shopify/react-native-skia';
 
-import { buildColorMatrix, layoutFor, type ImageEditState } from '../editor/editState';
+import {
+  buildArrowPath,
+  buildPenPath,
+  buildPixelatedPatch,
+  normalizedRect,
+} from '../editor/annotationsRender';
+import { buildColorMatrix, layoutFor, type ImageAnnotation, type ImageEditState } from '../editor/editState';
 import { useTheme } from '../theme/ThemeContext';
 
 /**
@@ -25,10 +35,79 @@ interface EditedImageProps {
   height: number;
 }
 
-/** Zeichnet ein bereits geladenes Skia-Bild mit Zuschnitt, Drehung und Farbkorrektur in eine feste Flaeche. */
+interface AnnotationLayerProps {
+  image: SkImage;
+  annotation: ImageAnnotation;
+  srcW: number;
+  srcH: number;
+  baseDim: number;
+}
+
+function AnnotationLayer({ image, annotation, srcW, srcH, baseDim }: AnnotationLayerProps): ReactElement | null {
+  if (annotation.kind === 'pen') {
+    const path = buildPenPath(annotation, srcW, srcH);
+    return (
+      <Path
+        path={path}
+        color={annotation.color}
+        style="stroke"
+        strokeWidth={Math.max(2, annotation.strokeWidth * baseDim)}
+        strokeCap="round"
+        strokeJoin="round"
+      />
+    );
+  }
+  if (annotation.kind === 'arrow') {
+    const path = buildArrowPath(annotation, srcW, srcH);
+    return (
+      <Path
+        path={path}
+        color={annotation.color}
+        style="stroke"
+        strokeWidth={Math.max(2, annotation.strokeWidth * baseDim)}
+        strokeCap="round"
+        strokeJoin="round"
+      />
+    );
+  }
+  if (annotation.kind === 'rect') {
+    const rect = normalizedRect(annotation.start, annotation.end, srcW, srcH);
+    return (
+      <SkiaRect
+        x={rect.x}
+        y={rect.y}
+        width={rect.w}
+        height={rect.h}
+        color={annotation.color}
+        style="stroke"
+        strokeWidth={Math.max(2, annotation.strokeWidth * baseDim)}
+      />
+    );
+  }
+  const rect = normalizedRect(annotation.start, annotation.end, srcW, srcH);
+  if (annotation.style === 'solid') {
+    return <SkiaRect x={rect.x} y={rect.y} width={rect.w} height={rect.h} color="#0A0A0F" style="fill" />;
+  }
+  const patch = buildPixelatedPatch(image, annotation);
+  if (patch === null) {
+    return <SkiaRect x={rect.x} y={rect.y} width={rect.w} height={rect.h} color="#0A0A0F" style="fill" />;
+  }
+  return (
+    <SkiaImage
+      image={patch}
+      x={rect.x}
+      y={rect.y}
+      width={rect.w}
+      height={rect.h}
+      fit="fill"
+      sampling={{ filter: FilterMode.Nearest, mipmap: MipmapMode.None }}
+    />
+  );
+}/** Zeichnet ein bereits geladenes Skia-Bild mit Zuschnitt, Drehung, Farbkorrektur und Markierungen. */
 export function EditedImage({ image, edit, width, height }: EditedImageProps): ReactElement {
   const srcW = image.width();
   const srcH = image.height();
+  const baseDim = Math.max(srcW, srcH);
 
   const matrix = useMemo(
     () => buildColorMatrix(edit.brightness, edit.contrast, edit.saturation),
@@ -55,6 +134,16 @@ export function EditedImage({ image, edit, width, height }: EditedImageProps): R
           <SkiaImage image={image} x={0} y={0} width={srcW} height={srcH} fit="fill">
             <ColorMatrix matrix={matrix} />
           </SkiaImage>
+          {edit.annotations.map((annotation, idx) => (
+            <AnnotationLayer
+              key={`${annotation.kind}-${String(idx)}`}
+              image={image}
+              annotation={annotation}
+              srcW={srcW}
+              srcH={srcH}
+              baseDim={baseDim}
+            />
+          ))}
         </Group>
       </Group>
     </Canvas>
@@ -108,3 +197,4 @@ const styles = StyleSheet.create({
   clip: { overflow: 'hidden', alignSelf: 'center' },
   center: { alignItems: 'center', justifyContent: 'center' },
 });
+
