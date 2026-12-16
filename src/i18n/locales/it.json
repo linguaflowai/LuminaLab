@@ -28,7 +28,10 @@
     "google": "Integrazione Google",
     "googleDescription": "ID client e account per Google Foto",
     "share": "Condividi",
-    "shareDescription": "Esporta o importa i dati della libreria"
+    "shareDescription": "Esporta o importa i dati della libreria",
+    "privacy": "Privacy",
+    "imprint": "Note legali",
+    "licenses": "Licenze open source"
   },
   "ai": {
     "title": "Analisi immagini IA",

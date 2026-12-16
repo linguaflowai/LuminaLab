@@ -28,7 +28,10 @@
     "google": "Google-integratie",
     "googleDescription": "Client-id's en account voor Google Foto's",
     "share": "Delen",
-    "shareDescription": "Bibliotheekgegevens exporteren of importeren"
+    "shareDescription": "Bibliotheekgegevens exporteren of importeren",
+    "privacy": "Privacy",
+    "imprint": "Colofon",
+    "licenses": "Open-source-licenties"
   },
   "ai": {
     "title": "AI-beeldanalyse",

@@ -28,7 +28,10 @@
     "google": "Google-yhteys",
     "googleDescription": "Asiakastunnukset ja tili Google Kuville",
     "share": "Jaa",
-    "shareDescription": "Vie tai tuo mediakirjaston tiedot"
+    "shareDescription": "Vie tai tuo mediakirjaston tiedot",
+    "privacy": "Tietosuoja",
+    "imprint": "Tiedot",
+    "licenses": "Avoimen lähdekoodin lisenssit"
   },
   "ai": {
     "title": "Tekoälypohjainen kuva-analyysi",

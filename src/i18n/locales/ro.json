@@ -28,7 +28,10 @@
     "google": "Conexiune Google",
     "googleDescription": "ID-uri de client și cont pentru Google Foto",
     "share": "Partajare",
-    "shareDescription": "Exportă sau importă datele bibliotecii media"
+    "shareDescription": "Exportă sau importă datele bibliotecii media",
+    "privacy": "Confidențialitate",
+    "imprint": "Impressum",
+    "licenses": "Licențe open-source"
   },
   "ai": {
     "title": "Analiză foto AI",

@@ -28,7 +28,10 @@
     "google": "Google интеграција",
     "googleDescription": "Client-ID и налог за Google Photos",
     "share": "Дељење",
-    "shareDescription": "Извоз или увоз података медијатеке"
+    "shareDescription": "Извоз или увоз података медијатеке",
+    "privacy": "Приватност",
+    "imprint": "Импресум",
+    "licenses": "Лиценце отвореног кода"
   },
   "ai": {
     "title": "Анализа слика помоћу вештачке интелигенције",

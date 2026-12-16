@@ -28,7 +28,10 @@
     "google": "Povezava z Google",
     "googleDescription": "ID-ji odjemalca in račun za Google Photos",
     "share": "Skupna raba",
-    "shareDescription": "Izvoz ali uvoz podatkov knjižnice"
+    "shareDescription": "Izvoz ali uvoz podatkov knjižnice",
+    "privacy": "Zasebnost",
+    "imprint": "Impresum",
+    "licenses": "Odprtokodne licence"
   },
   "ai": {
     "title": "Analiza slik z umetno inteligenco",

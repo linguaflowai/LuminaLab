@@ -28,7 +28,10 @@
     "google": "Google-anslutning",
     "googleDescription": "Klient-ID och konto för Google Foton",
     "share": "Dela",
-    "shareDescription": "Exportera eller importera data från mediebiblioteket"
+    "shareDescription": "Exportera eller importera data från mediebiblioteket",
+    "privacy": "Integritet",
+    "imprint": "Om appen",
+    "licenses": "Licenser för öppen källkod"
   },
   "ai": {
     "title": "AI-bildanalys",

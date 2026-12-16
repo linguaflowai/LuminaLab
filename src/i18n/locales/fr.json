@@ -28,7 +28,10 @@
     "google": "Connexion Google",
     "googleDescription": "ID client et compte pour Google Photos",
     "share": "Partager",
-    "shareDescription": "Exporter ou importer les données de la médiathèque"
+    "shareDescription": "Exporter ou importer les données de la médiathèque",
+    "privacy": "Confidentialité",
+    "imprint": "Mentions légales",
+    "licenses": "Licences open source"
   },
   "ai": {
     "title": "Analyse d'image par IA",

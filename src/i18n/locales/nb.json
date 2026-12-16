@@ -28,7 +28,10 @@
     "google": "Google-tilkobling",
     "googleDescription": "Klient-ID-er og konto for Google Foto",
     "share": "Del",
-    "shareDescription": "Eksporter eller importer data fra mediebiblioteket"
+    "shareDescription": "Eksporter eller importer data fra mediebiblioteket",
+    "privacy": "Personvern",
+    "imprint": "Impressum",
+    "licenses": "Open source-lisenser"
   },
   "ai": {
     "title": "KI-bildeanalyse",

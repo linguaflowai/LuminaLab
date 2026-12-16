@@ -28,7 +28,10 @@
     "google": "Propojení s Googlem",
     "googleDescription": "Klientská ID a účet pro Google Fotky",
     "share": "Sdílet",
-    "shareDescription": "Exportovat nebo importovat data knihovny"
+    "shareDescription": "Exportovat nebo importovat data knihovny",
+    "privacy": "Ochrana soukromí",
+    "imprint": "Tiráž",
+    "licenses": "Open-source licence"
   },
   "ai": {
     "title": "Analýza obrázků pomocí AI",

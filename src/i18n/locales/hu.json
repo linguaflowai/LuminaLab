@@ -28,7 +28,10 @@
     "google": "Google-kapcsolat",
     "googleDescription": "Kliensazonosítók és fiók a Google Fotókhoz",
     "share": "Megosztás",
-    "shareDescription": "Médiatár-adatok exportálása vagy importálása"
+    "shareDescription": "Médiatár-adatok exportálása vagy importálása",
+    "privacy": "Adatvédelem",
+    "imprint": "Impresszum",
+    "licenses": "Nyílt forráskódú licencek"
   },
   "ai": {
     "title": "AI-képelemzés",

@@ -28,7 +28,10 @@
     "google": "Integracja z Google",
     "googleDescription": "Identyfikatory klientów i konto Google Zdjęcia",
     "share": "Udostępnij",
-    "shareDescription": "Eksportuj lub importuj dane biblioteki"
+    "shareDescription": "Eksportuj lub importuj dane biblioteki",
+    "privacy": "Prywatność",
+    "imprint": "Informacje prawne",
+    "licenses": "Licencje open-source"
   },
   "ai": {
     "title": "Analiza obrazu AI",

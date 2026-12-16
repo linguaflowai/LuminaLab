@@ -28,7 +28,10 @@
     "google": "Σύνδεση με Google",
     "googleDescription": "Client-IDs και λογαριασμός για το Google Photos",
     "share": "Κοινή χρήση",
-    "shareDescription": "Εξαγωγή ή εισαγωγή δεδομένων βιβλιοθήκης"
+    "shareDescription": "Εξαγωγή ή εισαγωγή δεδομένων βιβλιοθήκης",
+    "privacy": "Προστασία προσωπικών δεδομένων",
+    "imprint": "Στοιχεία εταιρείας",
+    "licenses": "Άδειες ανοιχτού κώδικα"
   },
   "ai": {
     "title": "Ανάλυση εικόνας με AI",

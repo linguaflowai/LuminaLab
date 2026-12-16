@@ -28,7 +28,10 @@
     "google": "Google povezivanje",
     "googleDescription": "ID-ovi klijenta i račun za Google fotografije",
     "share": "Dijeljenje",
-    "shareDescription": "Izvoz ili uvoz podataka medijske biblioteke"
+    "shareDescription": "Izvoz ili uvoz podataka medijske biblioteke",
+    "privacy": "Privatnost",
+    "imprint": "Impressum",
+    "licenses": "Open-source licence"
   },
   "ai": {
     "title": "AI analiza slike",

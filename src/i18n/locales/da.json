@@ -28,7 +28,10 @@
     "google": "Google-integration",
     "googleDescription": "Klient-id'er og konto til Google Fotos",
     "share": "Del",
-    "shareDescription": "Eksportér eller importér data fra mediebiblioteket"
+    "shareDescription": "Eksportér eller importér data fra mediebiblioteket",
+    "privacy": "Privatlivspolitik",
+    "imprint": "Impressum",
+    "licenses": "Open-source-licenser"
   },
   "ai": {
     "title": "AI-billedanalyse",

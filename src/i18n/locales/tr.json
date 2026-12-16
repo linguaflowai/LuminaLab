@@ -28,7 +28,10 @@
     "google": "Google Bağlantısı",
     "googleDescription": "Google Fotoğraflar için istemci kimlikleri ve hesap",
     "share": "Paylaş",
-    "shareDescription": "Medya kütüphanesi verilerini dışa veya içe aktarın"
+    "shareDescription": "Medya kütüphanesi verilerini dışa veya içe aktarın",
+    "privacy": "Gizlilik",
+    "imprint": "Yasal Uyarı",
+    "licenses": "Açık Kaynak Lisansları"
   },
   "ai": {
     "title": "Yapay Zeka Görsel Analizi",
