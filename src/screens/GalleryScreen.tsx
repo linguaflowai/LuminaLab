@@ -22,6 +22,7 @@ import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
 import { IconButton, type IconName } from '../components/IconButton';
+import { LocationMapCard } from '../components/LocationMapCard';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { VideoThumbnail } from '../components/VideoThumbnail';
 import { APP_INFO } from '../config/appInfo';
@@ -37,7 +38,7 @@ import {
   pickFromGallery,
   type CameraCaptureMode,
 } from '../services/devicePicker';
-import { resolvePlacesForItems } from '../services/locationIndex';
+import { resolveLocationsForItems, type ResolvedLocation } from '../services/locationIndex';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
   getGalleryPlace,
@@ -238,6 +239,7 @@ const MediaTile = memo(function MediaTile({
 });
 interface MediaDetailItemProps {
   item: MediaItem;
+  location?: ResolvedLocation;
   language: string;
   accessibilityLabel: string;
   videoLabel: string;
@@ -350,6 +352,7 @@ const MediaListItem = memo(function MediaListItem({
 });
 const MediaCardItem = memo(function MediaCardItem({
   item,
+  location,
   language,
   accessibilityLabel,
   videoLabel,
@@ -477,6 +480,15 @@ const MediaCardItem = memo(function MediaCardItem({
             {item.description}
           </AppText>
         ) : null}
+
+        {location !== undefined ? (
+          <LocationMapCard
+            latitude={location.latitude}
+            longitude={location.longitude}
+            placeName={location.place}
+            label={item.filename}
+          />
+        ) : null}
       </View>
     </Pressable>
   );
@@ -501,7 +513,7 @@ export function GalleryScreen(): ReactElement {
   const [placeBarOpen, setPlaceBarOpen] = useState<boolean>(() => getGalleryPlace() !== null);
   const [searchText, setSearchTextState] = useState<string>(getGallerySearch);
   const [searchOpen, setSearchOpen] = useState<boolean>(() => getGallerySearch().length > 0);
-  const [placeById, setPlaceById] = useState<Readonly<Record<string, string>>>({});
+  const [locationById, setLocationById] = useState<Readonly<Record<string, ResolvedLocation>>>({});
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -608,13 +620,13 @@ export function GalleryScreen(): ReactElement {
   useEffect(() => {
     let active = true;
     if (items.length === 0) {
-      setPlaceById({});
+      setLocationById({});
       return undefined;
     }
-    resolvePlacesForItems(items)
+    resolveLocationsForItems(items)
       .then((map) => {
         if (active) {
-          setPlaceById(map);
+          setLocationById(map);
         }
       })
       .catch(() => undefined);
@@ -810,13 +822,13 @@ export function GalleryScreen(): ReactElement {
   const availablePlaces = useMemo(() => {
     const places = new Set<string>();
     for (const item of items) {
-      const place = placeById[item.id];
+      const place = locationById[item.id]?.place;
       if (place !== undefined && place.length > 0) {
         places.add(place);
       }
     }
     return Array.from(places).sort((a, b) => a.localeCompare(b));
-  }, [items, placeById]);
+  }, [items, locationById]);
 
   const visibleItems = useMemo(() => {
     const needle = searchText.trim().toLocaleLowerCase();
@@ -824,11 +836,11 @@ export function GalleryScreen(): ReactElement {
       if (selectedYear !== null && itemYear(item) !== selectedYear) {
         return false;
       }
-      if (selectedPlace !== null && placeById[item.id] !== selectedPlace) {
+      if (selectedPlace !== null && locationById[item.id]?.place !== selectedPlace) {
         return false;
       }
       if (needle.length > 0) {
-        const place = placeById[item.id] ?? '';
+        const place = locationById[item.id]?.place ?? '';
         const colorLabels = item.colorTags.map((tag) => t(`tags.colors.${tag}`)).join(' ');
         const haystack = [
           item.filename,
@@ -845,7 +857,7 @@ export function GalleryScreen(): ReactElement {
       }
       return true;
     });
-  }, [items, selectedYear, selectedPlace, placeById, searchText, t]);
+  }, [items, selectedYear, selectedPlace, locationById, searchText, t]);
 
   const activeColumns = viewMode === 'grid' ? COLUMNS : 1;
   const tileSize = Math.max(64, Math.floor((width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
@@ -873,6 +885,7 @@ export function GalleryScreen(): ReactElement {
               <MediaListItem
                 key={media.id}
                 item={media}
+                location={locationById[media.id]}
                 language={language}
                 accessibilityLabel={
                   media.rating > 0
@@ -897,6 +910,7 @@ export function GalleryScreen(): ReactElement {
               <MediaCardItem
                 key={media.id}
                 item={media}
+                location={locationById[media.id]}
                 language={language}
                 accessibilityLabel={
                   media.rating > 0
@@ -937,7 +951,7 @@ export function GalleryScreen(): ReactElement {
         </View>
       );
     },
-    [viewMode, language, tileSize, t, selectionMode, selectedSet, handleTilePress, handleTileLongPress],
+    [viewMode, locationById, language, tileSize, t, selectionMode, selectedSet, handleTilePress, handleTileLongPress],
   );
 
   const tagLabel = (entry: TagCount): string =>
