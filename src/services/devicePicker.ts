@@ -11,6 +11,7 @@ import { readMediaMetadata } from './mediaMetadata';
 export { consumeSharedMedia };
 
 export const CAMERA_PERMISSION_DENIED = 'CAMERA_PERMISSION_DENIED';
+export type CameraCaptureMode = 'image' | 'video';
 
 function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): number | null {
   if (!exif) {
@@ -97,22 +98,22 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
 }
 
 /**
- * Oeffnet die Geraetekamera fuer ein Foto oder Video und speichert die Aufnahme
+ * Oeffnet die Geraetekamera gezielt fuer Foto oder Video und speichert die Aufnahme
  * ausschliesslich lokal im Medienordner des Projekts.
  */
-export async function captureWithCamera(projectId: string): Promise<NewMediaItem[]> {
+export async function captureWithCamera(projectId: string, mode: CameraCaptureMode): Promise<NewMediaItem[]> {
   const permission = await ImagePicker.requestCameraPermissionsAsync();
   if (!permission.granted) {
     throw new Error(CAMERA_PERMISSION_DENIED);
   }
-  if (Platform.OS === 'android' && PermissionsAndroid.PERMISSIONS.RECORD_AUDIO !== undefined) {
+  if (mode === 'video' && Platform.OS === 'android' && PermissionsAndroid.PERMISSIONS.RECORD_AUDIO !== undefined) {
     const audioStatus = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO);
     if (audioStatus !== PermissionsAndroid.RESULTS.GRANTED) {
       throw new Error(CAMERA_PERMISSION_DENIED);
     }
   }
   const result = await ImagePicker.launchCameraAsync({
-    mediaTypes: ['images', 'videos'],
+    mediaTypes: mode === 'video' ? ['videos'] : ['images'],
     exif: true,
     quality: 1,
     videoExportPreset: ImagePicker.VideoExportPreset.Passthrough,
