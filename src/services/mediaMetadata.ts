@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system';
 
 import { isVideoTrimAvailable, probeVideo } from '../../modules/luminalab-video';
@@ -48,6 +49,63 @@ export const EMPTY_METADATA: Readonly<MediaMetadata> = {
   durationMs: null,
 };
 
+const COORDS_STORAGE_KEY = 'luminalab:media-coords:v1';
+type CoordsEntry = { lat: number; lon: number; alt?: number | null };
+type CoordsCache = Record<string, CoordsEntry>;
+let coordsMemoryCache: CoordsCache | null = null;
+
+function fileKeyFromUri(uri: string): string {
+  const clean = uri.split('?')[0] ?? uri;
+  const idx = clean.lastIndexOf('/');
+  return idx >= 0 ? clean.slice(idx + 1) : clean;
+}
+
+async function loadCoordsCache(): Promise<CoordsCache> {
+  if (coordsMemoryCache !== null) {
+    return coordsMemoryCache;
+  }
+  try {
+    const raw = await AsyncStorage.getItem(COORDS_STORAGE_KEY);
+    if (raw !== null) {
+      const parsed: unknown = JSON.parse(raw);
+      if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+        coordsMemoryCache = parsed as CoordsCache;
+        return coordsMemoryCache;
+      }
+    }
+  } catch {
+    // Beschaedigten Cache ignorieren
+  }
+  coordsMemoryCache = {};
+  return coordsMemoryCache;
+}
+
+/** Speichert GPS-Koordinaten aus dem Picker-EXIF als Fallback, falls Android die Datei-Tags entfernt hat. */
+export async function saveFallbackCoords(
+  fileUri: string,
+  lat: number,
+  lon: number,
+  alt: number | null = null,
+): Promise<void> {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return;
+  }
+  if (lat === 0 && lon === 0) {
+    return;
+  }
+  const key = fileKeyFromUri(fileUri);
+  if (key.length === 0) {
+    return;
+  }
+  const cache = await loadCoordsCache();
+  cache[key] = { lat, lon, alt };
+  coordsMemoryCache = cache;
+  try {
+    await AsyncStorage.setItem(COORDS_STORAGE_KEY, JSON.stringify(cache));
+  } catch {
+    // Speicherfehler ignorieren
+  }
+}
 interface ReadHandle {
   offset: number | null;
   readonly size: number | null;
@@ -55,7 +113,7 @@ interface ReadHandle {
   close(): void;
 }
 
-const JPEG_HEAD_BYTES = 524_288;
+const JPEG_HEAD_BYTES = 1_048_576;
 const MP4_MOOV_BYTES = 524_288;
 const MAX_TOP_LEVEL_BOXES = 64;
 const MP4_EPOCH_OFFSET_SECONDS = 2_082_844_800;
@@ -93,6 +151,7 @@ function fourCC(dv: DataView, position: number): string {
     dv.getUint8(position + 3),
   );
 }
+
 interface IfdEntry {
   type: number;
   count: number;
@@ -184,19 +243,26 @@ function readGpsCoord(
   refEntry: IfdEntry | undefined,
   little: boolean,
 ): number | null {
-  if (coordEntry === undefined || coordEntry.type !== 5 || coordEntry.count < 3) {
+  if (coordEntry === undefined || (coordEntry.type !== 5 && coordEntry.type !== 10) || coordEntry.count < 3) {
     return null;
   }
-  const deg = readRationalAt(dv, coordEntry.dataOffset, little, false);
-  const min = readRationalAt(dv, coordEntry.dataOffset + 8, little, false);
-  const sec = readRationalAt(dv, coordEntry.dataOffset + 16, little, false);
+  const signed = coordEntry.type === 10;
+  const deg = readRationalAt(dv, coordEntry.dataOffset, little, signed);
+  const min = readRationalAt(dv, coordEntry.dataOffset + 8, little, signed);
+  const sec = readRationalAt(dv, coordEntry.dataOffset + 16, little, signed);
   if (deg === null || min === null || sec === null) {
     return null;
   }
-  let decimal = deg + min / 60 + sec / 3600;
+  let decimal = Math.abs(deg) + Math.abs(min) / 60 + Math.abs(sec) / 3600;
+  if (deg < 0) {
+    decimal = -decimal;
+  }
   const ref = readAscii(dv, refEntry)?.toUpperCase();
   if (ref === 'S' || ref === 'W') {
-    decimal = -decimal;
+    decimal = -Math.abs(decimal);
+  }
+  if (decimal === 0) {
+    return null;
   }
   return Number.isFinite(decimal) && Math.abs(decimal) <= 180 ? decimal : null;
 }
@@ -255,23 +321,32 @@ function parseJpegExif(bytes: Uint8Array): Partial<MediaMetadata> {
     }
     let position = 2;
     while (position + 4 <= bytes.length) {
-      if (dv.getUint8(position) !== 0xff) {
+      while (position < bytes.length && dv.getUint8(position) === 0xff) {
+        position += 1;
+      }
+      if (position >= bytes.length) {
         break;
       }
-      const marker = dv.getUint8(position + 1);
+      const marker = dv.getUint8(position);
+      position += 1;
       if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
-        position += 2;
         continue;
       }
-      if (marker === 0xda) {
+      if (marker === 0xda || marker === 0xd9) {
         break;
       }
-      const segmentLength = dv.getUint16(position + 2);
-      if (marker === 0xe1 && segmentLength >= 14 && fourCC(dv, position + 4) === 'Exif') {
-        readTiff(dv, position + 10, result);
+      if (position + 2 > bytes.length) {
         break;
       }
-      position += 2 + segmentLength;
+      const segmentLength = dv.getUint16(position);
+      if (segmentLength < 2) {
+        break;
+      }
+      if (marker === 0xe1 && segmentLength >= 14 && position + 8 <= bytes.length && fourCC(dv, position + 2) === 'Exif') {
+        readTiff(dv, position + 8, result);
+        break;
+      }
+      position += segmentLength;
     }
   } catch {
     // Beschaedigte oder abgeschnittene Exif-Daten: bisher Gelesenes bleibt erhalten
@@ -424,6 +499,7 @@ async function readMp4(handle: ReadHandle, size: number): Promise<Partial<MediaM
   }
   return {};
 }
+
 export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<MediaMetadata> {
   const result: MediaMetadata = { ...EMPTY_METADATA };
   try {
@@ -458,6 +534,17 @@ export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<M
         }
       } catch {
         // Fallback ignorieren
+      }
+    }
+    if (result.latitude === null || result.longitude === null) {
+      const coordsCache = await loadCoordsCache();
+      const fallback = coordsCache[fileKeyFromUri(uri)];
+      if (fallback !== undefined) {
+        result.latitude = fallback.lat;
+        result.longitude = fallback.lon;
+        if (result.altitudeMeters === null && fallback.alt !== undefined && fallback.alt !== null) {
+          result.altitudeMeters = fallback.alt;
+        }
       }
     }
     return result;
