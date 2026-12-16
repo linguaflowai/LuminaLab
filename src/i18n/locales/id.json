@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Pengaturan",
+    "search": "Cari",
+    "searchPlaceholder": "Cari berdasarkan kata kunci, deskripsi, lokasi ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Semua",

@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Cài đặt",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Tìm theo từ khóa, mô tả, địa điểm...",
     "filterLabel": "Bộ lọc",
     "filters": {
       "all": "Tất cả",

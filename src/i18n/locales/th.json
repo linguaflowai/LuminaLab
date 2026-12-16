@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "การตั้งค่า",
+    "search": "ค้นหา",
+    "searchPlaceholder": "ค้นหาด้วยคำสำคัญ คำอธิบาย สถานที่ ...",
     "filterLabel": "ตัวกรอง",
     "filters": {
       "all": "ทั้งหมด",

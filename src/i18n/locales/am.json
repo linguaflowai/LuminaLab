@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "ቅንብሮች",
+    "search": "ፈልግ",
+    "searchPlaceholder": "በቁልፍ ቃል፣ መግለጫ፣ ቦታ...",
     "filterLabel": "ማጣሪያ",
     "filters": {
       "all": "ሁሉም",

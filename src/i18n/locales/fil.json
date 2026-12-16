@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Mga Setting",
+    "search": "Maghanap",
+    "searchPlaceholder": "Maghanap ayon sa keyword, paglalarawan, lokasyon...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Lahat",

@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Sozlamalar",
+    "search": "Qidirish",
+    "searchPlaceholder": "Kalit soʻz, tavsif, joylashuv boʻyicha qidirish...",
     "filterLabel": "Filtr",
     "filters": {
       "all": "Barchasi",

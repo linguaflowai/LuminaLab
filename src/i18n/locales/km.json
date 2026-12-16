@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "ការកំណត់",
+    "search": "ស្វែងរក",
+    "searchPlaceholder": "ស្វែងរកតាមពាក្យគន្លឹះ ការពិពណ៌នា ទីតាំង...",
     "filterLabel": "តម្រង",
     "filters": {
       "all": "ទាំងអស់",

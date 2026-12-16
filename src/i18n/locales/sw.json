@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Mipangilio",
+    "search": "Tafuta",
+    "searchPlaceholder": "Tafuta kwa neno kuu, maelezo, eneo...",
     "filterLabel": "Vichujio",
     "filters": {
       "all": "Zote",

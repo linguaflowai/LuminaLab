@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Параметрлер",
+    "search": "Іздеу",
+    "searchPlaceholder": "Кілтсөз, сипаттама, орын бойынша іздеу...",
     "filterLabel": "Сүзгі",
     "filters": {
       "all": "Барлығы",

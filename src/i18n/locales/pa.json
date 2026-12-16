@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "ਸੈਟਿੰਗਾਂ",
+    "search": "ਖੋਜ",
+    "searchPlaceholder": "ਕੀਵਰਡ, ਵਰਣਨ, ਸਥਾਨ ਰਾਹੀਂ ਖੋਜੋ...",
     "filterLabel": "ਫਿਲਟਰ",
     "filters": {
       "all": "ਸਾਰੇ",

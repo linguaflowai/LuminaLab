@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "සැකසුම්",
+    "search": "සොයන්න",
+    "searchPlaceholder": "මූලපද, විස්තරය, ස්ථානය අනුව සොයන්න...",
     "filterLabel": "පෙරහන්",
     "filters": {
       "all": "සියල්ල",

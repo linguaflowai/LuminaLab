@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "设置",
+    "search": "搜索",
+    "searchPlaceholder": "按关键词、描述、地点搜索...",
     "filterLabel": "筛选",
     "filters": {
       "all": "全部",

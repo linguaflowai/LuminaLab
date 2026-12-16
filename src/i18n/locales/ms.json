@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Tetapan",
+    "search": "Cari",
+    "searchPlaceholder": "Cari mengikut kata kunci, penerangan, lokasi ...",
     "filterLabel": "Penapis",
     "filters": {
       "all": "Semua",

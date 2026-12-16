@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "सेटिङहरू",
+    "search": "खोज्नुहोस्",
+    "searchPlaceholder": "कीवर्ड, विवरण, स्थान वा अन्य कुराहरू खोज्नुहोस्...",
     "filterLabel": "फिल्टर",
     "filters": {
       "all": "सबै",

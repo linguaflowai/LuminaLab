@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Parametrlər",
+    "search": "Axtar",
+    "searchPlaceholder": "Açar söz, təsvir, yer üzrə axtar...",
     "filterLabel": "Filtr",
     "filters": {
       "all": "Hamısı",

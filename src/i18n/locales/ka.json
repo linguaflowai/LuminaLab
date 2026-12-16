@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "პარამეტრები",
+    "search": "ძიება",
+    "searchPlaceholder": "საკვანძო სიტყვის, აღწერის, მდებარეობის მიხედვით...",
     "filterLabel": "ფილტრი",
     "filters": {
       "all": "ყველა",

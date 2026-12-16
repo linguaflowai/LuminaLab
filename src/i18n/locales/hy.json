@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Կարգավորումներ",
+    "search": "Որոնել",
+    "searchPlaceholder": "Ըստ բանալի բառի, նկարագրության, վայրի...",
     "filterLabel": "Ֆիլտր",
     "filters": {
       "all": "Բոլորը",

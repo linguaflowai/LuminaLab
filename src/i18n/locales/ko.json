@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "설정",
+    "search": "검색",
+    "searchPlaceholder": "키워드, 설명, 장소 등으로 검색...",
     "filterLabel": "필터",
     "filters": {
       "all": "전체",
