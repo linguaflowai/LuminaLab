@@ -352,41 +352,40 @@ export function EditorScreenContent(): ReactElement {
         ) : image === null || box.width <= 0 || box.height <= 0 ? (
           <ActivityIndicator color={theme.colors.accent} />
         ) : (
-          <View style={{ width: box.width, height: box.height }} {...(tab === 'markup' ? panResponder.panHandlers : {})}>
+          <View style={{ width: box.width, height: box.height }}>
             <View
               accessible
               accessibilityRole="image"
               accessibilityLabel={t('editor.previewLabel', { name: item.filename })}
               style={{ width: box.width, height: box.height, overflow: 'hidden', borderRadius: theme.radius }}
+              {...(tab === 'markup' ? panResponder.panHandlers : {})}
             >
               <EditedImage image={image} edit={displayEdit} width={box.width} height={box.height} />
             </View>
             {tab === 'adjust' ? (
-              <>
-                <Pressable
-                  accessible={false}
-                  importantForAccessibility="no"
-                  onPress={() => setZoomVisible(true)}
-                  style={StyleSheet.absoluteFill}
-                />
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('editor.zoomPreview')}
-                  onPress={() => setZoomVisible(true)}
-                  style={styles.zoomBadge}
-                  hitSlop={12}
-                >
-                  <Ionicons name="expand-outline" size={22} color="#FFFFFF" />
-                </Pressable>
-              </>
+              <Pressable
+                accessible={false}
+                importantForAccessibility="no"
+                onPress={() => setZoomVisible(true)}
+                style={StyleSheet.absoluteFill}
+              />
             ) : null}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('editor.zoomPreview')}
+              onPress={() => setZoomVisible(true)}
+              style={styles.zoomBadge}
+              hitSlop={12}
+            >
+              <Ionicons name="expand-outline" size={22} color="#FFFFFF" />
+            </Pressable>
           </View>
         )}
       </View>
       <ZoomImageModal
         visible={zoomVisible}
         uri={load.uri}
-        editState={JSON.stringify(edit)}
+        editState={JSON.stringify(displayEdit)}
         accessibilityLabel={item.filename}
         onClose={() => setZoomVisible(false)}
       />
