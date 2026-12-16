@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API Anahtarı",
     "geminiHint": "Otomatik olarak hızlı Gemini Flash Lite modellerini ve yedekleme kademesini kullanır.",
     "groqKey": "Groq API Anahtarı (isteğe bağlı)",
-    "groqHint": "Gemini anahtarı tanımlanmamışsa veya limit aşılmışsa, görsel analizleri için otomatik yedek sağlayıcı olarak görev yapar."
+    "groqHint": "Gemini anahtarı tanımlanmamışsa veya limit aşılmışsa, görsel analizleri için otomatik yedek sağlayıcı olarak görev yapar.",
+    "testConnection": "Bağlantıyı test et",
+    "testing": "Bağlantı kontrol ediliyor...",
+    "testSuccess": "Bağlantı başarılı ({{count}} model mevcut).",
+    "testFailed": "Bağlantı başarısız"
   },
   "language": {
     "title": "Dil",

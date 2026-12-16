@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API ključ",
     "geminiHint": "Automatski koristi brze Gemini-Flash-Lite modele s kaskadnom rezervom.",
     "groqKey": "Groq API ključ (opcionalno)",
-    "groqHint": "Služi kao automatski rezervni pružatelj usluga za vizualnu analizu ako Gemini ključ nije postavljen ili je dosegnuto ograničenje."
+    "groqHint": "Služi kao automatski rezervni pružatelj usluga za vizualnu analizu ako Gemini ključ nije postavljen ili je dosegnuto ograničenje.",
+    "testConnection": "Testiraj vezu",
+    "testing": "Provjeravam vezu...",
+    "testSuccess": "Veza uspješna (dostupno je {{count}} modela).",
+    "testFailed": "Povezivanje nije uspjelo"
   },
   "language": {
     "title": "Jezik",

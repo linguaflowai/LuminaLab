@@ -36,7 +36,11 @@
     "geminiKey": "Ključ API za Google Gemini",
     "geminiHint": "Samodejno uporablja hitre modele Gemini Flash Lite s kaskadnim preklopom.",
     "groqKey": "Ključ API za Groq (izbirno)",
-    "groqHint": "Služi kot samodejni nadomestni ponudnik za vizualno analizo, če ključ Gemini ni nastavljen ali če je dosežena omejitev."
+    "groqHint": "Služi kot samodejni nadomestni ponudnik za vizualno analizo, če ključ Gemini ni nastavljen ali če je dosežena omejitev.",
+    "testConnection": "Preizkusi povezavo",
+    "testing": "Preverjanje povezave ...",
+    "testSuccess": "Povezava uspešna (na voljo je {{count}} modelov).",
+    "testFailed": "Povezava ni uspela"
   },
   "language": {
     "title": "Jezik",

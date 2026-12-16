@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-kulcs",
     "geminiHint": "Automatikusan a gyors Gemini Flash Lite modelleket használja, tartalék-kaskáddal.",
     "groqKey": "Groq API-kulcs (opcionális)",
-    "groqHint": "Automatikus tartalékszolgáltatóként szolgál a vizuális elemzésekhez, ha nincs beállítva Gemini-kulcs, vagy ha elérted a korlátot."
+    "groqHint": "Automatikus tartalékszolgáltatóként szolgál a vizuális elemzésekhez, ha nincs beállítva Gemini-kulcs, vagy ha elérted a korlátot.",
+    "testConnection": "Kapcsolat tesztelése",
+    "testing": "Kapcsolat ellenőrzése...",
+    "testSuccess": "Sikeres kapcsolat ({{count}} modell érhető el).",
+    "testFailed": "A kapcsolat sikertelen"
   },
   "language": {
     "title": "Nyelv",

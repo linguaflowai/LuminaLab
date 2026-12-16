@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-sleutel",
     "geminiHint": "Gebruikt automatisch snelle Gemini Flash Lite-modellen met een fallback-cascade.",
     "groqKey": "Groq API-sleutel (optioneel)",
-    "groqHint": "Dient als automatische reserveprovider voor visuele analyses als er geen Gemini-sleutel is ingesteld of als een limiet wordt bereikt."
+    "groqHint": "Dient als automatische reserveprovider voor visuele analyses als er geen Gemini-sleutel is ingesteld of als een limiet wordt bereikt.",
+    "testConnection": "Verbinding testen",
+    "testing": "Verbinding controleren...",
+    "testSuccess": "Verbinding geslaagd ({{count}} modellen beschikbaar).",
+    "testFailed": "Verbinding mislukt"
   },
   "language": {
     "title": "Taal",

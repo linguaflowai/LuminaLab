@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini -API-avain",
     "geminiHint": "Käyttää automaattisesti nopeita Gemini Flash Lite -malleja varaketjulla.",
     "groqKey": "Groq-API-avain (valinnainen)",
-    "groqHint": "Toimii automaattisena varapalveluna kuva-analyyseille, jos Gemini-avainta ei ole määritetty tai kiintiö tulee täyteen."
+    "groqHint": "Toimii automaattisena varapalveluna kuva-analyyseille, jos Gemini-avainta ei ole määritetty tai kiintiö tulee täyteen.",
+    "testConnection": "Testaa yhteys",
+    "testing": "Testataan yhteyttä...",
+    "testSuccess": "Yhteys muodostettu ({{count}} mallia saatavilla).",
+    "testFailed": "Yhteys epäonnistui"
   },
   "language": {
     "title": "Kieli",

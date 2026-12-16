@@ -36,7 +36,11 @@
     "geminiKey": "Clé API Google Gemini",
     "geminiHint": "Utilise automatiquement les modèles rapides Gemini Flash Lite avec une cascade de secours.",
     "groqKey": "Clé API Groq (optionnel)",
-    "groqHint": "Sert de fournisseur de secours automatique pour les analyses visuelles si aucune clé Gemini n'est définie ou si une limite est atteinte."
+    "groqHint": "Sert de fournisseur de secours automatique pour les analyses visuelles si aucune clé Gemini n'est définie ou si une limite est atteinte.",
+    "testConnection": "Tester la connexion",
+    "testing": "Vérification de la connexion...",
+    "testSuccess": "Connexion réussie ({{count}} modèles disponibles).",
+    "testFailed": "Échec de la connexion"
   },
   "language": {
     "title": "Langue",

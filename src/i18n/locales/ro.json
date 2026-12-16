@@ -36,7 +36,11 @@
     "geminiKey": "Cheie API Google Gemini",
     "geminiHint": "Utilizează automat modele rapide Gemini-Flash-Lite cu cascadă de rezervă.",
     "groqKey": "Cheie API Groq (opțional)",
-    "groqHint": "Servește ca furnizor de rezervă automat pentru analize vizuale, dacă nu este setată nicio cheie Gemini sau dacă se atinge o limită."
+    "groqHint": "Servește ca furnizor de rezervă automat pentru analize vizuale, dacă nu este setată nicio cheie Gemini sau dacă se atinge o limită.",
+    "testConnection": "Testează conexiunea",
+    "testing": "Se verifică conexiunea...",
+    "testSuccess": "Conexiune reușită ({{count}} modele disponibile).",
+    "testFailed": "Conexiunea a eșuat"
   },
   "language": {
     "title": "Limbă",

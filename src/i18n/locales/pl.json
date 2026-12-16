@@ -36,7 +36,11 @@
     "geminiKey": "Klucz API Google Gemini",
     "geminiHint": "Automatycznie korzysta z szybkich modeli Gemini-Flash-Lite z kaskadą zapasową.",
     "groqKey": "Klucz API Groq (opcjonalnie)",
-    "groqHint": "Służy jako automatyczny dostawca zapasowy do analizy wizualnej, jeśli nie podano klucza Gemini lub osiągnięto limit."
+    "groqHint": "Służy jako automatyczny dostawca zapasowy do analizy wizualnej, jeśli nie podano klucza Gemini lub osiągnięto limit.",
+    "testConnection": "Testuj połączenie",
+    "testing": "Sprawdzanie połączenia...",
+    "testSuccess": "Połączenie udane (dostępnych modeli: {{count}}).",
+    "testFailed": "Połączenie nie powiodło się"
   },
   "language": {
     "title": "Język",

@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-nyckel",
     "geminiHint": "Använder automatiskt snabba Gemini Flash Lite-modeller med en reservkedja.",
     "groqKey": "Groq API-nyckel (valfritt)",
-    "groqHint": "Fungerar som automatisk reservleverantör för bildanalys om ingen Gemini-nyckel har angetts eller om ett gränsvärde har nåtts."
+    "groqHint": "Fungerar som automatisk reservleverantör för bildanalys om ingen Gemini-nyckel har angetts eller om ett gränsvärde har nåtts.",
+    "testConnection": "Testa anslutning",
+    "testing": "Testar anslutning ...",
+    "testSuccess": "Anslutningen lyckades ({{count}} modeller tillgängliga).",
+    "testFailed": "Anslutningen misslyckades"
   },
   "language": {
     "title": "Språk",

@@ -36,7 +36,11 @@
     "geminiKey": "API kľúč Google Gemini",
     "geminiHint": "Automaticky využíva rýchle modely Gemini-Flash-Lite s kaskádovým zálohovaním.",
     "groqKey": "API kľúč Groq (voliteľné)",
-    "groqHint": "Slúži ako automatický záložný poskytovateľ pre analýzu obrazu, ak nie je nastavený kľúč Gemini alebo ak bol dosiahnutý limit."
+    "groqHint": "Slúži ako automatický záložný poskytovateľ pre analýzu obrazu, ak nie je nastavený kľúč Gemini alebo ak bol dosiahnutý limit.",
+    "testConnection": "Testovať pripojenie",
+    "testing": "Overujem pripojenie...",
+    "testSuccess": "Pripojenie úspešné (dostupných je {{count}} modelov).",
+    "testFailed": "Pripojenie zlyhalo"
   },
   "language": {
     "title": "Jazyk",

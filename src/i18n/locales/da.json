@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-nøgle",
     "geminiHint": "Bruger automatisk hurtige Gemini Flash-Lite-modeller med en fallback-kaskade.",
     "groqKey": "Groq API-nøgle (valgfri)",
-    "groqHint": "Fungerer som en automatisk reserveudbyder til visionsanalyser, hvis der ikke er angivet en Gemini-nøgle, eller hvis en grænse nås."
+    "groqHint": "Fungerer som en automatisk reserveudbyder til visionsanalyser, hvis der ikke er angivet en Gemini-nøgle, eller hvis en grænse nås.",
+    "testConnection": "Test forbindelsen",
+    "testing": "Tester forbindelse...",
+    "testSuccess": "Forbindelse oprettet ({{count}} modeller tilgængelige).",
+    "testFailed": "Forbindelse mislykkedes"
   },
   "language": {
     "title": "Sprog",

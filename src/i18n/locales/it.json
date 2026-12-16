@@ -36,7 +36,11 @@
     "geminiKey": "Chiave API Google Gemini",
     "geminiHint": "Utilizza automaticamente i modelli rapidi Gemini Flash Lite con sistema di fallback.",
     "groqKey": "Chiave API Groq (opzionale)",
-    "groqHint": "Funge da provider di riserva automatico per le analisi visive se non è impostata alcuna chiave Gemini o se viene raggiunto un limite di utilizzo."
+    "groqHint": "Funge da provider di riserva automatico per le analisi visive se non è impostata alcuna chiave Gemini o se viene raggiunto un limite di utilizzo.",
+    "testConnection": "Testa la connessione",
+    "testing": "Verifica della connessione in corso...",
+    "testSuccess": "Connessione riuscita ({{count}} modelli disponibili).",
+    "testFailed": "Connessione non riuscita"
   },
   "language": {
     "title": "Lingua",

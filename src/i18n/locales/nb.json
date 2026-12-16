@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-nøkkel",
     "geminiHint": "Bruker automatisk raske Gemini Flash-Lite-modeller med reservekaskade.",
     "groqKey": "Groq API-nøkkel (valgfri)",
-    "groqHint": "Fungerer som en automatisk reserveleverandør for bildeanalyser hvis ingen Gemini-nøkkel er angitt eller en grense nås."
+    "groqHint": "Fungerer som en automatisk reserveleverandør for bildeanalyser hvis ingen Gemini-nøkkel er angitt eller en grense nås.",
+    "testConnection": "Test tilkobling",
+    "testing": "Tester tilkobling ...",
+    "testSuccess": "Tilkobling vellykket ({{count}} modeller tilgjengelig).",
+    "testFailed": "Tilkobling mislyktes"
   },
   "language": {
     "title": "Språk",
