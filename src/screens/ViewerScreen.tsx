@@ -259,16 +259,19 @@ export function ViewerScreen(): ReactElement {
             { text: t('common.cancel'), style: 'cancel' },
             { text: t('settings.title'), onPress: () => push('aiSettings') },
           ]);
-        } else if (error.code === 'invalid_key') {
-          setNotice({ text: t('viewer.aiInvalidKey'), tone: 'danger' });
-        } else if (error.code === 'rate_limit') {
-          setNotice({ text: t('viewer.aiRateLimit'), tone: 'danger' });
-        } else if (error.code === 'region') {
-          setNotice({ text: t('viewer.aiRegion'), tone: 'danger' });
-        } else if (error.code === 'network') {
-          setNotice({ text: t('viewer.aiNetwork'), tone: 'danger' });
         } else {
-          setNotice({ text: t('viewer.aiFailed'), tone: 'danger' });
+          const baseText =
+            error.code === 'invalid_key'
+              ? t('viewer.aiInvalidKey')
+              : error.code === 'rate_limit'
+                ? t('viewer.aiRateLimit')
+                : error.code === 'region'
+                  ? t('viewer.aiRegion')
+                  : error.code === 'network'
+                    ? t('viewer.aiNetwork')
+                    : t('viewer.aiFailed');
+          const fullText = error.detail.length > 0 ? `${baseText}\n${error.detail}` : baseText;
+          setNotice({ text: fullText, tone: 'danger' });
         }
       } else {
         setNotice({ text: t('viewer.aiFailed'), tone: 'danger' });
