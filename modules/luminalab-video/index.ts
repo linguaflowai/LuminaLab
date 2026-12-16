@@ -13,6 +13,19 @@ export interface VideoProbe {
   longitude: number | null;
 }
 
+export interface ImageGpsProbe {
+  latitude?: number | null;
+  longitude?: number | null;
+  altitudeMeters?: number | null;
+  directionDegrees?: number | null;
+}
+
+export interface DeviceLocation {
+  latitude: number;
+  longitude: number;
+  altitudeMeters?: number | null;
+}
+
 export interface SharedMediaEntry {
   uri: string;
   filename: string;
@@ -21,6 +34,8 @@ export interface SharedMediaEntry {
 
 declare class LuminaLabVideoNative extends NativeModule {
   probeVideo(uri: string): Promise<VideoProbe>;
+  probeImage(uri: string): Promise<ImageGpsProbe>;
+  getCurrentLocation(): Promise<DeviceLocation | null>;
   trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
   consumeSharedMedia(): SharedMediaEntry[];
   authenticateDevice(title: string, subtitle: string): Promise<boolean>;
@@ -50,6 +65,30 @@ function requireModule(): LuminaLabVideoNative {
 /** Liest Dauer, Abmessungen und GPS-Standort eines Videos aus. */
 export function probeVideo(uri: string): Promise<VideoProbe> {
   return requireModule().probeVideo(uri);
+}
+
+/** Liest GPS-Koordinaten eines Fotos ueber Android ExifInterface (inkl. ungestrippter Originaldaten). */
+export async function probeImage(uri: string): Promise<ImageGpsProbe> {
+  if (nativeModule === null) {
+    return {};
+  }
+  try {
+    return await nativeModule.probeImage(uri);
+  } catch {
+    return {};
+  }
+}
+
+/** Liefert den letzten bekannten GPS-/Netzwerk-Standort des Geraets (falls Berechtigung erteilt). */
+export async function getCurrentLocation(): Promise<DeviceLocation | null> {
+  if (nativeModule === null) {
+    return null;
+  }
+  try {
+    return await nativeModule.getCurrentLocation();
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -101,4 +140,3 @@ export async function reverseGeocode(latitude: number, longitude: number): Promi
     return null;
   }
 }
-
