@@ -28,7 +28,10 @@
     "google": "Google connection",
     "googleDescription": "Optional: Google Photos with your own client ID",
     "share": "Share",
-    "shareDescription": "Export or import library data"
+    "shareDescription": "Export or import library data",
+    "privacy": "Privacy Policy",
+    "imprint": "Imprint",
+    "licenses": "Open-Source Licenses"
   },
   "ai": {
     "title": "AI image analysis",
