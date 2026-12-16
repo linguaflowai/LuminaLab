@@ -4,10 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Sharing from 'expo-sharing';
 import { useTranslation } from 'react-i18next';
 
-import { authenticateDevice, isVideoTrimAvailable } from '../../modules/luminalab-video';
+import { authenticateDevice, isVideoTrimAvailable, reverseGeocode } from '../../modules/luminalab-video';
 import { AppButton } from '../components/AppButton';
 import { AppText } from '../components/AppText';
 import { AppTextInput } from '../components/AppTextInput';
+import { LocationMapCard } from '../components/LocationMapCard';
 import { MediaImagePreview } from '../components/MediaImagePreview';
 import { MediaInfo } from '../components/MediaInfo';
 import { ScreenContainer } from '../components/ScreenContainer';
@@ -28,10 +29,12 @@ import { isDefaultImageEdit, parseImageEdit } from '../editor/editState';
 import { findLanguage } from '../i18n/languages';
 import { useNavigation } from '../navigation/NavigationContext';
 import { AiVisionError, analyzeImageWithAi } from '../services/aiVision';
+import { readMediaMetadata } from '../services/mediaMetadata';
 import { useTheme } from '../theme/ThemeContext';
 import { COLOR_TAGS, type ColorTag, type MediaItem } from '../types/project';
 
 type ViewerState = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; item: MediaItem };
+type ViewerLocation = { latitude: number; longitude: number; placeName: string | null } | null;
 
 const STARS = [1, 2, 3, 4, 5] as const;
 const CHECK_COLOR = '#FFFFFF';
@@ -80,6 +83,7 @@ export function ViewerScreen(): ReactElement {
   const mediaId = params['id'];
 
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
+  const [location, setLocation] = useState<ViewerLocation>(null);
   const [keywordInput, setKeywordInput] = useState('');
   const [descriptionInput, setDescriptionInput] = useState('');
   const [notice, setNotice] = useState<{ text: string; tone: 'danger' | 'success' } | null>(null);
@@ -99,13 +103,28 @@ export function ViewerScreen(): ReactElement {
       return undefined;
     }
     getMedia(mediaId)
-      .then((item) => {
-        if (active) {
-          if (item === null) {
-            setState({ status: 'missing' });
+      .then(async (item) => {
+        if (!active) {
+          return;
+        }
+        if (item === null) {
+          setState({ status: 'missing' });
+          return;
+        }
+        setDescriptionInput(item.description ?? '');
+        setState({ status: 'ready', item });
+        if (item.fileUri !== null) {
+          const meta = await readMediaMetadata(item.fileUri, item.kind);
+          if (!active) {
+            return;
+          }
+          if (meta.latitude !== null && meta.longitude !== null) {
+            const placeName = await reverseGeocode(meta.latitude, meta.longitude);
+            if (active) {
+              setLocation({ latitude: meta.latitude, longitude: meta.longitude, placeName });
+            }
           } else {
-            setDescriptionInput(item.description ?? '');
-            setState({ status: 'ready', item });
+            setLocation(null);
           }
         }
       })
@@ -527,6 +546,15 @@ export function ViewerScreen(): ReactElement {
         />
         <AppButton label={t('viewer.saveDescription')} variant="secondary" onPress={handleSaveDescription} />
       </CollapsibleSection>
+
+      {location !== null ? (
+        <LocationMapCard
+          latitude={location.latitude}
+          longitude={location.longitude}
+          placeName={location.placeName}
+          label={item.filename}
+        />
+      ) : null}
 
       <MediaInfo item={item} />
 
