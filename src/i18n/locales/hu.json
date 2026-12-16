@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Készült",
+    "year": "Év",
+    "location": "Helyszín",
     "imported": "Hozzáadva a LuminaLab alkalmazáshoz",
     "file": "Fájl",
     "type": "Típus",

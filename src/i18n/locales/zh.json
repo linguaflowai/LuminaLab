@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "拍摄时间",
+    "year": "年份",
+    "location": "地点",
     "imported": "已添加至 LuminaLab",
     "file": "文件",
     "type": "类型",

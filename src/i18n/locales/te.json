@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "తీసిన సమయం",
+    "year": "సంవత్సరం",
+    "location": "ప్రాంతం",
     "imported": "LuminaLabకి జోడించబడింది",
     "file": "ఫైల్",
     "type": "రకం",

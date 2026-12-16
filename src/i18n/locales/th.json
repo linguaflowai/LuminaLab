@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "ถ่ายเมื่อ",
+    "year": "ปี",
+    "location": "สถานที่",
     "imported": "เพิ่มไปยัง LuminaLab แล้ว",
     "file": "ไฟล์",
     "type": "ประเภท",

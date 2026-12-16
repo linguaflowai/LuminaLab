@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "تاریخ ثبت",
+    "year": "سال",
+    "location": "مکان",
     "imported": "افزوده شده به LuminaLab",
     "file": "فایل",
     "type": "نوع",

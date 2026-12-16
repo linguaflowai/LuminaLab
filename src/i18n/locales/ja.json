@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "撮影日時",
+    "year": "年",
+    "location": "場所",
     "imported": "LuminaLabに追加済み",
     "file": "ファイル",
     "type": "種類",

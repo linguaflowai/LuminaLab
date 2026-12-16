@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "የተወሰደበት ቀን",
+    "year": "ዓመት",
+    "location": "አካባቢ",
     "imported": "ወደ LuminaLab ታክሏል",
     "file": "ፋይል",
     "type": "አይነት",

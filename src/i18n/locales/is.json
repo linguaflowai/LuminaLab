@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Tekið",
+    "year": "Ár",
+    "location": "Staðsetning",
     "imported": "Bætt við LuminaLab",
     "file": "Skrá",
     "type": "Tegund",

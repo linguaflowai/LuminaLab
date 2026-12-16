@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "എടുത്തത്",
+    "year": "വർഷം",
+    "location": "സ്ഥലം",
     "imported": "LuminaLab-ലേക്ക് ചേർത്തു",
     "file": "ഫയൽ",
     "type": "തരം",

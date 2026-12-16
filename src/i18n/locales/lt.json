@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Nufotografuota",
+    "year": "Metai",
+    "location": "Vieta",
     "imported": "Pridėta į LuminaLab",
     "file": "Failas",
     "type": "Tipas",

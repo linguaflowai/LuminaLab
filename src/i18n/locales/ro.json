@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Data capturii",
+    "year": "An",
+    "location": "Locație",
     "imported": "Adăugat în LuminaLab",
     "file": "Fișier",
     "type": "Tip",

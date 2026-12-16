@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Diambil",
+    "year": "Tahun",
+    "location": "Lokasi",
     "imported": "Ditambahkan ke LuminaLab",
     "file": "Berkas",
     "type": "Jenis",

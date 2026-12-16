@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Pořízeno",
+    "year": "Rok",
+    "location": "Místo",
     "imported": "Přidáno do LuminaLab",
     "file": "Soubor",
     "type": "Typ",

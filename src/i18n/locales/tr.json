@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Çekim tarihi",
+    "year": "Yıl",
+    "location": "Konum",
     "imported": "LuminaLab'e eklendi",
     "file": "Dosya",
     "type": "Tür",

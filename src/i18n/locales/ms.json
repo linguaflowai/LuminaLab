@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Tarikh diambil",
+    "year": "Tahun",
+    "location": "Lokasi",
     "imported": "Ditambah ke LuminaLab",
     "file": "Fail",
     "type": "Jenis",

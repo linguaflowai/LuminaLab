@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "ਲਿਆ ਗਿਆ",
+    "year": "ਸਾਲ",
+    "location": "ਸਥਾਨ",
     "imported": "LuminaLab ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ",
     "file": "ਫਾਈਲ",
     "type": "ਕਿਸਮ",

@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Posneto",
+    "year": "Leto",
+    "location": "Lokacija",
     "imported": "Dodano v LuminaLab",
     "file": "Datoteka",
     "type": "Vrsta",

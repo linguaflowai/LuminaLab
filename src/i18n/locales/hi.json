@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "ली गई तारीख",
+    "year": "वर्ष",
+    "location": "स्थान",
     "imported": "LuminaLab में जोड़ा गया",
     "file": "फ़ाइल",
     "type": "प्रकार",

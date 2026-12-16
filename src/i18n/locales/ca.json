@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Data de captura",
+    "year": "Any",
+    "location": "Ubicació",
     "imported": "Afegit a LuminaLab",
     "file": "Fitxer",
     "type": "Tipus",

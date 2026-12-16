@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Çəkildiyi tarix",
+    "year": "İl",
+    "location": "Məkan",
     "imported": "LuminaLab-a əlavə edilib",
     "file": "Fayl",
     "type": "Növ",

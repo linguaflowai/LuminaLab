@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Pildistatud",
+    "year": "Aasta",
+    "location": "Asukoht",
     "imported": "Lisatud rakendusse LuminaLab",
     "file": "Fail",
     "type": "Tüüp",

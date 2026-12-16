@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Λήψη",
+    "year": "Έτος",
+    "location": "Τοποθεσία",
     "imported": "Προστέθηκε στο LuminaLab",
     "file": "Αρχείο",
     "type": "Τύπος",

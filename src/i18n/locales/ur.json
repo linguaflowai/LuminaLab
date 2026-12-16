@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "تاریخِ عکس بندی",
+    "year": "سال",
+    "location": "مقام",
     "imported": "LuminaLab میں شامل کیا گیا",
     "file": "فائل",
     "type": "قسم",

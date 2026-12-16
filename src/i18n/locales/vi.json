@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Ngày chụp",
+    "year": "Năm",
+    "location": "Địa điểm",
     "imported": "Đã thêm vào LuminaLab",
     "file": "Tệp",
     "type": "Loại",

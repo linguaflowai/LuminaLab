@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "তোলার তারিখ",
+    "year": "বছর",
+    "location": "অবস্থান",
     "imported": "LuminaLab-এ যোগ করা হয়েছে",
     "file": "ফাইল",
     "type": "ধরন",

@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Olingan vaqti",
+    "year": "Yil",
+    "location": "Manzil",
     "imported": "LuminaLab'ga qo'shildi",
     "file": "Fayl",
     "type": "Turi",

@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Petsa ng pagkuha",
+    "year": "Taon",
+    "location": "Lokasyon",
     "imported": "Idinagdag sa LuminaLab",
     "file": "File",
     "type": "Uri",

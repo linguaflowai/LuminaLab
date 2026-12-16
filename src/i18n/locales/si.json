@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "ගත් දිනය",
+    "year": "වසර",
+    "location": "ස්ථානය",
     "imported": "LuminaLab වෙත එකතු කරන ලදී",
     "file": "ගොනුව",
     "type": "වර්ගය",

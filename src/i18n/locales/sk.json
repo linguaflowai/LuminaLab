@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Nasnímané",
+    "year": "Rok",
+    "location": "Miesto",
     "imported": "Pridané do LuminaLab",
     "file": "Súbor",
     "type": "Typ",

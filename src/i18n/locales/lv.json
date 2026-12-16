@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Uzņemts",
+    "year": "Gads",
+    "location": "Vieta",
     "imported": "Pievienots LuminaLab",
     "file": "Fails",
     "type": "Tips",
