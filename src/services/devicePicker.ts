@@ -9,6 +9,8 @@ import { readMediaMetadata } from './mediaMetadata';
 
 export { consumeSharedMedia };
 
+export const CAMERA_PERMISSION_DENIED = 'CAMERA_PERMISSION_DENIED';
+
 function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): number | null {
   if (!exif) {
     return null;
@@ -51,6 +53,25 @@ function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'v
   return rawName;
 }
 
+async function assetToNewMediaItem(projectId: string, asset: ImagePicker.ImagePickerAsset): Promise<NewMediaItem> {
+  const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
+  const kind = isVideo ? 'video' : 'image';
+  const exifDate = parsePickerExifDate(asset.exif);
+  const tempName = cleanDisplayName(asset.fileName, kind, exifDate);
+  const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
+  const metadata = exifDate !== null ? { takenAt: exifDate } : await readMediaMetadata(fileUri, kind);
+  const finalName = cleanDisplayName(asset.fileName, kind, metadata.takenAt);
+  return {
+    kind,
+    source: 'local',
+    filename: finalName,
+    mimeType: asset.mimeType ?? (isVideo ? 'video/mp4' : 'image/jpeg'),
+    width: asset.width > 0 ? asset.width : null,
+    height: asset.height > 0 ? asset.height : null,
+    fileUri,
+    takenAt: metadata.takenAt,
+  };
+}
 /**
  * Oeffnet die System-Mediengalerie (ohne Konto und ohne Einrichtung) und kopiert die
  * gewaehlten Bilder und Videos vollstaendig und asynchron in den Medienordner des Projekts.
@@ -69,23 +90,32 @@ export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]
   }
   const items: NewMediaItem[] = [];
   for (const asset of result.assets) {
-    const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
-    const kind = isVideo ? 'video' : 'image';
-    const exifDate = parsePickerExifDate(asset.exif);
-    const tempName = cleanDisplayName(asset.fileName, kind, exifDate);
-    const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
-    const metadata = exifDate !== null ? { takenAt: exifDate } : await readMediaMetadata(fileUri, kind);
-    const finalName = cleanDisplayName(asset.fileName, kind, metadata.takenAt);
-    items.push({
-      kind,
-      source: 'local',
-      filename: finalName,
-      mimeType: asset.mimeType ?? (isVideo ? 'video/mp4' : 'image/jpeg'),
-      width: asset.width > 0 ? asset.width : null,
-      height: asset.height > 0 ? asset.height : null,
-      fileUri,
-      takenAt: metadata.takenAt,
-    });
+    items.push(await assetToNewMediaItem(projectId, asset));
+  }
+  return items;
+}
+
+/**
+ * Oeffnet die Geraetekamera fuer ein Foto oder Video und speichert die Aufnahme
+ * ausschliesslich lokal im Medienordner des Projekts.
+ */
+export async function captureWithCamera(projectId: string): Promise<NewMediaItem[]> {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) {
+    throw new Error(CAMERA_PERMISSION_DENIED);
+  }
+  const result = await ImagePicker.launchCameraAsync({
+    mediaTypes: ['images', 'videos'],
+    exif: true,
+    quality: 1,
+    videoExportPreset: ImagePicker.VideoExportPreset.Passthrough,
+  });
+  if (result.canceled || result.assets.length === 0) {
+    return [];
+  }
+  const items: NewMediaItem[] = [];
+  for (const asset of result.assets) {
+    items.push(await assetToNewMediaItem(projectId, asset));
   }
   return items;
 }
