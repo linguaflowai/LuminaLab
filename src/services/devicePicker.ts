@@ -1,5 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
+import { PermissionsAndroid, Platform } from 'react-native';
 
 import { consumeSharedMedia, type SharedMediaEntry } from '../../modules/luminalab-video';
 import type { NewMediaItem } from '../types/project';
@@ -104,6 +105,12 @@ export async function captureWithCamera(projectId: string): Promise<NewMediaItem
   if (!permission.granted) {
     throw new Error(CAMERA_PERMISSION_DENIED);
   }
+  if (Platform.OS === 'android' && PermissionsAndroid.PERMISSIONS.RECORD_AUDIO !== undefined) {
+    const audioStatus = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO);
+    if (audioStatus !== PermissionsAndroid.RESULTS.GRANTED) {
+      throw new Error(CAMERA_PERMISSION_DENIED);
+    }
+  }
   const result = await ImagePicker.launchCameraAsync({
     mediaTypes: ['images', 'videos'],
     exif: true,
@@ -146,3 +153,5 @@ export async function importSharedMedia(projectId: string, entries: SharedMediaE
   }
   return items;
 }
+
+
