@@ -194,7 +194,7 @@
     "simpleIntro": "Melde dich mit deinem Google-Konto an, um Fotos und Videos aus Google Fotos zu wählen. Du wählst die Medien selbst aus; LuminaLab erhält nur, was du auswählst. Es wird nichts an einen LuminaLab-Server gesendet.",
     "unavailableHint": "Google Fotos ist in dieser Version nicht eingerichtet. Du kannst Medien stattdessen über die Geräte-Galerie laden."
   },
-  "photos": {
+    "photos": {
     "authorizing": "Anmeldung bei Google ...",
     "creating": "Auswahl wird vorbereitet ...",
     "waiting": "Wähle deine Medien in Google Fotos aus und kehre dann zu LuminaLab zurück.",
@@ -214,7 +214,7 @@
       "storage_failed": "Die Medien konnten nicht im Projekt gespeichert werden."
     }
   },
-    "gallery": {
+  "gallery": {
     "settings": "Einstellungen",
     "filterLabel": "Filter",
     "filters": {
@@ -229,6 +229,9 @@
     "noTags": "Noch keine Tags. Du kannst Medien im Betrachter Tags zuweisen.",
     "loadFromGoogle": "Aus Google Fotos laden",
     "loadFromDevice": "Aus Geräte-Galerie laden",
+    "captureWithCamera": "Mit Kamera aufnehmen",
+    "cameraPermissionDenied": "Kamera-Berechtigung wurde verweigert.",
+    "cameraFailed": "Die Aufnahme konnte nicht gespeichert werden.",
     "deviceAdded": "{{count}} Elemente hinzugefügt.",
     "deviceFailed": "Die Medien konnten nicht hinzugefügt werden.",
     "emptyAll": "Deine Galerie ist leer. Lade Fotos und Videos mit den Schaltflächen oben.",
