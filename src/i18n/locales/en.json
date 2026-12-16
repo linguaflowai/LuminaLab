@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API key",
     "geminiHint": "Automatically uses fast Gemini Flash-Lite models with a fallback cascade.",
     "groqKey": "Groq API key (optional)",
-    "groqHint": "Acts as an automatic backup provider for vision analysis if no Gemini key is set or a limit is reached."
+    "groqHint": "Acts as an automatic backup provider for vision analysis if no Gemini key is set or a limit is reached.",
+    "testConnection": "Test connection",
+    "testing": "Testing connection ...",
+    "testSuccess": "Connection successful ({{count}} models available).",
+    "testFailed": "Connection failed"
   },
   "language": {
     "title": "Language",
@@ -102,8 +106,7 @@
       "invalid_font_scale": "The text size must be between 0.8 and 1.4.",
       "too_large": "The theme data is too large."
     }
-  },
-    "projects": {
+  },  "projects": {
     "title": "Projects",
     "newName": "Project name",
     "create": "Create project",
@@ -401,3 +404,5 @@
     "exportFailed": "The video could not be trimmed."
   }
 }
+
+  
