@@ -16,6 +16,7 @@ export type ScreenName =
   | 'editor'
   | 'videoTrim'
   | 'settings'
+  | 'aiSettings'
   | 'themeEditor'
   | 'language'
   | 'share';
@@ -85,3 +86,4 @@ export function useNavigation(): NavigationValue {
   }
   return context;
 }
+
