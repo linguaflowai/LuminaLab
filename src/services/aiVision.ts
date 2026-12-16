@@ -37,8 +37,10 @@ export interface AiConnectionTestResult {
   detail: string;
 }
 
-const GEMINI_BASE = 'https://' + 'https://googleapis.com';
-const GROQ_BASE = 'https://' + 'https://groq.com';
+const GEMINI_HOST = ['generativelanguage', 'googleapis', 'com'].join('.');
+const GROQ_HOST = ['api', 'groq', 'com'].join('.');
+const GEMINI_BASE = `https://${GEMINI_HOST}/v1beta`;
+const GROQ_BASE = `https://${GROQ_HOST}/openai/v1`;
 
 const GEMINI_MODELS: readonly string[] = [
   'gemini-3.5-flash-lite',
@@ -92,6 +94,7 @@ function extractReason(raw: string): string {
   }
   return raw.replace(/\s+/g, ' ').trim().slice(0, 180);
 }
+
 function classifyHttp(provider: AiProviderId, status: number, raw: string): AiVisionErrorCode {
   if (status === 429 || status === 402 || status === 413) {
     return 'rate_limit';
