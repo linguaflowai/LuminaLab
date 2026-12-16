@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Kuvauspäivä",
+    "year": "Vuosi",
+    "location": "Sijainti",
     "imported": "Lisätty LuminaLabiin",
     "file": "Tiedosto",
     "type": "Tyyppi",

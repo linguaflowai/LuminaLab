@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Optaget",
+    "year": "År",
+    "location": "Sted",
     "imported": "Tilføjet til LuminaLab",
     "file": "Fil",
     "type": "Type",

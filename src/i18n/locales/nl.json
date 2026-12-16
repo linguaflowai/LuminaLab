@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Gemaakt op",
+    "year": "Jaar",
+    "location": "Locatie",
     "imported": "Toegevoegd aan LuminaLab",
     "file": "Bestand",
     "type": "Type",

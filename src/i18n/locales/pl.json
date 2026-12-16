@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Data wykonania",
+    "year": "Rok",
+    "location": "Lokalizacja",
     "imported": "Dodano do LuminaLab",
     "file": "Plik",
     "type": "Typ",

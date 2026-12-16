@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Tatt",
+    "year": "År",
+    "location": "Sted",
     "imported": "Lagt til i LuminaLab",
     "file": "Fil",
     "type": "Type",

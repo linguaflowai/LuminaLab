@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Taget",
+    "year": "År",
+    "location": "Plats",
     "imported": "Tillagd i LuminaLab",
     "file": "Fil",
     "type": "Typ",

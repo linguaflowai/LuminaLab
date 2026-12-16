@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Data di scatto",
+    "year": "Anno",
+    "location": "Luogo",
     "imported": "Aggiunto a LuminaLab",
     "file": "File",
     "type": "Tipo",
