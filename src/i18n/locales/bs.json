@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Postavke",
+    "search": "Pretraži",
+    "searchPlaceholder": "Po ključnoj riječi, opisu, lokaciji ...",
     "filterLabel": "Filteri",
     "filters": {
       "all": "Sve",

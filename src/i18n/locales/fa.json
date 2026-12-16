@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "تنظیمات",
+    "search": "جستجو",
+    "searchPlaceholder": "بر اساس کلمه کلیدی، توضیحات، مکان ...",
     "filterLabel": "فیلتر",
     "filters": {
       "all": "همه",

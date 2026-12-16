@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "הגדרות",
+    "search": "חיפוש",
+    "searchPlaceholder": "חיפוש לפי מילת מפתח, תיאור, מיקום...",
     "filterLabel": "סינון",
     "filters": {
       "all": "הכל",

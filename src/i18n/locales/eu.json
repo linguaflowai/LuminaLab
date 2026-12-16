@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Ezarpenak",
+    "search": "Bilatu",
+    "searchPlaceholder": "Bilatu hitz gako, deskribapen, kokapenaren arabera...",
     "filterLabel": "Iragazkia",
     "filters": {
       "all": "Denak",

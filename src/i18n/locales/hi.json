@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "सेटिंग्स",
+    "search": "खोजें",
+    "searchPlaceholder": "कीवर्ड, विवरण, स्थान के आधार पर खोजें...",
     "filterLabel": "फ़िल्टर",
     "filters": {
       "all": "सभी",

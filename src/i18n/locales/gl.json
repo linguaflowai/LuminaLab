@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Axustes",
+    "search": "Buscar",
+    "searchPlaceholder": "Por palabra clave, descrición, lugar...",
     "filterLabel": "Filtro",
     "filters": {
       "all": "Todos",

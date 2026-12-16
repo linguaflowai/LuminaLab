@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Configuració",
+    "search": "Cerca",
+    "searchPlaceholder": "Per paraula clau, descripció, ubicació...",
     "filterLabel": "Filtre",
     "filters": {
       "all": "Tots",

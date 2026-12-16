@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Stillingar",
+    "search": "Leita",
+    "searchPlaceholder": "Leita eftir leitarorði, lýsingu, staðsetningu ...",
     "filterLabel": "Síur",
     "filters": {
       "all": "Allt",

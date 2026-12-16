@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Seaded",
+    "search": "Otsi",
+    "searchPlaceholder": "Otsi märksõna, kirjelduse, asukoha järgi...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Kõik",

@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "ക്രമീകരണങ്ങൾ",
+    "search": "തിരയുക",
+    "searchPlaceholder": "കീവേഡ്, വിവരണം, സ്ഥലം എന്നിവ പ്രകാരം തിരയുക...",
     "filterLabel": "ഫിൽട്ടർ",
     "filters": {
       "all": "എല്ലാം",

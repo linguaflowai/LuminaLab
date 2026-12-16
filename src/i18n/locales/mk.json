@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Поставки",
+    "search": "Пребарај",
+    "searchPlaceholder": "Според клучни зборови, опис, локација...",
     "filterLabel": "Филтер",
     "filters": {
       "all": "Сите",

@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Iestatījumi",
+    "search": "Meklēt",
+    "searchPlaceholder": "Pēc atslēgvārda, apraksta, vietas...",
     "filterLabel": "Filtrs",
     "filters": {
       "all": "Visi",

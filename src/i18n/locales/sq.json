@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Cilësimet",
+    "search": "Kërko",
+    "searchPlaceholder": "Sipas fjalëve kyçe, përshkrimit, vendndodhjes...",
     "filterLabel": "Filtri",
     "filters": {
       "all": "Të gjitha",

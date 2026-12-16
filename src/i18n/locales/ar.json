@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "الإعدادات",
+    "search": "بحث",
+    "searchPlaceholder": "ابحث عن طريق الكلمات المفتاحية، الوصف، الموقع...",
     "filterLabel": "عوامل التصفية",
     "filters": {
       "all": "الكل",

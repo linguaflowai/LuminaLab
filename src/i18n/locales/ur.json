@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "ترتیبات",
+    "search": "تلاش",
+    "searchPlaceholder": "کلیدی لفظ، تفصیل، مقام کے لحاظ سے تلاش کریں...",
     "filterLabel": "فلٹر",
     "filters": {
       "all": "سب",

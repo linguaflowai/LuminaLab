@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "સેટિંગ્સ",
+    "search": "શોધો",
+    "searchPlaceholder": "કીવર્ડ, વર્ણન, સ્થાન વગેરે દ્વારા શોધો...",
     "filterLabel": "ફિલ્ટર",
     "filters": {
       "all": "બધા",

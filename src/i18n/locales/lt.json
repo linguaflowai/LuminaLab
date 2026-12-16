@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Nustatymai",
+    "search": "Paieška",
+    "searchPlaceholder": "Pagal raktažodį, aprašymą, vietą...",
     "filterLabel": "Filtrai",
     "filters": {
       "all": "Visi",

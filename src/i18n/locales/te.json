@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "సెట్టింగ్‌లు",
+    "search": "శోధన",
+    "searchPlaceholder": "కీవర్డ్, వివరణ, స్థానం కోసం వెతకండి...",
     "filterLabel": "ఫిల్టర్",
     "filters": {
       "all": "అన్నీ",

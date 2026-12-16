@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "সেটিংস",
+    "search": "অনুসন্ধান",
+    "searchPlaceholder": "মূলশব্দ, বিবরণ, অবস্থান বা অন্য কিছু দিয়ে খুঁজুন...",
     "filterLabel": "ফিল্টার",
     "filters": {
       "all": "সব",
