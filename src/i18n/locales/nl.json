@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Instellingen",
+    "search": "Zoeken",
+    "searchPlaceholder": "Op trefwoord, beschrijving, locatie ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Alle",

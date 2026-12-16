@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Setări",
+    "search": "Caută",
+    "searchPlaceholder": "După cuvânt-cheie, descriere, locație...",
     "filterLabel": "Filtru",
     "filters": {
       "all": "Toate",

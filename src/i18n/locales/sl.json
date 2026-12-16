@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Nastavitve",
+    "search": "Išči",
+    "searchPlaceholder": "Po ključni besedi, opisu, kraju ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Vse",

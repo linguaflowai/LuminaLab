@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Ayarlar",
+    "search": "Ara",
+    "searchPlaceholder": "Anahtar kelime, açıklama, konum ile ara...",
     "filterLabel": "Filtre",
     "filters": {
       "all": "Tümü",

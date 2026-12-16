@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Nastavenia",
+    "search": "Hľadať",
+    "searchPlaceholder": "Podľa kľúčového slova, popisu, miesta ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Všetky",

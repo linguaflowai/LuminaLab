@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Настройки",
+    "search": "Търсене",
+    "searchPlaceholder": "По ключова дума, описание, място...",
     "filterLabel": "Филтър",
     "filters": {
       "all": "Всички",

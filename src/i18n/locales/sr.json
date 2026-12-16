@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Подешавања",
+    "search": "Претрага",
+    "searchPlaceholder": "Претражите по кључној речи, опису, локацији...",
     "filterLabel": "Филтер",
     "filters": {
       "all": "Све",

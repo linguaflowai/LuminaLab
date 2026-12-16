@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Asetukset",
+    "search": "Hae",
+    "searchPlaceholder": "Hae hakusanalla, kuvauksella, sijainnilla...",
     "filterLabel": "Suodatin",
     "filters": {
       "all": "Kaikki",

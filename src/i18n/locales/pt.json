@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Definições",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Por palavra-chave, descrição, local...",
     "filterLabel": "Filtro",
     "filters": {
       "all": "Todos",

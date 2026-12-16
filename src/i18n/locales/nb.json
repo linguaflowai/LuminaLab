@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Innstillinger",
+    "search": "Søk",
+    "searchPlaceholder": "Søk etter nøkkelord, beskrivelse, sted ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Alle",

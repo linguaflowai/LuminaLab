@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Beállítások",
+    "search": "Keresés",
+    "searchPlaceholder": "Kulcsszó, leírás, hely...",
     "filterLabel": "Szűrő",
     "filters": {
       "all": "Összes",

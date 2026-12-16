@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Ρυθμίσεις",
+    "search": "Αναζήτηση",
+    "searchPlaceholder": "Αναζήτηση με λέξη-κλειδί, περιγραφή, τοποθεσία...",
     "filterLabel": "Φίλτρα",
     "filters": {
       "all": "Όλα",
