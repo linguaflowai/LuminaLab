@@ -4,7 +4,7 @@ import { reverseGeocode } from '../../modules/luminalab-video';
 import type { MediaItem } from '../types/project';
 import { readMediaMetadata } from './mediaMetadata';
 
-const STORAGE_KEY = 'luminalab:media-places:v1';
+const STORAGE_KEY = 'luminalab:media-places:v2';
 
 type PlaceCache = Record<string, string>;
 
@@ -89,3 +89,4 @@ export async function resolvePlacesForItems(items: readonly MediaItem[]): Promis
   }
   return activePlaces;
 }
+
