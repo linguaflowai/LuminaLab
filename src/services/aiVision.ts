@@ -37,8 +37,8 @@ export interface AiConnectionTestResult {
   detail: string;
 }
 
-const GEMINI_BASE = ['https:/', 'https://googleapis.com', 'v1beta'].join('/');
-const GROQ_BASE = ['https:/', 'https://groq.com', 'openai', 'v1'].join('/');
+const GEMINI_BASE = 'https://' + 'https://googleapis.com';
+const GROQ_BASE = 'https://' + 'https://groq.com';
 
 const GEMINI_MODELS: readonly string[] = [
   'gemini-3.5-flash-lite',
