@@ -28,7 +28,10 @@
     "google": "ربط Google",
     "googleDescription": "معرفات العميل والحساب لصور Google",
     "share": "مشاركة",
-    "shareDescription": "تصدير أو استيراد بيانات المكتبة"
+    "shareDescription": "تصدير أو استيراد بيانات المكتبة",
+    "privacy": "الخصوصية",
+    "imprint": "معلومات الناشر",
+    "licenses": "تراخيص المصدر المفتوح"
   },
   "ai": {
     "title": "تحليل الصور بالذكاء الاصطناعي",

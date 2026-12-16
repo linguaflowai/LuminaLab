@@ -28,7 +28,10 @@
     "google": "Google'i ühendus",
     "googleDescription": "Google Photosi kliendi ID-d ja konto",
     "share": "Jaga",
-    "shareDescription": "Ekspordi või impordi meediakogu andmed"
+    "shareDescription": "Ekspordi või impordi meediakogu andmed",
+    "privacy": "Privaatsus",
+    "imprint": "Impressum",
+    "licenses": "Avatud lähtekoodiga litsentsid"
   },
   "ai": {
     "title": "AI-pildianalüüs",

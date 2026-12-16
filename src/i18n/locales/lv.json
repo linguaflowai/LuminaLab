@@ -28,7 +28,10 @@
     "google": "Google savienojums",
     "googleDescription": "Klienta ID un konts pakalpojumam Google Photos",
     "share": "Kopīgot",
-    "shareDescription": "Eksportēt vai importēt bibliotēkas datus"
+    "shareDescription": "Eksportēt vai importēt bibliotēkas datus",
+    "privacy": "Privātums",
+    "imprint": "Juridiskā informācija",
+    "licenses": "Atvērtā pirmkoda licences"
   },
   "ai": {
     "title": "AI attēlu analīze",

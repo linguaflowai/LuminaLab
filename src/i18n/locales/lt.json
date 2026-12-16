@@ -28,7 +28,10 @@
     "google": "„Google“ integracija",
     "googleDescription": "Kliento ID ir paskyra, skirta „Google“ nuotraukoms",
     "share": "Bendrinti",
-    "shareDescription": "Eksportuoti arba importuoti mediatekos duomenis"
+    "shareDescription": "Eksportuoti arba importuoti mediatekos duomenis",
+    "privacy": "Privatumas",
+    "imprint": "Teisinė informacija",
+    "licenses": "Atvirojo kodo licencijos"
   },
   "ai": {
     "title": "DI vaizdų analizė",

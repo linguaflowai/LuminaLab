@@ -28,7 +28,10 @@
     "google": "Lidhja me Google",
     "googleDescription": "ID-të e klientit dhe llogaria për Google Photos",
     "share": "Ndaj",
-    "shareDescription": "Eksporto ose importo të dhënat e bibliotekës"
+    "shareDescription": "Eksporto ose importo të dhënat e bibliotekës",
+    "privacy": "Privatësia",
+    "imprint": "Informacioni ligjor",
+    "licenses": "Licencat me burim të hapur"
   },
   "ai": {
     "title": "Analiza e imazheve me AI",

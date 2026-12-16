@@ -28,7 +28,10 @@
     "google": "Integració amb Google",
     "googleDescription": "IDs de client i compte per a Google Fotos",
     "share": "Compartir",
-    "shareDescription": "Exporta o importa dades de la biblioteca multimèdia"
+    "shareDescription": "Exporta o importa dades de la biblioteca multimèdia",
+    "privacy": "Privadesa",
+    "imprint": "Avís legal",
+    "licenses": "Llicències de codi obert"
   },
   "ai": {
     "title": "Anàlisi d'imatges amb IA",

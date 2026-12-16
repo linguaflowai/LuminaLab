@@ -28,7 +28,10 @@
     "google": "קישור ל-Google",
     "googleDescription": "מזהי לקוח וחשבון עבור Google Photos",
     "share": "שיתוף",
-    "shareDescription": "ייצוא או ייבוא של נתוני ספריית המדיה"
+    "shareDescription": "ייצוא או ייבוא של נתוני ספריית המדיה",
+    "privacy": "פרטיות",
+    "imprint": "אימפרסום",
+    "licenses": "רישיונות קוד פתוח"
   },
   "ai": {
     "title": "ניתוח תמונות ב-AI",

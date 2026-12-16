@@ -28,7 +28,10 @@
     "google": "Google કનેક્ટિવિટી",
     "googleDescription": "Google Photos માટે ક્લાયંટ ID અને એકાઉન્ટ",
     "share": "શેર કરો",
-    "shareDescription": "મીડિયા લાઇબ્રેરી ડેટા નિકાસ અથવા આયાત કરો"
+    "shareDescription": "મીડિયા લાઇબ્રેરી ડેટા નિકાસ અથવા આયાત કરો",
+    "privacy": "ગોપનીયતા",
+    "imprint": "ઈમ્પ્રીન્ટ",
+    "licenses": "ઓપન-સોર્સ લાયસન્સ"
   },
   "ai": {
     "title": "AI ઇમેજ વિશ્લેષણ",

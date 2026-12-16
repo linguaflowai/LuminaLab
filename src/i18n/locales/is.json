@@ -28,7 +28,10 @@
     "google": "Google-tenging",
     "googleDescription": "Auðkenni viðskiptavinar og reikningur fyrir Google Myndir",
     "share": "Deila",
-    "shareDescription": "Flytja út eða inn gögn úr safni"
+    "shareDescription": "Flytja út eða inn gögn úr safni",
+    "privacy": "Persónuvernd",
+    "imprint": "Útgefandi",
+    "licenses": "Open-source leyfi"
   },
   "ai": {
     "title": "Greining mynda með gervigreind",

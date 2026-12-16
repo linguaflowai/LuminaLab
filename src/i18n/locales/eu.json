@@ -28,7 +28,10 @@
     "google": "Google integrazioa",
     "googleDescription": "Google Argazkien bezero-IDak eta kontua",
     "share": "Partekatu",
-    "shareDescription": "Liburutegiko datuak esportatu edo inportatu"
+    "shareDescription": "Liburutegiko datuak esportatu edo inportatu",
+    "privacy": "Pribatutasuna",
+    "imprint": "Lege-oharra",
+    "licenses": "Iturburu irekiko lizentziak"
   },
   "ai": {
     "title": "AI irudi-analisia",
