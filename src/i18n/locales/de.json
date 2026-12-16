@@ -230,6 +230,8 @@
   },
   "gallery": {
     "settings": "Einstellungen",
+    "search": "Suchen",
+    "searchPlaceholder": "Nach Schlagwort, Beschreibung, Ort ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "Alle",
@@ -405,4 +407,3 @@
     "exportFailed": "Das Video konnte nicht geschnitten werden."
   }
 }
-
