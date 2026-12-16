@@ -1,5 +1,6 @@
 import * as FileSystem from 'expo-file-system';
 
+import { isVideoTrimAvailable, probeVideo } from '../../modules/luminalab-video';
 import type { MediaKind } from '../types/project';
 
 /** Aus der Mediendatei gelesene Angaben. Fehlende Werte sind null. */
@@ -54,8 +55,8 @@ interface ReadHandle {
   close(): void;
 }
 
-const JPEG_HEAD_BYTES = 262_144;
-const MP4_MOOV_BYTES = 4096;
+const JPEG_HEAD_BYTES = 524_288;
+const MP4_MOOV_BYTES = 524_288;
 const MAX_TOP_LEVEL_BOXES = 64;
 const MP4_EPOCH_OFFSET_SECONDS = 2_082_844_800;
 const MIN_PLAUSIBLE_TIME = Date.UTC(1990, 0, 1);
@@ -330,6 +331,30 @@ function readTiff(dv: DataView, tiffStart: number, result: Partial<MediaMetadata
     }
   }
 }
+function extractIso6709(bytes: Uint8Array, result: Partial<MediaMetadata>): void {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    const code = bytes[i];
+    text += code >= 32 && code <= 126 ? String.fromCharCode(code) : ' ';
+  }
+  const match = /([+-]\d{1,2}\.\d{3,})([+-]\d{1,3}\.\d{3,})([+-]\d+(?:\.\d+)?)?\//.exec(text);
+  if (match === null) {
+    return;
+  }
+  const lat = Number(match[1]);
+  const lon = Number(match[2]);
+  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+    result.latitude = lat;
+    result.longitude = lon;
+    if (match[3] !== undefined) {
+      const alt = Number(match[3]);
+      if (Number.isFinite(alt)) {
+        result.altitudeMeters = alt;
+      }
+    }
+  }
+}
+
 function parseMoov(body: Uint8Array): Partial<MediaMetadata> {
   const result: Partial<MediaMetadata> = {};
   try {
@@ -357,10 +382,11 @@ function parseMoov(body: Uint8Array): Partial<MediaMetadata> {
         const takenAt = (creation - MP4_EPOCH_OFFSET_SECONDS) * 1000;
         result.takenAt = creation > 0 && isPlausibleTime(takenAt) ? takenAt : null;
         result.durationMs = timescale > 0 && duration > 0 ? Math.round((duration / timescale) * 1000) : null;
-        return result;
+        break;
       }
       position += boxSize;
     }
+    extractIso6709(body, result);
   } catch {
     // Unerwarteter Aufbau: keine Angaben
   }
@@ -417,10 +443,25 @@ export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<M
         kind === 'image'
           ? parseJpegExif(await readRange(handle, 0, JPEG_HEAD_BYTES, size))
           : await readMp4(handle, size);
-      return { ...result, ...stripNulls(found) };
+      Object.assign(result, stripNulls(found));
     } finally {
       handle.close();
     }
+    if (kind === 'video' && isVideoTrimAvailable && (result.latitude === null || result.longitude === null)) {
+      try {
+        const probed = await probeVideo(uri);
+        if (probed.latitude !== null && probed.longitude !== null) {
+          result.latitude = probed.latitude;
+          result.longitude = probed.longitude;
+        }
+        if (result.durationMs === null && probed.durationMs > 0) {
+          result.durationMs = Math.round(probed.durationMs);
+        }
+      } catch {
+        // Fallback ignorieren
+      }
+    }
+    return result;
   } catch {
     return result;
   }
