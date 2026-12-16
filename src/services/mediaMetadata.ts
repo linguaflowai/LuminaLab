@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system';
 
-import { isVideoTrimAvailable, probeVideo } from '../../modules/luminalab-video';
+import { isVideoTrimAvailable, probeImage, probeVideo } from '../../modules/luminalab-video';
 import type { MediaKind } from '../types/project';
 
 /** Aus der Mediendatei gelesene Angaben. Fehlende Werte sind null. */
@@ -80,7 +80,7 @@ async function loadCoordsCache(): Promise<CoordsCache> {
   return coordsMemoryCache;
 }
 
-/** Speichert GPS-Koordinaten aus dem Picker-EXIF als Fallback, falls Android die Datei-Tags entfernt hat. */
+/** Speichert GPS-Koordinaten aus dem Picker-EXIF oder Geraetestandort als Fallback. */
 export async function saveFallbackCoords(
   fileUri: string,
   lat: number,
@@ -521,6 +521,24 @@ export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<M
       Object.assign(result, stripNulls(found));
     } finally {
       handle.close();
+    }
+    if (kind === 'image' && (result.latitude === null || result.longitude === null)) {
+      const nativeGps = await probeImage(uri);
+      if (
+        nativeGps.latitude !== undefined &&
+        nativeGps.latitude !== null &&
+        nativeGps.longitude !== undefined &&
+        nativeGps.longitude !== null
+      ) {
+        result.latitude = nativeGps.latitude;
+        result.longitude = nativeGps.longitude;
+        if (result.altitudeMeters === null && nativeGps.altitudeMeters !== undefined && nativeGps.altitudeMeters !== null) {
+          result.altitudeMeters = nativeGps.altitudeMeters;
+        }
+        if (result.directionDegrees === null && nativeGps.directionDegrees !== undefined && nativeGps.directionDegrees !== null) {
+          result.directionDegrees = nativeGps.directionDegrees;
+        }
+      }
     }
     if (kind === 'video' && isVideoTrimAvailable && (result.latitude === null || result.longitude === null)) {
       try {
