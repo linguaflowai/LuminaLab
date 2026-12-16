@@ -5,8 +5,8 @@ import { PermissionsAndroid, Platform } from 'react-native';
 import { consumeSharedMedia, type SharedMediaEntry } from '../../modules/luminalab-video';
 import type { NewMediaItem } from '../types/project';
 import { safeFilename } from './filenames';
+import { readMediaMetadata, saveFallbackCoords } from './mediaMetadata';
 import { copyIntoProject } from './mediaStorage';
-import { readMediaMetadata } from './mediaMetadata';
 
 export { consumeSharedMedia };
 
@@ -28,6 +28,71 @@ function parsePickerExifDate(exif: Record<string, unknown> | null | undefined): 
   const iso = `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}`;
   const parsed = new Date(iso);
   return Number.isNaN(parsed.getTime()) ? null : parsed.getTime();
+}
+
+function parseExifCoordinate(raw: unknown, ref: unknown): number | null {
+  let value: number | null = null;
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    value = raw;
+  } else if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    const dms = trimmed.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    if (dms !== null) {
+      const d = Number(dms[1]) / Number(dms[2]);
+      const m = Number(dms[3]) / Number(dms[4]);
+      const s = Number(dms[5]) / Number(dms[6]);
+      if (Number.isFinite(d) && Number.isFinite(m) && Number.isFinite(s)) {
+        value = Math.abs(d) + Math.abs(m) / 60 + Math.abs(s) / 3600;
+        if (d < 0) {
+          value = -value;
+        }
+      }
+    } else {
+      const parsed = Number(trimmed);
+      if (Number.isFinite(parsed)) {
+        value = parsed;
+      }
+    }
+  } else if (Array.isArray(raw) && raw.length >= 3) {
+    const d = Number(raw[0]);
+    const m = Number(raw[1]);
+    const s = Number(raw[2]);
+    if (Number.isFinite(d) && Number.isFinite(m) && Number.isFinite(s)) {
+      value = Math.abs(d) + Math.abs(m) / 60 + Math.abs(s) / 3600;
+      if (d < 0) {
+        value = -value;
+      }
+    }
+  }
+  if (value === null || value === 0 || !Number.isFinite(value) || Math.abs(value) > 180) {
+    return null;
+  }
+  const refStr = typeof ref === 'string' ? ref.trim().toUpperCase() : '';
+  if (refStr === 'S' || refStr === 'W') {
+    value = -Math.abs(value);
+  }
+  return value;
+}
+
+function parsePickerExifGps(
+  exif: Record<string, unknown> | null | undefined,
+): { lat: number; lon: number; alt: number | null } | null {
+  if (!exif) {
+    return null;
+  }
+  const lat = parseExifCoordinate(exif['GPSLatitude'], exif['GPSLatitudeRef']);
+  const lon = parseExifCoordinate(exif['GPSLongitude'], exif['GPSLongitudeRef']);
+  if (lat === null || lon === null || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return null;
+  }
+  let alt: number | null = null;
+  if (typeof exif['GPSAltitude'] === 'number' && Number.isFinite(exif['GPSAltitude'])) {
+    alt = exif['GPSAltitude'];
+    if (exif['GPSAltitudeRef'] === 1 || exif['GPSAltitudeRef'] === '1') {
+      alt = -Math.abs(alt);
+    }
+  }
+  return { lat, lon, alt };
 }
 
 function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'video', takenAt: number | null): string {
@@ -54,13 +119,16 @@ function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'v
 
   return rawName;
 }
-
 async function assetToNewMediaItem(projectId: string, asset: ImagePicker.ImagePickerAsset): Promise<NewMediaItem> {
   const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
   const kind = isVideo ? 'video' : 'image';
   const exifDate = parsePickerExifDate(asset.exif);
+  const exifGps = parsePickerExifGps(asset.exif);
   const tempName = cleanDisplayName(asset.fileName, kind, exifDate);
   const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
+  if (exifGps !== null) {
+    await saveFallbackCoords(fileUri, exifGps.lat, exifGps.lon, exifGps.alt);
+  }
   const metadata = exifDate !== null ? { takenAt: exifDate } : await readMediaMetadata(fileUri, kind);
   const finalName = cleanDisplayName(asset.fileName, kind, metadata.takenAt);
   return {
@@ -74,6 +142,7 @@ async function assetToNewMediaItem(projectId: string, asset: ImagePicker.ImagePi
     takenAt: metadata.takenAt,
   };
 }
+
 /**
  * Oeffnet die System-Mediengalerie (ohne Konto und ohne Einrichtung) und kopiert die
  * gewaehlten Bilder und Videos vollstaendig und asynchron in den Medienordner des Projekts.
@@ -154,5 +223,3 @@ export async function importSharedMedia(projectId: string, entries: SharedMediaE
   }
   return items;
 }
-
-
