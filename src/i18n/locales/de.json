@@ -36,7 +36,11 @@
     "geminiKey": "Google-Gemini-API-Schlüssel",
     "geminiHint": "Nutzt automatisch schnelle Gemini-Flash-Lite-Modelle mit Ausweich-Kaskade.",
     "groqKey": "Groq-API-Schlüssel (optional)",
-    "groqHint": "Dient als automatischer Reserve-Anbieter für Vision-Analysen, falls kein Gemini-Schlüssel gesetzt ist oder ein Limit erreicht wird."
+    "groqHint": "Dient als automatischer Reserve-Anbieter für Vision-Analysen, falls kein Gemini-Schlüssel gesetzt ist oder ein Limit erreicht wird.",
+    "testConnection": "Verbindung testen",
+    "testing": "Prüfe Verbindung ...",
+    "testSuccess": "Verbindung erfolgreich ({{count}} Modelle verfügbar).",
+    "testFailed": "Verbindung fehlgeschlagen"
   },
   "language": {
     "title": "Sprache",
@@ -103,7 +107,7 @@
       "too_large": "Die Themendaten sind zu groß."
     }
   },
-  "projects": {
+    "projects": {
     "title": "Projekte",
     "newName": "Projektname",
     "create": "Projekt erstellen",
