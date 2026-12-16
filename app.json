@@ -26,6 +26,10 @@
         "backgroundColor": "#0A0A0F"
       },
       "allowBackup": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
       "intentFilters": [
         {
           "action": "SEND",
@@ -47,6 +51,7 @@
     },
     "plugins": [
       "expo-secure-store",
+      "expo-image-picker",
       [
         "expo-splash-screen",
         {
