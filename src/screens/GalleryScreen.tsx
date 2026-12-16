@@ -42,10 +42,12 @@ import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
   getGalleryPlace,
   getGalleryQuery,
+  getGallerySearch,
   getGalleryViewMode,
   getGalleryYear,
   setGalleryPlace,
   setGalleryQuery,
+  setGallerySearch,
   setGalleryViewMode,
   setGalleryYear,
   type GalleryViewMode as ViewMode,
@@ -497,8 +499,8 @@ export function GalleryScreen(): ReactElement {
   const [yearBarOpen, setYearBarOpen] = useState<boolean>(() => getGalleryYear() !== null);
   const [selectedPlace, setSelectedPlaceState] = useState<string | null>(getGalleryPlace);
   const [placeBarOpen, setPlaceBarOpen] = useState<boolean>(() => getGalleryPlace() !== null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
+  const [searchText, setSearchTextState] = useState<string>(getGallerySearch);
+  const [searchOpen, setSearchOpen] = useState<boolean>(() => getGallerySearch().length > 0);
   const [placeById, setPlaceById] = useState<Readonly<Record<string, string>>>({});
   const [items, setItems] = useState<MediaItem[]>([]);
   const [tags, setTags] = useState<TagCount[]>([]);
@@ -531,6 +533,11 @@ export function GalleryScreen(): ReactElement {
   const setSelectedPlace = useCallback((next: string | null): void => {
     setSelectedPlaceState(next);
     setGalleryPlace(next);
+  }, []);
+
+  const setSearchText = useCallback((next: string): void => {
+    setSearchTextState(next);
+    setGallerySearch(next);
   }, []);
 
   const selectionMode = selectedIds.length > 0;
@@ -1102,7 +1109,7 @@ export function GalleryScreen(): ReactElement {
             placeholder={t('gallery.searchPlaceholder')}
             accessibilityLabel={t('gallery.search')}
             returnKeyType="search"
-            autoFocus
+            autoFocus={searchText.length === 0}
             style={styles.searchInput}
           />
           <IconButton
@@ -1110,11 +1117,8 @@ export function GalleryScreen(): ReactElement {
             label={t('common.close')}
             variant="plain"
             onPress={() => {
-              if (searchText.length > 0) {
-                setSearchText('');
-              } else {
-                setSearchOpen(false);
-              }
+              setSearchText('');
+              setSearchOpen(false);
             }}
           />
         </View>
