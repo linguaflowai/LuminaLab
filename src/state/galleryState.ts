@@ -6,6 +6,7 @@ let currentQuery: GalleryQuery = { filter: 'all', tag: null };
 let currentViewMode: GalleryViewMode = 'grid';
 let currentYear: number | null = null;
 let currentPlace: string | null = null;
+let currentSearch = '';
 
 export function getGalleryQuery(): GalleryQuery {
   return currentQuery;
@@ -37,4 +38,12 @@ export function getGalleryPlace(): string | null {
 
 export function setGalleryPlace(next: string | null): void {
   currentPlace = next;
+}
+
+export function getGallerySearch(): string {
+  return currentSearch;
+}
+
+export function setGallerySearch(next: string): void {
+  currentSearch = next;
 }
