@@ -362,7 +362,7 @@ export function ViewerScreen(): ReactElement {
           })}
         </View>
       </CollapsibleSection>
-            <CollapsibleSection
+                  <CollapsibleSection
         title={t('viewer.keywords')}
         expanded={openSection === 'keywords'}
         onToggle={() => toggleSection('keywords')}
@@ -472,18 +472,18 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   section: { gap: 10 },
-  row: { flexDirection: 'row', gap: 4, alignItems: 'center' },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  touch: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  star: { fontSize: 34, lineHeight: 40 },
+  touch: { minWidth: 40, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  star: { fontSize: 32, lineHeight: 38 },
   colorDot: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     borderWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { color: CHECK_COLOR, fontWeight: '700', fontSize: 16 },
+  check: { color: CHECK_COLOR, fontWeight: '700', fontSize: 15 },
   keywordChip: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center', borderWidth: 1 },
 });
