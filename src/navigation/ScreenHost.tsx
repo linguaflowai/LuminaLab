@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { AiSettingsScreen } from '../screens/AiSettingsScreen';
 import { EditorScreen } from '../screens/EditorScreen';
 import { GalleryScreen } from '../screens/GalleryScreen';
 import { LanguageScreen } from '../screens/LanguageScreen';
@@ -16,6 +17,7 @@ const SCREENS: Readonly<Record<ScreenName, () => ReactElement>> = {
   editor: EditorScreen,
   videoTrim: VideoTrimScreen,
   settings: SettingsScreen,
+  aiSettings: AiSettingsScreen,
   themeEditor: ThemeEditorScreen,
   language: LanguageScreen,
   share: ShareScreen,
@@ -27,3 +29,4 @@ export function ScreenHost(): ReactElement {
   // key: gleiche Bildschirmart mit anderen Parametern wird neu aufgebaut
   return <Screen key={`${current}:${JSON.stringify(params)}`} />;
 }
+
