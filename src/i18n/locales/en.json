@@ -106,7 +106,8 @@
       "invalid_font_scale": "The text size must be between 0.8 and 1.4.",
       "too_large": "The theme data is too large."
     }
-  },  "projects": {
+  },
+    "projects": {
     "title": "Projects",
     "newName": "Project name",
     "create": "Create project",
@@ -229,6 +230,8 @@
   },
   "gallery": {
     "settings": "Settings",
+    "search": "Search",
+    "searchPlaceholder": "Search by keyword, description, place ...",
     "filterLabel": "Filter",
     "filters": {
       "all": "All",
@@ -404,5 +407,3 @@
     "exportFailed": "The video could not be trimmed."
   }
 }
-
-  
