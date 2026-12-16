@@ -24,6 +24,7 @@ declare class LuminaLabVideoNative extends NativeModule {
   trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
   consumeSharedMedia(): SharedMediaEntry[];
   authenticateDevice(title: string, subtitle: string): Promise<boolean>;
+  reverseGeocode(latitude: number, longitude: number): Promise<string | null>;
 }
 
 function loadNativeModule(): LuminaLabVideoNative | null {
@@ -88,3 +89,16 @@ export async function authenticateDevice(title: string, subtitle: string): Promi
     return false;
   }
 }
+
+/** Wandelt GPS-Koordinaten ueber den Android-Geocoder in einen Ortsnamen um (z. B. Stadt). */
+export async function reverseGeocode(latitude: number, longitude: number): Promise<string | null> {
+  if (nativeModule === null) {
+    return null;
+  }
+  try {
+    return await nativeModule.reverseGeocode(latitude, longitude);
+  } catch {
+    return null;
+  }
+}
+
