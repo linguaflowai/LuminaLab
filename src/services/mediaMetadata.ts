@@ -334,7 +334,7 @@ function readTiff(dv: DataView, tiffStart: number, result: Partial<MediaMetadata
 function extractIso6709(bytes: Uint8Array, result: Partial<MediaMetadata>): void {
   let text = '';
   for (let i = 0; i < bytes.length; i += 1) {
-    const code = bytes[i];
+    const code = bytes[i] ?? 0;
     text += code >= 32 && code <= 126 ? String.fromCharCode(code) : ' ';
   }
   const match = /([+-]\d{1,2}\.\d{3,})([+-]\d{1,3}\.\d{3,})([+-]\d+(?:\.\d+)?)?\//.exec(text);
@@ -424,7 +424,6 @@ async function readMp4(handle: ReadHandle, size: number): Promise<Partial<MediaM
   }
   return {};
 }
-
 export async function readMediaMetadata(uri: string, kind: MediaKind): Promise<MediaMetadata> {
   const result: MediaMetadata = { ...EMPTY_METADATA };
   try {
