@@ -28,7 +28,13 @@ import { COLOR_TAG_HEX } from '../config/colorTags';
 import { addMediaItems, deleteMediaItem, listTags, queryMedia } from '../db/projectsRepository';
 import { buildRows, type GalleryRow } from '../gallery/sections';
 import { useNavigation } from '../navigation/NavigationContext';
-import { consumeSharedMedia, importSharedMedia, pickFromGallery } from '../services/devicePicker';
+import {
+  CAMERA_PERMISSION_DENIED,
+  captureWithCamera,
+  consumeSharedMedia,
+  importSharedMedia,
+  pickFromGallery,
+} from '../services/devicePicker';
 import { resolvePlacesForItems } from '../services/locationIndex';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
@@ -131,6 +137,7 @@ function Chip({ label, selected, onPress, dotColor, icon }: ChipProps): ReactEle
     </Pressable>
   );
 }
+
 interface MediaTileProps {
   item: MediaItem;
   size: number;
@@ -226,7 +233,6 @@ const MediaTile = memo(function MediaTile({
     </Pressable>
   );
 });
-
 interface MediaDetailItemProps {
   item: MediaItem;
   language: string;
@@ -478,6 +484,7 @@ type ShareModalState =
   | { status: 'done'; count: number }
   | { status: 'error' }
   | null;
+
 export function GalleryScreen(): ReactElement {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -638,7 +645,7 @@ export function GalleryScreen(): ReactElement {
       active = false;
     };
   }, [refresh]);
-    const toggleSelect = useCallback((id: string): void => {
+  const toggleSelect = useCallback((id: string): void => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
   }, []);
 
@@ -701,6 +708,30 @@ export function GalleryScreen(): ReactElement {
       }
     } catch {
       setNotice(t('gallery.deviceFailed'));
+    } finally {
+      setDeviceBusy(false);
+    }
+  };
+
+  const handleCameraCapture = async (): Promise<void> => {
+    if (deviceBusy) {
+      return;
+    }
+    setDeviceBusy(true);
+    setNotice(null);
+    try {
+      const captured = await captureWithCamera(LIBRARY_ID);
+      if (captured.length > 0) {
+        await addMediaItems(LIBRARY_ID, captured);
+        setNotice(t('gallery.deviceAdded', { count: captured.length }));
+        refresh();
+      }
+    } catch (error) {
+      if (error instanceof Error && error.message === CAMERA_PERMISSION_DENIED) {
+        setNotice(t('gallery.cameraPermissionDenied'));
+      } else {
+        setNotice(t('gallery.cameraFailed'));
+      }
     } finally {
       setDeviceBusy(false);
     }
@@ -779,7 +810,6 @@ export function GalleryScreen(): ReactElement {
     () => buildRows(visibleItems, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
     [visibleItems, activeColumns, todayLabel, yesterdayLabel, language],
   );
-
   const renderRow = useCallback(
     ({ item: row }: ListRenderItemInfo<GalleryRow>): ReactElement => {
       if (row.kind === 'header') {
@@ -894,7 +924,8 @@ export function GalleryScreen(): ReactElement {
       return next;
     });
   };
-    return (
+
+  return (
     <ScreenContainer scroll={false}>
       <Modal
         visible={shareModal !== null}
@@ -993,6 +1024,13 @@ export function GalleryScreen(): ReactElement {
               disabled={deviceBusy}
             />
             <IconButton
+              icon="camera-outline"
+              label={t('gallery.captureWithCamera')}
+              variant="primary"
+              onPress={() => void handleCameraCapture()}
+              disabled={deviceBusy}
+            />
+            <IconButton
               icon={query.filter === 'hidden' ? 'eye-outline' : 'eye-off-outline'}
               label={t('gallery.filters.hidden')}
               variant={query.filter === 'hidden' ? 'primary' : 'plain'}
@@ -1010,8 +1048,7 @@ export function GalleryScreen(): ReactElement {
           </View>
         </View>
       )}
-
-      {deviceBusy || deleteBusy ? (
+            {deviceBusy || deleteBusy ? (
         <View style={styles.busyRow}>
           <ActivityIndicator color={theme.colors.accent} />
           <AppText variant="caption">{t('gallery.importing')}</AppText>
@@ -1041,7 +1078,7 @@ export function GalleryScreen(): ReactElement {
         ))}
         {availableYears.length > 0 ? (
           <Chip
-            label={selectedYear !== null ? String(selectedYear) : t('viewer.takenAt')}
+            label={selectedYear !== null ? String(selectedYear) : t('info.year')}
             icon="calendar-outline"
             selected={yearBarOpen || selectedYear !== null}
             onPress={handleToggleYearBar}
@@ -1049,7 +1086,7 @@ export function GalleryScreen(): ReactElement {
         ) : null}
         {availablePlaces.length > 0 ? (
           <Chip
-            label={selectedPlace !== null ? selectedPlace : 'GPS'}
+            label={selectedPlace !== null ? selectedPlace : t('info.location')}
             icon="location-outline"
             selected={placeBarOpen || selectedPlace !== null}
             onPress={handleTogglePlaceBar}
@@ -1135,6 +1172,7 @@ export function GalleryScreen(): ReactElement {
     </ScreenContainer>
   );
 }
+
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   modalBackdrop: {
@@ -1321,3 +1359,8 @@ const styles = StyleSheet.create({
   loader: { marginTop: 32 },
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
+
+
+  
+  
+
