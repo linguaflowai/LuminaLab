@@ -36,7 +36,11 @@
     "geminiKey": "Ufunguo wa API wa Google Gemini",
     "geminiHint": "Inatumia miundo ya haraka ya Gemini Flash Lite kiotomatiki ikiwa na mfumo wa mbadala.",
     "groqKey": "Ufunguo wa API wa Groq (hiari)",
-    "groqHint": "Hufanya kazi kama mtoa huduma mbadala wa kiotomatiki kwa uchambuzi wa picha, ikiwa hakuna ufunguo wa Gemini uliowekwa au kikomo kimefikiwa."
+    "groqHint": "Hufanya kazi kama mtoa huduma mbadala wa kiotomatiki kwa uchambuzi wa picha, ikiwa hakuna ufunguo wa Gemini uliowekwa au kikomo kimefikiwa.",
+    "testConnection": "Jaribu muunganisho",
+    "testing": "Inajaribu muunganisho...",
+    "testSuccess": "Muunganisho umefaulu (miundo {{count}} inapatikana).",
+    "testFailed": "Muunganisho umeshindwa"
   },
   "language": {
     "title": "Lugha",

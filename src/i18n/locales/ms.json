@@ -36,7 +36,11 @@
     "geminiKey": "Kunci API Google Gemini",
     "geminiHint": "Menggunakan model Gemini Flash Lite yang pantas secara automatik dengan mekanisme sandaran.",
     "groqKey": "Kunci API Groq (pilihan)",
-    "groqHint": "Berfungsi sebagai pembekal sandaran automatik untuk analisis visual jika kunci Gemini tidak ditetapkan atau had penggunaan telah dicapai."
+    "groqHint": "Berfungsi sebagai pembekal sandaran automatik untuk analisis visual jika kunci Gemini tidak ditetapkan atau had penggunaan telah dicapai.",
+    "testConnection": "Uji sambungan",
+    "testing": "Sedang menguji sambungan...",
+    "testSuccess": "Sambungan berjaya ({{count}} model tersedia).",
+    "testFailed": "Sambungan gagal"
   },
   "language": {
     "title": "Bahasa",

@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini APIキー",
     "geminiHint": "高速なGemini-Flash-Liteモデルとフォールバック機能を自動的に使用します。",
     "groqKey": "Groq APIキー（任意）",
-    "groqHint": "Geminiキーが設定されていない場合や制限に達した場合の、画像解析用バックアッププロバイダーとして機能します。"
+    "groqHint": "Geminiキーが設定されていない場合や制限に達した場合の、画像解析用バックアッププロバイダーとして機能します。",
+    "testConnection": "接続テスト",
+    "testing": "接続を確認中...",
+    "testSuccess": "接続に成功しました（{{count}}個のモデルが利用可能）",
+    "testFailed": "接続に失敗しました"
   },
   "language": {
     "title": "言語",

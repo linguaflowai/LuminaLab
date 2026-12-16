@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API kaliti",
     "geminiHint": "Avtomatik ravishda tezkor Gemini-Flash-Lite modellaridan va zaxira kaskadidan foydalanadi.",
     "groqKey": "Groq API kaliti (ixtiyoriy)",
-    "groqHint": "Agar Gemini kaliti kiritilmagan bo‘lsa yoki limitga yetib borilsa, vizual tahlil uchun avtomatik zaxira provayderi sifatida xizmat qiladi."
+    "groqHint": "Agar Gemini kaliti kiritilmagan bo‘lsa yoki limitga yetib borilsa, vizual tahlil uchun avtomatik zaxira provayderi sifatida xizmat qiladi.",
+    "testConnection": "Ulanishni tekshirish",
+    "testing": "Ulanish tekshirilmoqda...",
+    "testSuccess": "Ulanish muvaffaqiyatli ({{count}} ta model mavjud).",
+    "testFailed": "Ulanish muvaffaqiyatsiz"
   },
   "language": {
     "title": "Til",

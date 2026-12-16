@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API 키",
     "geminiHint": "빠른 Gemini Flash Lite 모델과 대체 모델을 자동으로 사용합니다.",
     "groqKey": "Groq API 키 (선택 사항)",
-    "groqHint": "Gemini 키가 없거나 사용량 제한에 도달했을 때 이미지 분석을 위한 예비 공급자로 사용됩니다."
+    "groqHint": "Gemini 키가 없거나 사용량 제한에 도달했을 때 이미지 분석을 위한 예비 공급자로 사용됩니다.",
+    "testConnection": "연결 테스트",
+    "testing": "연결 확인 중...",
+    "testSuccess": "연결 성공 (사용 가능한 모델 {{count}}개).",
+    "testFailed": "연결 실패"
   },
   "language": {
     "title": "언어",

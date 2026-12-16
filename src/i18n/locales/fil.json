@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API key",
     "geminiHint": "Awtomatikong gumagamit ng mabilis na Gemini Flash Lite models na may fallback cascade.",
     "groqKey": "Groq API key (opsyonal)",
-    "groqHint": "Nagsisilbing awtomatikong reserbang provider para sa vision analysis kung walang nakatakdang Gemini key o kung naabot na ang limitasyon."
+    "groqHint": "Nagsisilbing awtomatikong reserbang provider para sa vision analysis kung walang nakatakdang Gemini key o kung naabot na ang limitasyon.",
+    "testConnection": "Subukan ang koneksyon",
+    "testing": "Sinusuri ang koneksyon...",
+    "testSuccess": "Matagumpay ang koneksyon ({{count}} model ang available).",
+    "testFailed": "Nabigo ang koneksyon"
   },
   "language": {
     "title": "Wika",

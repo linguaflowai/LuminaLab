@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API 密钥",
     "geminiHint": "自动使用带有故障转移机制的快速 Gemini-Flash-Lite 模型。",
     "groqKey": "Groq API 密钥（可选）",
-    "groqHint": "若未设置 Gemini 密钥或达到使用限额，将自动作为视觉分析的备用服务商。"
+    "groqHint": "若未设置 Gemini 密钥或达到使用限额，将自动作为视觉分析的备用服务商。",
+    "testConnection": "测试连接",
+    "testing": "正在测试连接...",
+    "testSuccess": "连接成功（{{count}} 个模型可用）。",
+    "testFailed": "连接失败"
   },
   "language": {
     "title": "语言",

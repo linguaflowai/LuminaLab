@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-sleutel",
     "geminiHint": "Gebruik outomaties vinnige Gemini Flash Lite-modelle met 'n rugsteunkaskade.",
     "groqKey": "Groq API-sleutel (opsioneel)",
-    "groqHint": "Dien as 'n outomatiese rugsteunverskaffer vir visuele ontledings indien geen Gemini-sleutel ingestel is nie of 'n limiet bereik word."
+    "groqHint": "Dien as 'n outomatiese rugsteunverskaffer vir visuele ontledings indien geen Gemini-sleutel ingestel is nie of 'n limiet bereik word.",
+    "testConnection": "Toets verbinding",
+    "testing": "Besig om verbinding te toets ...",
+    "testSuccess": "Verbinding suksesvol ({{count}} modelle beskikbaar).",
+    "testFailed": "Verbinding het misluk"
   },
   "language": {
     "title": "Taal",

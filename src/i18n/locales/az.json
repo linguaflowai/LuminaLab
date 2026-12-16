@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API açarı",
     "geminiHint": "Ehtiyat kaskadı ilə sürətli Gemini-Flash-Lite modellərindən avtomatik istifadə edir.",
     "groqKey": "Groq API açarı (isteğe bağlı)",
-    "groqHint": "Gemini açarı təyin edilmədikdə və ya limitə çatıldıqda vizual təhlillər üçün avtomatik ehtiyat təminatçısı kimi xidmət edir."
+    "groqHint": "Gemini açarı təyin edilmədikdə və ya limitə çatıldıqda vizual təhlillər üçün avtomatik ehtiyat təminatçısı kimi xidmət edir.",
+    "testConnection": "Bağlantını yoxla",
+    "testing": "Bağlantı yoxlanılır...",
+    "testSuccess": "Bağlantı uğurludur ({{count}} model mövcuddur).",
+    "testFailed": "Bağlantı uğursuz oldu"
   },
   "language": {
     "title": "Dil",

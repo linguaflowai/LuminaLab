@@ -36,7 +36,11 @@
     "geminiKey": "የGoogle Gemini ኤፒአይ ቁልፍ",
     "geminiHint": "በራስ-ሰር ፈጣን የGemini-Flash-Lite ሞዴሎችን እና ተለዋጭ አማራጮችን ይጠቀማል።",
     "groqKey": "የGroq ኤፒአይ ቁልፍ (አማራጭ)",
-    "groqHint": "የGemini ቁልፍ ካልተገኘ ወይም ገደቡ ላይ ከደረሰ ለምስል ትንተና እንደ ተጠባባቂ አገልግሎት ያገለግላል።"
+    "groqHint": "የGemini ቁልፍ ካልተገኘ ወይም ገደቡ ላይ ከደረሰ ለምስል ትንተና እንደ ተጠባባቂ አገልግሎት ያገለግላል።",
+    "testConnection": "ግንኙነት ይሞክሩ",
+    "testing": "ግንኙነት በመፈተሽ ላይ...",
+    "testSuccess": "ግንኙነቱ ተሳክቷል ({{count}} ሞዴሎች ይገኛሉ)።",
+    "testFailed": "ግንኙነቱ አልተሳካም"
   },
   "language": {
     "title": "ቋንቋ",

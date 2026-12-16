@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API 金鑰",
     "geminiHint": "自動使用具備備援機制的快速 Gemini Flash Lite 模型。",
     "groqKey": "Groq API 金鑰（選填）",
-    "groqHint": "若未設定 Gemini 金鑰或達到使用限制時，可作為影像分析的自動備援服務。"
+    "groqHint": "若未設定 Gemini 金鑰或達到使用限制時，可作為影像分析的自動備援服務。",
+    "testConnection": "測試連線",
+    "testing": "正在測試連線...",
+    "testSuccess": "連線成功（共有 {{count}} 個模型可用）。",
+    "testFailed": "連線失敗"
   },
   "language": {
     "title": "語言",

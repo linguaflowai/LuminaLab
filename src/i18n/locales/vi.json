@@ -36,7 +36,11 @@
     "geminiKey": "Khóa API Google Gemini",
     "geminiHint": "Tự động sử dụng các mô hình Gemini Flash Lite tốc độ cao với cơ chế dự phòng.",
     "groqKey": "Khóa API Groq (tùy chọn)",
-    "groqHint": "Đóng vai trò là nhà cung cấp dự phòng tự động cho việc phân tích hình ảnh nếu không có khóa Gemini hoặc khi đạt giới hạn sử dụng."
+    "groqHint": "Đóng vai trò là nhà cung cấp dự phòng tự động cho việc phân tích hình ảnh nếu không có khóa Gemini hoặc khi đạt giới hạn sử dụng.",
+    "testConnection": "Kiểm tra kết nối",
+    "testing": "Đang kiểm tra kết nối...",
+    "testSuccess": "Kết nối thành công (có sẵn {{count}} mô hình).",
+    "testFailed": "Kết nối thất bại"
   },
   "language": {
     "title": "Ngôn ngữ",
