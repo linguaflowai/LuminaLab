@@ -1,16 +1,24 @@
 package expo.modules.luminalabvideo
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.location.Geocoder
+import android.location.Location
+import android.location.LocationManager
+import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.MediaStore
 import android.provider.OpenableColumns
+import androidx.core.content.ContextCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.transformer.Composition
@@ -60,6 +68,14 @@ class LuminaLabVideoModule : Module() {
       probe(uri)
     }
 
+    AsyncFunction("probeImage") { uri: String ->
+      probeImageGps(uri)
+    }
+
+    AsyncFunction("getCurrentLocation") {
+      readLastKnownLocation()
+    }
+
     AsyncFunction("reverseGeocode") { latitude: Double, longitude: Double ->
       lookupPlaceName(latitude, longitude)
     }
@@ -79,6 +95,83 @@ class LuminaLabVideoModule : Module() {
       }
     }
   }
+    private fun probeImageGps(uriString: String): Map<String, Double?> {
+    val context = appContext.reactContext ?: return emptyMap()
+    val rawUri = Uri.parse(uriString)
+    val candidates = mutableListOf<Uri>()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && rawUri.scheme == "content") {
+      try {
+        candidates.add(MediaStore.setRequireOriginal(rawUri))
+      } catch (_: Exception) {
+      }
+    }
+    candidates.add(rawUri)
+
+    for (candidate in candidates) {
+      try {
+        val exif = if (candidate.scheme == "file" || candidate.scheme.isNullOrEmpty()) {
+          val path = candidate.path ?: uriString
+          ExifInterface(path)
+        } else {
+          val stream = context.contentResolver.openInputStream(candidate) ?: continue
+          stream.use { ExifInterface(it) }
+        }
+        val latLong = FloatArray(2)
+        @Suppress("DEPRECATION")
+        if (exif.getLatLong(latLong)) {
+          val lat = latLong[0].toDouble()
+          val lon = latLong[1].toDouble()
+          if (lat != 0.0 || lon != 0.0) {
+            val altRaw = exif.getAltitude(Double.NaN)
+            val alt = if (altRaw.isNaN()) null else altRaw
+            val dir = exif.getAttributeDouble(ExifInterface.TAG_GPS_IMG_DIRECTION, Double.NaN)
+            val direction = if (dir.isNaN() || dir < 0.0 || dir > 360.0) null else dir
+            return mapOf(
+              "latitude" to lat,
+              "longitude" to lon,
+              "altitudeMeters" to alt,
+              "directionDegrees" to direction,
+            )
+          }
+        }
+      } catch (_: Exception) {
+      }
+    }
+    return emptyMap()
+  }
+
+  @SuppressLint("MissingPermission")
+  private fun readLastKnownLocation(): Map<String, Double?>? {
+    val context = appContext.reactContext ?: return null
+    val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    if (!fine && !coarse) {
+      return null
+    }
+    return try {
+      val manager = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
+      val providers = manager.getProviders(true)
+      var best: Location? = null
+      for (provider in providers) {
+        val loc = try {
+          manager.getLastKnownLocation(provider)
+        } catch (_: Exception) {
+          null
+        } ?: continue
+        if (best == null || loc.accuracy < best.accuracy) {
+          best = loc
+        }
+      }
+      val chosen = best ?: return null
+      mapOf(
+        "latitude" to chosen.latitude,
+        "longitude" to chosen.longitude,
+        "altitudeMeters" to if (chosen.hasAltitude()) chosen.altitude else null,
+      )
+    } catch (_: Exception) {
+      null
+    }
+  }
 
   private fun lookupPlaceName(latitude: Double, longitude: Double): String? {
     val context = appContext.reactContext ?: return null
@@ -95,8 +188,7 @@ class LuminaLabVideoModule : Module() {
       null
     }
   }
-
-  private fun authenticate(title: String, subtitle: String, promise: Promise) {
+    private fun authenticate(title: String, subtitle: String, promise: Promise) {
     val activity = appContext.currentActivity
     if (activity == null) {
       promise.resolve(false)
@@ -193,12 +285,11 @@ class LuminaLabVideoModule : Module() {
     return results
   }
 
-    private fun toPath(value: String): String {
+  private fun toPath(value: String): String {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
   }
-
-  private fun probe(uriString: String): Map<String, Double?> {
+    private fun probe(uriString: String): Map<String, Double?> {
     val context = appContext.reactContext
       ?: throw CodedException("ERR_CONTEXT", "Kein Android-Kontext verfuegbar.", null)
     val retriever = MediaMetadataRetriever()
@@ -309,5 +400,3 @@ class LuminaLabVideoModule : Module() {
     }
   }
 }
-
-
