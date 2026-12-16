@@ -2,7 +2,13 @@ import * as Crypto from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
 import { PermissionsAndroid, Platform } from 'react-native';
 
-import { consumeSharedMedia, type SharedMediaEntry } from '../../modules/luminalab-video';
+import {
+  consumeSharedMedia,
+  getCurrentLocation,
+  probeImage,
+  type DeviceLocation,
+  type SharedMediaEntry,
+} from '../../modules/luminalab-video';
 import type { NewMediaItem } from '../types/project';
 import { safeFilename } from './filenames';
 import { readMediaMetadata, saveFallbackCoords } from './mediaMetadata';
@@ -119,15 +125,55 @@ function cleanDisplayName(rawName: string | null | undefined, kind: 'image' | 'v
 
   return rawName;
 }
-async function assetToNewMediaItem(projectId: string, asset: ImagePicker.ImagePickerAsset): Promise<NewMediaItem> {
+
+async function requestMediaLocationPermission(): Promise<void> {
+  if (Platform.OS !== 'android') {
+    return;
+  }
+  const perm = PermissionsAndroid.PERMISSIONS.ACCESS_MEDIA_LOCATION;
+  if (perm !== undefined) {
+    try {
+      await PermissionsAndroid.request(perm);
+    } catch {
+      // Optional
+    }
+  }
+}
+async function assetToNewMediaItem(
+  projectId: string,
+  asset: ImagePicker.ImagePickerAsset,
+  fallbackLocation: DeviceLocation | null = null,
+): Promise<NewMediaItem> {
   const isVideo = asset.type === 'video' || (asset.mimeType ?? '').startsWith('video/');
   const kind = isVideo ? 'video' : 'image';
   const exifDate = parsePickerExifDate(asset.exif);
-  const exifGps = parsePickerExifGps(asset.exif);
+  let coords = parsePickerExifGps(asset.exif);
+  if (coords === null && kind === 'image') {
+    const nativeGps = await probeImage(asset.uri);
+    if (
+      nativeGps.latitude !== undefined &&
+      nativeGps.latitude !== null &&
+      nativeGps.longitude !== undefined &&
+      nativeGps.longitude !== null
+    ) {
+      coords = {
+        lat: nativeGps.latitude,
+        lon: nativeGps.longitude,
+        alt: nativeGps.altitudeMeters ?? null,
+      };
+    }
+  }
+  if (coords === null && fallbackLocation !== null) {
+    coords = {
+      lat: fallbackLocation.latitude,
+      lon: fallbackLocation.longitude,
+      alt: fallbackLocation.altitudeMeters ?? null,
+    };
+  }
   const tempName = cleanDisplayName(asset.fileName, kind, exifDate);
   const fileUri = await copyIntoProject(asset.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
-  if (exifGps !== null) {
-    await saveFallbackCoords(fileUri, exifGps.lat, exifGps.lon, exifGps.alt);
+  if (coords !== null) {
+    await saveFallbackCoords(fileUri, coords.lat, coords.lon, coords.alt);
   }
   const metadata = exifDate !== null ? { takenAt: exifDate } : await readMediaMetadata(fileUri, kind);
   const finalName = cleanDisplayName(asset.fileName, kind, metadata.takenAt);
@@ -148,6 +194,7 @@ async function assetToNewMediaItem(projectId: string, asset: ImagePicker.ImagePi
  * gewaehlten Bilder und Videos vollstaendig und asynchron in den Medienordner des Projekts.
  */
 export async function pickFromGallery(projectId: string): Promise<NewMediaItem[]> {
+  await requestMediaLocationPermission();
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images', 'videos'],
     allowsMultipleSelection: true,
@@ -181,6 +228,13 @@ export async function captureWithCamera(projectId: string, mode: CameraCaptureMo
       throw new Error(CAMERA_PERMISSION_DENIED);
     }
   }
+  if (Platform.OS === 'android' && PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION !== undefined) {
+    try {
+      await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
+    } catch {
+      // Standort ist optional
+    }
+  }
   const result = await ImagePicker.launchCameraAsync({
     mediaTypes: mode === 'video' ? ['videos'] : ['images'],
     exif: true,
@@ -190,9 +244,10 @@ export async function captureWithCamera(projectId: string, mode: CameraCaptureMo
   if (result.canceled || result.assets.length === 0) {
     return [];
   }
+  const deviceLoc = await getCurrentLocation();
   const items: NewMediaItem[] = [];
   for (const asset of result.assets) {
-    items.push(await assetToNewMediaItem(projectId, asset));
+    items.push(await assetToNewMediaItem(projectId, asset, deviceLoc));
   }
   return items;
 }
@@ -202,12 +257,22 @@ export async function importSharedMedia(projectId: string, entries: SharedMediaE
   if (entries.length === 0) {
     return [];
   }
+  await requestMediaLocationPermission();
   const items: NewMediaItem[] = [];
   for (const entry of entries) {
     const isVideo = entry.mimeType.startsWith('video/') || /\.(mp4|mov|mkv|avi|webm)$/i.test(entry.filename);
     const kind = isVideo ? 'video' : 'image';
+    const nativeGps = kind === 'image' ? await probeImage(entry.uri) : {};
     const tempName = cleanDisplayName(entry.filename, kind, null);
     const fileUri = await copyIntoProject(entry.uri, projectId, safeFilename(Crypto.randomUUID(), tempName));
+    if (
+      nativeGps.latitude !== undefined &&
+      nativeGps.latitude !== null &&
+      nativeGps.longitude !== undefined &&
+      nativeGps.longitude !== null
+    ) {
+      await saveFallbackCoords(fileUri, nativeGps.latitude, nativeGps.longitude, nativeGps.altitudeMeters ?? null);
+    }
     const metadata = await readMediaMetadata(fileUri, kind);
     const finalName = cleanDisplayName(entry.filename, kind, metadata.takenAt);
     items.push({
