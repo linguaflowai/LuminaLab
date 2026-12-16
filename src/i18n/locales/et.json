@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-võti",
     "geminiHint": "Kasutab automaatselt kiireid Gemini Flash Lite mudeleid koos varuahelaga.",
     "groqKey": "Groq API-võti (valikuline)",
-    "groqHint": "Toimib visuaalse analüüsi automaatse varuteenusena, kui Gemini võti on määramata või limiit on täis."
+    "groqHint": "Toimib visuaalse analüüsi automaatse varuteenusena, kui Gemini võti on määramata või limiit on täis.",
+    "testConnection": "Testi ühendust",
+    "testing": "Kontrollin ühendust...",
+    "testSuccess": "Ühendus õnnestus (saadaval {{count}} mudelit).",
+    "testFailed": "Ühendus ebaõnnestus"
   },
   "language": {
     "title": "Keel",

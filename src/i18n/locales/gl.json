@@ -36,7 +36,11 @@
     "geminiKey": "Chave da API de Google Gemini",
     "geminiHint": "Usa automaticamente modelos rápidos Gemini-Flash-Lite con cascada de reserva.",
     "groqKey": "Chave da API de Groq (opcional)",
-    "groqHint": "Serve como provedor de reserva automático para análises de visión se non se configurou ningunha chave de Gemini ou se se alcanza un límite."
+    "groqHint": "Serve como provedor de reserva automático para análises de visión se non se configurou ningunha chave de Gemini ou se se alcanza un límite.",
+    "testConnection": "Probar conexión",
+    "testing": "Comprobando a conexión...",
+    "testSuccess": "Conexión establecida con éxito ({{count}} modelos dispoñibles).",
+    "testFailed": "Produciuse un erro na conexión"
   },
   "language": {
     "title": "Idioma",

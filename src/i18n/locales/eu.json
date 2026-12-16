@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API gakoa",
     "geminiHint": "Automatikoki Gemini Flash Lite eredu azkarrak erabiltzen ditu, babeskopia-kaskada batekin.",
     "groqKey": "Groq API gakoa (aukerakoa)",
-    "groqHint": "Ikusmen-analisietarako ordezko hornitzaile gisa balio du, Gemini gakorik ezarrita ez dagoenean edo muga batera iristen denean."
+    "groqHint": "Ikusmen-analisietarako ordezko hornitzaile gisa balio du, Gemini gakorik ezarrita ez dagoenean edo muga batera iristen denean.",
+    "testConnection": "Probatu konexioa",
+    "testing": "Konexioa egiaztatzen...",
+    "testSuccess": "Konexioa arrakastatsua ({{count}} eredu erabilgarri).",
+    "testFailed": "Konexioak huts egin du"
   },
   "language": {
     "title": "Hizkuntza",

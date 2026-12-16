@@ -36,7 +36,11 @@
     "geminiKey": "מפתח API של Google Gemini",
     "geminiHint": "משתמש אוטומטית בדגמי Gemini Flash Lite מהירים עם מנגנון גיבוי מדורג.",
     "groqKey": "מפתח API של Groq (אופציונלי)",
-    "groqHint": "משמש כספק גיבוי אוטומטי לניתוח חזותי, אם לא הוגדר מפתח Gemini או אם חרגת ממכסת השימוש."
+    "groqHint": "משמש כספק גיבוי אוטומטי לניתוח חזותי, אם לא הוגדר מפתח Gemini או אם חרגת ממכסת השימוש.",
+    "testConnection": "בדיקת חיבור",
+    "testing": "בודק חיבור...",
+    "testSuccess": "החיבור הצליח ({{count}} מודלים זמינים).",
+    "testFailed": "החיבור נכשל"
   },
   "language": {
     "title": "שפה",

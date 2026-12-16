@@ -36,7 +36,11 @@
     "geminiKey": "Çelësi API i Google Gemini",
     "geminiHint": "Përdor automatikisht modelet e shpejta Gemini-Flash-Lite me kaskadë rezervë.",
     "groqKey": "Çelësi API i Groq (opsional)",
-    "groqHint": "Shërben si ofrues rezervë automatik për analizat vizuale, nëse nuk është vendosur asnjë çelës Gemini ose nëse është arritur kufiri i përdorimit."
+    "groqHint": "Shërben si ofrues rezervë automatik për analizat vizuale, nëse nuk është vendosur asnjë çelës Gemini ose nëse është arritur kufiri i përdorimit.",
+    "testConnection": "Testo lidhjen",
+    "testing": "Duke testuar lidhjen...",
+    "testSuccess": "Lidhja u krye me sukses ({{count}} modele në dispozicion).",
+    "testFailed": "Lidhja dështoi"
   },
   "language": {
     "title": "Gjuha",

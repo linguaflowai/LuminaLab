@@ -36,7 +36,11 @@
     "geminiKey": "Clau d'API de Google Gemini",
     "geminiHint": "Utilitza automàticament models ràpids Gemini-Flash-Lite amb cascada de reserva.",
     "groqKey": "Clau d'API de Groq (opcional)",
-    "groqHint": "Serveix com a proveïdor de reserva automàtic per a anàlisis de visió si no s'ha definit cap clau de Gemini o s'ha assolit un límit."
+    "groqHint": "Serveix com a proveïdor de reserva automàtic per a anàlisis de visió si no s'ha definit cap clau de Gemini o s'ha assolit un límit.",
+    "testConnection": "Prova la connexió",
+    "testing": "Comprovant la connexió...",
+    "testSuccess": "Connexió establerta correctament ({{count}} models disponibles).",
+    "testFailed": "Connexió fallida"
   },
   "language": {
     "title": "Idioma",

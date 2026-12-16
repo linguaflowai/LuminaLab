@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API-lykill",
     "geminiHint": "Notar sjálfkrafa hraðvirk Gemini Flash Lite líkön með varaleiðum.",
     "groqKey": "Groq API-lykill (valfrjálst)",
-    "groqHint": "Virkar sem sjálfvirk varaleið fyrir myndgreiningu ef enginn Gemini-lykill er skráður eða ef hámarki er náð."
+    "groqHint": "Virkar sem sjálfvirk varaleið fyrir myndgreiningu ef enginn Gemini-lykill er skráður eða ef hámarki er náð.",
+    "testConnection": "Prófa tengingu",
+    "testing": "Athuga tengingu...",
+    "testSuccess": "Tenging tókst ({{count}} líkön tiltæk).",
+    "testFailed": "Tenging mistókst"
   },
   "language": {
     "title": "Tungumál",

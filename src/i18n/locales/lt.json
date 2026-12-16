@@ -36,7 +36,11 @@
     "geminiKey": "„Google Gemini“ API raktas",
     "geminiHint": "Automatiškai naudoja sparčius „Gemini Flash Lite“ modelius su atsargine kaskada.",
     "groqKey": "„Groq“ API raktas (pasirinktinai)",
-    "groqHint": "Naudojamas kaip automatinis atsarginis tiekėjas vaizdų analizei, jei nenustatytas „Gemini“ raktas arba pasiektas limitas."
+    "groqHint": "Naudojamas kaip automatinis atsarginis tiekėjas vaizdų analizei, jei nenustatytas „Gemini“ raktas arba pasiektas limitas.",
+    "testConnection": "Tikrinti ryšį",
+    "testing": "Tikrinamas ryšys...",
+    "testSuccess": "Ryšys sėkmingas (pasiekiami {{count}} modeliai).",
+    "testFailed": "Ryšys nepavyko"
   },
   "language": {
     "title": "Kalba",

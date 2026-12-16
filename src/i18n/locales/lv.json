@@ -36,7 +36,11 @@
     "geminiKey": "Google Gemini API atslēga",
     "geminiHint": "Automātiski izmanto ātrus Gemini-Flash-Lite modeļus ar rezerves kaskādi.",
     "groqKey": "Groq API atslēga (neobligāti)",
-    "groqHint": "Kalpo kā automātisks rezerves pakalpojumu sniedzējs attēlu analīzei, ja nav iestatīta Gemini atslēga vai ir sasniegts limits."
+    "groqHint": "Kalpo kā automātisks rezerves pakalpojumu sniedzējs attēlu analīzei, ja nav iestatīta Gemini atslēga vai ir sasniegts limits.",
+    "testConnection": "Pārbaudīt savienojumu",
+    "testing": "Pārbauda savienojumu...",
+    "testSuccess": "Savienojums veiksmīgs (pieejami {{count}} modeļi).",
+    "testFailed": "Savienojums neizdevās"
   },
   "language": {
     "title": "Valoda",
