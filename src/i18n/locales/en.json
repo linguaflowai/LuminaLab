@@ -147,7 +147,7 @@
     "galleryFailed": "The media could not be added.",
     "googleSetupOptional": "Set up Google Photos (optional)"
   },
-  "google": {
+    "google": {
     "title": "Google connection",
     "intro": "LuminaLab uses your own Google OAuth client. Nothing is sent to a LuminaLab server.",
     "steps": "Setup",
@@ -181,7 +181,7 @@
     "signIn": "Sign in with Google",
     "signedIn": "Signed in to Google.",
     "authFailedHint": "Signing in to Google failed. Please try again. If it keeps failing, the Google connection of this version may be set up incorrectly.",
-    "webIntro": "For developers: Google Photos needs one OAuth client of type Web application in a Google Cloud project. It is built into the app, so users only sign in.",
+    "webIntro": "For developers: Google Photos needs one OAuth client of type Web application in a Google-Cloud project. It is built into the app, so users only sign in.",
     "webStep1": "1. In Google Cloud Console, create a project and enable the Google Photos Picker API.",
     "webStep2": "2. Set up the OAuth consent screen (user type External) and add your Google account as a test user.",
     "webStep3": "3. Create an OAuth client of type Web application. Under Authorized redirect URIs enter exactly this address:",
@@ -214,7 +214,7 @@
       "storage_failed": "The media could not be saved to the project."
     }
   },
-  "gallery": {
+    "gallery": {
     "settings": "Settings",
     "filterLabel": "Filter",
     "filters": {
@@ -299,6 +299,8 @@
   },
   "info": {
     "taken": "Taken",
+    "year": "Year",
+    "location": "Location",
     "imported": "Added to LuminaLab",
     "file": "File",
     "type": "Type",
