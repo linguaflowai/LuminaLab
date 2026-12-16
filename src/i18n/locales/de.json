@@ -23,10 +23,20 @@
     "appearance": "Darstellung",
     "themeEditor": "Themeneditor",
     "themeEditorDescription": "Farben, Eckenradius und Textgröße live bearbeiten",
+    "ai": "KI-Bildanalyse",
+    "aiDescription": "Eigene API-Schlüssel für Google Gemini oder Groq hinterlegen",
     "google": "Google-Anbindung",
     "googleDescription": "Optional: Google Fotos mit eigener Client-ID",
     "share": "Teilen",
     "shareDescription": "Mediathek-Daten exportieren oder importieren"
+  },
+  "ai": {
+    "title": "KI-Bildanalyse",
+    "intro": "Hinterlege deinen eigenen API-Schlüssel, um Bilder lokal aus dem Betrachter heraus analysieren zu lassen. Deine Schlüssel verlassen niemals unverschlüsselt dein Gerät.",
+    "geminiKey": "Google-Gemini-API-Schlüssel",
+    "geminiHint": "Nutzt automatisch schnelle Gemini-Flash-Lite-Modelle mit Ausweich-Kaskade.",
+    "groqKey": "Groq-API-Schlüssel (optional)",
+    "groqHint": "Dient als automatischer Reserve-Anbieter für Vision-Analysen, falls kein Gemini-Schlüssel gesetzt ist oder ein Limit erreicht wird."
   },
   "language": {
     "title": "Sprache",
@@ -93,7 +103,7 @@
       "too_large": "Die Themendaten sind zu groß."
     }
   },
-    "projects": {
+  "projects": {
     "title": "Projekte",
     "newName": "Projektname",
     "create": "Projekt erstellen",
@@ -271,6 +281,18 @@
     "addKeyword": "Schlagwort hinzufügen",
     "removeKeyword": "Schlagwort {{name}} entfernen",
     "description": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibung eingeben ...",
+    "saveDescription": "Beschreibung speichern",
+    "descriptionSaved": "Beschreibung gespeichert.",
+    "analyzeAi": "Mit KI analysieren",
+    "analyzingAi": "KI analysiert ...",
+    "aiDone": "KI-Analyse abgeschlossen ({{model}}).",
+    "aiMissingKey": "Es ist noch kein API-Schlüssel für Gemini oder Groq hinterlegt. Öffne die Einstellungen, um einen Schlüssel einzutragen.",
+    "aiInvalidKey": "Der gespeicherte API-Schlüssel wurde vom Anbieter abgelehnt.",
+    "aiRateLimit": "Das Anfragelimit der KI ist vorübergehend erreicht. Bitte versuche es später erneut.",
+    "aiRegion": "Dieser KI-Dienst ist in deiner Region nicht verfügbar.",
+    "aiNetwork": "Keine Verbindung zum KI-Dienst möglich.",
+    "aiFailed": "Die KI-Analyse ist fehlgeschlagen.",
     "hiddenNotice": "Dieses Medium ist ausgeblendet und erscheint nicht unter „Alle“.",
     "hide": "Ausblenden",
     "unhide": "Wieder einblenden",
@@ -379,3 +401,4 @@
     "exportFailed": "Das Video konnte nicht geschnitten werden."
   }
 }
+
