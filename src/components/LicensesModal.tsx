@@ -78,7 +78,7 @@ export function LicensesModal({ visible, onClose }: LicensesModalProps): ReactEl
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <SafeAreaView style={[styles.screen, { backgroundColor: theme.colors.background }]}>
         <View style={[styles.header, { borderBottomColor: theme.colors.border }]}>
-          <AppText variant="title" style={styles.title}>
+          <AppText variant="heading" style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
             {t('settings.licenses')}
           </AppText>
           <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('common.close')}>
@@ -143,6 +143,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
