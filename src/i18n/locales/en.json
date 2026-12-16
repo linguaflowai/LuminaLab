@@ -93,7 +93,7 @@
       "too_large": "The theme data is too large."
     }
   },
-  "projects": {
+    "projects": {
     "title": "Projects",
     "newName": "Project name",
     "create": "Create project",
@@ -147,7 +147,7 @@
     "galleryFailed": "The media could not be added.",
     "googleSetupOptional": "Set up Google Photos (optional)"
   },
-    "google": {
+  "google": {
     "title": "Google connection",
     "intro": "LuminaLab uses your own Google OAuth client. Nothing is sent to a LuminaLab server.",
     "steps": "Setup",
@@ -194,7 +194,7 @@
     "simpleIntro": "Sign in with your Google account to choose photos and videos from Google Photos. You pick the items yourself; LuminaLab only receives what you select. Nothing is sent to a LuminaLab server.",
     "unavailableHint": "Google Photos is not set up in this version. You can load media from the device gallery instead."
   },
-  "photos": {
+    "photos": {
     "authorizing": "Signing in to Google...",
     "creating": "Preparing the selection...",
     "waiting": "Choose your media in Google Photos, then return to LuminaLab.",
@@ -214,7 +214,7 @@
       "storage_failed": "The media could not be saved to the project."
     }
   },
-    "gallery": {
+  "gallery": {
     "settings": "Settings",
     "filterLabel": "Filter",
     "filters": {
@@ -229,6 +229,9 @@
     "noTags": "No tags yet. You can add tags to media in the viewer.",
     "loadFromGoogle": "Load from Google Photos",
     "loadFromDevice": "Load from device gallery",
+    "captureWithCamera": "Capture with camera",
+    "cameraPermissionDenied": "Camera permission was denied.",
+    "cameraFailed": "The capture could not be saved.",
     "deviceAdded": "{{count}} items added.",
     "deviceFailed": "The media could not be added.",
     "emptyAll": "Your gallery is empty. Load photos and videos with the buttons above.",
