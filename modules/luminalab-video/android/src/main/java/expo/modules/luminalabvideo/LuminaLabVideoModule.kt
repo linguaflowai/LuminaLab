@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.location.Geocoder
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
@@ -22,6 +23,7 @@ import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.io.File
+import java.util.Locale
 
 class LuminaLabVideoModule : Module() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -58,6 +60,10 @@ class LuminaLabVideoModule : Module() {
       probe(uri)
     }
 
+    AsyncFunction("reverseGeocode") { latitude: Double, longitude: Double ->
+      lookupPlaceName(latitude, longitude)
+    }
+
     AsyncFunction("trimVideo") { inputUri: String, startMs: Double, endMs: Double, outputUri: String, removeAudio: Boolean, promise: Promise ->
       trim(inputUri, startMs.toLong(), endMs.toLong(), outputUri, removeAudio, promise)
     }
@@ -71,6 +77,22 @@ class LuminaLabVideoModule : Module() {
         activeTransformer?.cancel()
         activeTransformer = null
       }
+    }
+  }
+
+  private fun lookupPlaceName(latitude: Double, longitude: Double): String? {
+    val context = appContext.reactContext ?: return null
+    return try {
+      if (!Geocoder.isPresent()) {
+        return null
+      }
+      val geocoder = Geocoder(context, Locale.getDefault())
+      @Suppress("DEPRECATION")
+      val list = geocoder.getFromLocation(latitude, longitude, 1)
+      val addr = list?.firstOrNull() ?: return null
+      addr.locality ?: addr.subAdminArea ?: addr.adminArea ?: addr.countryName
+    } catch (_: Exception) {
+      null
     }
   }
 
@@ -170,6 +192,7 @@ class LuminaLabVideoModule : Module() {
     intent.action = ""
     return results
   }
+
     private fun toPath(value: String): String {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
@@ -286,3 +309,5 @@ class LuminaLabVideoModule : Module() {
     }
   }
 }
+
+
