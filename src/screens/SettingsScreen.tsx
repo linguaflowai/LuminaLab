@@ -1,12 +1,16 @@
-import type { ReactElement } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useState, type ReactElement } from 'react';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../components/AppText';
+import { LicensesModal } from '../components/LicensesModal';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { findLanguage } from '../i18n/languages';
 import { useNavigation } from '../navigation/NavigationContext';
 import { useTheme } from '../theme/ThemeContext';
+
+const LEGAL_BASE = `https://${['linguaflowai', 'github', 'io'].join('.')}/linguaflow-recht/luminalab/`;
 
 interface SettingsRowProps {
   title: string;
@@ -44,8 +48,14 @@ function SettingsRow({ title, description, value, onPress }: SettingsRowProps): 
 
 export function SettingsScreen(): ReactElement {
   const { t, i18n } = useTranslation();
+  const { theme } = useTheme();
   const { push } = useNavigation();
+  const [licensesOpen, setLicensesOpen] = useState(false);
+
   const currentLanguage = findLanguage(i18n.language)?.native ?? i18n.language;
+  const isGerman = i18n.language.toLowerCase().startsWith('de');
+  const privacyUrl = `${LEGAL_BASE}${isGerman ? 'datenschutz' : 'privacy'}`;
+  const imprintUrl = `${LEGAL_BASE}${isGerman ? 'impressum' : 'imprint'}`;
 
   return (
     <ScreenContainer title={t('settings.title')}>
@@ -70,6 +80,67 @@ export function SettingsScreen(): ReactElement {
         description={t('settings.shareDescription')}
         onPress={() => push('share')}
       />
+
+      <View style={styles.legalRow}>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t('settings.privacy')}
+          onPress={() => void Linking.openURL(privacyUrl).catch(() => undefined)}
+          style={({ pressed }) => [
+            styles.legalChip,
+            {
+              backgroundColor: theme.colors.surface,
+              borderColor: theme.colors.border,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <AppText tone="accent" numberOfLines={1} style={styles.legalText}>
+            {t('settings.privacy')}
+          </AppText>
+          <Ionicons name="open-outline" size={15} color={theme.colors.accent} />
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t('settings.imprint')}
+          onPress={() => void Linking.openURL(imprintUrl).catch(() => undefined)}
+          style={({ pressed }) => [
+            styles.legalChip,
+            {
+              backgroundColor: theme.colors.surface,
+              borderColor: theme.colors.border,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <AppText tone="accent" numberOfLines={1} style={styles.legalText}>
+            {t('settings.imprint')}
+          </AppText>
+          <Ionicons name="open-outline" size={15} color={theme.colors.accent} />
+        </Pressable>
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('settings.licenses')}
+        onPress={() => setLicensesOpen(true)}
+        style={({ pressed }) => [
+          styles.legalChip,
+          {
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.border,
+            opacity: pressed ? 0.8 : 1,
+          },
+        ]}
+      >
+        <Ionicons name="document-text-outline" size={16} color={theme.colors.accent} />
+        <AppText tone="accent" numberOfLines={1} style={styles.legalText}>
+          {t('settings.licenses')}
+        </AppText>
+      </Pressable>
+
+      <LicensesModal visible={licensesOpen} onClose={() => setLicensesOpen(false)} />
     </ScreenContainer>
   );
 }
@@ -85,4 +156,25 @@ const styles = StyleSheet.create({
     minHeight: 64,
   },
   rowText: { flex: 1, gap: 4 },
+  legalRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  legalChip: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  legalText: {
+    flexShrink: 1,
+    fontWeight: '600',
+  },
 });
+
