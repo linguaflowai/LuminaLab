@@ -26,6 +26,25 @@ export interface DeviceLocation {
   altitudeMeters?: number | null;
 }
 
+export interface NativeTrialState {
+  isDeveloperBuild: boolean;
+  firstInstallMs: number;
+  effectiveNowMs: number;
+  clockTampered: boolean;
+}
+
+export interface BillingStatus {
+  available: boolean;
+  purchased: boolean;
+  price: string;
+}
+
+export interface PurchaseOutcome {
+  purchased: boolean;
+  pending: boolean;
+  cancelled: boolean;
+}
+
 export interface SharedMediaEntry {
   uri: string;
   filename: string;
@@ -36,6 +55,9 @@ declare class LuminaLabVideoNative extends NativeModule {
   probeVideo(uri: string): Promise<VideoProbe>;
   probeImage(uri: string): Promise<ImageGpsProbe>;
   getCurrentLocation(): Promise<DeviceLocation | null>;
+  getTrialState(): Promise<NativeTrialState>;
+  getBillingStatus(productId: string): Promise<BillingStatus>;
+  purchasePro(productId: string): Promise<PurchaseOutcome>;
   trimVideo(inputUri: string, startMs: number, endMs: number, outputUri: string, removeAudio: boolean): Promise<void>;
   consumeSharedMedia(): SharedMediaEntry[];
   authenticateDevice(title: string, subtitle: string): Promise<boolean>;
@@ -89,6 +111,37 @@ export async function getCurrentLocation(): Promise<DeviceLocation | null> {
   } catch {
     return null;
   }
+}
+
+/** Liest den manipulationsgeschuetzten Trial-Anker aus dem Android Keystore sowie den Entwicklerstatus. */
+export async function getTrialState(): Promise<NativeTrialState> {
+  if (nativeModule === null) {
+    const now = Date.now();
+    return { isDeveloperBuild: false, firstInstallMs: now, effectiveNowMs: now, clockTampered: false };
+  }
+  try {
+    return await nativeModule.getTrialState();
+  } catch {
+    const now = Date.now();
+    return { isDeveloperBuild: false, firstInstallMs: now, effectiveNowMs: now, clockTampered: false };
+  }
+}
+
+/** Prueft ueber Google Play Billing, ob die Vollversion bereits gekauft wurde, und liest den Preis aus. */
+export async function getBillingStatus(productId: string): Promise<BillingStatus> {
+  if (nativeModule === null) {
+    return { available: false, purchased: false, price: '' };
+  }
+  try {
+    return await nativeModule.getBillingStatus(productId);
+  } catch {
+    return { available: false, purchased: false, price: '' };
+  }
+}
+
+/** Startet den offiziellen Google-Play-Kaufvorgang fuer die Vollversion. */
+export function purchasePro(productId: string): Promise<PurchaseOutcome> {
+  return requireModule().purchasePro(productId);
 }
 
 /**
