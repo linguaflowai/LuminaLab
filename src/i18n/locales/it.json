@@ -11,6 +11,7 @@
     "export": "Esporta"
   },
   "home": {
+    "subtitle": "Uno strumento locale che non richiede il cloud. Le tue chiavi non lasciano mai il tuo dispositivo.",
     "settings": "Impostazioni",
     "themeEditor": "Editor temi",
     "projects": "Progetti"

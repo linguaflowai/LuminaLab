@@ -11,6 +11,7 @@
     "export": "Dışa Aktar"
   },
   "home": {
+    "subtitle": "Bulut zorunluluğu olmayan yerel bir araç. Anahtarlarınız cihazınızdan asla ayrılmaz.",
     "settings": "Ayarlar",
     "themeEditor": "Tema Düzenleyici",
     "projects": "Projeler"

@@ -11,6 +11,7 @@
     "export": "Exporter"
   },
   "home": {
+    "subtitle": "Un outil local sans dépendance au cloud. Vos clés ne quittent jamais votre appareil.",
     "settings": "Paramètres",
     "themeEditor": "Éditeur de thème",
     "projects": "Projets"

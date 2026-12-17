@@ -11,6 +11,7 @@
     "export": "Izvezi"
   },
   "home": {
+    "subtitle": "Lokalni alat bez obaveze korištenja oblaka. Tvoji ključevi nikada ne napuštaju tvoj uređaj.",
     "settings": "Postavke",
     "themeEditor": "Uređivač tema",
     "projects": "Projekti"

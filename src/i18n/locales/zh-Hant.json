@@ -11,6 +11,7 @@
     "export": "匯出"
   },
   "home": {
+    "subtitle": "無需強制連網的本地工具。您的金鑰絕不會離開您的裝置。",
     "settings": "設定",
     "themeEditor": "主題編輯器",
     "projects": "專案"

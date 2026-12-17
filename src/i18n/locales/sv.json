@@ -11,6 +11,7 @@
     "export": "Exportera"
   },
   "home": {
+    "subtitle": "Ett lokalt verktyg utan krav på molnet. Dina nycklar lämnar aldrig din enhet.",
     "settings": "Inställningar",
     "themeEditor": "Temaredigerare",
     "projects": "Projekt"

@@ -11,6 +11,7 @@
     "export": "Eksport qilish"
   },
   "home": {
+    "subtitle": "Bulutli xizmatlarga bog‘liq bo‘lmagan mahalliy vosita. Kalitlaringiz hech qachon qurilmangizdan tashqariga chiqmaydi.",
     "settings": "Sozlamalar",
     "themeEditor": "Mavzu muharriri",
     "projects": "Loyihalar"

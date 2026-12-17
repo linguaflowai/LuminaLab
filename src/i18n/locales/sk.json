@@ -11,6 +11,7 @@
     "export": "Exportovať"
   },
   "home": {
+    "subtitle": "Lokálny nástroj bez nutnosti cloudu. Tvoje kľúče nikdy neopustia tvoje zariadenie.",
     "settings": "Nastavenia",
     "themeEditor": "Editor tém",
     "projects": "Projekty"

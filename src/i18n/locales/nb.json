@@ -11,6 +11,7 @@
     "export": "Eksporter"
   },
   "home": {
+    "subtitle": "Et lokalt verktøy uten krav om nettsky. Nøklene dine forlater aldri enheten din.",
     "settings": "Innstillinger",
     "themeEditor": "Temaredigerer",
     "projects": "Prosjekter"

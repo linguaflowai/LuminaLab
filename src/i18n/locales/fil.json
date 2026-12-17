@@ -11,6 +11,7 @@
     "export": "I-export"
   },
   "home": {
+    "subtitle": "Isang lokal na tool na walang sapilitang cloud. Hindi kailanman lalabas ng iyong device ang iyong mga key.",
     "settings": "Mga Setting",
     "themeEditor": "Editor ng Tema",
     "projects": "Mga Proyekto"

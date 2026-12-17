@@ -11,6 +11,7 @@
     "export": "Xuất"
   },
   "home": {
+    "subtitle": "Một công cụ hoạt động cục bộ, không phụ thuộc vào đám mây. Các khóa của bạn sẽ không bao giờ rời khỏi thiết bị.",
     "settings": "Cài đặt",
     "themeEditor": "Trình chỉnh sửa chủ đề",
     "projects": "Dự án"

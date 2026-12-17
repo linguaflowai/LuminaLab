@@ -11,6 +11,7 @@
     "export": "Exportar"
   },
   "home": {
+    "subtitle": "Unha ferramenta local sen necesidade de nube. As túas chaves nunca saen do teu dispositivo.",
     "settings": "Axustes",
     "themeEditor": "Editor de temas",
     "projects": "Proxectos"

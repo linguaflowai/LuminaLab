@@ -11,6 +11,7 @@
     "export": "Exporteren"
   },
   "home": {
+    "subtitle": "Een lokale tool zonder cloudverplichting. Je sleutels verlaten nooit je apparaat.",
     "settings": "Instellingen",
     "themeEditor": "Thema-editor",
     "projects": "Projecten"

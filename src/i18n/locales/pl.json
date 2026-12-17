@@ -11,6 +11,7 @@
     "export": "Eksportuj"
   },
   "home": {
+    "subtitle": "Lokalne narzędzie niewymagające chmury. Twoje klucze nigdy nie opuszczają Twojego urządzenia.",
     "settings": "Ustawienia",
     "themeEditor": "Edytor motywów",
     "projects": "Projekty"

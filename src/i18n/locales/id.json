@@ -11,6 +11,7 @@
     "export": "Ekspor"
   },
   "home": {
+    "subtitle": "Alat lokal tanpa ketergantungan cloud. Kunci Anda tidak pernah meninggalkan perangkat Anda.",
     "settings": "Pengaturan",
     "themeEditor": "Editor Tema",
     "projects": "Proyek"

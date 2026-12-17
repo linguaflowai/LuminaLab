@@ -11,6 +11,7 @@
     "export": "Eksporter"
   },
   "home": {
+    "subtitle": "Et lokalt værktøj uden krav om cloud. Dine nøgler forlader aldrig din enhed.",
     "settings": "Indstillinger",
     "themeEditor": "Temaredigering",
     "projects": "Projekter"

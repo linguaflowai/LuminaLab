@@ -11,6 +11,7 @@
     "export": "Flytja út"
   },
   "home": {
+    "subtitle": "Staðbundið tól sem krefst ekki skýjaþjónustu. Lyklarnir þínir yfirgefa aldrei tækið þitt.",
     "settings": "Stillingar",
     "themeEditor": "Þemaritill",
     "projects": "Verkefni"

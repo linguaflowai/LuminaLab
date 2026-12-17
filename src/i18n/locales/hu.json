@@ -11,6 +11,7 @@
     "export": "Exportálás"
   },
   "home": {
+    "subtitle": "Helyi eszköz, felhőhasználat nélkül. A kulcsaid soha nem hagyják el a készülékedet.",
     "settings": "Beállítások",
     "themeEditor": "Témaszerkesztő",
     "projects": "Projektek"

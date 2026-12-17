@@ -11,6 +11,7 @@
     "export": "Eksportuoti"
   },
   "home": {
+    "subtitle": "Vietinis įrankis, kuriam nereikia debesijos. Jūsų raktai niekada nepalieka įrenginio.",
     "settings": "Nustatymai",
     "themeEditor": "Temos redaktorius",
     "projects": "Projektai"

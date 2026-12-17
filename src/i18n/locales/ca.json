@@ -11,6 +11,7 @@
     "export": "Exporta"
   },
   "home": {
+    "subtitle": "Una eina local sense dependència del núvol. Les teves claus no surten mai del teu dispositiu.",
     "settings": "Configuració",
     "themeEditor": "Editor de temes",
     "projects": "Projectes"

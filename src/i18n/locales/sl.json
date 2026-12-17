@@ -11,6 +11,7 @@
     "export": "Izvozi"
   },
   "home": {
+    "subtitle": "Lokalno orodje brez obvezne uporabe oblaka. Vaši ključi nikoli ne zapustijo vaše naprave.",
     "settings": "Nastavitve",
     "themeEditor": "Urejevalnik tem",
     "projects": "Projekti"

@@ -11,6 +11,7 @@
     "export": "İxrac et"
   },
   "home": {
+    "subtitle": "Bulud istifadəsi tələb olunmayan yerli alət. Açarınız heç vaxt cihazınızdan kənara çıxmır.",
     "settings": "Parametrlər",
     "themeEditor": "Mövzu redaktoru",
     "projects": "Layihələr"

@@ -11,6 +11,7 @@
     "export": "Eksportēt"
   },
   "home": {
+    "subtitle": "Lokāls rīks, kam nav nepieciešams mākonis. Tavas atslēgas nekad neatstāj tavu ierīci.",
     "settings": "Iestatījumi",
     "themeEditor": "Motīvu redaktors",
     "projects": "Projekti"

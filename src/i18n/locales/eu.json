@@ -11,6 +11,7 @@
     "export": "Esportatu"
   },
   "home": {
+    "subtitle": "Tokiko tresna bat, hodeiaren beharrik gabe. Zure gakoak ez dira inoiz zure gailutik ateratzen.",
     "settings": "Ezarpenak",
     "themeEditor": "Gaien editorea",
     "projects": "Proiektuak"

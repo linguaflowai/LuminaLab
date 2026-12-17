@@ -11,6 +11,7 @@
     "export": "Exportovat"
   },
   "home": {
+    "subtitle": "Místní nástroj bez nutnosti cloudu. Tvé klíče nikdy neopustí tvé zařízení.",
     "settings": "Nastavení",
     "themeEditor": "Editor motivů",
     "projects": "Projekty"

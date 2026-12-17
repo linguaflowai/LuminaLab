@@ -11,6 +11,7 @@
     "export": "Ekspordi"
   },
   "home": {
+    "subtitle": "Kohalik tööriist, mis ei vaja pilveteenust. Sinu võtmed ei lahku kunagi sinu seadmest.",
     "settings": "Seaded",
     "themeEditor": "Teemaredaktor",
     "projects": "Projektid"

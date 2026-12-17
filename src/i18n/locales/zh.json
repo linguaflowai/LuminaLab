@@ -11,6 +11,7 @@
     "export": "导出"
   },
   "home": {
+    "subtitle": "一款无需强制连接云端的本地工具。你的密钥绝不会离开你的设备。",
     "settings": "设置",
     "themeEditor": "主题编辑器",
     "projects": "项目"
