@@ -1,0 +1,27 @@
+name: Untertitel zurücksetzen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: home.subtitle in allen Sprachen zurücksetzen
+        run: node scripts/reset-subtitle.mjs
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add src/i18n/locales/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: reset home.subtitle for re-translation"
+            git push
+          fi
