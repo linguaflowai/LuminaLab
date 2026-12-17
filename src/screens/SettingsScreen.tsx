@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -6,11 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '../components/AppText';
 import { LicensesModal } from '../components/LicensesModal';
 import { ScreenContainer } from '../components/ScreenContainer';
+import { UpgradeModal } from '../components/UpgradeModal';
 import { findLanguage } from '../i18n/languages';
 import { useNavigation } from '../navigation/NavigationContext';
+import {
+  checkProAccess,
+  setDevSimulateTrial,
+  TRIAL_MAX_IMPORTS,
+  type ProAccessStatus,
+} from '../services/proGate';
 import { useTheme } from '../theme/ThemeContext';
 
 const LEGAL_BASE = `https://${['linguaflowai', 'github', 'io'].join('.')}/linguaflow-recht/luminalab/`;
+const DEV_TAPS_REQUIRED = 7;
+const DEV_TAP_WINDOW_MS = 2500;
 
 interface SettingsRowProps {
   title: string;
@@ -51,14 +60,82 @@ export function SettingsScreen(): ReactElement {
   const { theme } = useTheme();
   const { push } = useNavigation();
   const [licensesOpen, setLicensesOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [proStatus, setProStatus] = useState<ProAccessStatus | null>(null);
+  const tapState = useRef<{ count: number; last: number }>({ count: 0, last: 0 });
+
+  const refreshPro = useCallback(async (): Promise<void> => {
+    const status = await checkProAccess();
+    setProStatus(status);
+  }, []);
+
+  useEffect(() => {
+    void refreshPro();
+  }, [refreshPro]);
+
+  const handleHeaderTap = (): void => {
+    if (proStatus === null || !proStatus.isDeveloperBuild) {
+      return;
+    }
+    const now = Date.now();
+    if (now - tapState.current.last > DEV_TAP_WINDOW_MS) {
+      tapState.current.count = 0;
+    }
+    tapState.current.last = now;
+    tapState.current.count += 1;
+    if (tapState.current.count >= DEV_TAPS_REQUIRED) {
+      tapState.current.count = 0;
+      void (async () => {
+        await setDevSimulateTrial(!proStatus.simulatingTrial);
+        await refreshPro();
+      })();
+    }
+  };
 
   const currentLanguage = findLanguage(i18n.language)?.native ?? i18n.language;
   const isGerman = i18n.language.toLowerCase().startsWith('de');
   const privacyUrl = `${LEGAL_BASE}${isGerman ? 'datenschutz' : 'privacy'}`;
   const imprintUrl = `${LEGAL_BASE}${isGerman ? 'impressum' : 'imprint'}`;
 
+  const proDescription =
+    proStatus === null
+      ? t('pro.intro')
+      : proStatus.purchased
+        ? t('pro.statusPurchased')
+        : proStatus.isDeveloperBuild && !proStatus.simulatingTrial
+          ? t('pro.statusDeveloper')
+          : t('pro.trialStatus', {
+              days: proStatus.daysLeft,
+              used: Math.min(proStatus.importsUsed, TRIAL_MAX_IMPORTS),
+              max: TRIAL_MAX_IMPORTS,
+            });
+
+  const proBadge =
+    proStatus === null
+      ? undefined
+      : proStatus.unlocked
+        ? t('pro.badgeActive')
+        : proStatus.price.length > 0
+          ? proStatus.price
+          : t('pro.badgeTrial');
+
   return (
     <ScreenContainer title={t('settings.title')}>
+      <Pressable onPress={handleHeaderTap} style={styles.versionBanner}>
+        <SettingsRow
+          title={t('pro.title')}
+          description={proDescription}
+          value={proBadge}
+          onPress={() => {
+            if (proStatus !== null && !proStatus.unlocked) {
+              setUpgradeOpen(true);
+            } else {
+              void refreshPro();
+            }
+          }}
+        />
+      </Pressable>
+
       <SettingsRow
         title={t('settings.language')}
         description={t('settings.languageDescription')}
@@ -141,11 +218,20 @@ export function SettingsScreen(): ReactElement {
       </Pressable>
 
       <LicensesModal visible={licensesOpen} onClose={() => setLicensesOpen(false)} />
+      <UpgradeModal
+        visible={upgradeOpen}
+        status={proStatus}
+        onClose={() => setUpgradeOpen(false)}
+        onUnlocked={() => void refreshPro()}
+      />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
+  versionBanner: {
+    width: '100%',
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -177,4 +263,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-
