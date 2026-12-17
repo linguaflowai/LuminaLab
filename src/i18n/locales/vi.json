@@ -33,6 +33,26 @@
     "imprint": "Thông tin pháp lý",
     "licenses": "Giấy phép mã nguồn mở"
   },
+  "pro": {
+    "title": "Phiên bản đầy đủ LuminaLab",
+    "intro": "Trải nghiệm LuminaLab trong 7 ngày với tối đa 25 tệp phương tiện và mở khóa vĩnh viễn tất cả tính năng sau đó.",
+    "expiredTime": "Thời gian dùng thử 7 ngày của bạn đã hết hạn. Các tệp hiện có vẫn hiển thị – hãy mở khóa phiên bản đầy đủ để thêm ảnh và video mới.",
+    "expiredImports": "Bạn đã đạt giới hạn dùng thử là {{max}} tệp phương tiện. Các tệp hiện có vẫn hiển thị – hãy mở khóa phiên bản đầy đủ để nhập tệp không giới hạn.",
+    "trialStatus": "Dùng thử: còn {{days}} ngày · Đã dùng {{used}} / {{max}} tệp",
+    "statusPurchased": "Đã mở khóa phiên bản đầy đủ vĩnh viễn.",
+    "statusDeveloper": "Bản dựng nhà phát triển (đã mở khóa vĩnh viễn · nhấn 7 lần để mô phỏng dùng thử)",
+    "badgeActive": "Đang hoạt động",
+    "badgeTrial": "Đang dùng thử",
+    "benefitUnlimited": "Ảnh, video và bản ghi camera không giới hạn",
+    "benefitOneTime": "Mua một lần trên Google Play Store – không cần đăng ký",
+    "benefitLocal": "100% cục bộ trên thiết bị của bạn, không bắt buộc dùng đám mây",
+    "buyButton": "Mở khóa phiên bản đầy đủ",
+    "restoreButton": "Khôi phục giao dịch mua",
+    "restoreNothing": "Không tìm thấy giao dịch mua nào trên Google Play Store.",
+    "purchasePending": "Google Play đang xác thực giao dịch mua...",
+    "purchaseFailed": "Không thể hoàn tất giao dịch mua.",
+    "unlockedNotice": "Phiên bản đầy đủ của LuminaLab đã được kích hoạt!"
+  },
   "ai": {
     "title": "Phân tích ảnh bằng AI",
     "intro": "Nhập khóa API của riêng bạn để phân tích hình ảnh ngay trong trình xem. Khóa của bạn sẽ không bao giờ rời khỏi thiết bị dưới dạng chưa mã hóa.",

@@ -33,6 +33,26 @@
     "imprint": "Impresum",
     "licenses": "Lisensi Open-Source"
   },
+  "pro": {
+    "title": "Versi Lengkap LuminaLab",
+    "intro": "Coba LuminaLab selama 7 hari dengan hingga 25 media, lalu buka semua fitur secara permanen.",
+    "expiredTime": "Masa uji coba 7 hari Anda telah berakhir. Media yang ada tetap terlihat – buka versi lengkap untuk menambahkan lebih banyak foto dan video.",
+    "expiredImports": "Anda telah mencapai batas uji coba sebanyak {{max}} media. Media yang ada tetap terlihat – buka versi lengkap untuk mengimpor media tanpa batas.",
+    "trialStatus": "Masa uji coba: tersisa {{days}} hari · {{used}} / {{max}} media digunakan",
+    "statusPurchased": "Versi lengkap telah terbuka secara permanen.",
+    "statusDeveloper": "Build Pengembang (terbuka permanen · ketuk 7× untuk simulasi uji coba)",
+    "badgeActive": "Aktif",
+    "badgeTrial": "Uji Coba",
+    "benefitUnlimited": "Foto, video, dan rekaman kamera tanpa batas",
+    "benefitOneTime": "Pembelian satu kali di Google Play Store – tanpa langganan",
+    "benefitLocal": "100% lokal di perangkat Anda tanpa ketergantungan cloud",
+    "buyButton": "Buka Versi Lengkap",
+    "restoreButton": "Pulihkan Pembelian",
+    "restoreNothing": "Tidak ada pembelian aktif yang ditemukan di Google Play Store.",
+    "purchasePending": "Pembelian sedang diverifikasi oleh Google Play...",
+    "purchaseFailed": "Pembelian tidak dapat diselesaikan.",
+    "unlockedNotice": "Versi lengkap LuminaLab kini aktif!"
+  },
   "ai": {
     "title": "Analisis Gambar AI",
     "intro": "Masukkan kunci API Anda sendiri untuk menganalisis gambar secara lokal dari penampil. Kunci Anda tidak akan pernah meninggalkan perangkat tanpa enkripsi.",

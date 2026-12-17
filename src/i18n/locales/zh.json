@@ -33,6 +33,26 @@
     "imprint": "法律声明",
     "licenses": "开源许可"
   },
+  "pro": {
+    "title": "LuminaLab 完整版",
+    "intro": "免费试用 LuminaLab 7 天，最多可处理 25 个媒体文件，之后可永久解锁所有功能。",
+    "expiredTime": "你的 7 天试用期已结束。现有媒体仍可查看——请解锁完整版以添加更多照片和视频。",
+    "expiredImports": "你已达到 {{max}} 个媒体文件的试用上限。现有媒体仍可查看——请解锁完整版以无限量导入媒体。",
+    "trialStatus": "试用期：还剩 {{days}} 天 · 已使用 {{used}} / {{max}} 个媒体",
+    "statusPurchased": "已永久解锁完整版。",
+    "statusDeveloper": "开发者版本（已永久解锁 · 连续点击 7 次可模拟试用）",
+    "badgeActive": "已激活",
+    "badgeTrial": "试用期",
+    "benefitUnlimited": "无限量照片、视频和相机拍摄",
+    "benefitOneTime": "Google Play 商店一次性购买，无需订阅",
+    "benefitLocal": "100% 本地存储，无需强制使用云端",
+    "buyButton": "解锁完整版",
+    "restoreButton": "恢复购买",
+    "restoreNothing": "未在 Google Play 商店中找到有效的购买记录。",
+    "purchasePending": "正在通过 Google Play 验证购买...",
+    "purchaseFailed": "无法完成购买。",
+    "unlockedNotice": "LuminaLab 完整版现已激活！"
+  },
   "ai": {
     "title": "AI 图像分析",
     "intro": "配置您自己的 API 密钥，以便直接在查看器中分析图像。您的密钥在离开设备时始终保持加密状态。",

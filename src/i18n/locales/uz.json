@@ -33,6 +33,26 @@
     "imprint": "Huquqiy ma'lumotlar",
     "licenses": "Ochiq kodli litsenziyalar"
   },
+  "pro": {
+    "title": "LuminaLab to'liq versiyasi",
+    "intro": "LuminaLab ilovasini 25 tagacha mediafayl bilan 7 kun davomida sinab ko'ring va keyin barcha funksiyalarni doimiy ravishda oching.",
+    "expiredTime": "7 kunlik sinov muddatingiz tugadi. Mavjud mediafayllar ko'rinishda qoladi – qo'shimcha fotosurat va videolar qo'shish uchun to'liq versiyani faollashtiring.",
+    "expiredImports": "Siz {{max}} ta mediafayldan iborat sinov limitiga yetdingiz. Mavjud mediafayllar ko'rinishda qoladi – cheksiz miqdorda media import qilish uchun to'liq versiyani faollashtiring.",
+    "trialStatus": "Sinov muddati: yana {{days}} kun · {{used}} / {{max}} media ishlatildi",
+    "statusPurchased": "To'liq versiya doimiy ravishda faollashtirildi.",
+    "statusDeveloper": "Dasturchi versiyasi (doimiy ravishda faollashtirilgan · sinovni simulyatsiya qilish uchun 7 marta bosing)",
+    "badgeActive": "Faol",
+    "badgeTrial": "Sinov muddati",
+    "benefitUnlimited": "Cheksiz fotosuratlar, videolar va kamera yozuvlari",
+    "benefitOneTime": "Google Play do'konida bir martalik xarid – obuna emas",
+    "benefitLocal": "Bulutli xizmatlarsiz, 100% qurilmangizning o'zida saqlanadi",
+    "buyButton": "To'liq versiyani faollashtirish",
+    "restoreButton": "Xaridni tiklash",
+    "restoreNothing": "Google Play do'konida faol xarid topilmadi.",
+    "purchasePending": "Xarid Google Play tomonidan tekshirilmoqda...",
+    "purchaseFailed": "Xaridni yakunlab bo'lmadi.",
+    "unlockedNotice": "LuminaLab to'liq versiyasi endi faol!"
+  },
   "ai": {
     "title": "Sun'iy intellekt (AI) yordamida tahlil",
     "intro": "Tasvirlarni ko‘rish oynasidan turib mahalliy tahlil qilish uchun o‘z API kalitingizni kiriting. Kalitlaringiz hech qachon qurilmangizni shifrlanmagan holda tark etmaydi.",

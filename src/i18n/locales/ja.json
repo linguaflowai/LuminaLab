@@ -33,6 +33,26 @@
     "imprint": "インプリント",
     "licenses": "オープンソースライセンス"
   },
+  "pro": {
+    "title": "LuminaLab フルバージョン",
+    "intro": "LuminaLabを7日間、最大25個のメディアでお試しいただけます。その後、すべての機能を無期限でご利用可能です。",
+    "expiredTime": "7日間の無料トライアル期間が終了しました。既存のメディアは引き続き表示されます。写真や動画を追加するには、フルバージョンをご購入ください。",
+    "expiredImports": "トライアルの上限である{{max}}個のメディアに達しました。既存のメディアは引き続き表示されます。無制限にメディアをインポートするには、フルバージョンをご購入ください。",
+    "trialStatus": "トライアル期間: 残り{{days}}日 · {{used}} / {{max}} メディア使用中",
+    "statusPurchased": "フルバージョンが有効です。",
+    "statusDeveloper": "開発者ビルド（無期限有効 · 7回タップでテストシミュレーション）",
+    "badgeActive": "有効",
+    "badgeTrial": "トライアル",
+    "benefitUnlimited": "写真、動画、カメラ撮影を無制限に利用可能",
+    "benefitOneTime": "Google Playストアでの買い切り型 – サブスクリプションなし",
+    "benefitLocal": "クラウド不要、デバイス内で100%ローカル処理",
+    "buyButton": "フルバージョンを購入",
+    "restoreButton": "購入を復元",
+    "restoreNothing": "Google Playストアで有効な購入履歴が見つかりませんでした。",
+    "purchasePending": "Google Playで決済を確認中...",
+    "purchaseFailed": "購入を完了できませんでした。",
+    "unlockedNotice": "LuminaLab フルバージョンが有効になりました！"
+  },
   "ai": {
     "title": "AI画像解析",
     "intro": "独自のAPIキーを設定することで、ビューアーから直接画像を解析できます。キーが暗号化されずにデバイスから送信されることはありません。",

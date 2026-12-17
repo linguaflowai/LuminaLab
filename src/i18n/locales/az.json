@@ -33,6 +33,26 @@
     "imprint": "İmprint",
     "licenses": "Açıq mənbəli lisenziyalar"
   },
+  "pro": {
+    "title": "LuminaLab Tam versiya",
+    "intro": "LuminaLab-ı 7 gün ərzində 25-ə qədər media faylı ilə sınayın və sonra bütün funksiyaları daimi olaraq aktivləşdirin.",
+    "expiredTime": "7 günlük sınaq müddətiniz başa çatıb. Mövcud media faylları görünməyə davam edəcək – daha çox foto və video əlavə etmək üçün tam versiyanı aktivləşdirin.",
+    "expiredImports": "Siz {{max}} media faylı olan sınaq limitinə çatmısınız. Mövcud media faylları görünməyə davam edəcək – limitsiz media idxal etmək üçün tam versiyanı aktivləşdirin.",
+    "trialStatus": "Sınaq müddəti: {{days}} gün qalıb · {{used}} / {{max}} media istifadə olunub",
+    "statusPurchased": "Tam versiya daimi olaraq aktivləşdirilib.",
+    "statusDeveloper": "Tərtibatçı qurğusu (daimi aktivdir · sınaq simulyasiyası üçün 7 dəfə toxunun)",
+    "badgeActive": "Aktiv",
+    "badgeTrial": "Sınaq müddəti",
+    "benefitUnlimited": "Limitsiz foto, video və kamera çəkilişləri",
+    "benefitOneTime": "Google Play Store-da birdəfəlik ödəniş – abunəlik yoxdur",
+    "benefitLocal": "Bulud xidməti olmadan 100% cihazınızda yerli saxlanılır",
+    "buyButton": "Tam versiyanı aktivləşdir",
+    "restoreButton": "Alışı bərpa et",
+    "restoreNothing": "Google Play Store-da aktiv alış tapılmadı.",
+    "purchasePending": "Alış Google Play tərəfindən yoxlanılır...",
+    "purchaseFailed": "Alışı tamamlamaq mümkün olmadı.",
+    "unlockedNotice": "LuminaLab tam versiyası artıq aktivdir!"
+  },
   "ai": {
     "title": "Süni intellektlə şəkil təhlili",
     "intro": "Şəkilləri birbaşa baxış proqramından yerli olaraq təhlil etmək üçün öz API açarınızı daxil edin. Açarlarınız heç vaxt şifrələnməmiş şəkildə cihazınızı tərk etmir.",

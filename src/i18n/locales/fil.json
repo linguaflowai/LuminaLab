@@ -33,6 +33,26 @@
     "imprint": "Impormasyon ng Kompanya",
     "licenses": "Mga Lisensyang Open-Source"
   },
+  "pro": {
+    "title": "LuminaLab Full Version",
+    "intro": "Subukan ang LuminaLab nang 7 araw na may hanggang 25 media, at i-unlock nang permanente ang lahat ng feature pagkatapos.",
+    "expiredTime": "Nag-expire na ang iyong 7-araw na trial. Mananatiling makikita ang mga kasalukuyang media – i-unlock ang full version para makapagdagdag ng higit pang mga larawan at video.",
+    "expiredImports": "Naabot mo na ang limitasyon na {{max}} media para sa trial. Mananatiling makikita ang mga kasalukuyang media – i-unlock ang full version para makapag-import ng walang limitasyong media.",
+    "trialStatus": "Trial period: {{days}} araw na lang · {{used}} / {{max}} media ang nagamit",
+    "statusPurchased": "Permanenteng naka-unlock ang full version.",
+    "statusDeveloper": "Developer build (permanenteng naka-unlock · i-tap nang 7 beses para sa trial simulation)",
+    "badgeActive": "Aktibo",
+    "badgeTrial": "Trial",
+    "benefitUnlimited": "Walang limitasyong mga larawan, video, at camera recording",
+    "benefitOneTime": "Isang beses na pagbili sa Google Play Store – walang subscription",
+    "benefitLocal": "100% lokal sa iyong device, walang cloud na kailangan",
+    "buyButton": "I-unlock ang full version",
+    "restoreButton": "I-restore ang pagbili",
+    "restoreNothing": "Walang nakitang aktibong pagbili sa Google Play Store.",
+    "purchasePending": "Kasalukuyang sinusuri ng Google Play ang pagbili...",
+    "purchaseFailed": "Hindi natapos ang pagbili.",
+    "unlockedNotice": "Aktibo na ang LuminaLab Full Version!"
+  },
   "ai": {
     "title": "Pagsusuri ng Larawan gamit ang AI",
     "intro": "Ilagay ang iyong sariling API key upang masuri ang mga larawan nang lokal mula sa viewer. Ang iyong mga key ay hindi kailanman lalabas sa iyong device nang walang encryption.",

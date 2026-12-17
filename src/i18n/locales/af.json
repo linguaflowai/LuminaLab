@@ -33,6 +33,26 @@
     "imprint": "Regsinligting",
     "licenses": "Oopbronlisensies"
   },
+  "pro": {
+    "title": "LuminaLab Volledige Weergawe",
+    "intro": "Probeer LuminaLab vir 7 dae met tot 25 media en ontsluit daarna alle funksies permanent.",
+    "expiredTime": "Jou proeftydperk van 7 dae het verstryk. Bestaande media bly sigbaar – ontsluit die volledige weergawe om nog foto's en video's by te voeg.",
+    "expiredImports": "Jy het die proeflimiet van {{max}} media bereik. Bestaande media bly sigbaar – ontsluit die volledige weergawe om onbeperkte media in te voer.",
+    "trialStatus": "Proeftydperk: nog {{days}} dae · {{used}} / {{max}} media gebruik",
+    "statusPurchased": "Volledige weergawe permanent ontsluit.",
+    "statusDeveloper": "Ontwikkelaarbou (permanent ontsluit · tik 7 keer vir proefsimulasie)",
+    "badgeActive": "Aktief",
+    "badgeTrial": "Proeftydperk",
+    "benefitUnlimited": "Onbeperkte foto's, video's en kamera-opnames",
+    "benefitOneTime": "Eenmalige aankoop in die Google Play Winkel – geen intekening nie",
+    "benefitLocal": "100% lokaal op jou toestel sonder wolkverpligting",
+    "buyButton": "Ontsluit volledige weergawe",
+    "restoreButton": "Herstel aankoop",
+    "restoreNothing": "Geen aktiewe aankoop in die Google Play Winkel gevind nie.",
+    "purchasePending": "Aankoop word deur Google Play geverifieer ...",
+    "purchaseFailed": "Die aankoop kon nie voltooi word nie.",
+    "unlockedNotice": "LuminaLab Volledige Weergawe is nou aktief!"
+  },
   "ai": {
     "title": "KI-beeldanalise",
     "intro": "Voer jou eie API-sleutel in om beelde plaaslik vanuit die kyker te laat ontleed. Jou sleutels verlaat nooit jou toestel sonder enkripsie nie.",

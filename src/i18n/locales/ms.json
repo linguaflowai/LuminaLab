@@ -33,6 +33,26 @@
     "imprint": "Imprint",
     "licenses": "Lesen Sumber Terbuka"
   },
+  "pro": {
+    "title": "Versi Penuh LuminaLab",
+    "intro": "Cuba LuminaLab selama 7 hari dengan sehingga 25 media dan buka kunci semua ciri secara kekal selepas itu.",
+    "expiredTime": "Tempoh percubaan 7 hari anda telah tamat. Media sedia ada kekal boleh dilihat – buka kunci versi penuh untuk menambah lebih banyak foto dan video.",
+    "expiredImports": "Anda telah mencapai had percubaan sebanyak {{max}} media. Media sedia ada kekal boleh dilihat – buka kunci versi penuh untuk mengimport media tanpa had.",
+    "trialStatus": "Tempoh percubaan: {{days}} hari lagi · {{used}} / {{max}} media digunakan",
+    "statusPurchased": "Versi penuh telah dibuka kunci secara kekal.",
+    "statusDeveloper": "Binaan pembangun (dibuka kunci secara kekal · ketik 7 kali untuk simulasi percubaan)",
+    "badgeActive": "Aktif",
+    "badgeTrial": "Percubaan",
+    "benefitUnlimited": "Foto, video dan rakaman kamera tanpa had",
+    "benefitOneTime": "Pembelian sekali sahaja di Google Play Store – tiada langganan",
+    "benefitLocal": "100% secara lokal pada peranti anda tanpa perlu menggunakan awan",
+    "buyButton": "Buka kunci versi penuh",
+    "restoreButton": "Pulihkan pembelian",
+    "restoreNothing": "Tiada pembelian aktif ditemui di Google Play Store.",
+    "purchasePending": "Pembelian sedang disahkan oleh Google Play ...",
+    "purchaseFailed": "Pembelian tidak dapat diselesaikan.",
+    "unlockedNotice": "Versi Penuh LuminaLab kini aktif!"
+  },
   "ai": {
     "title": "Analisis Imej AI",
     "intro": "Masukkan kunci API anda sendiri untuk menganalisis imej secara setempat daripada pemapar. Kunci anda tidak akan meninggalkan peranti anda tanpa disulitkan.",

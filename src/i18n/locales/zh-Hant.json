@@ -33,6 +33,26 @@
     "imprint": "法律聲明",
     "licenses": "開源授權"
   },
+  "pro": {
+    "title": "LuminaLab 完整版",
+    "intro": "免費試用 LuminaLab 7 天，最多可處理 25 個媒體項目，之後可永久解鎖所有功能。",
+    "expiredTime": "您的 7 天試用期已結束。現有媒體仍會保留，請解鎖完整版以新增更多相片和影片。",
+    "expiredImports": "您已達到 {{max}} 個媒體項目的試用限制。現有媒體仍會保留，請解鎖完整版以無限次匯入媒體。",
+    "trialStatus": "試用期：剩餘 {{days}} 天 · 已使用 {{used}} / {{max}} 個媒體",
+    "statusPurchased": "完整版已永久解鎖。",
+    "statusDeveloper": "開發人員版本（已永久解鎖 · 輕觸 7 次以進行試用模擬）",
+    "badgeActive": "已啟用",
+    "badgeTrial": "試用期",
+    "benefitUnlimited": "無限相片、影片和相機拍攝",
+    "benefitOneTime": "Google Play 商店一次性購買 – 無需訂閱",
+    "benefitLocal": "100% 儲存於您的裝置，無需強制使用雲端",
+    "buyButton": "解鎖完整版",
+    "restoreButton": "恢復購買",
+    "restoreNothing": "在 Google Play 商店中找不到有效的購買記錄。",
+    "purchasePending": "Google Play 正在驗證購買...",
+    "purchaseFailed": "無法完成購買。",
+    "unlockedNotice": "LuminaLab 完整版現已啟用！"
+  },
   "ai": {
     "title": "AI 影像分析",
     "intro": "設定您自己的 API 金鑰，即可直接從檢視器中分析影像。您的金鑰絕不會以未加密形式離開您的裝置。",

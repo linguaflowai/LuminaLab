@@ -33,6 +33,26 @@
     "imprint": "የህትመት መረጃ",
     "licenses": "ክፍት ምንጭ ፈቃዶች"
   },
+  "pro": {
+    "title": "የLuminaLab ሙሉ ስሪት",
+    "intro": "LuminaLabን እስከ 25 ሚዲያዎች በመጠቀም ለ7 ቀናት ይሞክሩ እና ከዚያ በኋላ ሁሉንም ባህሪያት በቋሚነት ይክፈቱ።",
+    "expiredTime": "የ7 ቀናት የሙከራ ጊዜዎ አልቋል። ነባር ሚዲያዎች ይታያሉ፤ ተጨማሪ ፎቶዎችን እና ቪዲዮዎችን ለማከል ሙሉውን ስሪት ይክፈቱ።",
+    "expiredImports": "የ{{max}} ሚዲያዎች የሙከራ ገደብ ላይ ደርሰዋል። ነባር ሚዲያዎች ይታያሉ፤ ያልተገደበ ሚዲያዎችን ለማስገባት ሙሉውን ስሪት ይክፈቱ።",
+    "trialStatus": "የሙከራ ጊዜ፡ ቀሪ {{days}} ቀናት · {{used}} / {{max}} ሚዲያዎች ጥቅም ላይ ውለዋል",
+    "statusPurchased": "ሙሉው ስሪት በቋሚነት ተከፍቷል።",
+    "statusDeveloper": "የDeveloper ግንባታ (በቋሚነት ተከፍቷል · የሙከራ ማስመሰል ለማድረግ 7 ጊዜ ይንኩ)",
+    "badgeActive": "ንቁ",
+    "badgeTrial": "የሙከራ ጊዜ",
+    "benefitUnlimited": "ያልተገደበ ፎቶዎች፣ ቪዲዮዎች እና የካሜራ ቀረጻዎች",
+    "benefitOneTime": "በGoogle Play መደብር የአንድ ጊዜ ግዢ - ምንም ወርሃዊ ክፍያ የለም",
+    "benefitLocal": "በደመና ግዴታ ሳይኖር 100% በመሣሪያዎ ላይ ብቻ",
+    "buyButton": "ሙሉውን ስሪት ይክፈቱ",
+    "restoreButton": "ግዢን ወደነበረበት ይመልሱ",
+    "restoreNothing": "በGoogle Play መደብር ውስጥ ንቁ ግዢ አልተገኘም።",
+    "purchasePending": "ግዢው በGoogle Play እየተጣራ ነው...",
+    "purchaseFailed": "ግዢውን ማጠናቀቅ አልተቻለም።",
+    "unlockedNotice": "የLuminaLab ሙሉ ስሪት አሁን ንቁ ነው!"
+  },
   "ai": {
     "title": "የኤአይ (AI) የምስል ትንተና",
     "intro": "ምስሎችን በቀጥታ ከመመልከቻው ውስጥ ሆነው በኤአይ ለመተንተን የራስዎን የኤፒአይ ቁልፍ ያስገቡ። ቁልፎችዎ ከመሳሪያዎ ፈጽሞ አይወጡም።",

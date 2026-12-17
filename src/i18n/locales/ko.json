@@ -33,6 +33,26 @@
     "imprint": "임프린트",
     "licenses": "오픈소스 라이선스"
   },
+  "pro": {
+    "title": "LuminaLab 정식 버전",
+    "intro": "LuminaLab을 7일 동안 최대 25개의 미디어로 체험해 보고, 이후 모든 기능을 영구적으로 잠금 해제하세요.",
+    "expiredTime": "7일 체험 기간이 종료되었습니다. 기존 미디어는 계속 유지되지만, 사진과 동영상을 추가하려면 정식 버전을 구매하세요.",
+    "expiredImports": "체험판 제한인 {{max}}개의 미디어에 도달했습니다. 기존 미디어는 계속 유지되지만, 미디어를 무제한으로 가져오려면 정식 버전을 구매하세요.",
+    "trialStatus": "체험 기간: {{days}}일 남음 · {{used}} / {{max}} 미디어 사용 중",
+    "statusPurchased": "정식 버전이 영구적으로 활성화되었습니다.",
+    "statusDeveloper": "개발자 빌드 (영구 활성화됨 · 테스트 시뮬레이션은 7번 탭)",
+    "badgeActive": "활성",
+    "badgeTrial": "체험판",
+    "benefitUnlimited": "사진, 동영상 및 카메라 촬영 무제한",
+    "benefitOneTime": "Google Play 스토어 일회성 구매 – 구독 없음",
+    "benefitLocal": "클라우드 없이 기기 내 100% 로컬 저장",
+    "buyButton": "정식 버전 구매하기",
+    "restoreButton": "구매 내역 복원",
+    "restoreNothing": "Google Play 스토어에서 구매 내역을 찾을 수 없습니다.",
+    "purchasePending": "Google Play에서 구매를 확인하는 중입니다...",
+    "purchaseFailed": "구매를 완료할 수 없습니다.",
+    "unlockedNotice": "LuminaLab 정식 버전이 활성화되었습니다!"
+  },
   "ai": {
     "title": "AI 이미지 분석",
     "intro": "뷰어에서 직접 이미지를 분석하려면 본인의 API 키를 입력하세요. 입력하신 키는 암호화된 상태로 기기 내부에만 안전하게 저장됩니다.",

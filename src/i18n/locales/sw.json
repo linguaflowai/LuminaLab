@@ -33,6 +33,26 @@
     "imprint": "Taarifa za kisheria",
     "licenses": "Leseni za Open-Source"
   },
+  "pro": {
+    "title": "Toleo Kamili la LuminaLab",
+    "intro": "Jaribu LuminaLab kwa siku 7 ukiwa na hadi media 25, kisha ufungue vipengele vyote kwa kudumu.",
+    "expiredTime": "Kipindi chako cha majaribio cha siku 7 kimekwisha. Media zilizopo zitaendelea kuonekana – fungua toleo kamili ili kuongeza picha na video zaidi.",
+    "expiredImports": "Umevuka kikomo cha majaribio cha media {{max}}. Media zilizopo zitaendelea kuonekana – fungua toleo kamili ili kuingiza media bila kikomo.",
+    "trialStatus": "Kipindi cha majaribio: zimebaki siku {{days}} · media {{used}} / {{max}} zimetumika",
+    "statusPurchased": "Toleo kamili limefunguliwa kwa kudumu.",
+    "statusDeveloper": "Toleo la msanidi programu (limefunguliwa kwa kudumu · gusa mara 7 ili kuiga jaribio)",
+    "badgeActive": "Inatumika",
+    "badgeTrial": "Majaribio",
+    "benefitUnlimited": "Picha, video na rekodi za kamera bila kikomo",
+    "benefitOneTime": "Ununuzi wa mara moja kwenye Google Play Store – hakuna usajili",
+    "benefitLocal": "100% ndani ya kifaa chako bila kulazimishwa kutumia wingu",
+    "buyButton": "Fungua toleo kamili",
+    "restoreButton": "Rejesha ununuzi",
+    "restoreNothing": "Hakuna ununuzi unaotumika uliopatikana kwenye Google Play Store.",
+    "purchasePending": "Ununuzi unakaguliwa na Google Play ...",
+    "purchaseFailed": "Ununuzi haukuweza kukamilika.",
+    "unlockedNotice": "Toleo kamili la LuminaLab limewashwa sasa!"
+  },
   "ai": {
     "title": "Uchambuzi wa picha kwa AI",
     "intro": "Weka ufunguo wako wa API ili kuchambua picha moja kwa moja kutoka kwenye kitazamaji. Funguo zako hazitoki kamwe kwenye kifaa chako bila kusimbwa kwa njia fiche.",
