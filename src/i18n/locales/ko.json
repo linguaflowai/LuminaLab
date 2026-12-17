@@ -11,7 +11,6 @@
     "export": "내보내기"
   },
   "home": {
-    "subtitle": "무료 로컬 도구입니다. 키는 기기 외부로 절대 유출되지 않습니다.",
     "settings": "설정",
     "themeEditor": "테마 편집기",
     "projects": "프로젝트"
