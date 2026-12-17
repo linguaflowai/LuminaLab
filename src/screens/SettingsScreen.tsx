@@ -19,7 +19,7 @@ import { useTheme } from '../theme/ThemeContext';
 
 const LEGAL_BASE = `https://${['linguaflowai', 'github', 'io'].join('.')}/linguaflow-recht/luminalab/`;
 const DEV_TAPS_REQUIRED = 7;
-const DEV_TAP_WINDOW_MS = 2500;
+const DEV_TAP_WINDOW_MS = 3500;
 
 interface SettingsRowProps {
   title: string;
@@ -73,22 +73,29 @@ export function SettingsScreen(): ReactElement {
     void refreshPro();
   }, [refreshPro]);
 
-  const handleHeaderTap = (): void => {
-    if (proStatus === null || !proStatus.isDeveloperBuild) {
+  const handleVersionPress = (): void => {
+    if (proStatus === null) {
       return;
     }
-    const now = Date.now();
-    if (now - tapState.current.last > DEV_TAP_WINDOW_MS) {
-      tapState.current.count = 0;
+    if (proStatus.isDeveloperBuild) {
+      const now = Date.now();
+      if (now - tapState.current.last > DEV_TAP_WINDOW_MS) {
+        tapState.current.count = 0;
+      }
+      tapState.current.last = now;
+      tapState.current.count += 1;
+      if (tapState.current.count >= DEV_TAPS_REQUIRED) {
+        tapState.current.count = 0;
+        setUpgradeOpen(false);
+        void (async () => {
+          await setDevSimulateTrial(!proStatus.simulatingTrial);
+          await refreshPro();
+        })();
+        return;
+      }
     }
-    tapState.current.last = now;
-    tapState.current.count += 1;
-    if (tapState.current.count >= DEV_TAPS_REQUIRED) {
-      tapState.current.count = 0;
-      void (async () => {
-        await setDevSimulateTrial(!proStatus.simulatingTrial);
-        await refreshPro();
-      })();
+    if (!proStatus.unlocked) {
+      setUpgradeOpen(true);
     }
   };
 
@@ -121,20 +128,12 @@ export function SettingsScreen(): ReactElement {
 
   return (
     <ScreenContainer title={t('settings.title')}>
-      <Pressable onPress={handleHeaderTap} style={styles.versionBanner}>
-        <SettingsRow
-          title={t('pro.title')}
-          description={proDescription}
-          value={proBadge}
-          onPress={() => {
-            if (proStatus !== null && !proStatus.unlocked) {
-              setUpgradeOpen(true);
-            } else {
-              void refreshPro();
-            }
-          }}
-        />
-      </Pressable>
+      <SettingsRow
+        title={t('pro.title')}
+        description={proDescription}
+        value={proBadge}
+        onPress={handleVersionPress}
+      />
 
       <SettingsRow
         title={t('settings.language')}
@@ -229,9 +228,6 @@ export function SettingsScreen(): ReactElement {
 }
 
 const styles = StyleSheet.create({
-  versionBanner: {
-    width: '100%',
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
