@@ -33,6 +33,26 @@
     "imprint": "Imprint",
     "licenses": "Open-Source Licenses"
   },
+  "pro": {
+    "title": "LuminaLab Full Version",
+    "intro": "Try LuminaLab for 7 days with up to 25 media items and unlock all features permanently afterwards.",
+    "expiredTime": "Your 7-day trial has ended. Existing media remains accessible—unlock the full version to add more photos and videos.",
+    "expiredImports": "You have reached the trial limit of {{max}} media items. Existing media remains accessible—unlock the full version to import unlimited media.",
+    "trialStatus": "Trial: {{days}} days left · {{used}} / {{max}} media used",
+    "statusPurchased": "Full version permanently unlocked.",
+    "statusDeveloper": "Developer build (permanently unlocked · tap 7× to simulate trial)",
+    "badgeActive": "Active",
+    "badgeTrial": "Trial",
+    "benefitUnlimited": "Unlimited photos, videos and camera captures",
+    "benefitOneTime": "One-time purchase on Google Play—no subscription",
+    "benefitLocal": "100% local on your device with zero cloud lock-in",
+    "buyButton": "Unlock full version",
+    "restoreButton": "Restore purchase",
+    "restoreNothing": "No active purchase found on Google Play.",
+    "purchasePending": "Purchase is being verified by Google Play ...",
+    "purchaseFailed": "The purchase could not be completed.",
+    "unlockedNotice": "LuminaLab Full Version is now active!"
+  },
   "ai": {
     "title": "AI image analysis",
     "intro": "Add your own API key to analyze images directly from the viewer. Your keys never leave your device unencrypted.",
