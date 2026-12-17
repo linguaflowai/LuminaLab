@@ -6,6 +6,7 @@ import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.location.Geocoder
 import android.location.Location
@@ -18,6 +19,8 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
 import androidx.core.content.ContextCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -26,12 +29,28 @@ import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
+import com.android.billingclient.api.AcknowledgePurchaseParams
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClientStateListener
+import com.android.billingclient.api.BillingFlowParams
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.ProductDetails
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
+import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.ByteArrayInputStream
 import java.io.File
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 import java.util.Locale
+import javax.crypto.KeyGenerator
 
 class LuminaLabVideoModule : Module() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -39,9 +58,15 @@ class LuminaLabVideoModule : Module() {
   private var pendingIntent: Intent? = null
   private var lastHandledIntentHash: Int = 0
   private var authPromise: Promise? = null
+  private var billingClient: BillingClient? = null
+  private var purchasePromise: Promise? = null
+  private var activeProductId: String = "luminalab_pro"
 
   companion object {
     private const val AUTH_REQUEST_CODE = 47119
+    private const val KEYSTORE_ALIAS = "luminalab_trial_anchor_v1"
+    private const val PREFS_NAME = "luminalab_trial_guard"
+    private const val KEY_MAX_SEEN_MS = "max_seen_ms"
     private val ISO_6709_REGEX = Regex("""([+-]\d{1,2}\.\d+)([+-]\d{1,3}\.\d+)""")
   }
 
@@ -80,6 +105,18 @@ class LuminaLabVideoModule : Module() {
       lookupPlaceName(latitude, longitude)
     }
 
+    AsyncFunction("getTrialState") {
+      readTrialState()
+    }
+
+    AsyncFunction("getBillingStatus") { productId: String, promise: Promise ->
+      queryBillingStatus(productId, promise)
+    }
+
+    AsyncFunction("purchasePro") { productId: String, promise: Promise ->
+      startPurchaseFlow(productId, promise)
+    }
+
     AsyncFunction("trimVideo") { inputUri: String, startMs: Double, endMs: Double, outputUri: String, removeAudio: Boolean, promise: Promise ->
       trim(inputUri, startMs.toLong(), endMs.toLong(), outputUri, removeAudio, promise)
     }
@@ -92,10 +129,286 @@ class LuminaLabVideoModule : Module() {
       mainHandler.post {
         activeTransformer?.cancel()
         activeTransformer = null
+        billingClient?.endConnection()
+        billingClient = null
       }
     }
   }
-    private fun probeImageGps(uriString: String): Map<String, Double?> {
+  private fun isDeveloperSigned(context: Context): Boolean {
+    val debugFlag = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+    if (debugFlag) {
+      return true
+    }
+    return try {
+      val pm = context.packageManager
+      val pkgName = context.packageName
+      val sigBytes: ByteArray? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val info = pm.getPackageInfo(pkgName, PackageManager.GET_SIGNING_CERTIFICATES)
+        info.signingInfo?.apkContentsSigners?.firstOrNull()?.toByteArray()
+      } else {
+        @Suppress("DEPRECATION")
+        val info = pm.getPackageInfo(pkgName, PackageManager.GET_SIGNATURES)
+        @Suppress("DEPRECATION")
+        info.signatures?.firstOrNull()?.toByteArray()
+      }
+      if (sigBytes == null) {
+        return false
+      }
+      val certFactory = CertificateFactory.getInstance("X.509")
+      val cert = certFactory.generateCertificate(ByteArrayInputStream(sigBytes)) as? X509Certificate
+      val subject = cert?.subjectX500Principal?.name ?: ""
+      subject.contains("CN=Android Debug", ignoreCase = true)
+    } catch (_: Exception) {
+      false
+    }
+  }
+
+  private fun getOrCreateKeystoreAnchorMs(): Long {
+    return try {
+      val ks = KeyStore.getInstance("AndroidKeyStore")
+      ks.load(null)
+      if (!ks.containsAlias(KEYSTORE_ALIAS)) {
+        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        val spec = KeyGenParameterSpec.Builder(
+          KEYSTORE_ALIAS,
+          KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+        )
+          .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+          .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+          .build()
+        generator.init(spec)
+        generator.generateKey()
+      }
+      val created = ks.getCreationDate(KEYSTORE_ALIAS)?.time ?: 0L
+      if (created > 0L) created else System.currentTimeMillis()
+    } catch (_: Exception) {
+      System.currentTimeMillis()
+    }
+  }
+
+  private fun readTrialState(): Map<String, Any> {
+    val context = appContext.reactContext ?: return mapOf(
+      "isDeveloperBuild" to false,
+      "firstInstallMs" to System.currentTimeMillis().toDouble(),
+      "effectiveNowMs" to System.currentTimeMillis().toDouble(),
+      "clockTampered" to false,
+    )
+    val devBuild = isDeveloperSigned(context)
+    val anchorMs = getOrCreateKeystoreAnchorMs()
+    val pkgInstallMs = try {
+      context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
+    } catch (_: Exception) {
+      anchorMs
+    }
+    val startMs = if (anchorMs > 0L && pkgInstallMs > 0L) minOf(anchorMs, pkgInstallMs) else maxOf(anchorMs, pkgInstallMs)
+
+    val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    val prevMaxSeen = prefs.getLong(KEY_MAX_SEEN_MS, startMs)
+    val wallNow = System.currentTimeMillis()
+    val clockTampered = wallNow + 3_600_000L < prevMaxSeen
+    val effectiveNow = maxOf(wallNow, prevMaxSeen, startMs)
+    if (effectiveNow > prevMaxSeen) {
+      prefs.edit().putLong(KEY_MAX_SEEN_MS, effectiveNow).apply()
+    }
+
+    return mapOf(
+      "isDeveloperBuild" to devBuild,
+      "firstInstallMs" to startMs.toDouble(),
+      "effectiveNowMs" to effectiveNow.toDouble(),
+      "clockTampered" to clockTampered,
+    )
+  }
+  private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases ->
+    val pending = purchasePromise
+    if (pending == null) {
+      if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+        for (purchase in purchases) {
+          acknowledgeIfNeeded(purchase) {}
+        }
+      }
+      return@PurchasesUpdatedListener
+    }
+
+    if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+      val match = purchases.firstOrNull { it.products.contains(activeProductId) }
+      if (match != null && match.purchaseState == Purchase.PurchaseState.PURCHASED) {
+        acknowledgeIfNeeded(match) {
+          purchasePromise = null
+          pending.resolve(mapOf("purchased" to true, "pending" to false, "cancelled" to false))
+        }
+        return@PurchasesUpdatedListener
+      }
+      if (match != null && match.purchaseState == Purchase.PurchaseState.PENDING) {
+        purchasePromise = null
+        pending.resolve(mapOf("purchased" to false, "pending" to true, "cancelled" to false))
+        return@PurchasesUpdatedListener
+      }
+    }
+
+    purchasePromise = null
+    if (billingResult.responseCode == BillingClient.BillingResponseCode.USER_CANCELED) {
+      pending.resolve(mapOf("purchased" to false, "pending" to false, "cancelled" to true))
+    } else if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+      pending.resolve(mapOf("purchased" to true, "pending" to false, "cancelled" to false))
+    } else {
+      pending.reject(
+        "ERR_BILLING",
+        billingResult.debugMessage.ifEmpty { "Billing error ${billingResult.responseCode}" },
+        null,
+      )
+    }
+  }
+
+  private fun ensureBillingClient(onReady: (BillingClient?) -> Unit) {
+    val context = appContext.reactContext?.applicationContext
+    if (context == null) {
+      onReady(null)
+      return
+    }
+    val existing = billingClient
+    if (existing != null && existing.isReady) {
+      onReady(existing)
+      return
+    }
+    val client = BillingClient.newBuilder(context)
+      .setListener(purchasesUpdatedListener)
+      .enablePendingPurchases(
+        PendingPurchasesParams.newBuilder()
+          .enableOneTimeProducts()
+          .build(),
+      )
+      .build()
+    billingClient = client
+    client.startConnection(object : BillingClientStateListener {
+      override fun onBillingSetupFinished(result: BillingResult) {
+        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+          onReady(client)
+        } else {
+          onReady(null)
+        }
+      }
+
+      override fun onBillingServiceDisconnected() {
+        // Wird beim naechsten Aufruf neu verbunden
+      }
+    })
+  }
+
+  private fun acknowledgeIfNeeded(purchase: Purchase, onDone: () -> Unit) {
+    if (purchase.isAcknowledged) {
+      onDone()
+      return
+    }
+    val client = billingClient
+    if (client == null || !client.isReady) {
+      onDone()
+      return
+    }
+    val params = AcknowledgePurchaseParams.newBuilder()
+      .setPurchaseToken(purchase.purchaseToken)
+      .build()
+    client.acknowledgePurchase(params) {
+      onDone()
+    }
+  }
+
+  private fun fetchProductDetails(client: BillingClient, productId: String, onResult: (ProductDetails?) -> Unit) {
+    val productList = listOf(
+      QueryProductDetailsParams.Product.newBuilder()
+        .setProductId(productId)
+        .setProductType(BillingClient.ProductType.INAPP)
+        .build(),
+    )
+    val params = QueryProductDetailsParams.newBuilder()
+      .setProductList(productList)
+      .build()
+    client.queryProductDetailsAsync(params) { billingResult, productDetailsList ->
+      if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+        onResult(productDetailsList.firstOrNull())
+      } else {
+        onResult(null)
+      }
+    }
+  }
+
+  private fun queryBillingStatus(productId: String, promise: Promise) {
+    activeProductId = productId
+    ensureBillingClient { client ->
+      if (client == null) {
+        promise.resolve(mapOf("available" to false, "purchased" to false, "price" to ""))
+        return@ensureBillingClient
+      }
+      val purchasesParams = QueryPurchasesParams.newBuilder()
+        .setProductType(BillingClient.ProductType.INAPP)
+        .build()
+      client.queryPurchasesAsync(purchasesParams) { purchaseResult, purchases ->
+        var owned = false
+        if (purchaseResult.responseCode == BillingClient.BillingResponseCode.OK) {
+          val match = purchases.firstOrNull {
+            it.products.contains(productId) && it.purchaseState == Purchase.PurchaseState.PURCHASED
+          }
+          if (match != null) {
+            owned = true
+            acknowledgeIfNeeded(match) {}
+          }
+        }
+        fetchProductDetails(client, productId) { details ->
+          val formattedPrice = details?.oneTimePurchaseOfferDetails?.formattedPrice ?: ""
+          promise.resolve(
+            mapOf(
+              "available" to (details != null),
+              "purchased" to owned,
+              "price" to formattedPrice,
+            ),
+          )
+        }
+      }
+    }
+  }
+
+  private fun startPurchaseFlow(productId: String, promise: Promise) {
+    val activity = appContext.currentActivity
+    if (activity == null) {
+      promise.reject("ERR_NO_ACTIVITY", "Keine aktive Ansicht verfuegbar.", null)
+      return
+    }
+    if (purchasePromise != null) {
+      promise.reject("ERR_BUSY", "Ein Kaufvorgang laeuft bereits.", null)
+      return
+    }
+    activeProductId = productId
+    ensureBillingClient { client ->
+      if (client == null) {
+        promise.reject("ERR_BILLING_UNAVAILABLE", "Google Play Billing ist nicht verfuegbar.", null)
+        return@ensureBillingClient
+      }
+      fetchProductDetails(client, productId) { details ->
+        if (details == null) {
+          promise.reject("ERR_PRODUCT_NOT_FOUND", "Das Produkt wurde im Play Store nicht gefunden.", null)
+          return@fetchProductDetails
+        }
+        val productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder()
+          .setProductDetails(details)
+          .build()
+        val flowParams = BillingFlowParams.newBuilder()
+          .setProductDetailsParamsList(listOf(productDetailsParams))
+          .build()
+        purchasePromise = promise
+        mainHandler.post {
+          val launchResult = client.launchBillingFlow(activity, flowParams)
+          if (launchResult.responseCode != BillingClient.BillingResponseCode.OK) {
+            purchasePromise = null
+            if (launchResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+              promise.resolve(mapOf("purchased" to true, "pending" to false, "cancelled" to false))
+            } else {
+              promise.reject("ERR_BILLING_LAUNCH", launchResult.debugMessage, null)
+            }
+          }
+        }
+      }
+    }
+  }
+  private fun probeImageGps(uriString: String): Map<String, Double?> {
     val context = appContext.reactContext ?: return emptyMap()
     val rawUri = Uri.parse(uriString)
     val candidates = mutableListOf<Uri>()
@@ -188,7 +501,7 @@ class LuminaLabVideoModule : Module() {
       null
     }
   }
-    private fun authenticate(title: String, subtitle: String, promise: Promise) {
+  private fun authenticate(title: String, subtitle: String, promise: Promise) {
     val activity = appContext.currentActivity
     if (activity == null) {
       promise.resolve(false)
@@ -289,7 +602,7 @@ class LuminaLabVideoModule : Module() {
     val uri = Uri.parse(value)
     return if (uri.scheme == "file") (uri.path ?: value) else value
   }
-    private fun probe(uriString: String): Map<String, Double?> {
+  private fun probe(uriString: String): Map<String, Double?> {
     val context = appContext.reactContext
       ?: throw CodedException("ERR_CONTEXT", "Kein Android-Kontext verfuegbar.", null)
     val retriever = MediaMetadataRetriever()
@@ -400,3 +713,4 @@ class LuminaLabVideoModule : Module() {
     }
   }
 }
+
