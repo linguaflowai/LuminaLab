@@ -24,6 +24,7 @@ import { AppTextInput } from '../components/AppTextInput';
 import { IconButton, type IconName } from '../components/IconButton';
 import { LocationMapCard } from '../components/LocationMapCard';
 import { ScreenContainer } from '../components/ScreenContainer';
+import { UpgradeModal } from '../components/UpgradeModal';
 import { VideoThumbnail } from '../components/VideoThumbnail';
 import { APP_INFO } from '../config/appInfo';
 import { COLOR_TAG_HEX } from '../config/colorTags';
@@ -39,6 +40,7 @@ import {
   type CameraCaptureMode,
 } from '../services/devicePicker';
 import { resolveLocationsForItems, type ResolvedLocation } from '../services/locationIndex';
+import { checkProAccess, recordMediaImports, type ProAccessStatus } from '../services/proGate';
 import { backfillTakenAt } from '../services/takenAtBackfill';
 import {
   getGalleryPlace,
@@ -523,8 +525,11 @@ export function GalleryScreen(): ReactElement {
   const [shareModal, setShareModal] = useState<ShareModalState>(null);
   const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [proStatus, setProStatus] = useState<ProAccessStatus | null>(null);
 
   const queryRef = useRef(query);
+  const itemsCountRef = useRef(0);
   const requestRef = useRef(0);
   const shareLockRef = useRef(false);
   const authBusyRef = useRef(false);
@@ -555,6 +560,16 @@ export function GalleryScreen(): ReactElement {
   const selectionMode = selectedIds.length > 0;
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
+  const ensureCanImport = useCallback(async (): Promise<boolean> => {
+    const status = await checkProAccess(itemsCountRef.current);
+    setProStatus(status);
+    if (status.limitReached) {
+      setUpgradeOpen(true);
+      return false;
+    }
+    return true;
+  }, []);
+
   const load = useCallback(async (next: GalleryQuery): Promise<void> => {
     const requestId = requestRef.current + 1;
     requestRef.current = requestId;
@@ -566,9 +581,17 @@ export function GalleryScreen(): ReactElement {
       if (requestId !== requestRef.current) {
         return;
       }
+      itemsCountRef.current = media.length;
       setItems(media);
       setTags(tagList);
       setLoadFailed(false);
+      void checkProAccess(media.length)
+        .then((status) => {
+          if (requestId === requestRef.current) {
+            setProStatus(status);
+          }
+        })
+        .catch(() => undefined);
     } catch {
       if (requestId === requestRef.current) {
         setLoadFailed(true);
@@ -592,12 +615,17 @@ export function GalleryScreen(): ReactElement {
     if (entries.length === 0) {
       return;
     }
+    const allowed = await ensureCanImport();
+    if (!allowed) {
+      return;
+    }
     shareLockRef.current = true;
     setShareModal({ status: 'importing' });
     try {
       const shared = await importSharedMedia(LIBRARY_ID, entries);
       if (shared.length > 0) {
         await addMediaItems(LIBRARY_ID, shared);
+        await recordMediaImports(shared.length, itemsCountRef.current + shared.length);
         refresh();
         setShareModal({ status: 'done', count: shared.length });
       } else {
@@ -608,7 +636,7 @@ export function GalleryScreen(): ReactElement {
     } finally {
       shareLockRef.current = false;
     }
-  }, [refresh]);
+  }, [ensureCanImport, refresh]);
 
   useEffect(() => {
     queryRef.current = query;
@@ -666,7 +694,7 @@ export function GalleryScreen(): ReactElement {
       active = false;
     };
   }, [refresh]);
-    const toggleSelect = useCallback((id: string): void => {
+  const toggleSelect = useCallback((id: string): void => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
   }, []);
 
@@ -718,12 +746,17 @@ export function GalleryScreen(): ReactElement {
     if (deviceBusy) {
       return;
     }
+    const allowed = await ensureCanImport();
+    if (!allowed) {
+      return;
+    }
     setDeviceBusy(true);
     setNotice(null);
     try {
       const picked = await pickFromGallery(LIBRARY_ID);
       if (picked.length > 0) {
         await addMediaItems(LIBRARY_ID, picked);
+        await recordMediaImports(picked.length, itemsCountRef.current + picked.length);
         setNotice(t('gallery.deviceAdded', { count: picked.length }));
         refresh();
       }
@@ -744,6 +777,7 @@ export function GalleryScreen(): ReactElement {
       const captured = await captureWithCamera(LIBRARY_ID, mode);
       if (captured.length > 0) {
         await addMediaItems(LIBRARY_ID, captured);
+        await recordMediaImports(captured.length, itemsCountRef.current + captured.length);
         setNotice(t('gallery.deviceAdded', { count: captured.length }));
         refresh();
       }
@@ -762,11 +796,17 @@ export function GalleryScreen(): ReactElement {
     if (deviceBusy) {
       return;
     }
-    Alert.alert(t('gallery.captureWithCamera'), undefined, [
-      { text: t('gallery.capturePhoto'), onPress: () => void runCameraCapture('image') },
-      { text: t('gallery.captureVideo'), onPress: () => void runCameraCapture('video') },
-      { text: t('common.cancel'), style: 'cancel' },
-    ]);
+    void (async () => {
+      const allowed = await ensureCanImport();
+      if (!allowed) {
+        return;
+      }
+      Alert.alert(t('gallery.captureWithCamera'), undefined, [
+        { text: t('gallery.capturePhoto'), onPress: () => void runCameraCapture('image') },
+        { text: t('gallery.captureVideo'), onPress: () => void runCameraCapture('video') },
+        { text: t('common.cancel'), style: 'cancel' },
+      ]);
+    })();
   };
 
   const handleToggleSearch = (): void => {
@@ -868,8 +908,7 @@ export function GalleryScreen(): ReactElement {
   const rows = useMemo(
     () => buildRows(visibleItems, activeColumns, { today: todayLabel, yesterday: yesterdayLabel }, language),
     [visibleItems, activeColumns, todayLabel, yesterdayLabel, language],
-  );
-    const renderRow = useCallback(
+  );  const renderRow = useCallback(
     ({ item: row }: ListRenderItemInfo<GalleryRow>): ReactElement => {
       if (row.kind === 'header') {
         return (
@@ -988,6 +1027,16 @@ export function GalleryScreen(): ReactElement {
 
   return (
     <ScreenContainer scroll={false}>
+      <UpgradeModal
+        visible={upgradeOpen}
+        status={proStatus}
+        onClose={() => setUpgradeOpen(false)}
+        onUnlocked={() => {
+          setNotice(t('pro.unlockedNotice'));
+          refresh();
+        }}
+      />
+
       <Modal
         visible={shareModal !== null}
         transparent
@@ -1115,7 +1164,7 @@ export function GalleryScreen(): ReactElement {
           </View>
         </View>
       )}
-            {searchOpen && !selectionMode ? (
+      {searchOpen && !selectionMode ? (
         <View style={styles.searchRow}>
           <AppTextInput
             value={searchText}
@@ -1460,3 +1509,4 @@ const styles = StyleSheet.create({
   loader: { marginTop: 32 },
   empty: { textAlign: 'center', marginTop: 32, paddingHorizontal: 24 },
 });
+
