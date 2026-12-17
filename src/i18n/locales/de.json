@@ -33,6 +33,26 @@
     "imprint": "Impressum",
     "licenses": "Open-Source-Lizenzen"
   },
+  "pro": {
+    "title": "LuminaLab Vollversion",
+    "intro": "Teste LuminaLab 7 Tage lang mit bis zu 25 Medien und schalte danach alle Funktionen dauerhaft frei.",
+    "expiredTime": "Deine 7-tägige Testphase ist abgelaufen. Bestehende Medien bleiben sichtbar – schalte die Vollversion frei, um weitere Fotos und Videos hinzuzufügen.",
+    "expiredImports": "Du hast das Testlimit von {{max}} Medien erreicht. Bestehende Medien bleiben sichtbar – schalte die Vollversion frei, um unbegrenzt Medien zu importieren.",
+    "trialStatus": "Testphase: noch {{days}} Tage · {{used}} / {{max}} Medien genutzt",
+    "statusPurchased": "Vollversion dauerhaft freigeschaltet.",
+    "statusDeveloper": "Entwickler-Build (dauerhaft freigeschaltet · 7× tippen für Test-Simulation)",
+    "badgeActive": "Aktiv",
+    "badgeTrial": "Testphase",
+    "benefitUnlimited": "Unbegrenzte Fotos, Videos und Kamera-Aufnahmen",
+    "benefitOneTime": "Einmaliger Kauf im Google Play Store – kein Abo",
+    "benefitLocal": "100 % lokal auf deinem Gerät ohne Cloud-Zwang",
+    "buyButton": "Vollversion freischalten",
+    "restoreButton": "Kauf wiederherstellen",
+    "restoreNothing": "Kein aktiver Kauf im Google Play Store gefunden.",
+    "purchasePending": "Kauf wird von Google Play geprüft ...",
+    "purchaseFailed": "Der Kauf konnte nicht abgeschlossen werden.",
+    "unlockedNotice": "LuminaLab Vollversion ist jetzt aktiv!"
+  },
   "ai": {
     "title": "KI-Bildanalyse",
     "intro": "Hinterlege deinen eigenen API-Schlüssel, um Bilder lokal aus dem Betrachter heraus analysieren zu lassen. Deine Schlüssel verlassen niemals unverschlüsselt dein Gerät.",
