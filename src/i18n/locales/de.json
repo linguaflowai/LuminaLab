@@ -11,7 +11,7 @@
     "export": "Exportieren"
   },
   "home": {
-    "subtitle": "Ein kostenloses, lokales Werkzeug. Deine Schlüssel verlassen niemals dein Gerät.",
+    "subtitle": "Ein lokales Werkzeug ohne Cloud-Zwang. Deine Schlüssel verlassen niemals dein Gerät.",
     "settings": "Einstellungen",
     "themeEditor": "Themeneditor",
     "projects": "Projekte"
@@ -110,7 +110,7 @@
       "too_large": "Die Themendaten sind zu groß."
     }
   },
-    "projects": {
+  "projects": {
     "title": "Projekte",
     "newName": "Projektname",
     "create": "Projekt erstellen",
@@ -211,7 +211,7 @@
     "simpleIntro": "Melde dich mit deinem Google-Konto an, um Fotos und Videos aus Google Fotos zu wählen. Du wählst die Medien selbst aus; LuminaLab erhält nur, was du auswählst. Es wird nichts an einen LuminaLab-Server gesendet.",
     "unavailableHint": "Google Fotos ist in dieser Version nicht eingerichtet. Du kannst Medien stattdessen über die Geräte-Galerie laden."
   },
-    "photos": {
+  "photos": {
     "authorizing": "Anmeldung bei Google ...",
     "creating": "Auswahl wird vorbereitet ...",
     "waiting": "Wähle deine Medien in Google Fotos aus und kehre dann zu LuminaLab zurück.",
@@ -315,7 +315,7 @@
     "videoFailed": "Das Video konnte nicht abgespielt werden.",
     "trim": "Video schneiden"
   },
-    "share": {
+  "share": {
     "title": "Teilen und Zusammenarbeit",
     "exportTitle": "Mediathek exportieren",
     "exportHint": "Die Datei enthält Bewertungen, Tags, Beschreibungen und Bearbeitungen, aber keine Fotos oder Videos, Schlüssel oder Tokens.",
