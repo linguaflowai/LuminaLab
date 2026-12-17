@@ -33,6 +33,26 @@
     "imprint": "Aviso legal",
     "licenses": "Licencias de código abierto"
   },
+  "pro": {
+    "title": "Versión completa de LuminaLab",
+    "intro": "Prueba LuminaLab durante 7 días con hasta 25 elementos multimedia y desbloquea todas las funciones de forma permanente.",
+    "expiredTime": "Tu periodo de prueba de 7 días ha finalizado. Tus elementos actuales siguen visibles; desbloquea la versión completa para añadir más fotos y vídeos.",
+    "expiredImports": "Has alcanzado el límite de prueba de {{max}} elementos. Los elementos actuales siguen visibles; desbloquea la versión completa para importar elementos sin límites.",
+    "trialStatus": "Periodo de prueba: quedan {{days}} días · {{used}} / {{max}} elementos usados",
+    "statusPurchased": "Versión completa desbloqueada permanentemente.",
+    "statusDeveloper": "Versión de desarrollador (desbloqueada permanentemente · toca 7 veces para simular la prueba)",
+    "badgeActive": "Activo",
+    "badgeTrial": "Prueba",
+    "benefitUnlimited": "Fotos, vídeos y grabaciones de cámara ilimitados",
+    "benefitOneTime": "Compra única en Google Play Store, sin suscripciones",
+    "benefitLocal": "100 % local en tu dispositivo, sin necesidad de usar la nube",
+    "buyButton": "Desbloquear versión completa",
+    "restoreButton": "Restaurar compra",
+    "restoreNothing": "No se ha encontrado ninguna compra activa en Google Play Store.",
+    "purchasePending": "Google Play está verificando la compra...",
+    "purchaseFailed": "No se ha podido completar la compra.",
+    "unlockedNotice": "¡La versión completa de LuminaLab ya está activa!"
+  },
   "ai": {
     "title": "Análisis de imágenes por IA",
     "intro": "Introduce tu propia clave de API para analizar imágenes directamente desde el visor. Tus claves nunca salen de tu dispositivo sin cifrar.",

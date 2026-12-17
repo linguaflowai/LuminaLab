@@ -33,6 +33,26 @@
     "imprint": "Impresszum",
     "licenses": "Nyílt forráskódú licencek"
   },
+  "pro": {
+    "title": "LuminaLab teljes verzió",
+    "intro": "Próbáld ki a LuminaLabot 7 napig, akár 25 elemmel, majd oldd fel az összes funkciót véglegesen.",
+    "expiredTime": "A 7 napos próbaidőszakod lejárt. A meglévő elemek továbbra is láthatóak – oldd fel a teljes verziót további fotók és videók hozzáadásához.",
+    "expiredImports": "Elérted a(z) {{max}} elemes próbalimitet. A meglévő elemek továbbra is láthatóak – oldd fel a teljes verziót a korlátlan importáláshoz.",
+    "trialStatus": "Próbaidőszak: még {{days}} nap · {{used}} / {{max}} elem felhasználva",
+    "statusPurchased": "A teljes verzió véglegesen feloldva.",
+    "statusDeveloper": "Fejlesztői kiadás (véglegesen feloldva · koppints 7-szer a próba szimulációjához)",
+    "badgeActive": "Aktív",
+    "badgeTrial": "Próbaidőszak",
+    "benefitUnlimited": "Korlátlan fotó, videó és kamerafelvétel",
+    "benefitOneTime": "Egyszeri vásárlás a Google Play Áruházban – nincs előfizetés",
+    "benefitLocal": "100%-ban helyben, az eszközödön, felhőhasználat nélkül",
+    "buyButton": "Teljes verzió feloldása",
+    "restoreButton": "Vásárlás visszaállítása",
+    "restoreNothing": "Nem található aktív vásárlás a Google Play Áruházban.",
+    "purchasePending": "A Google Play ellenőrzi a vásárlást...",
+    "purchaseFailed": "A vásárlást nem sikerült befejezni.",
+    "unlockedNotice": "A LuminaLab teljes verziója mostantól aktív!"
+  },
   "ai": {
     "title": "AI-képelemzés",
     "intro": "Add meg a saját API-kulcsodat, hogy közvetlenül a nézegetőből elemezhess képeket. A kulcsaid soha nem hagyják el titkosítatlanul a készülékedet.",

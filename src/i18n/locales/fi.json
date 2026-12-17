@@ -33,6 +33,26 @@
     "imprint": "Tiedot",
     "licenses": "Avoimen lähdekoodin lisenssit"
   },
+  "pro": {
+    "title": "LuminaLab-täysversio",
+    "intro": "Kokeile LuminaLabia 7 päivän ajan enintään 25 medialla ja avaa sen jälkeen kaikki ominaisuudet pysyvästi.",
+    "expiredTime": "7 päivän kokeilujaksosi on päättynyt. Aiemmat mediat säilyvät näkyvissä – avaa täysversio, jotta voit lisätä uusia valokuvia ja videoita.",
+    "expiredImports": "Olet saavuttanut kokeilurajan: {{max}} mediaa. Aiemmat mediat säilyvät näkyvissä – avaa täysversio tuodaksesi mediaa rajoituksetta.",
+    "trialStatus": "Kokeilujakso: {{days}} päivää jäljellä · {{used}} / {{max}} mediaa käytetty",
+    "statusPurchased": "Täysversio avattu pysyvästi.",
+    "statusDeveloper": "Kehittäjäversio (avattu pysyvästi · napauta 7 kertaa kokeilusimulaatiota varten)",
+    "badgeActive": "Aktiivinen",
+    "badgeTrial": "Kokeilujakso",
+    "benefitUnlimited": "Rajoittamattomasti valokuvia, videoita ja kameratallenteita",
+    "benefitOneTime": "Kertamaksu Google Play Kaupassa – ei tilausta",
+    "benefitLocal": "100 % paikallisesti laitteellasi ilman pakollista pilvipalvelua",
+    "buyButton": "Avaa täysversio",
+    "restoreButton": "Palauta osto",
+    "restoreNothing": "Aktiivista ostoa ei löytynyt Google Play Kaupasta.",
+    "purchasePending": "Google Play tarkistaa ostoa...",
+    "purchaseFailed": "Oston suorittaminen epäonnistui.",
+    "unlockedNotice": "LuminaLab-täysversio on nyt aktiivinen!"
+  },
   "ai": {
     "title": "Tekoälypohjainen kuva-analyysi",
     "intro": "Lisää oma API-avaimesi, jotta voit analysoida kuvia suoraan katseluohjelmasta. Avaimet eivät koskaan poistu laitteeltasi salaamattomina.",

@@ -33,6 +33,26 @@
     "imprint": "Impressum",
     "licenses": "Open source-lisenser"
   },
+  "pro": {
+    "title": "LuminaLab fullversjon",
+    "intro": "Prøv LuminaLab i 7 dager med opptil 25 medier, og lås opp alle funksjoner permanent etterpå.",
+    "expiredTime": "Din 7-dagers prøveperiode har utløpt. Eksisterende medier forblir synlige – lås opp fullversjonen for å legge til flere bilder og videoer.",
+    "expiredImports": "Du har nådd prøvegrensen på {{max}} medier. Eksisterende medier forblir synlige – lås opp fullversjonen for å importere et ubegrenset antall medier.",
+    "trialStatus": "Prøveperiode: {{days}} dager igjen · {{used}} / {{max}} medier brukt",
+    "statusPurchased": "Fullversjonen er låst opp permanent.",
+    "statusDeveloper": "Utviklerversjon (låst opp permanent · trykk 7 ganger for testsimulering)",
+    "badgeActive": "Aktiv",
+    "badgeTrial": "Prøveperiode",
+    "benefitUnlimited": "Ubegrenset antall bilder, videoer og kameraopptak",
+    "benefitOneTime": "Engangskjøp i Google Play Store – ingen abonnement",
+    "benefitLocal": "100 % lokalt på enheten din uten krav om nettsky",
+    "buyButton": "Lås opp fullversjon",
+    "restoreButton": "Gjenopprett kjøp",
+    "restoreNothing": "Fant ingen aktive kjøp i Google Play Store.",
+    "purchasePending": "Kjøpet verifiseres av Google Play ...",
+    "purchaseFailed": "Kjøpet kunne ikke fullføres.",
+    "unlockedNotice": "LuminaLab fullversjon er nå aktiv!"
+  },
   "ai": {
     "title": "KI-bildeanalyse",
     "intro": "Legg inn din egen API-nøkkel for å analysere bilder lokalt fra bildevisningen. Nøklene dine forlater aldri enheten din ukryptert.",

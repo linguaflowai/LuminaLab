@@ -33,6 +33,26 @@
     "imprint": "Om appen",
     "licenses": "Licenser för öppen källkod"
   },
+  "pro": {
+    "title": "LuminaLab fullversion",
+    "intro": "Prova LuminaLab i 7 dagar med upp till 25 mediafiler och lås därefter upp alla funktioner permanent.",
+    "expiredTime": "Din 7-dagars provperiod har löpt ut. Befintliga mediafiler förblir synliga – lås upp fullversionen för att lägga till fler foton och videor.",
+    "expiredImports": "Du har nått testgränsen på {{max}} mediafiler. Befintliga mediafiler förblir synliga – lås upp fullversionen för att importera obegränsat med media.",
+    "trialStatus": "Provperiod: {{days}} dagar kvar · {{used}} / {{max}} mediafiler använda",
+    "statusPurchased": "Fullversionen är permanent upplåst.",
+    "statusDeveloper": "Utvecklarversion (permanent upplåst · tryck 7 gånger för testsimulering)",
+    "badgeActive": "Aktiv",
+    "badgeTrial": "Provperiod",
+    "benefitUnlimited": "Obegränsat med foton, videor och kamerainspelningar",
+    "benefitOneTime": "Engångsköp via Google Play Store – inget abonnemang",
+    "benefitLocal": "100 % lokalt på din enhet utan krav på molnlagring",
+    "buyButton": "Lås upp fullversion",
+    "restoreButton": "Återställ köp",
+    "restoreNothing": "Inget aktivt köp hittades i Google Play Store.",
+    "purchasePending": "Köpet verifieras av Google Play ...",
+    "purchaseFailed": "Köpet kunde inte slutföras.",
+    "unlockedNotice": "LuminaLab fullversion är nu aktiv!"
+  },
   "ai": {
     "title": "AI-bildanalys",
     "intro": "Ange din egen API-nyckel för att analysera bilder lokalt direkt i bildvisaren. Dina nycklar lämnar aldrig din enhet okrypterade.",

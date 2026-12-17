@@ -33,6 +33,26 @@
     "imprint": "Mentions légales",
     "licenses": "Licences open source"
   },
+  "pro": {
+    "title": "Version complète de LuminaLab",
+    "intro": "Testez LuminaLab pendant 7 jours avec jusqu'à 25 médias, puis débloquez toutes les fonctionnalités de façon permanente.",
+    "expiredTime": "Votre période d'essai de 7 jours a expiré. Vos médias existants restent visibles ; débloquez la version complète pour ajouter d'autres photos et vidéos.",
+    "expiredImports": "Vous avez atteint la limite d'essai de {{max}} médias. Vos médias existants restent visibles ; débloquez la version complète pour importer des médias en illimité.",
+    "trialStatus": "Période d'essai : encore {{days}} jours · {{used}} / {{max}} médias utilisés",
+    "statusPurchased": "Version complète débloquée de façon permanente.",
+    "statusDeveloper": "Build développeur (débloqué de façon permanente · appuyez 7 fois pour simuler l'essai)",
+    "badgeActive": "Actif",
+    "badgeTrial": "Essai",
+    "benefitUnlimited": "Photos, vidéos et enregistrements caméra illimités",
+    "benefitOneTime": "Achat unique sur le Google Play Store – sans abonnement",
+    "benefitLocal": "100 % local sur votre appareil, sans obligation de cloud",
+    "buyButton": "Débloquer la version complète",
+    "restoreButton": "Restaurer l'achat",
+    "restoreNothing": "Aucun achat actif trouvé sur le Google Play Store.",
+    "purchasePending": "Validation de l'achat par Google Play en cours...",
+    "purchaseFailed": "L'achat n'a pas pu être finalisé.",
+    "unlockedNotice": "La version complète de LuminaLab est désormais active !"
+  },
   "ai": {
     "title": "Analyse d'image par IA",
     "intro": "Configurez votre propre clé API pour analyser des images localement depuis la visionneuse. Vos clés ne quittent jamais votre appareil sans être chiffrées.",

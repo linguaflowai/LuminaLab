@@ -33,6 +33,26 @@
     "imprint": "Tiráž",
     "licenses": "Open-source licencie"
   },
+  "pro": {
+    "title": "Plná verzia LuminaLab",
+    "intro": "Vyskúšaj LuminaLab na 7 dní s až 25 médiami a následne si natrvalo odomkni všetky funkcie.",
+    "expiredTime": "Tvoja 7-dňová skúšobná verzia vypršala. Existujúce médiá zostanú viditeľné – odomkni si plnú verziu a pridávaj ďalšie fotky a videá.",
+    "expiredImports": "Dosiahol si limit skúšobnej verzie {{max}} médií. Existujúce médiá zostanú viditeľné – odomkni si plnú verziu pre neobmedzený import médií.",
+    "trialStatus": "Skúšobná verzia: zostáva {{days}} dní · využitých {{used}} / {{max}} médií",
+    "statusPurchased": "Plná verzia je natrvalo odomknutá.",
+    "statusDeveloper": "Vývojárska verzia (natrvalo odomknutá · ťukni 7-krát pre simuláciu testu)",
+    "badgeActive": "Aktívne",
+    "badgeTrial": "Skúšobná verzia",
+    "benefitUnlimited": "Neobmedzené fotky, videá a záznamy z kamery",
+    "benefitOneTime": "Jednorazový nákup v obchode Google Play – žiadne predplatné",
+    "benefitLocal": "100 % lokálne v tvojom zariadení bez nutnosti cloudu",
+    "buyButton": "Odomknúť plnú verziu",
+    "restoreButton": "Obnoviť nákup",
+    "restoreNothing": "V obchode Google Play sa nenašiel žiadny aktívny nákup.",
+    "purchasePending": "Google Play overuje nákup...",
+    "purchaseFailed": "Nákup sa nepodarilo dokončiť.",
+    "unlockedNotice": "Plná verzia LuminaLab je teraz aktívna!"
+  },
   "ai": {
     "title": "Analýza obrázkov pomocou AI",
     "intro": "Zadajte svoj vlastný API kľúč, aby ste mohli analyzovať obrázky priamo v prehliadači. Vaše kľúče nikdy neopustia zariadenie v nezašifrovanej podobe.",

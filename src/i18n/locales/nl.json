@@ -33,6 +33,26 @@
     "imprint": "Colofon",
     "licenses": "Open-source-licenties"
   },
+  "pro": {
+    "title": "LuminaLab volledige versie",
+    "intro": "Probeer LuminaLab 7 dagen uit met maximaal 25 media en ontgrendel daarna alle functies permanent.",
+    "expiredTime": "Je proefperiode van 7 dagen is verlopen. Bestaande media blijven zichtbaar – ontgrendel de volledige versie om meer foto's en video's toe te voegen.",
+    "expiredImports": "Je hebt de proeflimiet van {{max}} media bereikt. Bestaande media blijven zichtbaar – ontgrendel de volledige versie om onbeperkt media te importeren.",
+    "trialStatus": "Proefperiode: nog {{days}} dagen · {{used}} / {{max}} media gebruikt",
+    "statusPurchased": "Volledige versie permanent ontgrendeld.",
+    "statusDeveloper": "Ontwikkelaarsbuild (permanent ontgrendeld · tik 7× voor testsimulatie)",
+    "badgeActive": "Actief",
+    "badgeTrial": "Proefperiode",
+    "benefitUnlimited": "Onbeperkt foto's, video's en camera-opnamen",
+    "benefitOneTime": "Eenmalige aankoop in de Google Play Store – geen abonnement",
+    "benefitLocal": "100% lokaal op je apparaat zonder verplichte cloud",
+    "buyButton": "Volledige versie ontgrendelen",
+    "restoreButton": "Aankoop herstellen",
+    "restoreNothing": "Geen actieve aankoop gevonden in de Google Play Store.",
+    "purchasePending": "Aankoop wordt gecontroleerd door Google Play...",
+    "purchaseFailed": "De aankoop kon niet worden voltooid.",
+    "unlockedNotice": "LuminaLab volledige versie is nu actief!"
+  },
   "ai": {
     "title": "AI-beeldanalyse",
     "intro": "Voer je eigen API-sleutel in om afbeeldingen rechtstreeks vanuit de viewer te laten analyseren. Je sleutels verlaten je apparaat nooit onversleuteld.",

@@ -33,6 +33,26 @@
     "imprint": "Impressum",
     "licenses": "Licențe open-source"
   },
+  "pro": {
+    "title": "Versiunea completă LuminaLab",
+    "intro": "Testează LuminaLab timp de 7 zile cu până la 25 de elemente media și deblochează ulterior toate funcțiile pe termen nelimitat.",
+    "expiredTime": "Perioada de probă de 7 zile a expirat. Elementele media existente rămân vizibile – deblochează versiunea completă pentru a adăuga mai multe fotografii și videoclipuri.",
+    "expiredImports": "Ai atins limita de probă de {{max}} elemente media. Elementele media existente rămân vizibile – deblochează versiunea completă pentru a importa un număr nelimitat de elemente media.",
+    "trialStatus": "Perioadă de probă: mai sunt {{days}} zile · {{used}} / {{max}} elemente media utilizate",
+    "statusPurchased": "Versiunea completă este deblocată definitiv.",
+    "statusDeveloper": "Build pentru dezvoltatori (deblocat definitiv · apasă de 7 ori pentru simularea testului)",
+    "badgeActive": "Activ",
+    "badgeTrial": "Perioadă de probă",
+    "benefitUnlimited": "Fotografii, videoclipuri și înregistrări cameră nelimitate",
+    "benefitOneTime": "Achiziție unică în Google Play Store – fără abonament",
+    "benefitLocal": "100% local pe dispozitivul tău, fără obligativitatea utilizării cloud-ului",
+    "buyButton": "Deblochează versiunea completă",
+    "restoreButton": "Restaurează achiziția",
+    "restoreNothing": "Nu a fost găsită nicio achiziție activă în Google Play Store.",
+    "purchasePending": "Achiziția este verificată de Google Play...",
+    "purchaseFailed": "Achiziția nu a putut fi finalizată.",
+    "unlockedNotice": "Versiunea completă LuminaLab este acum activă!"
+  },
   "ai": {
     "title": "Analiză foto AI",
     "intro": "Introdu propria cheie API pentru a analiza imaginile direct din vizualizator. Cheile tale nu părăsesc niciodată dispozitivul necriptate.",

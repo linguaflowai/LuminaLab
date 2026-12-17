@@ -33,6 +33,26 @@
     "imprint": "Yasal Uyarı",
     "licenses": "Açık Kaynak Lisansları"
   },
+  "pro": {
+    "title": "LuminaLab Tam Sürüm",
+    "intro": "LuminaLab uygulamasını 7 gün boyunca 25 medyaya kadar test edin ve ardından tüm özellikleri kalıcı olarak açın.",
+    "expiredTime": "7 günlük deneme süreniz sona erdi. Mevcut medyalarınız görünür kalmaya devam edecek; daha fazla fotoğraf ve video eklemek için tam sürümün kilidini açın.",
+    "expiredImports": "{{max}} medya olan test sınırına ulaştınız. Mevcut medyalarınız görünür kalmaya devam edecek; sınırsız medya içe aktarmak için tam sürümün kilidini açın.",
+    "trialStatus": "Deneme süresi: {{days}} gün kaldı · {{used}} / {{max}} medya kullanıldı",
+    "statusPurchased": "Tam sürüm kalıcı olarak etkinleştirildi.",
+    "statusDeveloper": "Geliştirici sürümü (kalıcı olarak etkin · test simülasyonu için 7 kez dokunun)",
+    "badgeActive": "Etkin",
+    "badgeTrial": "Deneme Süresi",
+    "benefitUnlimited": "Sınırsız fotoğraf, video ve kamera çekimi",
+    "benefitOneTime": "Google Play Store üzerinden tek seferlik satın alım – abonelik yok",
+    "benefitLocal": "Bulut zorunluluğu olmadan, cihazınızda %100 yerel çalışma",
+    "buyButton": "Tam sürümün kilidini aç",
+    "restoreButton": "Satın alımı geri yükle",
+    "restoreNothing": "Google Play Store'da etkin bir satın alım bulunamadı.",
+    "purchasePending": "Satın alım Google Play tarafından doğrulanıyor...",
+    "purchaseFailed": "Satın alım işlemi tamamlanamadı.",
+    "unlockedNotice": "LuminaLab tam sürümü artık etkin!"
+  },
   "ai": {
     "title": "Yapay Zeka Görsel Analizi",
     "intro": "Görselleri doğrudan görüntüleyici üzerinden analiz etmek için kendi API anahtarınızı tanımlayın. Anahtarlarınız cihazınızdan asla şifrelenmemiş olarak çıkmaz.",
