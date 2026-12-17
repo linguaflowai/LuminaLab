@@ -20,6 +20,7 @@ import { useTheme } from '../theme/ThemeContext';
 const LEGAL_BASE = `https://${['linguaflowai', 'github', 'io'].join('.')}/linguaflow-recht/luminalab/`;
 const DEV_TAPS_REQUIRED = 7;
 const DEV_TAP_WINDOW_MS = 3500;
+const SINGLE_TAP_DELAY_MS = 380;
 
 interface SettingsRowProps {
   title: string;
@@ -63,6 +64,7 @@ export function SettingsScreen(): ReactElement {
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [proStatus, setProStatus] = useState<ProAccessStatus | null>(null);
   const tapState = useRef<{ count: number; last: number }>({ count: 0, last: 0 });
+  const modalTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refreshPro = useCallback(async (): Promise<void> => {
     const status = await checkProAccess();
@@ -71,11 +73,20 @@ export function SettingsScreen(): ReactElement {
 
   useEffect(() => {
     void refreshPro();
+    return () => {
+      if (modalTimerRef.current !== null) {
+        clearTimeout(modalTimerRef.current);
+      }
+    };
   }, [refreshPro]);
 
   const handleVersionPress = (): void => {
     if (proStatus === null) {
       return;
+    }
+    if (modalTimerRef.current !== null) {
+      clearTimeout(modalTimerRef.current);
+      modalTimerRef.current = null;
     }
     if (proStatus.isDeveloperBuild) {
       const now = Date.now();
@@ -93,6 +104,15 @@ export function SettingsScreen(): ReactElement {
         })();
         return;
       }
+      if (!proStatus.unlocked) {
+        modalTimerRef.current = setTimeout(() => {
+          modalTimerRef.current = null;
+          if (tapState.current.count === 1) {
+            setUpgradeOpen(true);
+          }
+        }, SINGLE_TAP_DELAY_MS);
+      }
+      return;
     }
     if (!proStatus.unlocked) {
       setUpgradeOpen(true);
