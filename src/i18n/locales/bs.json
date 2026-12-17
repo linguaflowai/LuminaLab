@@ -33,6 +33,26 @@
     "imprint": "Impresum",
     "licenses": "Open-source licence"
   },
+  "pro": {
+    "title": "LuminaLab puna verzija",
+    "intro": "Isprobaj LuminaLab 7 dana sa do 25 medijskih datoteka, a nakon toga trajno otključaj sve funkcije.",
+    "expiredTime": "Tvoj 7-dnevni probni period je istekao. Postojeće medijske datoteke ostaju vidljive – otključaj punu verziju da dodaš još fotografija i videozapisa.",
+    "expiredImports": "Dostigao/la si probni limit od {{max}} medijskih datoteka. Postojeće medijske datoteke ostaju vidljive – otključaj punu verziju za neograničen uvoz medija.",
+    "trialStatus": "Probni period: još {{days}} dana · iskorišteno {{used}} / {{max}} medijskih datoteka",
+    "statusPurchased": "Puna verzija je trajno otključana.",
+    "statusDeveloper": "Razvojna verzija (trajno otključana · kucni 7 puta za simulaciju testiranja)",
+    "badgeActive": "Aktivno",
+    "badgeTrial": "Probni period",
+    "benefitUnlimited": "Neograničene fotografije, videozapisi i snimci kamere",
+    "benefitOneTime": "Jednokratna kupovina u Google Play prodavnici – bez pretplate",
+    "benefitLocal": "100% lokalno na tvom uređaju bez obavezne upotrebe oblaka",
+    "buyButton": "Otključaj punu verziju",
+    "restoreButton": "Vrati kupovinu",
+    "restoreNothing": "U Google Play prodavnici nije pronađena nijedna aktivna kupovina.",
+    "purchasePending": "Google Play provjerava kupovinu...",
+    "purchaseFailed": "Kupovina nije mogla biti završena.",
+    "unlockedNotice": "LuminaLab puna verzija je sada aktivna!"
+  },
   "ai": {
     "title": "AI analiza slika",
     "intro": "Unesite svoj API ključ kako biste analizirali slike direktno iz preglednika. Vaši ključevi nikada ne napuštaju vaš uređaj nešifrirani.",

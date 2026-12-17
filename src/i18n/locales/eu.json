@@ -33,6 +33,26 @@
     "imprint": "Lege-oharra",
     "licenses": "Iturburu irekiko lizentziak"
   },
+  "pro": {
+    "title": "LuminaLab bertsio osoa",
+    "intro": "Probatu LuminaLab 7 egunez, gehienez 25 elementurekin, eta desblokeatu funtzio guztiak betirako.",
+    "expiredTime": "Zure 7 eguneko proba-aldia amaitu da. Lehendik dituzun elementuak ikusgai egongo dira; desblokeatu bertsio osoa argazki eta bideo gehiago gehitzeko.",
+    "expiredImports": "{{max}} elementuko proba-mugarria gainditu duzu. Lehendik dituzun elementuak ikusgai egongo dira; desblokeatu bertsio osoa elementuak mugarik gabe inportatzeko.",
+    "trialStatus": "Proba-aldia: {{days}} egun falta dira · {{used}} / {{max}} elementu erabilita",
+    "statusPurchased": "Bertsio osoa betirako desblokeatuta.",
+    "statusDeveloper": "Garatzailearen bertsioa (betirako desblokeatuta · sakatu 7 aldiz proba simulatzeko)",
+    "badgeActive": "Aktibo",
+    "badgeTrial": "Proba-aldia",
+    "benefitUnlimited": "Argazki, bideo eta kamera-grabaketa mugagabeak",
+    "benefitOneTime": "Behin-behineko erosketa Google Play Store-n – harpidetzarik gabe",
+    "benefitLocal": "%100 lokalean, zure gailuan, hodeiaren beharrik gabe",
+    "buyButton": "Desblokeatu bertsio osoa",
+    "restoreButton": "Berreskuratu erosketa",
+    "restoreNothing": "Ez da erosketa aktiborik aurkitu Google Play Store-n.",
+    "purchasePending": "Google Play erosketa egiaztatzen ari da...",
+    "purchaseFailed": "Ezin izan da erosketa burutu.",
+    "unlockedNotice": "LuminaLab bertsio osoa aktibatuta dago!"
+  },
   "ai": {
     "title": "AI irudi-analisia",
     "intro": "Gehitu zure API gakoa, irudiak ikusgailutik bertatik aztertu ahal izateko. Zure gakoek ez dute inoiz zure gailua enkriptatu gabe uzten.",

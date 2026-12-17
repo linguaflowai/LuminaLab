@@ -33,6 +33,26 @@
     "imprint": "Impressum",
     "licenses": "Avatud lähtekoodiga litsentsid"
   },
+  "pro": {
+    "title": "LuminaLab täisversioon",
+    "intro": "Proovi LuminaLab rakendust 7 päeva jooksul kuni 25 meediumifailiga ja ava seejärel kõik funktsioonid püsivalt.",
+    "expiredTime": "Sinu 7-päevane prooviperiood on lõppenud. Olemasolevad failid jäävad nähtavaks – ava täisversioon, et lisada veel fotosid ja videosid.",
+    "expiredImports": "Oled saavutanud prooviperioodi {{max}} meediumifaili piirangu. Olemasolevad failid jäävad nähtavaks – ava täisversioon, et importida piiramatult meediume.",
+    "trialStatus": "Prooviperiood: jäänud {{days}} päeva · kasutatud {{used}} / {{max}} meediumifaili",
+    "statusPurchased": "Täisversioon on püsivalt aktiveeritud.",
+    "statusDeveloper": "Arendaja versioon (püsivalt aktiveeritud · testsimulatsiooniks puuduta 7 korda)",
+    "badgeActive": "Aktiivne",
+    "badgeTrial": "Prooviperiood",
+    "benefitUnlimited": "Piiramatult fotosid, videosid ja kaamerasalvestisi",
+    "benefitOneTime": "Ühekordne ost Google Play poest – ilma tellimuseta",
+    "benefitLocal": "100% kohapeal sinu seadmes, ilma pilvekohustuseta",
+    "buyButton": "Ava täisversioon",
+    "restoreButton": "Taasta ost",
+    "restoreNothing": "Google Play poest ei leitud ühtegi aktiivset ostu.",
+    "purchasePending": "Google Play kontrollib ostu...",
+    "purchaseFailed": "Ostu ei õnnestunud lõpule viia.",
+    "unlockedNotice": "LuminaLab täisversioon on nüüd aktiivne!"
+  },
   "ai": {
     "title": "AI-pildianalüüs",
     "intro": "Sisesta oma API-võti, et analüüsida pilte otse vaaturist. Sinu võtmed ei lahku kunagi seadmest krüpteerimata kujul.",

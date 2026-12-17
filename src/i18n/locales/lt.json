@@ -33,6 +33,26 @@
     "imprint": "Teisinė informacija",
     "licenses": "Atvirojo kodo licencijos"
   },
+  "pro": {
+    "title": "„LuminaLab“ pilna versija",
+    "intro": "Išbandykite „LuminaLab“ 7 dienas su iki 25 medijos failų, o tada visam laikui atrakinkite visas funkcijas.",
+    "expiredTime": "Jūsų 7 dienų bandomasis laikotarpis baigėsi. Esami medijos failai liks matomi – atrakinkite pilną versiją, kad galėtumėte pridėti daugiau nuotraukų ir vaizdo įrašų.",
+    "expiredImports": "Pasiekėte bandomąjį {{max}} medijos failų limitą. Esami medijos failai liks matomi – atrakinkite pilną versiją, kad galėtumėte importuoti neribotą jų kiekį.",
+    "trialStatus": "Bandomasis laikotarpis: liko {{days}} d. · panaudota {{used}} / {{max}} medijos failų",
+    "statusPurchased": "Pilna versija visam laikui atrakinta.",
+    "statusDeveloper": "Kūrėjo versija (atrakinta visam laikui · bakstelėkite 7 k., kad imituotumėte bandomąjį laikotarpį)",
+    "badgeActive": "Aktyvi",
+    "badgeTrial": "Bandomasis laikotarpis",
+    "benefitUnlimited": "Neribotas nuotraukų, vaizdo įrašų ir kameros įrašų skaičius",
+    "benefitOneTime": "Vienkartinis pirkimas „Google Play“ parduotuvėje – be prenumeratų",
+    "benefitLocal": "100 % vietoje jūsų įrenginyje, be privalomo debesijos naudojimo",
+    "buyButton": "Atrakinti pilną versiją",
+    "restoreButton": "Atkurti pirkimą",
+    "restoreNothing": "„Google Play“ parduotuvėje aktyvių pirkinių nerasta.",
+    "purchasePending": "„Google Play“ tikrina pirkimą...",
+    "purchaseFailed": "Pirkimo užbaigti nepavyko.",
+    "unlockedNotice": "„LuminaLab“ pilna versija dabar aktyvi!"
+  },
   "ai": {
     "title": "DI vaizdų analizė",
     "intro": "Įveskite savo API raktą, kad galėtumėte analizuoti vaizdus tiesiai iš peržiūros programos. Jūsų raktai niekada nepalieka įrenginio neužšifruoti.",

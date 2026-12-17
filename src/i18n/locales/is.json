@@ -33,6 +33,26 @@
     "imprint": "Útgefandi",
     "licenses": "Open-source leyfi"
   },
+  "pro": {
+    "title": "LuminaLab full útgáfa",
+    "intro": "Prófaðu LuminaLab í 7 daga með allt að 25 miðlum og opnaðu síðan alla eiginleika til frambúðar.",
+    "expiredTime": "7 daga reynslutímabilinu þínu er lokið. Fyrirliggjandi miðlar verða áfram sýnilegir – opnaðu fulla útgáfu til að bæta við fleiri myndum og myndböndum.",
+    "expiredImports": "Þú hefur náð hámarksfjölda {{max}} miðla í reynsluútgáfu. Fyrirliggjandi miðlar verða áfram sýnilegir – opnaðu fulla útgáfu til að flytja inn ótakmarkaðan fjölda miðla.",
+    "trialStatus": "Reynslutímabil: {{days}} dagar eftir · {{used}} / {{max}} miðlar notaðir",
+    "statusPurchased": "Full útgáfa opnuð til frambúðar.",
+    "statusDeveloper": "Þróunarútgáfa (opnuð til frambúðar · bankaðu 7 sinnum fyrir prófunarhermi)",
+    "badgeActive": "Virk",
+    "badgeTrial": "Reynslutímabil",
+    "benefitUnlimited": "Ótakmarkaðar myndir, myndbönd og myndavélarupptökur",
+    "benefitOneTime": "Einskiptiskaup í Google Play Store – engin áskrift",
+    "benefitLocal": "100% staðbundið á tækinu þínu án skýjatvings",
+    "buyButton": "Opna fulla útgáfu",
+    "restoreButton": "Endurheimta kaup",
+    "restoreNothing": "Engin virk kaup fundust í Google Play Store.",
+    "purchasePending": "Google Play er að staðfesta kaupin...",
+    "purchaseFailed": "Ekki tókst að ljúka kaupunum.",
+    "unlockedNotice": "Full útgáfa af LuminaLab er nú virk!"
+  },
   "ai": {
     "title": "Greining mynda með gervigreind",
     "intro": "Skráðu þinn eigin API-lykil til að greina myndir beint úr myndaskoðaranum. Lyklarnir þínir yfirgefa aldrei tækið þitt án dulkóðunar.",

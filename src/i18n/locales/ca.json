@@ -33,6 +33,26 @@
     "imprint": "Avís legal",
     "licenses": "Llicències de codi obert"
   },
+  "pro": {
+    "title": "Versió completa de LuminaLab",
+    "intro": "Prova LuminaLab durant 7 dies amb fins a 25 elements multimèdia i desbloqueja totes les funcions de manera permanent.",
+    "expiredTime": "El teu període de prova de 7 dies ha caducat. Els elements multimèdia existents continuaran sent visibles; desbloqueja la versió completa per afegir més fotos i vídeos.",
+    "expiredImports": "Has arribat al límit de prova de {{max}} elements. Els elements existents continuaran sent visibles; desbloqueja la versió completa per importar-ne sense límits.",
+    "trialStatus": "Període de prova: queden {{days}} dies · {{used}} / {{max}} elements utilitzats",
+    "statusPurchased": "Versió completa desbloquejada permanentment.",
+    "statusDeveloper": "Versió de desenvolupador (desbloquejada permanentment · toca 7 vegades per a la simulació de prova)",
+    "badgeActive": "Actiu",
+    "badgeTrial": "Període de prova",
+    "benefitUnlimited": "Fotos, vídeos i captures de càmera il·limitats",
+    "benefitOneTime": "Compra única a Google Play Store: sense subscripcions",
+    "benefitLocal": "100 % local al teu dispositiu, sense obligació d'utilitzar el núvol",
+    "buyButton": "Desbloqueja la versió completa",
+    "restoreButton": "Restaura la compra",
+    "restoreNothing": "No s'ha trobat cap compra activa a Google Play Store.",
+    "purchasePending": "Google Play està verificant la compra...",
+    "purchaseFailed": "No s'ha pogut completar la compra.",
+    "unlockedNotice": "La versió completa de LuminaLab ja està activa!"
+  },
   "ai": {
     "title": "Anàlisi d'imatges amb IA",
     "intro": "Introdueix la teva pròpia clau d'API per analitzar imatges directament des del visor. Les teves claus no surten mai del dispositiu sense xifrar.",

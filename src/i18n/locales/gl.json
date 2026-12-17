@@ -33,6 +33,26 @@
     "imprint": "Aviso legal",
     "licenses": "Licenzas de código aberto"
   },
+  "pro": {
+    "title": "Versión completa de LuminaLab",
+    "intro": "Proba LuminaLab durante 7 días con ata 25 elementos multimedia e despois desbloquea todas as funcións de forma permanente.",
+    "expiredTime": "O teu período de proba de 7 días rematou. Os elementos multimedia existentes seguen visíbeis; desbloquea a versión completa para engadir máis fotos e vídeos.",
+    "expiredImports": "Alcanzaches o límite de proba de {{max}} elementos multimedia. Os elementos existentes seguen visíbeis; desbloquea a versión completa para importar elementos multimedia sen límites.",
+    "trialStatus": "Período de proba: quedan {{days}} días · {{used}} / {{max}} elementos multimedia usados",
+    "statusPurchased": "Versión completa desbloqueada de forma permanente.",
+    "statusDeveloper": "Compilación de desenvolvedor (desbloqueada permanentemente · toca 7 veces para a simulación de proba)",
+    "badgeActive": "Activo",
+    "badgeTrial": "Proba",
+    "benefitUnlimited": "Fotos, vídeos e capturas de cámara ilimitados",
+    "benefitOneTime": "Compra única na Google Play Store: sen subscricións",
+    "benefitLocal": "100 % local no teu dispositivo, sen obriga de usar a nube",
+    "buyButton": "Desbloquear a versión completa",
+    "restoreButton": "Restaurar compra",
+    "restoreNothing": "Non se atopou ningunha compra activa na Google Play Store.",
+    "purchasePending": "Google Play está a verificar a compra...",
+    "purchaseFailed": "Non se puido completar a compra.",
+    "unlockedNotice": "A versión completa de LuminaLab xa está activa!"
+  },
   "ai": {
     "title": "Análise de imaxes con IA",
     "intro": "Configura a túa propia chave de API para analizar imaxes localmente dende o visor. As túas chaves nunca saen do teu dispositivo sen cifrar.",

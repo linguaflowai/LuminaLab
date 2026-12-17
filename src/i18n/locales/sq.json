@@ -33,6 +33,26 @@
     "imprint": "Informacioni ligjor",
     "licenses": "Licencat me burim të hapur"
   },
+  "pro": {
+    "title": "Versioni i plotë i LuminaLab",
+    "intro": "Provo LuminaLab për 7 ditë me deri në 25 media dhe më pas zhblloko të gjitha veçoritë përgjithmonë.",
+    "expiredTime": "Periudha jote provuese 7-ditore ka skaduar. Mediat ekzistuese mbeten të dukshme – zhblloko versionin e plotë për të shtuar foto dhe video të tjera.",
+    "expiredImports": "Ke arritur kufirin provues prej {{max}} mediesh. Mediat ekzistuese mbeten të dukshme – zhblloko versionin e plotë për të importuar media pa kufi.",
+    "trialStatus": "Periudha provuese: edhe {{days}} ditë · {{used}} / {{max}} media të përdorura",
+    "statusPurchased": "Versioni i plotë është zhbllokuar përgjithmonë.",
+    "statusDeveloper": "Versioni i zhvilluesit (i zhbllokuar përgjithmonë · prek 7 herë për simulimin e provës)",
+    "badgeActive": "Aktiv",
+    "badgeTrial": "Periudha provuese",
+    "benefitUnlimited": "Foto, video dhe regjistrime kamerash të pakufizuara",
+    "benefitOneTime": "Blerje e vetme në Google Play Store – pa abonim",
+    "benefitLocal": "100% lokale në pajisjen tënde pa detyrim cloud",
+    "buyButton": "Zhblloko versionin e plotë",
+    "restoreButton": "Rikthe blerjen",
+    "restoreNothing": "Nuk u gjet asnjë blerje aktive në Google Play Store.",
+    "purchasePending": "Blerja po verifikohet nga Google Play ...",
+    "purchaseFailed": "Blerja nuk mund të përfundohej.",
+    "unlockedNotice": "Versioni i plotë i LuminaLab është tani aktiv!"
+  },
   "ai": {
     "title": "Analiza e imazheve me AI",
     "intro": "Vendosni çelësin tuaj API për të analizuar imazhet lokalisht nga shikuesi. Çelësat tuaj nuk largohen kurrë nga pajisja juaj pa u enkriptuar.",

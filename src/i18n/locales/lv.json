@@ -33,6 +33,26 @@
     "imprint": "Juridiskā informācija",
     "licenses": "Atvērtā pirmkoda licences"
   },
+  "pro": {
+    "title": "LuminaLab pilna versija",
+    "intro": "Izmēģini LuminaLab 7 dienas ar līdz pat 25 multivides failiem un pēc tam neatgriezeniski atbloķē visas funkcijas.",
+    "expiredTime": "Tavs 7 dienu izmēģinājuma periods ir beidzies. Esošie faili paliek redzami – atbloķē pilnu versiju, lai pievienotu vēl fotoattēlus un videoklipus.",
+    "expiredImports": "Esi sasniedzis izmēģinājuma limitu: {{max}} multivides faili. Esošie faili paliek redzami – atbloķē pilnu versiju, lai importētu neierobežotu skaitu failu.",
+    "trialStatus": "Izmēģinājuma periods: atlikušas {{days}} dienas · izmantoti {{used}} / {{max}} multivides faili",
+    "statusPurchased": "Pilna versija ir neatgriezeniski atbloķēta.",
+    "statusDeveloper": "Izstrādātāja versija (neatgriezeniski atbloķēta · pieskaries 7 reizes, lai simulētu izmēģinājumu)",
+    "badgeActive": "Aktīvs",
+    "badgeTrial": "Izmēģinājuma periods",
+    "benefitUnlimited": "Neierobežots fotoattēlu, videoklipu un kameras uzņēmumu skaits",
+    "benefitOneTime": "Vienreizējs pirkums Google Play veikalā – bez abonementa",
+    "benefitLocal": "100% lokāli tavā ierīcē, bez obligātas mākoņkrātuves izmantošanas",
+    "buyButton": "Atbloķēt pilnu versiju",
+    "restoreButton": "Atjaunot pirkumu",
+    "restoreNothing": "Google Play veikalā nav atrasts neviens aktīvs pirkums.",
+    "purchasePending": "Google Play apstrādā pirkumu...",
+    "purchaseFailed": "Pirkumu neizdevās pabeigt.",
+    "unlockedNotice": "LuminaLab pilna versija tagad ir aktīva!"
+  },
   "ai": {
     "title": "AI attēlu analīze",
     "intro": "Ievadiet savu API atslēgu, lai analizētu attēlus tieši no attēlu skatītāja. Jūsu atslēgas nekad neatstāj ierīci nešifrētā veidā.",
