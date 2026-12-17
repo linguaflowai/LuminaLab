@@ -1,11 +1,12 @@
-import { useState, type ReactElement } from 'react';
-import { ActivityIndicator, Modal, StyleSheet, View } from 'react-native';
+import { useRef, useState, type ReactElement } from 'react';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import {
   buyProVersion,
   restoreProPurchase,
+  setDevSimulateTrial,
   TRIAL_MAX_IMPORTS,
   type ProAccessStatus,
 } from '../services/proGate';
@@ -20,11 +21,35 @@ interface UpgradeModalProps {
   onUnlocked: () => void;
 }
 
+const DEV_TAPS_REQUIRED = 7;
+const DEV_TAP_WINDOW_MS = 3500;
+
 export function UpgradeModal({ visible, status, onClose, onUnlocked }: UpgradeModalProps): ReactElement {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; tone: 'danger' | 'success' } | null>(null);
+  const tapState = useRef<{ count: number; last: number }>({ count: 0, last: 0 });
+
+  const handleTitleTap = (): void => {
+    if (status === null || !status.isDeveloperBuild) {
+      return;
+    }
+    const now = Date.now();
+    if (now - tapState.current.last > DEV_TAP_WINDOW_MS) {
+      tapState.current.count = 0;
+    }
+    tapState.current.last = now;
+    tapState.current.count += 1;
+    if (tapState.current.count >= DEV_TAPS_REQUIRED) {
+      tapState.current.count = 0;
+      void (async () => {
+        await setDevSimulateTrial(false);
+        onUnlocked();
+        onClose();
+      })();
+    }
+  };
 
   const handleBuy = async (): Promise<void> => {
     if (busy) {
@@ -86,12 +111,12 @@ export function UpgradeModal({ visible, status, onClose, onUnlocked }: UpgradeMo
             },
           ]}
         >
-          <View style={styles.headerRow}>
+          <Pressable onPress={handleTitleTap} style={styles.headerRow}>
             <Ionicons name="sparkles" size={26} color={theme.colors.accent} />
             <AppText variant="title" style={styles.flex}>
               {t('pro.title')}
             </AppText>
-          </View>
+          </Pressable>
 
           <AppText>
             {status?.limitReached
