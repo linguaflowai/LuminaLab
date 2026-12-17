@@ -11,7 +11,7 @@
     "export": "Export"
   },
   "home": {
-    "subtitle": "A free, local tool. Your keys never leave your device.",
+    "subtitle": "A local tool without cloud lock-in. Your keys never leave your device.",
     "settings": "Settings",
     "themeEditor": "Theme editor",
     "projects": "Projects"
@@ -110,7 +110,7 @@
       "too_large": "The theme data is too large."
     }
   },
-    "projects": {
+  "projects": {
     "title": "Projects",
     "newName": "Project name",
     "create": "Create project",
@@ -211,7 +211,7 @@
     "simpleIntro": "Sign in with your Google account to choose photos and videos from Google Photos. You pick the items yourself; LuminaLab only receives what you select. Nothing is sent to a LuminaLab server.",
     "unavailableHint": "Google Photos is not set up in this version. You can load media from the device gallery instead."
   },
-    "photos": {
+  "photos": {
     "authorizing": "Signing in to Google...",
     "creating": "Preparing the selection...",
     "waiting": "Choose your media in Google Photos, then return to LuminaLab.",
@@ -315,7 +315,7 @@
     "videoFailed": "The video could not be played.",
     "trim": "Trim video"
   },
-    "share": {
+  "share": {
     "title": "Share and collaborate",
     "exportTitle": "Export library",
     "exportHint": "The file contains ratings, tags, descriptions and edits, but no photos or videos, keys or tokens.",
