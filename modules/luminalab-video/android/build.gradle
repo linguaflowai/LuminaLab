@@ -24,4 +24,5 @@ def media3Version = project.findProperty("luminalabMedia3Version") ?: "1.9.1"
 dependencies {
   implementation "androidx.media3:media3-transformer:${media3Version}"
   implementation "androidx.media3:media3-common:${media3Version}"
+  implementation "com.android.billingclient:billing-ktx:7.1.1"
 }
